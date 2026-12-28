@@ -1,0 +1,19 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Russian registrar Axelname, independent follow-up",
+  "catalog": "docs/providers/axelname.json",
+  "counts": {"operators": 1, "screened": 1, "implemented": 1, "blocked": 0, "duplicate": 0, "excluded": 0, "fixture": 1, "sandbox": 0, "production": 0},
+  "queries": ["site:axelname.ru REST API проверка доступности доменов WHOIS API AXELNAME документация API регистратор доменов"],
+  "pagination": "First result set. Follow the API portal's static manual link, then review the WHOIS rules. No live search pages requested. The adapter uses the default page of 100 expiring records, enough for the tool limit before filtering.",
+  "snapshots": [
+    {
+      "url": "https://axelname.ru/static/content/files/axelname_api_rest_lite.pdf",
+      "sha256": "5598746fb35fd61de5c1bbf4fc41dd4ee3871d65603f7da958709bcce5eea103",
+      "version": "REST-LITE 1.9, 2021-08-01",
+      "pages": 31,
+      "review": "Pages 1–4, 7 and 10–13. Check currency of the manual at https://axelname.ru/domains/api/ and compare access limits with https://axelname.ru/whois/conditions/."
+    }
+  ],
+  "deduplication": "One registrar. Two operations on a single interface. The account queue and domain inventory are outside scope.",
+  "gaps": "No authenticated traffic. Unknown WHOIS reuse interval and tariffs. Geographic zones missing from the ICANN public suffix list cannot pass canonical validation."
+}

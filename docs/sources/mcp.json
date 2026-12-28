@@ -1,0 +1,175 @@
+{
+  "checked": "2026-12-27",
+  "scope": "First-party providers named in the request, related MCP Registry leads and supporting public SDKs. Other registry entries are screened in the other mcp-* groups.",
+  "catalog": "docs/providers/mcp.json",
+  "screened": 31,
+  "decisions": {
+    "implemented": 19,
+    "duplicate": 5,
+    "excluded": 3,
+    "blocked": 4
+  },
+  "queries": [
+    "GoDaddy domain check search MCP tools official documentation developers search_domain names pricing MCP server",
+    "Instant Domain Search MCP domain name tools search response schema official docs",
+    "Namecheap MCP domain check first party Namecheap documentation tool API domains availability",
+    "site:github.com instantdomainsearch mcp search_domains variation exact",
+    "generate_domain_variations tlds MCP limit domains names",
+    "check_domain_availability GoDaddy suggest_domains schema domains isAvailable MCP result",
+    "isRegistered check_domain_availability research_url Instant Domain Search listings label tlds",
+    "site:spaceship.com marketplace_listings_search MCP query terms pricing",
+    "site:spaceship.com marketplace_listings_search пошук лістингів",
+    "site:name.ai /api/domain/search available USD price state search_domain available key",
+    "MCP dominios disponibilidad herramientas comprobar dominio registrar español precios servidor MCP registrador consulta dominios",
+    "MCP disponibilité domaines nom de domaine bureau enregistrement outils API vérification domaines suggestion",
+    "Domain-Verfügbarkeit MCP Registrierungsprüfung Domains Registrar MCP-Server Registrare Preis",
+    "site:github.com Domain 履歴 MCP ドメイン 空き 状況 検索 API サーバー ドメイン登録",
+    "MCP domínio disponibilidade domínio registro.br registro servidor busca MCP nomes domínio",
+    "MCP 域名 注册 查询 批量 价格 工具 域名 MCP 服务",
+    "site:dotbunker.com API availability check domains MCP search_name JSON API tools examples",
+    "site:dominiodisponible.com MCP dominios \"tools\" herramientas endpoint consultar dominio comprobar disponibilidad mcp",
+    "site:registrodigital.com.ec \"api\" \"consultar_dominio\" disponibilidad rest dominio json",
+    "site:piyodo.com search-domains list-prices suggest-names MCP développeur domain arguments",
+    "\"dotbunker\" \"bulk_check\" \"MCP\" tools parameter \"domains\"",
+    "\"piyodo\" \"search-domains\" \"MCP\" name keyword extensions schema",
+    "\"dominiodisponible.com/mcp\" \"tools\" server disponibilidad",
+    "\"api/v1/dominios/disponibilidad\" dominio \"Registro Digital\" disponible JSON",
+    "\"rocketprovide.com/mcp\" \"check_domain\" domain name input",
+    "\"consultar_dominio\" registrodigital MCP \"dominio\"",
+    "site:registrodigital.com.ec \"dominio\" \"disponible\" \"precios\" \"JSON\" API dominios MCP",
+    "site:dominiodisponible.com \"MCP\" herramientas permite \"disponible\" comprobar disponibilidad whois buscar dominios",
+    "site:piyodo.com \"minimum_years\" \"registration\" price field",
+    "site:dotbunker.com \"search_name\" bulk_check \"mcp\" tld price",
+    "site:rocketprovide.com/en/ \"check_domain\" \"status\" parameters price domain",
+    "مسجّل النطاقات MCP تحقق توفر النطاق اسم الدومين أداة MCP خادم",
+    "registrar domain beschikbaarheid nederland domeinnamen controleren MCP server registreren hosting",
+    "MCP сервер проверка регистрации доменных имен домены свободные подбор регистратор",
+    "MCP registrar domini verifica disponibilità dominio registrazione server ricerca nomi dominio italiano",
+    "alan adı müsaitliği sorgulama MCP sunucusu alan adı tescil MCP",
+    "도메인 등록 가능 여부 MCP 서버 검색 도메인 등록 기관 도메인 등록 확인 요금",
+    "site:rapidtoolset.com MCP \"requests\" token cost pricing API \"free\"",
+    "\"find-a-domain MCP\" server oauth domain \"bitrix\" url",
+    "site:brendoskop.ru \"domain\" API \"OpenAPI\" specification checks MCP",
+    "MCP registrar availability domain suggestions checks MCP server registrar site:de",
+    "MCP serwer sprawdzić dostępność nazwy domeny rejestrator domen API dostępność domeny MCP",
+    "MCP เครื่องมือ ตรวจสอบโดเมน ชื่อโดเมน ว่าง จดโดเมน ผู้รับจดโดเมน",
+    "cek ketersediaan domain server MCP registrasi Indonesia API registrar",
+    "MCP domain registrering domänsökning lediga domännamn domäner söka verktyg",
+    "דומיין בדיקת זמינות דומיין שרת MCP רשם דומיינים MCP",
+    "MCP kiểm tra đăng ký tên miền tìm kiếm tên miền công cụ MCP Việt Nam",
+    "\"regfish\" \"check_domain_available\" \"domain registrar\" \"MCP\" other providers",
+    "\"indo.domains\" \"domain API\" MCP domain bulk Indonesia registrar",
+    "\"findadomain.dev\" \"check_domain\" available server MCP \"status\"",
+    "\"domain_available\" domain registration pricing \"MCP\" Streamable HTTP registrar server availability public tools",
+    "site:hub.docker.com/mcp/server \"domain availability\" \"registration\" MCP \"check_domain\"",
+    "site:zap-hosting.com MCP \"mcp\" \"ZapX\" API key Bearer endpoint domain availability rate limit",
+    "site:aipaygen.com domain_available domain name availability input HTTP example availability POST",
+    "site:zap-hosting.com/en/developers \"check_domain_availability\" \"api\" names \"curl\" POST",
+    "site:zap-hosting.com/api \"check_domain_availability\" API \"registrationMode\"",
+    "site:hub.docker.com/mcp/server \"domain availability\" names check_domain \"RDAP\" public registrar",
+    "site:aipaygen.com \"domain_available\" tlds prices available API \"token\" \"availability\"",
+    "site:zap-hosting.com \"domain availability\" \"orders.view\" \"code mode\" read only MCP tool",
+    "site:docs.regfish.com \"RDAP\" \"availability\" \"regfish\" check_domain_available \"MCP\""
+  ],
+  "pagination": "First ranked page per search, then specific developer references, published schemas and package sources in the catalog links. No directory totals inferred from search results. MCP Registry pagination and ICANN records are in directories.json.",
+  "registryCrosswalk": {
+    "com.namecheap.mcp/namecheap": "namecheap-mcp",
+    "com.spaceship.mcp/spaceship": "spaceship-mcp",
+    "ai.name/nameai-mcp": "nameai-mcp"
+  },
+  "deduplication": "Count the same operator's wrappers and interchangeable search endpoints once. GoDaddy, Spaceship and Namecheap MCP are separate access paths where access requirements or capability differ. They carry the same upstream IDs as REST or XML. DNR's optional local server and REST are a single adapter.",
+  "snapshots": [
+    {
+      "url": "https://name.ai/openapi.json",
+      "version": "1.3.0",
+      "sha256": "beef0b9e4400b78ba1e418ed0de9045224c66e72b93f01b4bda932e17495bb37"
+    },
+    {
+      "url": "https://registry.npmjs.org/nameai-sdk/-/nameai-sdk-1.1.1.tgz",
+      "version": "1.1.1",
+      "files": [
+        "*.d.ts",
+        "*.js"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/domainnameregistration/fastest-domain-name-search-mcp/main/src/domain-api.ts",
+      "sha256": "e5ee48e358b33b000632a9100ecce09f11613f4f50742a514e6148cf6d5c6c15"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/domainnameregistration/fastest-domain-name-search-mcp/main/src/server.ts",
+      "sha256": "33d55eca0611829c6bc828350ad247f7aa056c66a1195a11c5e6afadb34f364d"
+    },
+    {
+      "url": "https://namepico.com/openapi.json",
+      "version": "1.3.0",
+      "sha256": "6c6263e9922b275230b37eaf6e1f6f55e8f00e80a760e75e5446acc1616f4040"
+    },
+    {
+      "url": "https://rocketprovide.com/api/v1/openapi.json",
+      "version": "1.0.0",
+      "sha256": "b457ed3871b53d4118537320a3b2b0176c8583f0cd98181a276ad1a2a4d60b59"
+    },
+    {
+      "url": "https://www.hostworld.de/entwickler/openapi-3.1.json",
+      "version": "v1",
+      "sha256": "88f9893ae4fac8be2bc17305cc7aa5e6582a3c05ee6ae4febe5cb5d68be31b17"
+    },
+    {
+      "url": "https://brendoskop.ru/v1/openapi.json",
+      "version": "1.0.0",
+      "sha256": "8d25aee10333d1a2014d3c700cf2fc5af255d98b4bd209d0126f59d1188b2f6d"
+    },
+    {
+      "url": "https://api.indo.domains/openapi.json",
+      "version": "1.0.0",
+      "sha256": "df8048b6733f83aa379f0a3e88f4d8bb2e2f1e938f1abc1a47519c0306d84a4f"
+    },
+    {
+      "url": "https://aipaygen.com/openapi.json",
+      "version": "2.7.6",
+      "sha256": "d36e5d4207e29ee782914904d41473f3f508b3a2f356baf6427787a6b47aea43"
+    }
+  ],
+  "verification": "Offline synthetic replies only, including HTTP and local SDK peers. Recheck sources using URL GET and SHA-256 where present. Run ct-ci run -- node --import tsx --test tests/mcp.test.ts.",
+  "gaps": [
+    "No live MCP handshakes, signed-in traffic or domain checks. GoDaddy and Instant document operations without a full, stable output schema. Unknown or malformed reply shapes fail closed. No monetary inference from undocumented formats.",
+    "Instant field details were cross-checked against published MCP directory metadata. The separate MCPBundles single-tool schema endpoint required payment (HTTP 402). No request to execute a tool was made.",
+    "Namecheap is migrating accounts. Operators should confirm Read scope and check the account-specific advertised schema.",
+    "Official name.ai WebMCP and partner interfaces are unnecessary for the same public searches. No private account, browser automation or partner sandbox was accessed.",
+    "Rocketprovide MCP, dotbunker, Piyodo and Registro Digital have official operation guides without complete, stable wire examples. Adapters validate MCP tool schemas at runtime. The synthetic envelopes are conservative fixture shapes and may require changes when authorized output is available.",
+    "Indexed Find a Domain (.dev) docs identified the endpoint. A subsequent direct GET of the documentation URL returned HTTP 404. Current availability and MCP payload compatibility require operator verification."
+  ],
+  "batches": [
+    {
+      "tests": 12,
+      "implemented": 6
+    },
+    {
+      "tests": 15,
+      "implemented": 9
+    },
+    {
+      "tests": 20,
+      "implemented": 13
+    },
+    {
+      "tests": 22,
+      "implemented": 15
+    },
+    {
+      "tests": 25,
+      "implemented": 18
+    },
+    {
+      "tests": 26,
+      "implemented": 19,
+      "totalMcpTests": 121
+    }
+  ],
+  "pending": [],
+  "handoffs": [
+    "now.cn (IANA 697) sent to icann-jn with official MCP links https://www.now.net.cn/mcp and https://m.now.cn/mcp/"
+  ],
+  "reconciliation": "Additional ES, FR, DE, JA, PT, ZH, AR, RU, KO, IT, NL, TR, PL, ID, VI, TH, HE and SV searches included the named follow-ups. Existing results for how.is, NetAPI, dotly.id, betadomain, Tenten, NiceNIC, Domainchecker, EliteDomains, JustDomain, OSIR and others were cross-referenced to their own groups. Docker MCP, regfish, AIPayGen and ZapX focused repeat (last four queries) returned existing candidates only. This pass has no new eligible provider within the results screened."
+}

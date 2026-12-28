@@ -1,0 +1,538 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Independent ICANN host follow-up for 0-9 and A-E. Snapshot at start from icann-abc.json queuedAfterSearch plus queuedAfterDirectoryScreen, icann-d.json pendingPrimaryContracts and icann-ei.json pending starting with e. Exclude 0.link and certping.com already in another review. Read the site: targets below for the exact host set if triage has changed. Pending reflects only this search and can overlap subsequent batches.",
+  "input": "docs/sources/directory-queue.jsonl, source=icann. Source-level snapshots and pagination in docs/sources/directories.json.",
+  "counts": {
+    "screenedHosts": 184,
+    "ianaIds": 192,
+    "hostsWithDecisionsHere": 5,
+    "crossReferencedHosts": 3,
+    "followUpOutsideDirectorySlice": 1,
+    "queryOnlyHosts": 176,
+    "catalogEntries": 7,
+    "distinct": 5,
+    "implemented": 2,
+    "blocked": 3,
+    "duplicate": 2,
+    "excluded": 0,
+    "search": {
+      "screen": {
+        "queries": 35,
+        "sets": 12,
+        "references": 160
+      },
+      "followUp": {
+        "queries": 42,
+        "sets": 14,
+        "references": 140
+      },
+      "focusedRepeat": {
+        "queries": 9,
+        "sets": 3,
+        "references": 38
+      },
+      "newEligibleOnFocusedRepeat": 0
+    }
+  },
+  "pagination": "One ranked web result set per group of two or three queries. Reference counts include repeat hits, off-host hits and individual PDF page matches. Follow links from primary pages and SDK references. No static search index or stable next-page cursor. An OR group can omit a host entirely.",
+  "deduplication": "Group by registrar host for screening. Keep separate decisions for offers with different access. Count documentation mirrors and reseller referrals once under the original upstream. Cross-references and query-only hosts add no catalog decisions.",
+  "reviewed": {
+    "1api.net": [
+      "1api-referral"
+    ],
+    "alantron.com": [
+      "alantron"
+    ],
+    "arsys.es": [
+      "arsys"
+    ],
+    "bluehost.com": [
+      "bluehost-mcp",
+      "bluehost-reseller-referral"
+    ],
+    "cloud4africa.net": [
+      "cloud4africa"
+    ]
+  },
+  "independent": {
+    "leto.kr": [
+      "leto"
+    ]
+  },
+  "otherCatalogGroups": {
+    "biznetgio.com": [
+      "biznetgio"
+    ],
+    "bolster.ai": [
+      "bolster-domaintest"
+    ],
+    "com.top": [
+      "com-top"
+    ]
+  },
+  "groups": [
+    {
+      "phase": "screen",
+      "queries": [
+        "(site:001.ca OR site:007names.com OR site:123-reg.co.uk OR site:123domain.eu OR site:123domainrenewals.com OR site:1800-website.com) domain availability reseller API",
+        "(site:1api.net OR site:1st-for-domain-names.com OR site:24x7domains.com OR site:3dns.box OR site:995discountdomains.com OR site:active.domains) domain check API reseller documentation",
+        "(site:1198.cn OR site:17domain.com OR site:22net.com OR site:51web.com OR site:55hl.com) 域名查询 注册 API 接口文档"
+      ],
+      "references": 10
+    },
+    {
+      "phase": "screen",
+      "queries": [
+        "(site:59.cn OR site:72e.net OR site:8hy.hk OR site:agent.zdns.cn OR site:aimi.com.cn) 域名注册 查询 API 接口文档",
+        "(site:2imagen.net OR site:acens.com OR site:akky.mx OR site:arsys.es OR site:digit-all.mx OR site:entorno.es) API consulta disponibilidad dominios distribuidores",
+        "(site:addressontheweb.com OR site:afriregister.com OR site:ait.com OR site:alantron.com OR site:alfena.com OR site:allaccessdomains.com) reseller domain checker API availability"
+      ],
+      "references": 13
+    },
+    {
+      "phase": "screen",
+      "queries": [
+        "(site:alldomains.com OR site:alpinedomains.com OR site:anchovy.com OR site:annulet.com OR site:anytimesites.com OR site:aplus.net) check domain availability API reseller",
+        "(site:aruba.it OR site:austriadomains.com OR site:austriandomains.com OR site:authenticweb.com OR site:azdomainz.com OR site:azprivatez.com) API dominio verifica disponibilità domaincheck",
+        "(site:baidu.eu OR site:barbero.co.uk OR site:bb-online.com OR site:bestcerts.com OR site:bfiname.com OR site:bidfordomainnames.com) check domain availability API reseller"
+      ],
+      "references": 13
+    },
+    {
+      "phase": "screen",
+      "queries": [
+        "(site:bigdomainshop.com OR site:birich.com OR site:biznetgio.com OR site:bluefractal.com OR site:bluerazor.com OR site:bolster.ai) check domain availability reseller API",
+        "(site:blacknight.com OR site:bluehost.com OR site:bookmyidentity.com OR site:boterosolutions.com OR site:buzinessware.com OR site:ccireg.com) reseller API check domain availability documentation",
+        "(site:bizcn.com OR site:brandcloud.cn OR site:brandfocus.hk OR site:chinesedomain.cn OR site:cnkuai.cn OR site:com.top) 域名查询 API 接口 域名注册"
+      ],
+      "references": 15
+    },
+    {
+      "phase": "screen",
+      "queries": [
+        "(site:brandfish.com OR site:capitaldomains.org OR site:chocolatecovereddomains.com OR site:claimeddomains.com OR site:cloud4africa.net OR site:cluvit.com) reseller API check domain availability",
+        "(site:brandsecurity.gmo OR site:brdomain.jp OR site:do-reg.jp) ドメイン 空き検索 API 再販",
+        "(site:bestnames.ru OR site:cityhost.ua OR site:domains.ru) API проверка доступности регистрации доменов"
+      ],
+      "references": 13
+    },
+    {
+      "phase": "screen",
+      "queries": [
+        "(site:cloud.orange-business.com OR site:cloudys.com OR site:cm-tech-reg.com OR site:cocosislandsdomains.cc OR site:columbiadomains.net OR site:commerceisland.com) API domain check availability",
+        "(site:communityadvice.cz OR site:coolocean.com OR site:corsearch.com OR site:cortexgrip.com OR site:cosmotown.com OR site:costdomain.com) API domain search check availability",
+        "(site:costrar.com OR site:crispnames.com OR site:crystalcoal.com OR site:cscdbs.cn OR site:curiousnet.com OR site:cyandomains.com) API domain availability reseller"
+      ],
+      "references": 12
+    },
+    {
+      "phase": "screen",
+      "queries": [
+        "(site:cronon.net OR site:deutchdomains.de OR site:domainregistry.de) API Domain Verfügbarkeit prüfen Reseller",
+        "(site:danesconames.com OR site:ddns.com.au OR site:decentdomains.net OR site:department-of-domains.com OR site:desertdevil.com OR site:dfordomains.com) API domain check availability",
+        "(site:dcas.cn OR site:ddd.com OR site:dianmei.com OR site:domain.hinet.net OR site:domainoriental.com OR site:doumaitech.cn OR site:eb.com.cn) 域名查詢 API 接口 域名注册"
+      ],
+      "references": 12
+    },
+    {
+      "phase": "screen",
+      "queries": [
+        "(site:diggitydot.com OR site:digitalcandy.com OR site:discountdomainservices.com OR site:diskon.com OR site:diymysite.com OR site:dnsale.com) domain search API check availability",
+        "(site:direct.co.kr) 도메인 등록 가능 여부 조회 API",
+        "(site:dnsgulf.com OR site:dntrade.com.au OR site:docky.ly OR site:domain-a-go-go.com OR site:domain.cam OR site:domainadministration.com) domain availability API reseller"
+      ],
+      "references": 17
+    },
+    {
+      "phase": "screen",
+      "queries": [
+        "(site:domainallies.com OR site:domainband.com OR site:domainbulkregistration.com OR site:domainbusinessnames.com OR site:domaincamping.com OR site:domaincentral.com.au) domain availability API reseller",
+        "(site:domainclip.com OR site:domainclub.com OR site:domainhostingweb.us OR site:domaininternetname.com OR site:domainipr.net OR site:domainit.com) domain check API reseller",
+        "(site:domaine.fr OR site:domainoo.com) API disponibilité nom de domaine revendeur"
+      ],
+      "references": 14
+    },
+    {
+      "phase": "screen",
+      "queries": [
+        "(site:domainjamboreellc.com OR site:domainmantra.com OR site:domainnamebidder.com OR site:domainnameblvd.com OR site:domainnamebridge.com OR site:domainnamecom.xyz) domain availability check API",
+        "(site:domainnamedriveway.com OR site:domainnamefwy.com OR site:domainnamelookup.us OR site:domainnameparkway.com OR site:domainnamepath.com) domain availability check API",
+        "(site:domainpeople.com OR site:domainpro.com OR site:domainregistry.com OR site:domains.coop OR site:domains.lt OR site:domains.netclues.com) domain availability check API reseller"
+      ],
+      "references": 12
+    },
+    {
+      "phase": "screen",
+      "queries": [
+        "(site:domainshype.com OR site:domaintegrity.com OR site:domainthenet.com OR site:domdrill.com OR site:dominion.domains OR site:domtake.com) domain availability API reseller search",
+        "(site:doruk.net.tr) alan adı sorgulama bayi API",
+        "(site:dotarai.com OR site:dotmedia.com OR site:dotology.com OR site:dotto.com OR site:dotwee.com OR site:dotwingo.com) check domain availability API"
+      ],
+      "references": 17
+    },
+    {
+      "phase": "screen",
+      "queries": [
+        "(site:dropping.co OR site:easyspace.com OR site:ebrandservices.com OR site:ecryptodomains.com OR site:edoms.com) domain search API check domain availability",
+        "(site:enameco.com OR site:enguard.com OR site:enrolweb.com OR site:everreadynames.com OR site:extendnames.com OR site:extremelywild.com) domain availability API reseller"
+      ],
+      "references": 12
+    },
+    {
+      "phase": "follow-up",
+      "queries": [
+        "LETO 도메인 등록 가능 여부 조회 partner-sdk API feather-it API",
+        "site:leto.kr 도메인 조회 파트너 API 등록 가능 여부 /v1",
+        "\"@feather-it/partner-sdk\" check domain availability"
+      ],
+      "references": 12
+    },
+    {
+      "phase": "follow-up",
+      "queries": [
+        "site:arsys.es \"API\" \"disponibilidad\" dominios \"GET\" RESTful Gestion multidominios",
+        "\"multidominios\" \"api\" arsys verify API docs revendedores check domain availability",
+        "site:cloud4africa.net documentation API GET domain availability disponibilité registre revendeur"
+      ],
+      "references": 9
+    },
+    {
+      "phase": "follow-up",
+      "queries": [
+        "site:bluehost.com \"check availability\" \"domains/available\" OR \"domains/v5\" HTTP API",
+        "site:bluehost.com reseller API URL domain availability HTTP JSON \"auth-userid\"",
+        "site:domtake.com domains availability api documentation"
+      ],
+      "references": 12
+    },
+    {
+      "phase": "follow-up",
+      "queries": [
+        "site:com.top 域名查询 API 接口 域名可注册 返回",
+        "site:com.top 中数产品代理API 域名查询接口 参数 HTTPS",
+        "site:ait.com registrar API docs domain availability check account reseller"
+      ],
+      "references": 18
+    },
+    {
+      "phase": "follow-up",
+      "queries": [
+        "site:alantron.com API sorgulama alan adı domain XML reseller",
+        "site:akky.mx API disponibilidad dominios EPP desarrolladores disponibilidad",
+        "site:entorno.es api EPP dominios disponibilidad documentación XML"
+      ],
+      "references": 12
+    },
+    {
+      "phase": "follow-up",
+      "queries": [
+        "site:bluehost.com \"domains/available.json\" \"auth-userid\"",
+        "site:bluehost.com \"suggest-names\" HTTP API domain names",
+        "site:bluehost.com \"domains/premium/available\" reseller api"
+      ],
+      "references": 5
+    },
+    {
+      "phase": "follow-up",
+      "queries": [
+        "site:bluehost.com \"reseller-cost-price\" API domain name",
+        "Bluehost \"cp.cn.bluehost.com\" reseller domain registration China retire API discontinued reseller",
+        "Bluehost Russia China reseller domains account api закрытие 国内 蓝色主机"
+      ],
+      "references": 12
+    },
+    {
+      "phase": "follow-up",
+      "queries": [
+        "site:alantron.com \"sorgulama\" \"resellerno\" \"API\"",
+        "\"Alantron\" domainapi \"type\" availability check WHMCS github",
+        "site:alantron.com API registrar check domain programming query"
+      ],
+      "references": 13
+    },
+    {
+      "phase": "follow-up",
+      "queries": [
+        "site:domtake.com \"API\" docs domain check availability URL example GET",
+        "site:cloud4africa.net \"API\" domaine disponible WHMCS API développeur documentation",
+        "site:zgsj.com \"https://api.zgsj.com\" 域名查询"
+      ],
+      "references": 8
+    },
+    {
+      "phase": "follow-up",
+      "queries": [
+        "site:leto.kr \"availability\" registry price API domains WHOIS",
+        "site:leto.kr \"API\" domain registration availability registry reseller pricing currency",
+        "site:leto.kr applications domain check registry API REST v1"
+      ],
+      "references": 12
+    },
+    {
+      "phase": "follow-up",
+      "queries": [
+        "site:bluehost.com \"domain\" \"search_domain\" tools MCP domain availability \"search\"",
+        "site:bluehost.com \"MCP\" \"domain\" \"check_domain\" tool name list",
+        "\"mcp.bluehost.com/mcp\" domain tools example API \"domain_search\""
+      ],
+      "references": 0
+    },
+    {
+      "phase": "follow-up",
+      "queries": [
+        "site:bluehost.com \"ResellerClub\" \"reseller\" domains China API account login new customers",
+        "site:cn.bluehost.com 2025 停止 蓝色主机 服务 域名 迁移",
+        "site:ru.bluehost.com закрытие домен resellerclub"
+      ],
+      "references": 12
+    },
+    {
+      "phase": "follow-up",
+      "queries": [
+        "site:com.top https 接口 api.zgsj.com 查询 是否支持 ssl",
+        "\"api.zgsj.com\" \"https\" 域名查询 接口SSL 可注册",
+        "site:zgsj.com \"api\" 域名 注册 代理 HTTPS"
+      ],
+      "references": 7
+    },
+    {
+      "phase": "follow-up",
+      "queries": [
+        "site:arsys.es API gestionar multidominios manual CGI dominios \"comprobar\" documentación PDF",
+        "\"API\" \"Multidominios\" Arsys WHMCS disponibilidad github URL CGI PHP",
+        "\"Cloud4africa\" +domain +WHMCS \"API\" reseller EPP github"
+      ],
+      "references": 8
+    },
+    {
+      "phase": "repeat",
+      "queries": [
+        "\"checkavailability\" site:arsys.es OR site:cloud4africa.net OR site:bluehost.com OR site:1api.net registrador SDK SOAP EPP XML",
+        "\"dominios\" \"disponibilidad\" \"api\" API REST endpoints site:arsys.net/ OR site:arsys.es/ API manual REST URL",
+        "\"CLOUD4AFRICA\" domaine \"disponibilité\" API revendeur JSON api GET prix EPP Code"
+      ],
+      "references": 12
+    },
+    {
+      "phase": "repeat",
+      "queries": [
+        "\"bluehost\" developer API REST domain availability check credentials \"domain search\" MCP \"tools/list\"",
+        "\"mcp.bluehost.com\" \"domain\" tool search availability tool name API github",
+        "Bluehost \"search_domains\" MCP \"check_domain_availability\" tool name"
+      ],
+      "references": 12
+    },
+    {
+      "phase": "repeat",
+      "queries": [
+        "\"1api\" gmbh reseller checkdomain api hexonet migration centralnic site:1api.net OR site:centralnicreseller.com OR site:hexonet.net",
+        "site:leto.kr API 도메인 확인 검색 가격 파트너 WHOIS SDK 환율 도매 검색 API",
+        "site:alantron.com \"fiyat\" Alantron API domain fiyatlandırma sorgulama api genel bilgiler tld fiyat"
+      ],
+      "references": 14
+    }
+  ],
+  "snapshots": [
+    {
+      "url": "https://registry.npmjs.org/@feather-it/partner-sdk/-/partner-sdk-1.0.0.tgz",
+      "sha256": "352239e2972b0a5fabd87899042320608086ab3d8304c43ad81d78456899cef3",
+      "method": "Read npm tar stream without installing the package. Review README.md, dist/types.d.ts, dist/client/http-client.js and dist/resources/{domains,tlds}.js. Korean partner page names the package."
+    },
+    {
+      "url": "https://www.com.top/help/hetong/%E4%B8%AD%E6%95%B0%E4%BA%A7%E5%93%81%E4%BB%A3%E7%90%86API%E6%96%87%E6%A1%A3.pdf",
+      "sha256": "73754098b3eb92fdb2124cccf8a7a2c922012701753f075116d4f9705d94380d",
+      "method": "Read PDF with pdftotext -layout. Sections 1.1, 2.0, 2.2.0 and 2.2.1 document plaintext transport and domain status codes. Decision com-top in icann-abc.json."
+    }
+  ],
+  "verification": {
+    "tests": [
+      "ct-ci run -- node --import tsx --test tests/repeat-ae.test.ts",
+      "ct-ci run -- npm run typecheck"
+    ],
+    "results": "7 fixture tests passed. Type checking passed. No sandbox or production calls.",
+    "fixtureProvenance": "Hand-built sanitized response maps from Alantron AA-00201 and AA-00227 and the published LETO Partner SDK 1.0.0 type definitions. Primary links and unblock steps in docs/providers/repeat-ae.json."
+  },
+  "gaps": [
+    "Only the focused repeat on identified interfaces converged. Search-only hits and absent hosts remain leads for direct developer portal and partner review. No negative decisions from search silence.",
+    "Review Domtake, AIT and Corsearch partner manuals for a search contract. Generic reseller/API mentions do not establish supported operations.",
+    "Recheck CN and RU regional Bluehost accounts if the operator confirms distinct current commercial offers or new MCP documentation."
+  ],
+  "pending": [
+    "001.ca",
+    "007names.com",
+    "1198.cn",
+    "123-reg.co.uk",
+    "123domain.eu",
+    "123domainrenewals.com",
+    "17domain.com",
+    "1800-website.com",
+    "1st-for-domain-names.com",
+    "22net.com",
+    "24x7domains.com",
+    "2imagen.net",
+    "3dns.box",
+    "51web.com",
+    "55hl.com",
+    "59.cn",
+    "72e.net",
+    "8hy.hk",
+    "995discountdomains.com",
+    "acens.com",
+    "active.domains",
+    "addressontheweb.com",
+    "afriregister.com",
+    "agent.zdns.cn",
+    "aimi.com.cn",
+    "ait.com",
+    "akky.mx",
+    "alfena.com",
+    "allaccessdomains.com",
+    "alldomains.com",
+    "alpinedomains.com",
+    "anchovy.com",
+    "annulet.com",
+    "anytimesites.com",
+    "aplus.net",
+    "aruba.it",
+    "austriadomains.com",
+    "austriandomains.com",
+    "authenticweb.com",
+    "azdomainz.com",
+    "azprivatez.com",
+    "baidu.eu",
+    "barbero.co.uk",
+    "bb-online.com",
+    "bestcerts.com",
+    "bestnames.ru",
+    "bfiname.com",
+    "bidfordomainnames.com",
+    "bigdomainshop.com",
+    "birich.com",
+    "bizcn.com",
+    "blacknight.com",
+    "bluefractal.com",
+    "bluerazor.com",
+    "bookmyidentity.com",
+    "boterosolutions.com",
+    "brandcloud.cn",
+    "brandfish.com",
+    "brandfocus.hk",
+    "brandsecurity.gmo",
+    "brdomain.jp",
+    "buzinessware.com",
+    "capitaldomains.org",
+    "ccireg.com",
+    "chinesedomain.cn",
+    "chocolatecovereddomains.com",
+    "cityhost.ua",
+    "claimeddomains.com",
+    "cloud.orange-business.com",
+    "cloudys.com",
+    "cluvit.com",
+    "cm-tech-reg.com",
+    "cnkuai.cn",
+    "cocosislandsdomains.cc",
+    "columbiadomains.net",
+    "commerceisland.com",
+    "communityadvice.cz",
+    "coolocean.com",
+    "corsearch.com",
+    "cortexgrip.com",
+    "cosmotown.com",
+    "costdomain.com",
+    "costrar.com",
+    "crispnames.com",
+    "cronon.net",
+    "crystalcoal.com",
+    "cscdbs.cn",
+    "curiousnet.com",
+    "cyandomains.com",
+    "danesconames.com",
+    "dcas.cn",
+    "ddd.com",
+    "ddns.com.au",
+    "decentdomains.net",
+    "department-of-domains.com",
+    "desertdevil.com",
+    "deutchdomains.de",
+    "dfordomains.com",
+    "dianmei.com",
+    "diggitydot.com",
+    "digit-all.mx",
+    "digitalcandy.com",
+    "direct.co.kr",
+    "discountdomainservices.com",
+    "diskon.com",
+    "diymysite.com",
+    "dnsale.com",
+    "dnsgulf.com",
+    "dntrade.com.au",
+    "do-reg.jp",
+    "docky.ly",
+    "domain-a-go-go.com",
+    "domain.cam",
+    "domain.hinet.net",
+    "domainadministration.com",
+    "domainallies.com",
+    "domainband.com",
+    "domainbulkregistration.com",
+    "domainbusinessnames.com",
+    "domaincamping.com",
+    "domaincentral.com.au",
+    "domainclip.com",
+    "domainclub.com",
+    "domaine.fr",
+    "domainhostingweb.us",
+    "domaininternetname.com",
+    "domainipr.net",
+    "domainit.com",
+    "domainjamboreellc.com",
+    "domainmantra.com",
+    "domainnamebidder.com",
+    "domainnameblvd.com",
+    "domainnamebridge.com",
+    "domainnamecom.xyz",
+    "domainnamedriveway.com",
+    "domainnamefwy.com",
+    "domainnamelookup.us",
+    "domainnameparkway.com",
+    "domainnamepath.com",
+    "domainoo.com",
+    "domainoriental.com",
+    "domainpeople.com",
+    "domainpro.com",
+    "domainregistry.com",
+    "domainregistry.de",
+    "domains.coop",
+    "domains.lt",
+    "domains.netclues.com",
+    "domains.ru",
+    "domainshype.com",
+    "domaintegrity.com",
+    "domainthenet.com",
+    "domdrill.com",
+    "dominion.domains",
+    "domtake.com",
+    "doruk.net.tr",
+    "dotarai.com",
+    "dotmedia.com",
+    "dotology.com",
+    "dotto.com",
+    "dotwee.com",
+    "dotwingo.com",
+    "doumaitech.cn",
+    "dropping.co",
+    "easyspace.com",
+    "eb.com.cn",
+    "ebrandservices.com",
+    "ecryptodomains.com",
+    "edoms.com",
+    "enameco.com",
+    "enguard.com",
+    "enrolweb.com",
+    "entorno.es",
+    "everreadynames.com",
+    "extendnames.com",
+    "extremelywild.com"
+  ]
+}

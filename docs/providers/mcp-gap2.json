@@ -1,0 +1,2099 @@
+[
+  {
+    "id": "mamba-whois",
+    "operator": "Mamba Labs",
+    "aliases": [
+      "com.mambabuilt/mcp-whois-domain-lookup",
+      "@mambalabsdev/mcp-whois-domain-lookup"
+    ],
+    "upstream": "rdap",
+    "checked": "2026-12-27",
+    "operation": "mcp-whois-domain-lookup MCP 1.0.4",
+    "transport": "npm stdio and Streamable HTTP",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "IANA RDAP, supplemental RDAP and WHOIS fallback. Exact TLD set unknown",
+    "idn": "unknown",
+    "evidence": "Registry RDAP or WHOIS observation. Cache age unknown. Negative answers are inconclusive.",
+    "auth": "Apify account and API token",
+    "env": [],
+    "fees": "USD 0.0025 per domain lookup",
+    "quotas": "Free Apify plan actor cap USD 1.50 monthly, paid cap determined by account",
+    "batchSize": 5000,
+    "restrictions": "Actor launches a paid run and stores output rows.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "RDAP and WHOIS batch run creates a retained Apify dataset, including registration fields beyond a status check.",
+    "unblock": "Obtain a documented, read-only stateless batch operation without creating runs and stored datasets.",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.mambabuilt%2Fmcp-whois-domain-lookup/versions/1.0.4",
+      "https://github.com/mambalabsdev/mcp-whois-domain-lookup",
+      "https://mambabuilt.com/servers/whois-domain-lookup",
+      "https://docs.apify.com/storage/dataset"
+    ]
+  },
+  {
+    "id": "mcpstamp-arin",
+    "operator": "McpStamp",
+    "aliases": [
+      "com.mcpstamp.www/arin-rdap-ip-asn-registry"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "McpStamp ARIN RDAP IP and ASN Registry MCP 1.0.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "ARIN IP address and autonomous system number registration. No DNS domain-name checks.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.mcpstamp.www%2Farin-rdap-ip-asn-registry/versions/1.0.0",
+      "https://www.mcpstamp.com/free-servers/arin-rdap-ip-asn-registry-mcp/"
+    ]
+  },
+  {
+    "id": "mcpstamp-expiry",
+    "operator": "McpStamp",
+    "aliases": [
+      "com.mcpstamp.www/rdap-domain-expiry-monitor"
+    ],
+    "upstream": "rdap",
+    "checked": "2026-12-27",
+    "operation": "McpStamp RDAP Domain Expiry & Lock Monitor MCP MCP 1.0.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect registration data. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "RDAP expiry and lock monitoring repackages registry data without a separate registrar offer.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.mcpstamp.www%2Frdap-domain-expiry-monitor/versions/1.0.0",
+      "https://www.mcpstamp.com/free-servers/rdap-domain-expiry-monitor-mcp/"
+    ]
+  },
+  {
+    "id": "radarbg-rdap",
+    "operator": "RadarBG",
+    "aliases": [
+      "com.radarbg/domain-intel"
+    ],
+    "upstream": "rdap",
+    "checked": "2026-12-27",
+    "operation": "Radar Domain Intel MCP: RDAP registration, DNS, SSL, WHOIS, security headers ($0.004/call) MCP 1.1.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect registration data. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "USD 0.004 per call under USD 5 pass",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Published domain registration fields are taken from RDAP and WHOIS. No independent registration checks or offers documented.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.radarbg%2Fdomain-intel/versions/1.1.0",
+      "https://radarbg.com/micropay",
+      "https://github.com/Radarbg/radar-mcp-server"
+    ]
+  },
+  {
+    "id": "saving-investing-lab",
+    "operator": "Saving and Investing Lab",
+    "aliases": [
+      "com.savingandinvestinglab/research"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "Saving and Investing Lab MCP 1.2.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Research scope is SEC stock filings and ownership changes. No domain registration operation.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.savingandinvestinglab%2Fresearch/versions/1.2.0",
+      "https://www.savingandinvestinglab.com"
+    ]
+  },
+  {
+    "id": "nexgendata-domain",
+    "operator": "NexGenData",
+    "aliases": [
+      "com.thenextgennexus/domain-intelligence-mcp-server"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "domain-intelligence-mcp-server MCP 1.0.1",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Website and network information including WHOIS. No domain discovery, registration check or resale operation documented.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.thenextgennexus%2Fdomain-intelligence-mcp-server/versions/1.0.1",
+      "https://apify.com/nexgendata/domain-intelligence-mcp-server"
+    ]
+  },
+  {
+    "id": "unitcostlab-brand",
+    "operator": "UnitCostLab",
+    "aliases": [
+      "com.unitcostlab.api/trademark-domain-social-handle-namespace-collision-preflight"
+    ],
+    "upstream": "rdap",
+    "checked": "2026-12-27",
+    "operation": "Brand Name Trademark, Domain & Package Collision Gate | UnitCostLab MCP 2.0.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "USD 0.50 per call",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The collision preflight combines RDAP and external brand-risk checks. No verified, standalone domain input and result schema was obtainable from the recipe page.",
+    "unblock": "Obtain a documented exact-domain tool and response mapping that works without unrelated trademark or platform checks.",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.unitcostlab.api%2Ftrademark-domain-social-handle-namespace-collision-preflight/versions/2.0.0",
+      "https://api.unitcostlab.com/recipes/trademark-domain-social-handle-namespace-collision-preflight",
+      "https://github.com/unitcostlab/unitcostlab-meta-api"
+    ]
+  },
+  {
+    "id": "xranks-domain-data",
+    "operator": "Xranks",
+    "aliases": [
+      "com.xranks/domain-data"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "Xranks domain data MCP 1.1.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "A website ranking and WHOIS service is advertised. The developer portal returned HTTP 429, leaving the supported registration evidence schema unresolved.",
+    "unblock": "Recheck the official API guide after its cooldown and obtain WHOIS result, freshness and permission details.",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.xranks%2Fdomain-data/versions/1.1.0",
+      "https://xranks.com/apis/documentation/"
+    ]
+  },
+  {
+    "id": "mayleaf-domainrisk",
+    "operator": "Mayleaf",
+    "aliases": [
+      "dev.mayleaf/domainrisk"
+    ],
+    "upstream": "rdap",
+    "checked": "2026-12-27",
+    "operation": "domainrisk MCP 0.1.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect registration data. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Registration information is drawn from RDAP expiry. No distinct offer is documented.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/dev.mayleaf%2Fdomainrisk/versions/0.1.0",
+      "https://github.com/mayleaf/domainrisk"
+    ]
+  },
+  {
+    "id": "domainvet-rdap",
+    "operator": "DomainVet",
+    "aliases": [
+      "dev.pages.domainvet/domainvet"
+    ],
+    "upstream": "rdap",
+    "checked": "2026-12-27",
+    "operation": "DomainVet MCP 1.2.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect registration data. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Age and registrar fields are republished RDAP metadata, with no direct registrar check.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/dev.pages.domainvet%2Fdomainvet/versions/1.2.0",
+      "https://domainvet.pages.dev/"
+    ]
+  },
+  {
+    "id": "domainlens-rdap",
+    "operator": "DomainLens",
+    "aliases": [
+      "dev.workers.chainguard-x402.domainlens-x402-api/domainlens"
+    ],
+    "upstream": "rdap",
+    "checked": "2026-12-27",
+    "operation": "DomainLens MCP 1.0.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect registration data. Freshness unknown.",
+    "auth": "x402 payment",
+    "env": [],
+    "fees": "Metered, amount unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Registration data is public RDAP relayed through an x402 wrapper.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/dev.workers.chainguard-x402.domainlens-x402-api%2Fdomainlens/versions/1.0.0",
+      "https://domainlens-x402-api.chainguard-x402.workers.dev/"
+    ]
+  },
+  {
+    "id": "cybermax-domaindna",
+    "operator": "CyberMax",
+    "aliases": [
+      "dev.workers.cybermax-tools.cybermax/domain-intel"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "DomainDNA: Tech Stack Detector & WHOIS for Any Domain MCP 1.0.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "DomainDNA identifies website technologies and domain age. No standalone registration or search operation documented.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/dev.workers.cybermax-tools.cybermax%2Fdomain-intel/versions/1.0.0",
+      "https://cybermaxtools.com/store/domaindna-domain-intel/"
+    ]
+  },
+  {
+    "id": "domainage-record",
+    "operator": "DomainAge",
+    "aliases": [
+      "dev.workers.mike-tusa.domainage/domainage"
+    ],
+    "upstream": "rdap",
+    "checked": "2026-12-27",
+    "operation": "DomainAge MCP 0.4.2",
+    "transport": "Streamable HTTP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect registration data. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "The published registration date, status, registrar and expiry fields come from RDAP. The publisher portal was inaccessible.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/dev.workers.mike-tusa.domainage%2Fdomainage/versions/0.4.2",
+      "https://domainage.mike-tusa.workers.dev/"
+    ]
+  },
+  {
+    "id": "quantforge-auditor",
+    "operator": "QuantForge",
+    "aliases": [
+      "dev.workers.quantforge-data.quantforge-hub/domain-dns-rdap-deliverability-auditor"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "Domain DNS, RDAP & Email Deliverability Auditor MCP MCP 1.0.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Delivers an email deliverability audit using RDAP and DNS. The documented purpose excludes domain registration search.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/dev.workers.quantforge-data.quantforge-hub%2Fdomain-dns-rdap-deliverability-auditor/versions/1.0.0",
+      "https://quantforge-hub.quantforge-data.workers.dev/#domain-dns-rdap-deliverability-auditor"
+    ]
+  },
+  {
+    "id": "quantforge-auditor-alt",
+    "operator": "QuantForge",
+    "aliases": [
+      "dev.workers.ryu-7f5.quantforge-hub/domain-dns-rdap-deliverability-auditor"
+    ],
+    "upstream": "quantforge-auditor",
+    "checked": "2026-12-27",
+    "operation": "Domain DNS, RDAP & Email Deliverability Auditor MCP MCP 1.0.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No supported domain availability evidence",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Second publication of the same QuantForge deliverability auditor and version.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/dev.workers.ryu-7f5.quantforge-hub%2Fdomain-dns-rdap-deliverability-auditor/versions/1.0.0",
+      "https://quantforge-hub.ryu-7f5.workers.dev/#domain-dns-rdap-deliverability-auditor"
+    ]
+  },
+  {
+    "id": "p0-report",
+    "operator": "P0",
+    "aliases": [
+      "dev.workers.x402-bazaar-rank-worker.x402-bazaar-rank/cve-package-domain-security"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "P0: CVE lookup, package risk and domain report MCP 1.0.9",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Security reporting and a WHOIS profile, without a documented name discovery or registration check operation.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/dev.workers.x402-bazaar-rank-worker.x402-bazaar-rank%2Fcve-package-domain-security/versions/1.0.9",
+      "https://x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev/tools#cve-package-domain-security"
+    ]
+  },
+  {
+    "id": "mirai-auditor",
+    "operator": "Mirai Tools Factory",
+    "aliases": [
+      "dev.workers.yukutesha.yukutesha-hub/domain-posture-email-tls-auditor"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "DMARC, SPF, RDAP & TLS Auditor MCP MCP 1.0.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Combined email and certificate audit, with no separate domain availability operation listed.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/dev.workers.yukutesha.yukutesha-hub%2Fdomain-posture-email-tls-auditor/versions/1.0.0",
+      "https://apify.com/mirai_tools_factory/domain-posture-email-tls-auditor"
+    ]
+  },
+  {
+    "id": "anshuman-domain-history",
+    "operator": "AnshumanAtrey",
+    "aliases": [
+      "io.github.AnshumanAtrey/domain-history-contact-osint"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "Domain History Contact OSINT - Previous Owner + WHOIS History MCP 1.0.33",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Historical ownership and contact search. Past registrants cannot establish current registration.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.AnshumanAtrey%2Fdomain-history-contact-osint/versions/1.0.33",
+      "https://apify.com/anshumanatrey/domain-history-contact-osint",
+      "https://github.com/AnshumanAtrey/domain-history-contact-osint"
+    ]
+  },
+  {
+    "id": "swiftforged-auditor",
+    "operator": "SwiftForged",
+    "aliases": [
+      "io.github.CPOFPUNJAB/domain-whois-ssl-dmarc-mcp"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "Domain WHOIS, SSL Expiry, DMARC, SPF & DKIM Auditor MCP MCP 1.0.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Email authentication and certificate expiry auditor. No name discovery or registration check is advertised.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.CPOFPUNJAB%2Fdomain-whois-ssl-dmarc-mcp/versions/1.0.0"
+    ]
+  },
+  {
+    "id": "cybermax-domaindna-apify",
+    "operator": "CyberMax",
+    "aliases": [
+      "io.github.CyberMax-tools/domain-intel"
+    ],
+    "upstream": "cybermax-domaindna",
+    "checked": "2026-12-27",
+    "operation": "DomainDNA: Tech Stack Detector, WHOIS & Domain Age API MCP 1.0.2",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Domain age only, freshness unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Same DomainDNA publisher and tool on Apify as the DomainDNA product listing.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.CyberMax-tools%2Fdomain-intel/versions/1.0.2",
+      "https://apify.com/cybermax/domain-intel",
+      "https://github.com/CyberMax-tools/product-factory"
+    ]
+  },
+  {
+    "id": "cyberwarex-domain",
+    "operator": "CyberWareX",
+    "aliases": [
+      "io.github.CyberPunk11147/cyberwarex-domain-intel"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "Domain risk verdict + DNS, RDAP, TLS facts, pay per call (x402) MCP 1.0.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "x402 payment",
+    "env": [],
+    "fees": "Metered, amount unknown",
+    "quotas": "unknown",
+    "batchSize": 20,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Risk verdict based on domain age, TLS and DNS. No name discovery or registration search.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.CyberPunk11147%2Fcyberwarex-domain-intel/versions/1.0.0",
+      "https://domain.cyberwarex.com/",
+      "https://github.com/CyberPunk11147/cyberwarex-mcp"
+    ]
+  },
+  {
+    "id": "klonker-profiler",
+    "operator": "Klonker",
+    "aliases": [
+      "io.github.Jueller/klonker-domain-stack-profiler"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "Klonker Domain Tech-Stack, DNS, DMARC & SSL Profiler MCP 1.0.18",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "This profile identifies website and SaaS technologies. The separate RDAP checker is cataloged as oss-jueller-klonker-domain-availability-rdap.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jueller%2Fklonker-domain-stack-profiler/versions/1.0.18",
+      "https://apify.com/klonker/domain-stack-profiler",
+      "https://github.com/Jueller/klonker-mcp-servers"
+    ]
+  },
+  {
+    "id": "innocuous-rdap",
+    "operator": "innocuous_hologram",
+    "aliases": [
+      "io.github.Lucasyeer/domain-intel-mcp"
+    ],
+    "upstream": "rdap",
+    "checked": "2026-12-27",
+    "operation": "Domain WHOIS, RDAP, DNS/DMARC, SSL & Tech Stack MCP MCP 1.0.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect registration data. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Explicitly republishes IANA RDAP and WHOIS registration information. No separate registration offer documented.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Lucasyeer%2Fdomain-intel-mcp/versions/1.0.0",
+      "https://apify.com/innocuous_hologram/domain-intel-mcp-actor"
+    ]
+  },
+  {
+    "id": "outbound-armor",
+    "operator": "RecallRadar",
+    "aliases": [
+      "io.github.Maffiay/outbound-armor-b2b-domain-kyb-mcp"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "OutboundArmor | Email Gateway (Mimecast/Proofpoint) & Domain SaaS Probe MCP MCP 1.1.1",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Corporate email and SaaS checks include age only. No suitable domain discovery operation.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Maffiay%2Foutbound-armor-b2b-domain-kyb-mcp/versions/1.1.1",
+      "https://apify.com/recallradar-hq/outbound-armor-domain-kyb-probe",
+      "https://github.com/Maffiay/outbound-armor-b2b-domain-kyb-mcp"
+    ]
+  },
+  {
+    "id": "orta-security",
+    "operator": "OrtaMarco",
+    "aliases": [
+      "io.github.OrtaMarco/domain-security-mcp-server",
+      "domain-security-mcp-server"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "Domain Security MCP 1.2.5",
+    "transport": "npm stdio",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The published website and email audit package lists no name search or standalone registration operation.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.OrtaMarco%2Fdomain-security-mcp-server/versions/1.2.5",
+      "https://github.com/OrtaMarco/domain-security-mcp-server"
+    ]
+  },
+  {
+    "id": "rsiddiq-rdap",
+    "operator": "rsiddiq95",
+    "aliases": [
+      "io.github.Rafi-siddiq/domain-intelligence"
+    ],
+    "upstream": "rdap",
+    "checked": "2026-12-27",
+    "operation": "Domain Intelligence MCP 1.0.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect registration data. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Bulk domain age, registrar and expiry are RDAP and WHOIS observations. No distinct registration contract.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Rafi-siddiq%2Fdomain-intelligence/versions/1.0.0",
+      "https://apify.com/rsiddiq95/domain-intelligence",
+      "https://github.com/Rafi-siddiq/domain-intelligence"
+    ]
+  },
+  {
+    "id": "devpulse-rdap",
+    "operator": "DevPulse Labs",
+    "aliases": [
+      "io.github.allengoldon/rdap-asn-bgp-whois-radar-mcp"
+    ],
+    "upstream": "rdap",
+    "checked": "2026-12-27",
+    "operation": "IANA/RIR RDAP + RIPEstat ASN/RPKI & Google DNS KYB Trust Radar MCP MCP 0.1.1",
+    "transport": "Streamable HTTP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect registration data. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "The published registration information comes from IANA and RDAP. Network routing information is outside scope.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.allengoldon%2Frdap-asn-bgp-whois-radar-mcp/versions/0.1.1",
+      "https://apify.com/devpulse_labs/rdap-asn-bgp-whois-radar-mcp",
+      "https://github.com/allengoldon/rdap-asn-bgp-whois-radar-mcp"
+    ]
+  },
+  {
+    "id": "bepolabs-rdap",
+    "operator": "BepoLabs",
+    "aliases": [
+      "io.github.bepolabs/domain-rdap"
+    ],
+    "upstream": "rdap",
+    "checked": "2026-12-27",
+    "operation": "Domain WHOIS and DNS Lookup: registrar, age, expiry (RDAP) MCP 1.0.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Generic extensions and RDAP-enabled country codes, complete set unknown",
+    "idn": "unknown",
+    "evidence": "Indirect registration data. Freshness unknown.",
+    "auth": "Apify account",
+    "env": [],
+    "fees": "USD 0.002 per domain",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Apify run creates a stored dataset",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "The actor packages registry RDAP records. Its free-name flag based on record absence cannot establish availability.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.bepolabs%2Fdomain-rdap/versions/1.0.0",
+      "https://apify.com/bepolabs/domain-rdap",
+      "https://docs.apify.com/storage/dataset"
+    ]
+  },
+  {
+    "id": "shikitoka-preflight",
+    "operator": "Shikitoka",
+    "aliases": [
+      "io.github.dev-shiki/outbound-domain-preflight"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "Outbound Domain Preflight MCP 1.0.4",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Domain deliverability and website stack audit. Does not advertise domain name discovery.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.dev-shiki%2Foutbound-domain-preflight/versions/1.0.4",
+      "https://apify.com/shikitoka/outbound-domain-preflight"
+    ]
+  },
+  {
+    "id": "drixxpik-rdap",
+    "operator": "DrixxPik",
+    "aliases": [
+      "io.github.drix93/domain-intel-mcp"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "Domain Tech Stack, WHOIS/RDAP & DNS Enricher MCP 1.0.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Website technology enrichment includes RDAP age only. No separate check documented.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.drix93%2Fdomain-intel-mcp/versions/1.0.0",
+      "https://apify.com/drixxpik/domain-intel-mcp",
+      "https://github.com/drix93/apify-mcp-servers"
+    ]
+  },
+  {
+    "id": "hgreene-stack",
+    "operator": "hgreene624",
+    "aliases": [
+      "io.github.hgreene624/domain-techstack-dns-osint"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "Domain Tech-Stack, DNS SaaS & Email Security OSINT MCP MCP 1.0.11",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Website stack enrichment includes registration age. No separate domain search operation documented.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hgreene624%2Fdomain-techstack-dns-osint/versions/1.0.11",
+      "https://apify.com/hgreene624/domain-techstack-dns-osint"
+    ]
+  },
+  {
+    "id": "frameskim-rdap",
+    "operator": "FrameSkim",
+    "aliases": [
+      "io.github.mettini/domain-lookup"
+    ],
+    "upstream": "rdap",
+    "checked": "2026-12-27",
+    "operation": "DNS & RDAP Domain Lookup for AI Agents MCP 1.0.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect registration data. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "Metered per domain, amount unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Published registration records are RDAP observations combined with DNS. No independent registrar offer.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mettini%2Fdomain-lookup/versions/1.0.0",
+      "https://frameskim.dev"
+    ]
+  },
+  {
+    "id": "enchantedcolony",
+    "operator": "EnchantedColony",
+    "aliases": [
+      "io.github.miguelgandia/enchantedcolony",
+      "enchantedcolony-mcp"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "enchantedcolony MCP 0.1.4",
+    "transport": "npm stdio",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Simulated political discussion and publishing. No registrar or domain-name search features.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.miguelgandia%2Fenchantedcolony/versions/0.1.4",
+      "https://github.com/miguelgandia/enchantedcolony-mcp"
+    ]
+  },
+  {
+    "id": "university-registrar-audit",
+    "operator": "mrfentmen",
+    "aliases": [
+      "io.github.mrfentmen/registrar-audit-mcp",
+      "@mrfentmen/registrar-audit-mcp"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "registrar audit Audit MCP 1.0.0",
+    "transport": "npm stdio",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Local package",
+    "env": [],
+    "fees": "No paywall",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "This audit package concerns university registrars and analyzes local JSON. It has no domain registration interface.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mrfentmen%2Fregistrar-audit-mcp/versions/1.0.0",
+      "https://github.com/mrfentmen/awesome-servers"
+    ]
+  },
+  {
+    "id": "university-registrar-checklist",
+    "operator": "mrfentmen",
+    "aliases": [
+      "io.github.mrfentmen/registrar-checklist-mcp",
+      "@mrfentmen/registrar-checklist-mcp"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "registrar checklist Checklist MCP 1.0.0",
+    "transport": "npm stdio",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Local package",
+    "env": [],
+    "fees": "No paywall",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "This checklist package concerns university registrars and analyzes local JSON. It has no domain registration interface.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mrfentmen%2Fregistrar-checklist-mcp/versions/1.0.0",
+      "https://github.com/mrfentmen/awesome-servers"
+    ]
+  },
+  {
+    "id": "university-registrar-compare",
+    "operator": "mrfentmen",
+    "aliases": [
+      "io.github.mrfentmen/registrar-compare-mcp",
+      "@mrfentmen/registrar-compare-mcp"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "registrar compare Compare MCP 1.0.0",
+    "transport": "npm stdio",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Local package",
+    "env": [],
+    "fees": "No paywall",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "This compare package concerns university registrars and analyzes local JSON. It has no domain registration interface.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mrfentmen%2Fregistrar-compare-mcp/versions/1.0.0",
+      "https://github.com/mrfentmen/awesome-servers"
+    ]
+  },
+  {
+    "id": "university-registrar-guide",
+    "operator": "mrfentmen",
+    "aliases": [
+      "io.github.mrfentmen/registrar-guide-mcp",
+      "@mrfentmen/registrar-guide-mcp"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "registrar guide Guide MCP 1.0.0",
+    "transport": "npm stdio",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Local package",
+    "env": [],
+    "fees": "No paywall",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "This guide package concerns university registrars and analyzes local JSON. It has no domain registration interface.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mrfentmen%2Fregistrar-guide-mcp/versions/1.0.0",
+      "https://github.com/mrfentmen/awesome-servers"
+    ]
+  },
+  {
+    "id": "university-registrar-planner",
+    "operator": "mrfentmen",
+    "aliases": [
+      "io.github.mrfentmen/registrar-planner-mcp",
+      "@mrfentmen/registrar-planner-mcp"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "registrar planner Planner MCP 1.0.0",
+    "transport": "npm stdio",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Local package",
+    "env": [],
+    "fees": "No paywall",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "This planner package concerns university registrars and analyzes local JSON. It has no domain registration interface.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mrfentmen%2Fregistrar-planner-mcp/versions/1.0.0",
+      "https://github.com/mrfentmen/awesome-servers"
+    ]
+  },
+  {
+    "id": "university-registrar-tracker",
+    "operator": "mrfentmen",
+    "aliases": [
+      "io.github.mrfentmen/registrar-tracker-mcp",
+      "@mrfentmen/registrar-tracker-mcp"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "registrar tracker Tracker MCP 1.0.0",
+    "transport": "npm stdio",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Local package",
+    "env": [],
+    "fees": "No paywall",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "This tracker package concerns university registrars and analyzes local JSON. It has no domain registration interface.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mrfentmen%2Fregistrar-tracker-mcp/versions/1.0.0",
+      "https://github.com/mrfentmen/awesome-servers"
+    ]
+  },
+  {
+    "id": "pagecraft-whois",
+    "operator": "PagecraftAPI",
+    "aliases": [
+      "io.github.pagecraftAPI/domain-whois-lookup"
+    ],
+    "upstream": "whois",
+    "checked": "2026-12-27",
+    "operation": "WHOIS Lookup (Bulk Domain Age, Expiry & Registrar) MCP 1.0.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Bulk WHOIS expiry and registrar lookup appears in the directory without a publisher schema or statement covering upstream bulk permission.",
+    "unblock": "Obtain the supported bulk tool schema and confirmation of upstream WHOIS access rights.",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pagecraftAPI%2Fdomain-whois-lookup/versions/1.0.0"
+    ]
+  },
+  {
+    "id": "apiflow-rdap",
+    "operator": "APIFlow Studio",
+    "aliases": [
+      "io.github.rz-apiflow-studio/domain-intel-mcp"
+    ],
+    "upstream": "rdap",
+    "checked": "2026-12-27",
+    "operation": "Domain, DNS, RDAP, SSL & Email-Auth Intelligence MCP MCP 1.0.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect registration data. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Published inspection tool retrieves public IANA RDAP registration data and includes unrelated network checks.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.rz-apiflow-studio%2Fdomain-intel-mcp/versions/1.0.0",
+      "https://github.com/rz-apiflow-studio/domain-intel-mcp"
+    ]
+  },
+  {
+    "id": "cybermax-domaindna-alt",
+    "operator": "shawmena-dotcom",
+    "aliases": [
+      "io.github.shawmena-dotcom/domain-intel"
+    ],
+    "upstream": "cybermax-domaindna",
+    "checked": "2026-12-27",
+    "operation": "DomainDNA: Tech Stack Detector, WHOIS & Domain Age API MCP 1.0.2",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Domain age only, freshness unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Publisher links to the identical cybermax/domain-intel Apify listing.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.shawmena-dotcom%2Fdomain-intel/versions/1.0.2",
+      "https://apify.com/cybermax/domain-intel",
+      "https://github.com/shawmena-dotcom/product-factory"
+    ]
+  },
+  {
+    "id": "stellalytics-domain",
+    "operator": "Stellalytics",
+    "aliases": [
+      "io.github.stellalytics/website-domain-intelligence"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "Tech Stack & Domain Lookup: WHOIS, DNS, DMARC, SSL, AI Bots MCP 0.1.1",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Technology enrichment and website metadata. No distinct registration availability or search operation in the listing.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.stellalytics%2Fwebsite-domain-intelligence/versions/0.1.1",
+      "https://apify.com/stellalytics/website-domain-intelligence"
+    ]
+  },
+  {
+    "id": "fabricable-rdap",
+    "operator": "fabricable_steel",
+    "aliases": [
+      "io.github.storewatch-tools/domain-lookup"
+    ],
+    "upstream": "rdap",
+    "checked": "2026-12-27",
+    "operation": "Domain Lookup: WHOIS (RDAP), Expiry Dates & DNS in Bulk MCP 1.1.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect registration data. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "The listing attributes its registration and expiry observations to RDAP, without independent offers.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.storewatch-tools%2Fdomain-lookup/versions/1.1.0",
+      "https://apify.com/fabricable_steel/domain-lookup"
+    ]
+  },
+  {
+    "id": "mcpstamp-apnic",
+    "operator": "theLuckyStrike",
+    "aliases": [
+      "io.github.theluckystrike/apnic-rdap-apac-network-mcp"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "APNIC Asia-Pacific RDAP ASN and IP Registry MCP MCP 1.0.1",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "APNIC IP address allocations and network holder records do not cover domain registration.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.theluckystrike%2Fapnic-rdap-apac-network-mcp/versions/1.0.1",
+      "https://www.mcpstamp.com/free-servers/apnic-rdap-apac-network-mcp/",
+      "https://github.com/theluckystrike/apnic-rdap-apac-network-mcp"
+    ]
+  },
+  {
+    "id": "mcpstamp-arin-org",
+    "operator": "theLuckyStrike",
+    "aliases": [
+      "io.github.theluckystrike/arin-rdap-ip-org-lookup-mcp"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "ARIN RDAP IP and Org Lookup MCP MCP 1.0.1",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "ARIN IP address ranges, autonomous systems and organizations only.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.theluckystrike%2Farin-rdap-ip-org-lookup-mcp/versions/1.0.1",
+      "https://www.mcpstamp.com/free-servers/arin-rdap-ip-org-lookup-mcp/",
+      "https://github.com/theluckystrike/arin-rdap-ip-org-lookup-mcp"
+    ]
+  },
+  {
+    "id": "mcpstamp-ripe",
+    "operator": "theLuckyStrike",
+    "aliases": [
+      "io.github.theluckystrike/ripe-ncc-rdap-network-intel-mcp"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "RIPE NCC European RDAP ASN and IP Registry MCP MCP 1.0.1",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "RIPE NCC network allocations and organizations only.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.theluckystrike%2Fripe-ncc-rdap-network-intel-mcp/versions/1.0.1",
+      "https://www.mcpstamp.com/free-servers/ripe-ncc-rdap-network-intel-mcp/",
+      "https://github.com/theluckystrike/ripe-ncc-rdap-network-intel-mcp"
+    ]
+  },
+  {
+    "id": "neverbreak-rdap",
+    "operator": "NeverBreak",
+    "aliases": [
+      "io.github.whoisgloom/domain-tech-intel-mcp-server"
+    ],
+    "upstream": "rdap",
+    "checked": "2026-12-27",
+    "operation": "Domain, Tech Stack, DNS Security & WHOIS/RDAP MCP MCP 1.0.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect registration data. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Domain information relies on WHOIS and RDAP metadata, with no separate registration contract.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.whoisgloom%2Fdomain-tech-intel-mcp-server/versions/1.0.0",
+      "https://apify.com/neverbreak/domain-tech-intel-mcp-server",
+      "https://github.com/whoisgloom/neverbreak-mcp-servers"
+    ]
+  },
+  {
+    "id": "directapi-history",
+    "operator": "DirectAPI Labs",
+    "aliases": [
+      "io.github.whthpnd/wayback-machine-domain-history"
+    ],
+    "upstream": "unknown",
+    "checked": "2026-12-27",
+    "operation": "DirectAPI Labs — Wayback Machine & Domain History MCP 1.0.0",
+    "transport": "Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Historical website archives and domain age are outside the current domain registration search.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.whthpnd%2Fwayback-machine-domain-history/versions/1.0.0",
+      "https://apify.com/whthpnd/wayback-machine-domain-history-api",
+      "https://github.com/whthpnd/directapi-mcp-servers"
+    ]
+  },
+  {
+    "id": "who-is",
+    "operator": "Who.is",
+    "aliases": [
+      "is.who/whois"
+    ],
+    "upstream": "who-is",
+    "checked": "2026-12-27",
+    "operation": "v1 GET /v1/domains/{domain} and /v1/domains/zones/removed. MCP 1.0.0 alternative",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "suggest"
+    ],
+    "tlds": "Any extension with public RDAP or WHOIS for registration, daily removals for generic extensions including com, net, org. ccTLD feed coverage unknown.",
+    "idn": "unknown",
+    "evidence": "Public RDAP or WHOIS snapshot, potentially cached up to 30 days. Preserve snapshot_time. A removal from the latest available UTC day is a suggestion only.",
+    "auth": "Bearer API key. Paid plan or purchased credits required for the daily zone page.",
+    "env": [
+      "WHO_IS_API_KEY"
+    ],
+    "fees": "1 credit per lookup or zone page. Free allowance covers standard lookups only. Errors cost zero credits.",
+    "quotas": "Free 500 credits per month and 1 request per second. Other plans vary. Locally one operation per request, at least one second apart.",
+    "batchSize": 1,
+    "restrictions": "Explicit single lookup or one filtered page of up to 50 removed names. No resale, bulk export, harvesting or quota evasion.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-gap2.ts"
+    ],
+    "tests": [
+      "tests/mcp-gap2.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The documented REST operation carries an observation timestamp. A filtered removal feed yields suggestions only. MCP uses the same data and credit account. No forced refresh, owner searches, or harvesting.",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/is.who%2Fwhois/versions/1.0.0",
+      "https://who.is/docs/api",
+      "https://who.is/docs/api/terms",
+      "https://api.who.is/v1/openapi.json"
+    ]
+  },
+  {
+    "id": "gap-apify-forlex",
+    "operator": "forlex",
+    "aliases": [
+      "forlex/domain-rdap-whois-checker"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/forlex/domain-rdap-whois-checker",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify forlex/domain-rdap-whois-checker lookup. Version unknown.",
+    "transport": "Hosted actor",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect RDAP data. Record age unknown.",
+    "auth": "Apify account for actor runs",
+    "env": [],
+    "fees": "USD 0.70 per 1,000 inspections or more, plan-specific start costs.",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Hosted batch runs can store inputs and results on Apify. Upstream terms apply.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "IANA RDAP lookup, 404 becomes a false registration flag.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "gap-apify-djk12",
+    "operator": "djk12",
+    "aliases": [
+      "djk12/domain-availability-rdap-checker"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/djk12/domain-availability-rdap-checker",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify djk12/domain-availability-rdap-checker lookup. Version unknown.",
+    "transport": "Hosted actor",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect RDAP data. Record age unknown.",
+    "auth": "Apify account for actor runs",
+    "env": [],
+    "fees": "USD 1.50 per 1,000 checked domains.",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Hosted batch runs can store inputs and results on Apify. Upstream terms apply.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Official RDAP registry data via IANA bootstrap.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "gap-apify-rotiro",
+    "operator": "rotiro",
+    "aliases": [
+      "rotiro/domain-checker"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/rotiro/domain-checker",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify rotiro/domain-checker lookup. Version unknown.",
+    "transport": "Hosted actor",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect RDAP data. Record age unknown.",
+    "auth": "Apify account for actor runs",
+    "env": [],
+    "fees": "From USD 0.80 per 1,000 domains.",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Hosted batch runs can store inputs and results on Apify. Upstream terms apply.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Combines RDAP with DNS fallback. Neither omission proves registrability.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "gap-apify-agents001",
+    "operator": "agents001",
+    "aliases": [
+      "agents001/domain-rdap-lookup"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/agents001/domain-rdap-lookup",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify agents001/domain-rdap-lookup lookup. Version unknown.",
+    "transport": "Hosted actor",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect RDAP data. Record age unknown.",
+    "auth": "Apify account for actor runs",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Hosted batch runs can store inputs and results on Apify. Upstream terms apply.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Registry data via official RDAP, with DNS enrichment.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "gap-apify-strata-data",
+    "operator": "strata-data",
+    "aliases": [
+      "strata-data/domain-availability-rdap-email-checker"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/strata-data/domain-availability-rdap-email-checker",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify strata-data/domain-availability-rdap-email-checker lookup. Version unknown.",
+    "transport": "Hosted actor",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect RDAP data. Record age unknown.",
+    "auth": "Apify account for actor runs",
+    "env": [],
+    "fees": "From USD 2 per 1,000 domains.",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Hosted batch runs can store inputs and results on Apify. Upstream terms apply.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "IANA RDAP with WHOIS fallback, no independent registry EPP checks.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "gap-apify-gratifying-graph",
+    "operator": "gratifying_graph",
+    "aliases": [
+      "gratifying_graph/rdap-domain-intel"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/gratifying_graph/rdap-domain-intel",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify gratifying_graph/rdap-domain-intel lookup. Version unknown.",
+    "transport": "Hosted actor",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect RDAP data. Record age unknown.",
+    "auth": "Apify account for actor runs",
+    "env": [],
+    "fees": "USD 0.001 per domain.",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Hosted batch runs can store inputs and results on Apify. Upstream terms apply.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Bootstrap-based RDAP lookup groups unsupported and absent records together.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "gap-apify-tomstudio",
+    "operator": "tomstudio",
+    "aliases": [
+      "tomstudio/domain-rdap-bulk-checker"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/tomstudio/domain-rdap-bulk-checker/api/javascript",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify tomstudio/domain-rdap-bulk-checker lookup. Version unknown.",
+    "transport": "Hosted actor",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect RDAP data. Record age unknown.",
+    "auth": "Apify account for actor runs",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Hosted batch runs can store inputs and results on Apify. Upstream terms apply.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "RDAP and WHOIS records relayed through a bulk actor.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "gap-apify-datapublica",
+    "operator": "datapublica",
+    "aliases": [
+      "datapublica/domain-availability-rdap"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/datapublica/domain-availability-rdap/api/openapi",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify datapublica/domain-availability-rdap lookup. Version unknown.",
+    "transport": "Hosted actor",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect RDAP data. Record age unknown.",
+    "auth": "Apify account for actor runs",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Hosted batch runs can store inputs and results on Apify. Upstream terms apply.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "The actor explicitly sources registration observations from each registry’s RDAP service.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "gap-apify-stazis",
+    "operator": "stazis",
+    "aliases": [
+      "stazis/domain-rdap-api"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/stazis/domain-rdap-api",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify stazis/domain-rdap-api lookup. Version unknown.",
+    "transport": "Hosted actor",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect RDAP data. Record age unknown.",
+    "auth": "Apify account for actor runs",
+    "env": [],
+    "fees": "From USD 2 per 1,000 results.",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Hosted batch runs can store inputs and results on Apify. Upstream terms apply.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "IANA RDAP bootstrap and registry lookups enriched with DNS.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "gap-apify-voralabs",
+    "operator": "voralabs",
+    "aliases": [
+      "voralabs/bulk-domain-checker"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/voralabs/bulk-domain-checker/api",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify voralabs/bulk-domain-checker lookup. Version unknown.",
+    "transport": "Hosted actor",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect RDAP data. Record age unknown.",
+    "auth": "Apify account for actor runs",
+    "env": [],
+    "fees": "From USD 0.80 per 1,000 domain checks.",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Hosted batch runs can store inputs and results on Apify. Upstream terms apply.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Bulk relay of RDAP, WHOIS and DNS information.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "gap-apify-automation-craft",
+    "operator": "automation_craft",
+    "aliases": [
+      "automation_craft/domain-whois-rdap-lookup"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/automation_craft/domain-whois-rdap-lookup",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify automation_craft/domain-whois-rdap-lookup lookup. Version unknown.",
+    "transport": "Hosted actor",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indirect RDAP data. Record age unknown.",
+    "auth": "Apify account for actor runs",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Hosted batch runs can store inputs and results on Apify. Upstream terms apply.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Reported unregistered flag uses a negative RDAP response. Absence alone is inconclusive.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "gap-apify-storedata",
+    "operator": "storedata",
+    "aliases": [
+      "storedata/whois-scraper"
+    ],
+    "upstream": "whois.com",
+    "links": [
+      "https://apify.com/storedata/whois-scraper/api",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify storedata/whois-scraper lookup. Version unknown.",
+    "transport": "Hosted actor",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Apify account for actor runs",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Hosted batch runs can store inputs and results on Apify. Upstream terms apply.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Advertises a scraper accepting whois.com lookup links. No supported upstream access rights documented.",
+    "unblock": "n/a"
+  }
+]

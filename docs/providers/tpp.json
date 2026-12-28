@@ -1,0 +1,63 @@
+[
+  {
+    "id": "tpp",
+    "operator": "TPP Wholesale Pty Ltd",
+    "aliases": ["TPP Wholesale REST"],
+    "upstream": "tpp",
+    "links": [
+      "https://www.tppwholesale.com.au/api/",
+      "https://api.tppwholesale.com.au/docs/",
+      "https://api.tppwholesale.com.au/docs/swagger.yaml"
+    ],
+    "checked": "2026-12-27",
+    "operation": "REST 1.0.8 GET /domains/{domainName}/check-availability and POST /domains/multisearch",
+    "transport": "HTTPS JSON",
+    "capabilities": ["check", "suggest", "estimate"],
+    "tlds": "1,200+ extensions, limited to reseller-enabled TLDs",
+    "idn": "unknown",
+    "evidence": "Direct registry check. Registry failures may return HTTP 400 like unsupported TLDs. Recheck suggestions separately and ignore unchecked brand protection variants.",
+    "auth": "Reseller API key and secret, optional IP allowlist. The IP-bound JWT lasts one hour and is discarded here after each operation.",
+    "env": ["TPP_API_KEY", "TPP_SECRET_KEY"],
+    "fees": "Per-check fees unknown. Requires metered opt-in. Reseller pricing depends on account.",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "A single invalid seed can fail the entire multisearch. At most three seeds locally. Premium names cannot be registered through this endpoint.",
+    "sandbox": "unknown",
+    "paths": ["src/providers/tpp.ts"],
+    "tests": ["tests/tpp.test.ts"],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "OpenAPI 1.0.8 takes precedence over the incompatible quick-start response. A single annual reseller catalog entry is displayed as an estimate. Registration versus renewal role and minimum term are unspecified. The standalone products price endpoint is deprecated.",
+    "unblock": "Exact ranking requires a documented registration price discriminator, minimum term and full cost."
+  },
+  {
+    "id": "tpp-legacy",
+    "operator": "TPP Wholesale Pty Ltd",
+    "aliases": ["TPP Wholesale HTTP API", "TPPW"],
+    "upstream": "tpp",
+    "links": [
+      "https://www.tppwholesale.com.au/wp-content/uploads/2023/10/2.7.4_TPPW_HTTP_API_Domain_Specs.pdf#page=31",
+      "https://support.tppwholesale.com.au/hc/en-gb/articles/360007326597-Legacy-API-WHMCS-Error-Codes"
+    ],
+    "checked": "2026-12-27",
+    "operation": "HTTP API 2.7.4 section 3.1 query.pl Domain Availability",
+    "transport": "HTTPS form POST, plain text",
+    "capabilities": ["check", "batch"],
+    "tlds": "Enabled reseller catalog. Code 309 for unsupported TLDs.",
+    "idn": "unknown",
+    "evidence": "Registry-linked availability query. Error 401 means registry failure. A disabled reseller price returns a negative term marker. Unavailable can include a pending registration.",
+    "auth": "Legacy API account number, login and password. Optional IP restrictions. Sessions expire after fifteen minutes idle and are discarded after each batch.",
+    "env": ["TPP_ACCOUNT_NO", "TPP_USER_ID", "TPP_PASSWORD"],
+    "fees": "unknown, requires metered opt-in",
+    "quotas": "Published batch limit and quota unknown. Locally capped at ten names per query.",
+    "batchSize": 10,
+    "restrictions": "Existing authorized legacy integrations only. Confirm account eligibility with TPP support. Access for new integrations unknown.",
+    "sandbox": "unknown",
+    "paths": ["src/providers/tpp.ts"],
+    "tests": ["tests/tpp.test.ts"],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Distinct credentials and native multi-name exact checks through repeated Domain parameters. REST multisearch only returns candidate lists. Both interfaces share one operator.",
+    "unblock": "n/a"
+  }
+]

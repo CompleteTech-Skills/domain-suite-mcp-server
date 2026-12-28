@@ -1,0 +1,40 @@
+[
+  {
+    "id": "domain-af",
+    "operator": "Domain.af",
+    "aliases": ["Domain.af WHMCS module", "Domain.af Blesta module"],
+    "upstream": "nic.af",
+    "links": [
+      "https://www.domain.af/developers",
+      "https://www.domain.af/developers/docs/domains",
+      "https://www.domain.af/developers/docs/authentication",
+      "https://www.domain.af/developers/docs/rate-limits",
+      "https://www.domain.af/developers/docs/sandbox",
+      "https://www.domain.af/developers/docs/registrar",
+      "https://www.domain.af/developers/docs/billing",
+      "https://www.domain.af/af-domain-registration",
+      "https://www.domain.af/resellers",
+      "https://www.domain.af/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "POST /api/v1/domains/check with years=1, including reseller-effective pricing",
+    "transport": "HTTPS REST JSON",
+    "capabilities": ["check", "quote"],
+    "tlds": ".af, .com.af, .org.af, .net.af, .edu.af and .gov.af. The latter two require institutional eligibility or government approval.",
+    "idn": "unknown",
+    "evidence": "Accredited registrar advertises live registry availability. Request-time exact result and one-year account price. CLI checks one name at a time. No sandbox evidence or synthetic prices count.",
+    "auth": "Reseller account with verified email, two-factor authentication and API enabled. Use a signing key limited to domains.read. HMAC-SHA256 with a fresh nonce and timestamp.",
+    "env": ["DOMAINAF_KEY", "DOMAINAF_SECRET"],
+    "fees": "API access included once enabled. Check is absent from the list of billable operations. Registration rates depend on reseller tier.",
+    "quotas": "Default 60 requests per minute per credential. Operator may configure a lower limit.",
+    "batchSize": 1,
+    "restrictions": "Server-side use only. Optional IP allowlist. Keep clock within five minutes. Do not replay signatures.",
+    "sandbox": "A sandbox key selects /api/sandbox/v1 automatically. Simulated checks yield unknown without a price. CLI checks one name at a time. No sandbox calls made.",
+    "paths": ["src/providers/afghanistan.ts"],
+    "tests": ["tests/afghanistan.test.ts"],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Signed single-name check has a documented response with account pricing. The registrar and billing references specify requests but no response schemas for /domains/availability (up to 20 names), /pricing or /tlds.",
+    "unblock": "Obtain documented response examples or authorized sandbox fixtures before adding native batches and separate catalog prices."
+  }
+]

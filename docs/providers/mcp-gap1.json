@@ -1,0 +1,1103 @@
+[
+  {
+    "id": "ds-pricing",
+    "operator": "AminulBD ds",
+    "upstream": "aminulbd-ds",
+    "aliases": [
+      "AminulBD/ds",
+      "ds pricing.json"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [
+      "estimate"
+    ],
+    "tlds": "Snapshot keys only. Documentation reports 881 bundled TLDs. Multi-label suffixes matched exactly.",
+    "idn": "A-label suffix keys. Seller names validated as registrable public domains.",
+    "evidence": "List prices from a local snapshot. File read time is not the original quote date. Retains quoted.as_of when present. No in-process estimate cache.",
+    "auth": "Operator-supplied absolute path to a trusted, licensed snapshot. No account for local reading.",
+    "env": [
+      "DS_PRICING_FILE"
+    ],
+    "fees": "Local file. Acquisition and data rights depend on source.",
+    "quotas": "Up to 4 MiB and 100 sellers per suffix. One file read at a time.",
+    "batchSize": 1,
+    "restrictions": "Use only permitted data. No download, harvesting, CLI execution or WHOIS fallback. Pin a regular file and refresh manually. Feed base currency is USD by contract. Use original local quoted currency and amounts whenever present.",
+    "sandbox": "Local file only",
+    "paths": [
+      "src/providers/mcp-gap1.ts"
+    ],
+    "tests": [
+      "tests/mcp-gap1.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "links": [
+      "https://github.com/AminulBD/ds",
+      "https://github.com/AminulBD/ds/blob/main/docs/prices.md",
+      "https://github.com/AminulBD/ds/blob/main/docs/choosing-the-source.md#your-own-prices",
+      "https://github.com/AminulBD/ds/blob/main/Cargo.toml",
+      "https://ds.aminul.dev/docs/prices/"
+    ],
+    "operation": "ds 0.1.11 pricing.json, individual seller rates from the documented --pricing-file format",
+    "transport": "Local UTF-8 JSON feed",
+    "reason": "The feed has a per-seller list price contract. Preserve individual initial, renewal and transfer estimates instead of a mean. Checks via generic RDAP duplicate existing coverage."
+  },
+  {
+    "id": "forgekit",
+    "operator": "ForgeKit",
+    "aliases": [
+      "forgekit/bulk-domain-availability-rdap-matrix"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://docs.apify.com/platform/actors/running/standby",
+      "https://apify.com/forgekit/bulk-domain-availability-rdap-matrix"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Standby MCP JSON-RPC 2.0 check_domain_availability and check_tld_matrix. Service version unknown.",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "tlds": "Requested extensions. RDAP, WHOIS and DNS coverage varies by registry.",
+    "idn": "Punycode supported",
+    "evidence": "Indirect registration data only. Missing records and DNS answers cannot confirm availability. Upstream cache age unknown. No local result cache.",
+    "auth": "Apify bearer credential for the published Standby URL. Account must authorize this service.",
+    "env": [
+      "FORGEKIT_APIFY_TOKEN"
+    ],
+    "fees": "USD 0.003 per successful Standby tool invocation in publisher documentation. Confirm current plan and platform charges.",
+    "quotas": "1 to 50 names per check, metered and serialized locally. Operator quotas unknown.",
+    "batchSize": 50,
+    "restrictions": "Honor registry terms and permitted lookup volumes. Tool selection excludes account job creation, dataset inputs and exported records. Hosted service may retain queries. Typed label matrix sends a single canonical label with explicit suffixes when sharing is enabled.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-gap1.ts",
+      "src/providers/mcp/client.ts"
+    ],
+    "tests": [
+      "tests/mcp-gap1.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Dedicated MCP tools are distinct from the ordinary run API. Validate the advertised schema before calling. Accept published availability rows only in a JSON array or results field. Full RDAP profiles provide no additional availability capability.",
+    "unblock": "Confirm response envelope and retention with the publisher before operational use. No authenticated MCP or paid calls made."
+  },
+  {
+    "id": "subdomain-app",
+    "operator": "Subdomain.app",
+    "upstream": "unknown",
+    "aliases": [
+      "app.subdomain/subdomains"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/app.subdomain%2Fsubdomains/versions/1.0.1",
+      "https://subdomain.app"
+    ],
+    "operation": "MCP 1.0.1 passive subdomain records",
+    "transport": "MCP Streamable HTTP",
+    "reason": "The registered offering lists historic subdomains, with no documented registrable-name check."
+  },
+  {
+    "id": "fable-drop-expiry",
+    "operator": "Fable Drop",
+    "upstream": "unknown",
+    "aliases": [
+      "app.vercel.fable-drop-nine/fable-drop"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "x402 or SOL credits",
+    "env": [],
+    "fees": "Publisher lists three free calls a day",
+    "quotas": "Three free calls per day, account terms unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/app.vercel.fable-drop-nine%2Ffable-drop/versions/1.4.0",
+      "https://fable-drop-nine.vercel.app"
+    ],
+    "operation": "MCP 1.4.0 expiry information",
+    "transport": "MCP Streamable HTTP",
+    "reason": "Publisher metadata lists expiry, DNS and TLS. No supported registration check, expiring inventory search or domain sale list was confirmed."
+  },
+  {
+    "id": "foreverworks-porkbun",
+    "operator": "Foreverworks",
+    "upstream": "porkbun",
+    "aliases": [
+      "com.foreverworks/porkbun",
+      "@foreverworks/mcp-porkbun"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "resale"
+    ],
+    "tlds": "Porkbun-supported extensions",
+    "idn": "unknown",
+    "evidence": "Porkbun registry check or resale listing, wrapper cache age unknown",
+    "auth": "Read-enabled Porkbun key pair",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 25,
+    "restrictions": "Install only the read-capable account configuration for searches. Prefer the native adapter.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.foreverworks%2Fporkbun/versions/0.2.0",
+      "https://foreverworks.github.io/mcps/servers/porkbun/",
+      "https://www.npmjs.com/package/@foreverworks/mcp-porkbun",
+      "https://www.npmjs.com/package/@porkbunllc/mcp-server",
+      "https://porkbun.com/api/json/v3/spec"
+    ],
+    "operation": "MCP 0.2.0 check_domain, check_domains, list_marketplace, search_aftermarket, search_closeouts",
+    "transport": "Local MCP via npm",
+    "reason": "Community distribution of the official Porkbun MCP tools. Native Porkbun already supplies the underlying searches and list prices."
+  },
+  {
+    "id": "jojapi-age-pro",
+    "operator": "JoJ API",
+    "upstream": "unknown",
+    "aliases": [
+      "com.jojapi/domain-age-pro"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.jojapi%2Fdomain-age-pro/versions/1.0.0",
+      "https://jojapi.com/hub/api/domain-age-pro"
+    ],
+    "operation": "MCP 1.0.0 domain age",
+    "transport": "MCP Streamable HTTP",
+    "reason": "Only the age of a supplied name is documented. No registration-status field or sale discovery operation verified."
+  },
+  {
+    "id": "mcpstamp-renewal",
+    "operator": "McpStamp",
+    "upstream": "unknown",
+    "aliases": [
+      "com.mcpstamp.www/domain-renewal-price-tracker"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "No key for the public connector",
+    "env": [],
+    "fees": "Free connector. CSV tier terms unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.mcpstamp.www%2Fdomain-renewal-price-tracker/versions/1.0.0",
+      "https://www.mcpstamp.com/free-servers/domain-renewal-price-tracker-mcp/"
+    ],
+    "operation": "MCP 1.0.0 domain_renewal_price_tracker_query and domain_renewal_price_tracker_summary",
+    "transport": "MCP Streamable HTTP",
+    "reason": "Publisher describes renewal tracking only. Its two published tools have no documented registration quote, availability or resale inventory operation."
+  },
+  {
+    "id": "unitcostlab-acquisition",
+    "operator": "UnitCostLab",
+    "upstream": "unknown",
+    "aliases": [
+      "com.unitcostlab.api/domain-acquisition-risk-audit"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "USD 0.50 per call in publisher metadata",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.unitcostlab.api%2Fdomain-acquisition-risk-audit/versions/2.0.1",
+      "https://api.unitcostlab.com/recipes/domain-acquisition-risk-audit"
+    ],
+    "operation": "MCP 2.0.1 expired and auction domain risk analysis",
+    "transport": "MCP Streamable HTTP",
+    "reason": "The advertised audit evaluates supplied names and backlink risk. It does not document a sale inventory lookup."
+  },
+  {
+    "id": "data-daemon-company-domain",
+    "operator": "Data Daemon",
+    "upstream": "unknown",
+    "aliases": [
+      "io.github.datadmon/company-domain-finder"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Apify account to run the Actor",
+    "env": [],
+    "fees": "Publisher metadata lists USD 0.60 per thousand matches",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.datadmon%2Fcompany-domain-finder/versions/1.0.1",
+      "https://apify.com/data_daemon/company-domain-finder"
+    ],
+    "operation": "MCP 1.0.1 company website matching",
+    "transport": "MCP Streamable HTTP",
+    "reason": "Looks up the existing web presence of an organization. This is company enrichment, with no naming recommendations or registration or sale operation documented."
+  },
+  {
+    "id": "apify-fguiraud-site",
+    "operator": "fguiraud",
+    "upstream": "rdap",
+    "aliases": [
+      "io.github.fernandoguiraud16-coder/website-tech-dns-whois-ssl"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP and WHOIS, freshness unknown",
+    "auth": "Apify account required",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Actor invocation stores results, see Apify storage policy",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.fernandoguiraud16-coder%2Fwebsite-tech-dns-whois-ssl/versions/1.0.2",
+      "https://apify.com/fguiraud/website-tech-dns-whois-ssl",
+      "https://docs.apify.com/platform/storage/dataset"
+    ],
+    "operation": "MCP 1.0.2 website technology and WHOIS status",
+    "transport": "MCP Streamable HTTP",
+    "reason": "The registration part wraps RDAP and WHOIS as in oss-fernandoguiraud16-coder-bulk-whois-domain-lookup. Additional website analysis does not introduce independent registration evidence."
+  },
+  {
+    "id": "pcp183-domain-check",
+    "operator": "pcp183",
+    "upstream": "unknown",
+    "aliases": [
+      "io.github.pcp183/domain-check"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "x402",
+    "env": [],
+    "fees": "USD 0.003 per call in publisher metadata",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pcp183%2Fdomain-check/versions/0.2.0",
+      "https://domain-check-production-6228.up.railway.app"
+    ],
+    "operation": "MCP 0.2.0 DNS and TLS checks",
+    "transport": "MCP Streamable HTTP",
+    "reason": "Publisher metadata describes DNS and TLS trust checks only. No availability or sale operation."
+  },
+  {
+    "id": "mcpstamp-subdomain",
+    "operator": "theLuckyStrike",
+    "upstream": "unknown",
+    "aliases": [
+      "io.github.theluckystrike/subdomain-finder-mcp"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.theluckystrike%2Fsubdomain-finder-mcp/versions/1.0.1",
+      "https://www.mcpstamp.com/free-servers/subdomain-finder-mcp/"
+    ],
+    "operation": "MCP 1.0.1 certificate transparency subdomains",
+    "transport": "MCP Streamable HTTP",
+    "reason": "The listing describes finding subdomains under an existing domain. It supplies no registrar or resale operation."
+  },
+  {
+    "id": "apify-datatoolsforall",
+    "operator": "Data Tools for All",
+    "aliases": [
+      "com.datatoolsforall/bulk-domain-availability-checker",
+      "datatoolsforall/bulk-domain-availability-checker"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/datatoolsforall/bulk-domain-availability-checker",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.datatoolsforall%2Fbulk-domain-availability-checker/versions/1.0.0",
+      "https://docs.apify.com/api/v2/act-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/platform/storage/dataset",
+      "https://docs.apify.com/platform/integrations/mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Actor datatoolsforall/bulk-domain-availability-checker bulk domain checks via MCP 1.0.0",
+    "transport": "Streamable HTTP MCP and hosted Actor API",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Depends on lookup source, full extension list unknown",
+    "idn": "ASCII or punycode output",
+    "evidence": "RDAP and DNS. Age unknown. No affirmative registry availability.",
+    "auth": "Apify account and token or MCP OAuth",
+    "env": [],
+    "fees": "Store lists from USD 0.70/1k, directory USD 1/1k. Confirm account price.",
+    "quotas": "Account limits unknown",
+    "batchSize": 5000,
+    "restrictions": "Search input and result records can persist in the account. Actor invocation may incur charges.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Calling datatoolsforall/bulk-domain-availability-checker starts a hosted job with persistent dataset output even via the synchronous run endpoint. No supported read-only search binding was verified.",
+    "unblock": "Obtain a documented read-only lookup outside the Actor run lifecycle or a licensed offline dataset contract with name-level schema and freshness."
+  },
+  {
+    "id": "apify-openclear",
+    "operator": "OpenClear",
+    "aliases": [
+      "com.inmybest/domain-intelligence",
+      "openclear/domain-intelligence"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/openclear/domain-intelligence",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.inmybest%2Fdomain-intelligence/versions/1.0.0",
+      "https://docs.apify.com/api/v2/act-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/platform/storage/dataset",
+      "https://docs.apify.com/platform/integrations/mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Actor openclear/domain-intelligence bulk domain checks via MCP 1.0.0",
+    "transport": "Streamable HTTP MCP and hosted Actor API",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Depends on lookup source, full extension list unknown",
+    "idn": "unknown",
+    "evidence": "RDAP via rdap.org and bootstrap. Age unknown. No affirmative registry availability.",
+    "auth": "Apify account and token or MCP OAuth",
+    "env": [],
+    "fees": "From USD 1.05/1k",
+    "quotas": "Account limits unknown",
+    "batchSize": "unknown",
+    "restrictions": "Search input and result records can persist in the account. Actor invocation may incur charges.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Calling openclear/domain-intelligence starts a hosted job with persistent dataset output even via the synchronous run endpoint. No supported read-only search binding was verified.",
+    "unblock": "Obtain a documented read-only lookup outside the Actor run lifecycle or a licensed offline dataset contract with name-level schema and freshness."
+  },
+  {
+    "id": "apify-cybermax",
+    "operator": "CyberMax Nameshuck",
+    "aliases": [
+      "dev.workers.cybermax-tools.cybermax/domain-availability-checker",
+      "cybermax/domain-availability-checker"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/cybermax/domain-availability-checker",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/dev.workers.cybermax-tools.cybermax%2Fdomain-availability-checker/versions/1.0.0",
+      "https://docs.apify.com/api/v2/act-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/platform/storage/dataset",
+      "https://docs.apify.com/platform/integrations/mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Actor cybermax/domain-availability-checker bulk domain checks via MCP 1.0.0",
+    "transport": "Streamable HTTP MCP and hosted Actor API",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Depends on lookup source, full extension list unknown",
+    "idn": "unknown",
+    "evidence": "RDAP with DNS fallback. Age unknown. No affirmative registry availability.",
+    "auth": "Apify account and token or MCP OAuth",
+    "env": [],
+    "fees": "USD 0.90/1k plus 0.003 per run advertised. README gives lower figures. Confirm current tariff.",
+    "quotas": "Account limits unknown",
+    "batchSize": "unknown",
+    "restrictions": "Search input and result records can persist in the account. Actor invocation may incur charges.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Calling cybermax/domain-availability-checker starts a hosted job with persistent dataset output even via the synchronous run endpoint. No supported read-only search binding was verified.",
+    "unblock": "Obtain a documented read-only lookup outside the Actor run lifecycle or a licensed offline dataset contract with name-level schema and freshness."
+  },
+  {
+    "id": "apify-alba",
+    "operator": "ALBA Media Group",
+    "aliases": [
+      "io.github.gyunduz/alba-domain-monitor",
+      "albamediagroup/alba-domain-monitor"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/albamediagroup/alba-domain-monitor",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.gyunduz%2Falba-domain-monitor/versions/1.0.0",
+      "https://docs.apify.com/api/v2/act-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/platform/storage/dataset",
+      "https://docs.apify.com/platform/integrations/mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Actor albamediagroup/alba-domain-monitor bulk domain checks via MCP 1.0.0",
+    "transport": "Streamable HTTP MCP and hosted Actor API",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Depends on lookup source, full extension list unknown",
+    "idn": "unknown",
+    "evidence": "RDAP with change monitoring. Age unknown. No affirmative registry availability.",
+    "auth": "Apify account and token or MCP OAuth",
+    "env": [],
+    "fees": "From USD 1/1k",
+    "quotas": "Account limits unknown",
+    "batchSize": 5000,
+    "restrictions": "Search input and result records can persist in the account. Actor invocation may incur charges.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Calling albamediagroup/alba-domain-monitor starts a hosted job with persistent dataset output even via the synchronous run endpoint. No supported read-only search binding was verified.",
+    "unblock": "Obtain a documented read-only lookup outside the Actor run lifecycle or a licensed offline dataset contract with name-level schema and freshness."
+  },
+  {
+    "id": "apify-dvc-analytics",
+    "operator": "DVC Analytics",
+    "aliases": [
+      "dvc-analytics/domain-availability-bulk-checker"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/dvc-analytics/domain-availability-bulk-checker",
+      "https://docs.apify.com/api/v2/act-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/platform/storage/dataset",
+      "https://docs.apify.com/platform/integrations/mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Actor dvc-analytics/domain-availability-bulk-checker bulk domain checks",
+    "transport": "Hosted Actor HTTPS API",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Depends on lookup source, full extension list unknown",
+    "idn": "unknown",
+    "evidence": "RDAP with DNS fallback. Age unknown. No affirmative registry availability.",
+    "auth": "Apify account and token or MCP OAuth",
+    "env": [],
+    "fees": "Store from USD 0.70/1k, README from USD 1/1k",
+    "quotas": "Account limits unknown",
+    "batchSize": 5000,
+    "restrictions": "Search input and result records can persist in the account. Actor invocation may incur charges.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Calling dvc-analytics/domain-availability-bulk-checker starts a hosted job with persistent dataset output even via the synchronous run endpoint. No supported read-only search binding was verified.",
+    "unblock": "Obtain a documented read-only lookup outside the Actor run lifecycle or a licensed offline dataset contract with name-level schema and freshness."
+  },
+  {
+    "id": "apify-cyrus-1",
+    "operator": "cyrus_1",
+    "aliases": [
+      "cyrus_1/bulk-domain-availability-checker"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/cyrus_1/bulk-domain-availability-checker",
+      "https://docs.apify.com/api/v2/act-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/platform/storage/dataset",
+      "https://docs.apify.com/platform/integrations/mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Actor cyrus_1/bulk-domain-availability-checker bulk domain checks",
+    "transport": "Hosted Actor HTTPS API",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Depends on lookup source, full extension list unknown",
+    "idn": "unknown",
+    "evidence": "DNS first, limited RDAP fallback. Age unknown. No affirmative registry availability.",
+    "auth": "Apify account and token or MCP OAuth",
+    "env": [],
+    "fees": "From USD 1.50/1k",
+    "quotas": "Account limits unknown",
+    "batchSize": "unknown",
+    "restrictions": "Search input and result records can persist in the account. Actor invocation may incur charges.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Calling cyrus_1/bulk-domain-availability-checker starts a hosted job with persistent dataset output even via the synchronous run endpoint. No supported read-only search binding was verified.",
+    "unblock": "Obtain a documented read-only lookup outside the Actor run lifecycle or a licensed offline dataset contract with name-level schema and freshness."
+  },
+  {
+    "id": "apify-antwort",
+    "operator": "antwort",
+    "aliases": [
+      "antwort/domain-availability"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/antwort/domain-availability",
+      "https://docs.apify.com/api/v2/act-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/platform/storage/dataset",
+      "https://docs.apify.com/platform/integrations/mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Actor antwort/domain-availability bulk domain checks",
+    "transport": "Hosted Actor HTTPS API",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Depends on lookup source, full extension list unknown",
+    "idn": "Punycode conversion supported",
+    "evidence": "RDAP and DNS. Age unknown. No affirmative registry availability.",
+    "auth": "Apify account and token or MCP OAuth",
+    "env": [],
+    "fees": "From USD 0.80/1k",
+    "quotas": "Account limits unknown",
+    "batchSize": 5000,
+    "restrictions": "Search input and result records can persist in the account. Actor invocation may incur charges.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Calling antwort/domain-availability starts a hosted job with persistent dataset output even via the synchronous run endpoint. No supported read-only search binding was verified.",
+    "unblock": "Obtain a documented read-only lookup outside the Actor run lifecycle or a licensed offline dataset contract with name-level schema and freshness."
+  },
+  {
+    "id": "apify-dailypalslab",
+    "operator": "DailyPalsLab",
+    "aliases": [
+      "dailypalslab/bulk-domain-availability-checker"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/dailypalslab/bulk-domain-availability-checker",
+      "https://docs.apify.com/api/v2/act-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/platform/storage/dataset",
+      "https://docs.apify.com/platform/integrations/mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Actor dailypalslab/bulk-domain-availability-checker bulk domain checks",
+    "transport": "Hosted Actor HTTPS API",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Depends on lookup source, full extension list unknown",
+    "idn": "unknown",
+    "evidence": "RDAP and DNS. Age unknown. No affirmative registry availability.",
+    "auth": "Apify account and token or MCP OAuth",
+    "env": [],
+    "fees": "Per event, amount unknown",
+    "quotas": "Account limits unknown",
+    "batchSize": 10000,
+    "restrictions": "Search input and result records can persist in the account. Actor invocation may incur charges.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Calling dailypalslab/bulk-domain-availability-checker starts a hosted job with persistent dataset output even via the synchronous run endpoint. No supported read-only search binding was verified.",
+    "unblock": "Obtain a documented read-only lookup outside the Actor run lifecycle or a licensed offline dataset contract with name-level schema and freshness."
+  },
+  {
+    "id": "apify-neuro-scraper",
+    "operator": "neuro-scraper",
+    "aliases": [
+      "neuro-scraper/domain-availability-checker"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://apify.com/neuro-scraper/domain-availability-checker",
+      "https://docs.apify.com/api/v2/act-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/platform/storage/dataset",
+      "https://docs.apify.com/platform/integrations/mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Actor neuro-scraper/domain-availability-checker bulk domain checks",
+    "transport": "Hosted Actor HTTPS API",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Depends on lookup source, full extension list unknown",
+    "idn": "unknown",
+    "evidence": "Registration metadata, check method unknown. Age unknown. No affirmative registry availability.",
+    "auth": "Apify account and token or MCP OAuth",
+    "env": [],
+    "fees": "From USD 1.19/1k",
+    "quotas": "Account limits unknown",
+    "batchSize": "unknown",
+    "restrictions": "Search input and result records can persist in the account. Actor invocation may incur charges.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Calling neuro-scraper/domain-availability-checker starts a hosted job with persistent dataset output even via the synchronous run endpoint. No supported read-only search binding was verified.",
+    "unblock": "Obtain a documented read-only lookup outside the Actor run lifecycle or a licensed offline dataset contract with name-level schema and freshness."
+  },
+  {
+    "id": "apify-plotpointtech",
+    "operator": "PlotPointTech",
+    "aliases": [
+      "plotpointtech/bulk-domain-availability-checker"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/plotpointtech/bulk-domain-availability-checker",
+      "https://docs.apify.com/api/v2/act-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/platform/storage/dataset",
+      "https://docs.apify.com/platform/integrations/mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Actor plotpointtech/bulk-domain-availability-checker bulk domain checks",
+    "transport": "Hosted Actor HTTPS API",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Depends on lookup source, full extension list unknown",
+    "idn": "unknown",
+    "evidence": "RDAP and DNS. Age unknown. No affirmative registry availability.",
+    "auth": "Apify account and token or MCP OAuth",
+    "env": [],
+    "fees": "From USD 0.25/1k in pricing tier, USD 0.40/1k in README",
+    "quotas": "Account limits unknown",
+    "batchSize": "unknown",
+    "restrictions": "Search input and result records can persist in the account. Actor invocation may incur charges.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Calling plotpointtech/bulk-domain-availability-checker starts a hosted job with persistent dataset output even via the synchronous run endpoint. No supported read-only search binding was verified.",
+    "unblock": "Obtain a documented read-only lookup outside the Actor run lifecycle or a licensed offline dataset contract with name-level schema and freshness."
+  },
+  {
+    "id": "apify-rigel-tools",
+    "operator": "Rigel Tools",
+    "aliases": [
+      "rigel-tools/domain-availability-rdap"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/rigel-tools/domain-availability-rdap",
+      "https://docs.apify.com/api/v2/act-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/platform/storage/dataset",
+      "https://docs.apify.com/platform/integrations/mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Actor rigel-tools/domain-availability-rdap bulk domain checks",
+    "transport": "Hosted Actor HTTPS API",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Depends on lookup source, full extension list unknown",
+    "idn": "unknown",
+    "evidence": "RDAP. Age unknown. No affirmative registry availability.",
+    "auth": "Apify account and token or MCP OAuth",
+    "env": [],
+    "fees": "From USD 0.70/1k. README lists USD 1/1k and a start fee.",
+    "quotas": "Account limits unknown",
+    "batchSize": "unknown",
+    "restrictions": "Search input and result records can persist in the account. Actor invocation may incur charges.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Calling rigel-tools/domain-availability-rdap starts a hosted job with persistent dataset output even via the synchronous run endpoint. No supported read-only search binding was verified.",
+    "unblock": "Obtain a documented read-only lookup outside the Actor run lifecycle or a licensed offline dataset contract with name-level schema and freshness."
+  },
+  {
+    "id": "oss-chrisai",
+    "operator": "cblanquera/chrisai",
+    "aliases": [],
+    "upstream": "rdap",
+    "links": [
+      "https://github.com/cblanquera/chrisai/blob/main/skills/chrisai-branding/references/tld-finder.md"
+    ],
+    "checked": "2026-12-27",
+    "operation": "RDAP label and suffix expansion (version unknown)",
+    "transport": "Python CLI",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Depends on upstream",
+    "idn": "unknown",
+    "evidence": "RDAP label and suffix expansion. Cache age unknown.",
+    "auth": "Public RDAP",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Upstream policies apply, wrapper limits unknown",
+    "batchSize": "unknown",
+    "restrictions": "Underlying registration data service terms apply.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community wrapper for RDAP label and suffix expansion. No independent registrar offer. Public RDAP misses cannot confirm availability.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-domain-check-rdap",
+    "operator": "danielres/domain-check-rdap",
+    "aliases": [],
+    "upstream": "rdap",
+    "links": [
+      "https://github.com/danielres/domain-check-rdap"
+    ],
+    "checked": "2026-12-27",
+    "operation": "RDAP.org exact lookup (version unknown)",
+    "transport": "Shell CLI",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Depends on upstream",
+    "idn": "unknown",
+    "evidence": "RDAP.org exact lookup. Cache age unknown.",
+    "auth": "Public RDAP",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Upstream policies apply, wrapper limits unknown",
+    "batchSize": "unknown",
+    "restrictions": "Underlying registration data service terms apply.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community wrapper for RDAP.org exact lookup. No independent registrar offer. Public RDAP misses cannot confirm availability.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-dotseek",
+    "operator": "samsonzone/dotseek",
+    "aliases": [],
+    "upstream": "namecheap",
+    "links": [
+      "https://github.com/samsonzone/dotseek"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Namecheap and Cloudflare availability and pricing (version unknown)",
+    "transport": "CLI",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "Depends on upstream",
+    "idn": "unknown",
+    "evidence": "Namecheap and Cloudflare availability and pricing. Cache age unknown.",
+    "auth": "Registrar credentials for pricing",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Upstream policies apply, wrapper limits unknown",
+    "batchSize": "unknown",
+    "restrictions": "Underlying registration data service terms apply.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community wrapper for Namecheap and Cloudflare availability and pricing. No independent registrar offer. Public RDAP misses cannot confirm availability.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-internetnamesmcp",
+    "operator": "drewster99/InternetNamesMCP",
+    "aliases": [],
+    "upstream": "namesilo",
+    "links": [
+      "https://github.com/drewster99/InternetNamesMCP"
+    ],
+    "checked": "2026-12-27",
+    "operation": "RDAP or NameSilo checks and prices (version unknown)",
+    "transport": "MCP",
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "tlds": "Depends on upstream",
+    "idn": "unknown",
+    "evidence": "RDAP or NameSilo checks and prices. Cache age unknown.",
+    "auth": "Registrar credentials for pricing",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Upstream policies apply, wrapper limits unknown",
+    "batchSize": "unknown",
+    "restrictions": "Underlying registration data service terms apply.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community wrapper for RDAP or NameSilo checks and prices. No independent registrar offer. Public RDAP misses cannot confirm availability.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-jakubkontra-domain-check",
+    "operator": "JakubKontra/skills",
+    "aliases": [],
+    "upstream": "rdap",
+    "links": [
+      "https://github.com/JakubKontra/skills"
+    ],
+    "checked": "2026-12-27",
+    "operation": "RDAP with WHOIS fallback (version unknown)",
+    "transport": "Local skill",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Depends on upstream",
+    "idn": "unknown",
+    "evidence": "RDAP with WHOIS fallback. Cache age unknown.",
+    "auth": "Public RDAP",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Upstream policies apply, wrapper limits unknown",
+    "batchSize": "unknown",
+    "restrictions": "Underlying registration data service terms apply.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community wrapper for RDAP with WHOIS fallback. No independent registrar offer. Public RDAP misses cannot confirm availability.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-sprintberlin-domain-research",
+    "operator": "sprintberlin/openclaw-domain-research-skill",
+    "aliases": [],
+    "upstream": "namecheap",
+    "links": [
+      "https://github.com/sprintberlin/openclaw-domain-research-skill"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Namecheap checks and estimates with RDAP (version unknown)",
+    "transport": "Local skill",
+    "capabilities": [
+      "check",
+      "estimate"
+    ],
+    "tlds": "Depends on upstream",
+    "idn": "unknown",
+    "evidence": "Namecheap checks and estimates with RDAP. Cache age unknown.",
+    "auth": "Registrar credentials for pricing",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Upstream policies apply, wrapper limits unknown",
+    "batchSize": "unknown",
+    "restrictions": "Underlying registration data service terms apply.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community wrapper for Namecheap checks and estimates with RDAP. No independent registrar offer. Public RDAP misses cannot confirm availability.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "apify-plusonets",
+    "operator": "plusonets",
+    "aliases": [
+      "plusonets/bulk-domain-availability-checker"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/plusonets/bulk-domain-availability-checker",
+      "https://docs.apify.com/api/v2/act-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/platform/storage/dataset",
+      "https://docs.apify.com/platform/integrations/mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Actor plusonets/bulk-domain-availability-checker bulk checks",
+    "transport": "Hosted Actor HTTPS API",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Depends on lookup source, full extension list unknown",
+    "idn": "unknown",
+    "evidence": "RDAP and DNS, freshness unknown. No affirmative registration availability.",
+    "auth": "Apify account and token or MCP OAuth",
+    "env": [],
+    "fees": "From USD 1/1k plus USD 0.005 start",
+    "quotas": "100 names, 40 RDAP requests per run at least a second apart",
+    "batchSize": 100,
+    "restrictions": "Shortlists only for actual registrations. No bulk harvesting.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The documented plusonets/bulk-domain-availability-checker run stores output in a dataset. No dedicated stateless search method found.",
+    "unblock": "Obtain a documented read-only lookup outside the Actor run lifecycle or a licensed offline dataset contract with name-level schema and freshness."
+  },
+  {
+    "id": "apify-ucchiii",
+    "operator": "ucchiii",
+    "aliases": [
+      "ucchiii/domain-availability-api"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/ucchiii/domain-availability-api",
+      "https://docs.apify.com/api/v2/act-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/platform/storage/dataset",
+      "https://docs.apify.com/platform/integrations/mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Actor ucchiii/domain-availability-api bulk checks",
+    "transport": "Hosted Actor HTTPS API",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Depends on lookup source, full extension list unknown",
+    "idn": "Internationalized names converted to punycode",
+    "evidence": "RDAP and DNS, freshness unknown. No affirmative registration availability.",
+    "auth": "Apify account and token or MCP OAuth",
+    "env": [],
+    "fees": "From USD 1.05/1k, USD 1.50/1k base price",
+    "quotas": "Shared .com and .net daily budget, other quotas unknown",
+    "batchSize": 1000,
+    "restrictions": "Search input and result records can persist in the account. Actor invocation may incur charges.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The documented ucchiii/domain-availability-api run stores output in a dataset. No dedicated stateless search method found.",
+    "unblock": "Obtain a documented read-only lookup outside the Actor run lifecycle or a licensed offline dataset contract with name-level schema and freshness."
+  }
+]

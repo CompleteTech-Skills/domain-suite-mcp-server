@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-27",
+  "scope": "Uruguay follow-up on two hosting providers identified by the regional search pass.",
+  "screened": 2,
+  "distinct": 2,
+  "implemented": 0,
+  "blocked": 1,
+  "excluded": 1,
+  "duplicate": 0,
+  "decisions": [
+    "gigacore",
+    "hostingenlaweb"
+  ],
+  "seeds": [
+    "https://gigacore.io/es-uy/reseller-de-dominios/",
+    "https://hostingenlaweb.com.uy/dominios"
+  ],
+  "queries": [
+    "site:gigacore.io API \"dominios\" consulta disponibilidad API parámetros endpoint revendedor API integración sistema propio",
+    "site:hostingenlaweb.com OR site:hostingenlaweb.com.uy \"API\" reseller registro dominios disponibilidad WHMCS documentación",
+    "\"nodored\" \"API\" reventa de dominios endpoint API WHMCS registro documentación Gigacore búsqueda disponibilidad",
+    "site:github.com gigacore.io dominio WHMCS \"availability\" reseller dominios"
+  ],
+  "followupQueries": [
+    "site:docs.gigacore.io \"API\" \"búsquedas\" dominios módulo integración API",
+    "site:hostingenlaweb.com \"disponibilidad\" dominio \"GetContactDetails\" API .uy buscar Whois disponibilidad API",
+    "site:hostingenlaweb.com \"CheckAvailability\" OR \"DomainWhois\" API dominios .uy",
+    "site:gigacore.io OR site:docs.gigacore.io \"API\" \"Acciones\" dominios \"CheckAvailability\" OR \"DomainWhois\" OR \"GetDomainInformation\""
+  ],
+  "pagination": "First result set per query. Read both Gigacore Reventa de Dominios archive pages, 9 article titles, then the module update, IP authorization and reseller panel articles. Checked HostingenlaWeb program and API articles 85, 86 and 88 and the linked WHMCS package.",
+  "snapshots": [
+    {
+      "source": "https://gigacore.io/docs/articulo/como-instalar-y-configurar-el-modulo-de-reventa-de-dominios-de-gigacore-en-whmcs/",
+      "status": "HTTP 404",
+      "note": "The installation link from the module update article on gigacore.io/docs returned HTTP 404. The module download uses the client area."
+    },
+    {
+      "source": "https://www.hostingenlaweb.com/clientes/reselleruy.zip",
+      "bytes": 7333,
+      "sha256": "01d0b0a86e9dddae96eb97977f718a397bde9c107783dec9462edb90d39b6cff",
+      "note": "Read only PHP method declarations and GetContactDetails source in memory. Three PHP files. The registrar exports fourteen functions including configuration and contact retrieval. None implement the WHMCS availability hook. No execution or API traffic."
+    }
+  ],
+  "deduplication": "Gigacore localized pages and former Nodored brand are grouped. Treat the .uy program, retail site and official WHMCS add-on as one Hosting en la Web offering.",
+  "gaps": [
+    "Unpublished reseller contracts require operator confirmation. Independent follow-up queries yielded no additional supported operations. No reseller logins or live search calls."
+  ]
+}

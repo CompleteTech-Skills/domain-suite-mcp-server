@@ -13,6 +13,7 @@ import tomllib
 
 import duckdb
 
+from .bulk import canonical_domain
 from .inputs import file_hash, now, read_json, receipt_path, single_zip_member, write_json
 from .lexicon import normalized_conflicts, prepare_lexicon
 
@@ -51,10 +52,14 @@ def get_config(path=BASE / "config.toml"):
         config = tomllib.load(stream)
     for key in ("extensions", "prefixes", "suffixes"):
         entries = config[key]
+        if key == "extensions":
+            validated = [canonical_domain(f"sample.{extension}") for extension in entries]
+            if not all(validated):
+                raise ValueError("Invalid public suffix in extensions")
+            entries = config[key] = [domain.partition(".")[2] for domain in validated]
         if not entries or len(set(entries)) != len(entries):
             raise ValueError(f"{key} must have distinct entries")
-        pattern = r"[a-z][a-z0-9-]{0,62}" if key == "extensions" else r"[a-z0-9-]*"
-        if any(not re.fullmatch(pattern, term) or (key == "extensions" and term.endswith("-")) for term in entries):
+        if key != "extensions" and any(not re.fullmatch(r"[a-z0-9-]*", term) for term in entries):
             raise ValueError(f"Invalid ASCII domain fragment in {key}")
     minimum, maximum = config["minimum_word_length"], config.get("maximum_word_length")
     if minimum < 1 or (maximum is not None and maximum < minimum):
@@ -289,6 +294,10 @@ def domain_sources(db, work, sources, config, scanner_path=SCANNER, engine="auto
 
     pending = [job for job in jobs if not job[3].is_file() or not job[3].with_suffix(".json").is_file()]
     if pending:
+        # The optional native Common Crawl parser assumes exactly two labels.
+        # Keep the same exact matching semantics for compound public suffixes.
+        if any("." in tld for _, tlds, *_ in pending for tld in tlds):
+            engine = "python"
         if engine == "wsl":
             profile = staging / "rust-profile.txt"
             scan_rust(["wsl.exe", "-d", "Ubuntu", "--exec", "/usr/bin/time", "-f", "%e %M", "-o", wsl_path(profile),

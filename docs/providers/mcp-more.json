@@ -1,0 +1,1354 @@
+[
+  {
+    "id": "tldbench",
+    "operator": "TLD Bench",
+    "aliases": [
+      "com.tldbench/tldbench"
+    ],
+    "upstream": "tldbench",
+    "links": [
+      "https://tldbench.com/agents",
+      "https://tldbench.com/openapi.json",
+      "https://tldbench.com/llms-full.txt",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.tldbench%2Ftldbench/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 POST availability (precise), suggest and GET tlds/{tld}/prices. MCP equivalent check_availability and suggest_names.",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate",
+      "suggest"
+    ],
+    "tlds": "Catalog spans TLDs and multi-label suffixes. Adapter accepts ICANN public suffixes only.",
+    "idn": "Unicode and A-labels",
+    "evidence": "Cached RDAP and WHOIS, checked_at retained. Available for 10 minutes in publisher cache, registered for 24 hours or 1 hour near expiry. Only indirect evidence. Standard retail estimate with registrar and observed_at.",
+    "auth": "Public, no key",
+    "env": [],
+    "fees": "Free",
+    "quotas": "120 requests and 60 new names per IP per minute across REST and MCP. Suggestions also count.",
+    "batchSize": 50,
+    "restrictions": "At most 10 keywords, 40 characters each and 10 endings per suggestion request. Do not present promotional or premium prices as guaranteed.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-more.ts",
+      "src/providers/mcp-more/prices.ts"
+    ],
+    "tests": [
+      "tests/mcp-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Precise verification avoids the DNS fast path. Returned cheapest standard price includes the registrar and observation time. Shared RDAP and WHOIS upstreams and registrar catalogs.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domchecker",
+    "operator": "DomChecker",
+    "aliases": [
+      "ru.domchecker/domain-checker"
+    ],
+    "upstream": "domchecker",
+    "links": [
+      "https://domchecker.ru/mcp-server",
+      "https://domchecker.ru/openapi.json",
+      "https://domchecker.ru/llms.txt",
+      "https://domchecker.ru/terms-of-service",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/ru.domchecker%2Fdomain-checker/versions/2.8.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "OpenAPI 1.4.0 POST /api/v1/check.php. MCP check_domains has a smaller batch.",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "tlds": "Global including .ru, .рф and .su. Query-specific support.",
+    "idn": "Punycode and Cyrillic",
+    "evidence": "RDAP, WHOIS, DNS or heuristic. Taken results may be cached up to 30 minutes. RUB yearly estimates are approximate.",
+    "auth": "Public, no key",
+    "env": [],
+    "fees": "Free",
+    "quotas": "120 names/min and 600/hour per IP. Respect 429 responses.",
+    "batchSize": 100,
+    "restrictions": "Automated domain lookups within published limits only. Additional bulk collection requires permission.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-more.ts"
+    ],
+    "tests": [
+      "tests/mcp-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "REST supports up to 100 names versus 50 in MCP. Absence or premium status here does not confirm registrability.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "tld-expert",
+    "operator": "Leftway (tld.expert)",
+    "aliases": [
+      "expert.tld/tld-expert"
+    ],
+    "upstream": "tld-expert",
+    "links": [
+      "https://tld.expert/developers",
+      "https://tld.expert/openapi.json",
+      "https://tld.expert/how-to-check-if-a-domain-is-taken",
+      "https://tld.expert/terms",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/expert.tld%2Ftld-expert/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "OpenAPI 1.1.0 GET /api/check (domain, name sweep or registration=1), /api/suggest and /api/prices",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "IANA public extensions, including policy-gated or closed extensions.",
+    "idn": "unknown",
+    "evidence": "Live registrar-confirmed verdicts only when registrar count is positive. Dated retail table estimates or domain-specific registrar quotes. Marketplace evidence inferred from listed lander nameservers, asking price if provided.",
+    "auth": "Public, no key",
+    "env": [],
+    "fees": "Free within fair-use limits. Higher-volume terms separate.",
+    "quotas": "Per client 600 burst then 60 checks/min, 120 suggestions/min. A registration detail costs an extra lookup.",
+    "batchSize": 40,
+    "restrictions": "Sweep covers one label across up to 40 endings. No bulk harvesting. No inventory CLI. Link source, quote registrar/date and renewal together. For-sale search requires an exact domain.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-more.ts",
+      "src/providers/mcp-more/prices.ts"
+    ],
+    "tests": [
+      "tests/mcp-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Suggestions rechecked. Bare likely results stay inconclusive. Premium amounts are kept distinct from the TLD feed. No parking-only inference.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "tldmath",
+    "operator": "Riverbend Crossroads Digital LLC",
+    "aliases": [
+      "com.tldmath/tldmath"
+    ],
+    "upstream": "tldmath",
+    "links": [
+      "https://www.tldmath.com/developers",
+      "https://www.tldmath.com/connector",
+      "https://www.tldmath.com/terms",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.tldmath%2Ftldmath/versions/0.14.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Unversioned GET /api/tld/{tld}. MCP 0.14.0 and GET /api/check candidates reviewed.",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "estimate"
+    ],
+    "tlds": "93 priced extensions, 8 registrar sources in documentation",
+    "idn": "unknown",
+    "evidence": "Daily USD rates, cached hourly, first row by two-year cost. Includes dated registrar, upfront, annual renewal and promo indicators.",
+    "auth": "Public, no key",
+    "env": [],
+    "fees": "Free",
+    "quotas": "Catalog unknown, /api/check 30/min/IP",
+    "batchSize": 1,
+    "restrictions": "Cache table, no bulk scraping, honor Retry-After. Prices aggregate other registrars in this catalog.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-more.ts",
+      "src/providers/mcp-more/prices.ts"
+    ],
+    "tests": [
+      "tests/mcp-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "TLD response fields documented. The developer page lists exact check, cross-TLD search and the connector lists suggestions, but lacks their machine result shapes.",
+    "unblock": "Obtain documented domain verdict and name-idea result schemas from TLDMath for the remaining capabilities."
+  },
+  {
+    "id": "wanmi",
+    "operator": "云万米 (Wanmi)",
+    "aliases": [
+      "net.wanmi/domain-tools"
+    ],
+    "upstream": "wanmi",
+    "links": [
+      "https://www.wanmi.net/api-center/docs",
+      "https://api.wanmi.net/open/v1/openapi",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/net.wanmi%2Fdomain-tools/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "GET /open/v1/domain-availability, also available as domain-availability MCP tool",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "estimate"
+    ],
+    "tlds": "One full name. Provider-specific West Digital, Dynadot or OpenSRS routes.",
+    "idn": "Unicode and ASCII supported",
+    "evidence": "ObservedAt and vendor cache. Standard display prices in CNY fen, stale snapshots excluded. Premium alone is inconclusive.",
+    "auth": "Console API key scoped to domain-availability in Authorization Bearer",
+    "env": [
+      "WANMI_API_KEY"
+    ],
+    "fees": "100 free successful calls per interface/account/Beijing day, then CNY 0.01 per success if metered billing enabled.",
+    "quotas": "5/key/second, burst 5. Shared usage between HTTP and MCP.",
+    "batchSize": 1,
+    "restrictions": "Metered opt-in. Repeating an ambiguous call can spend again. No automatic retry.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-more.ts"
+    ],
+    "tests": [
+      "tests/mcp-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The synchronous check includes the display prices without a second metered request. Upstream registrar is preserved when returned.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "ewhois",
+    "operator": "eWhois",
+    "aliases": [
+      "com.ewhois/ewhois"
+    ],
+    "upstream": "ewhois",
+    "links": [
+      "https://ewhois.com/api-docs",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.ewhois%2Fewhois/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 GET /whois/{domain}, /domains/search and /marketplace/search",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Indexed and supported registry names. Exact set unknown.",
+    "idn": "unknown",
+    "evidence": "Cached WHOIS/RDAP and indexed registered-domain prefix matches. Sedo, Gname, Aliyun and GoDaddy offers share upstreams with direct listings. Cache age unknown.",
+    "auth": "Anonymous or optional X-API-Key. Contact vendor for higher quota.",
+    "env": [
+      "EWHOIS_API_KEY"
+    ],
+    "fees": "Anonymous free tier. Key plan terms unknown.",
+    "quotas": "Per endpoint, IP or key second/minute/day caps, values unknown. 50 prefix hits on first anonymous page selected, anonymous horizon 500.",
+    "batchSize": 1,
+    "restrictions": "Prefix must be 2–63 characters. Marketplace requires one full domain. Respect Retry-After to avoid an IP block.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-more.ts"
+    ],
+    "tests": [
+      "tests/mcp-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Prefix candidates are already registered. Only explicit sale rows enter listings and no cross-currency comparison is made.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "dc5-whois",
+    "operator": "DC5",
+    "aliases": [
+      "tech.dc5.whois/dc5-whois"
+    ],
+    "upstream": "dc5-whois",
+    "links": [
+      "https://whois.dc5.tech/api",
+      "https://whois.dc5.tech/openapi.yaml",
+      "https://whois.dc5.tech/legal/terms",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/tech.dc5.whois%2Fdc5-whois/versions/2026.12.25"
+    ],
+    "checked": "2026-12-27",
+    "operation": "GET /api/v1/domain (lookupDomain)",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Public ICANN domains in supported RDAP/WHOIS sources. Alternative network names outside scope.",
+    "idn": "unknown",
+    "evidence": "Registry identifier and a successful RDAP/WHOIS source required. Discard stale sources. Retain source cached_at when available, otherwise the report timestamp. In-memory cache lasts minutes.",
+    "auth": "Public, no key",
+    "env": [],
+    "fees": "Free",
+    "quotas": "About 60/min per IP shared with MCP",
+    "batchSize": 1,
+    "restrictions": "Explicit, single public infrastructure research names only. Respect registry terms. No competitive bulk WHOIS database.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-more.ts"
+    ],
+    "tests": [
+      "tests/mcp-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Domain-only lookup retains the registry signal, excluding profile data, raw output and unrelated capabilities.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "findadomain",
+    "operator": "Findadomain.name",
+    "aliases": [
+      "name.findadomain/domain-finder"
+    ],
+    "upstream": "findadomain",
+    "links": [
+      "https://findadomain.name/openapi.json",
+      "https://findadomain.name/domain-pricing-feed",
+      "https://findadomain.name/mcp",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/name.findadomain%2Fdomain-finder/versions/1.0.4"
+    ],
+    "checked": "2026-12-27",
+    "operation": "OpenAPI 2027.1 getStartupNames, GET /feeds/startup-names.json",
+    "transport": "HTTPS JSON feed",
+    "capabilities": [
+      "suggest"
+    ],
+    "tlds": ".com in startup names feed",
+    "idn": "unknown",
+    "evidence": "Indexed suggestions, local category and brand match. Screened on dataset date, may be stale, never availability evidence.",
+    "auth": "Public, no key",
+    "env": [],
+    "fees": "Free",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Credit Findadomain.name under CC BY 4.0. Do not rely on historical domain checks.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-more.ts"
+    ],
+    "tests": [
+      "tests/mcp-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Static name feed has a documented schema. The live check and idea MCP tools list functions but no output fields. Pricing feed and brand preview schemas omit per-offer lines and per-domain verdicts.",
+    "unblock": "Obtain versioned MCP result schemas and price-row fields for live checks and detailed price imports."
+  },
+  {
+    "id": "tldix",
+    "operator": "TLDix",
+    "aliases": [
+      "com.tldix/tldix"
+    ],
+    "upstream": "tldix",
+    "links": [
+      "https://tldix.com/docs",
+      "https://tldix.com/es/",
+      "https://tldix.com/claude",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.tldix%2Ftldix/versions/1.0.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "GET /api/v1/domain/{domain} with refresh=true. MCP lookup_domain and check_domain_expiries reviewed.",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "TLDs including TRABIS (.tr)",
+    "idn": "unknown",
+    "evidence": "Fresh WHOIS/RDAP requested. Negative lookup does not show availability.",
+    "auth": "Registered account with API plan, X-API-Key",
+    "env": [
+      "TLDIX_API_KEY"
+    ],
+    "fees": "Plan limits apply. Rates per call unknown. Metered opt-in required.",
+    "quotas": "Plan-dependent, unknown",
+    "batchSize": 1,
+    "restrictions": "Explicit single-domain checks only. The Turkish documentation example uses HTTP, HTTPS is independently documented on the Spanish site.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-more.ts"
+    ],
+    "tests": [
+      "tests/mcp-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "REST registered flag documented. Public MCP supports 25 expiry lookups but no machine response contract found.",
+    "unblock": "Verify the exact credential-free bulk expiry tool input and result schema before adding that alternative."
+  },
+  {
+    "id": "snooze",
+    "operator": "snooze.domains",
+    "aliases": [
+      "domains.snooze/snooze"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://snooze.domains/mcp",
+      "https://snooze.domains/llms.txt",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/domains.snooze%2Fsnooze/versions/1.1.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.1.0 check_domains",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Public RDAP/WHOIS, drop forecast for lapsing names",
+    "auth": "Public",
+    "env": [],
+    "fees": "Free",
+    "quotas": "20 checks/min/IP",
+    "batchSize": 20,
+    "restrictions": "Watch actions require an account and are out of scope.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Documentation names the batch tool and data but does not specify argument keys, response rows or status mapping.",
+    "unblock": "Obtain versioned check_domains I/O schemas defining name, status and expiry before pinning the tool."
+  },
+  {
+    "id": "domainmcp",
+    "operator": "Domain MCP",
+    "aliases": [
+      "net.domainmcp/domain-search"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://domainmcp.net/documentation",
+      "https://domainmcp.net/terms",
+      "https://domainmcp.net/documentation/limits",
+      "https://domainmcp.net/documentation/reading-a-result",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/net.domainmcp%2Fdomain-search/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 check, search, suggest and prices",
+    "transport": "HTTPS REST JSON or MCP",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest",
+      "estimate"
+    ],
+    "tlds": "Registry and registrar coverage, full set unknown",
+    "idn": "unknown",
+    "evidence": "DNS-first response, background registry or registrar confirmation. Public prices.",
+    "auth": "Public",
+    "env": [],
+    "fees": "Free",
+    "quotas": "60 names/min, 2000/day/IP. Suggestions 4/min and 60/day.",
+    "batchSize": 50,
+    "restrictions": "Terms section 3 allows own apps but forbids republishing answers through another API and competing products.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Domain Suite would expose the provider's answers through another domain search API. No redistribution license supplied.",
+    "unblock": "Obtain written permission for MCP server redistribution or a partner license for this product."
+  },
+  {
+    "id": "wwhois",
+    "operator": "wwhois.ru",
+    "aliases": [
+      "ru.wwhois/whois-mcp"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://github.com/wwhois-app/whois-mcp",
+      "https://wwhois.ru/mcp",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/ru.wwhois%2Fwhois-mcp/versions/1.1.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.1.0 whois_lookup(domain)",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "1400+ zones",
+    "idn": "Yes, including Cyrillic",
+    "evidence": "RDAP or text WHOIS, age unknown",
+    "auth": "Public",
+    "env": [],
+    "fees": "Free",
+    "quotas": "30 tools/min/IP",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Official repository lists enum values alongside a raw WHOIS record, but no result property or envelope. A free-text match could misread raw content.",
+    "unblock": "Obtain the structured response field path for domain identity and registration state."
+  },
+  {
+    "id": "ztools-whois",
+    "operator": "Z.Tools",
+    "aliases": [
+      "tools.z/whois"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://z.tools/llms.txt",
+      "https://z.tools/t/whois.md",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/tools.z%2Fwhois/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 lookup_whois",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Live registry WHOIS",
+    "auth": "Bearer token or OAuth 2.1 with WHOIS scope",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "WHOIS usage page and MCP list do not specify tool arguments or machine-readable registration status fields.",
+    "unblock": "Request a WHOIS-specific MCP schema with sample positive, rate-limited and negative replies."
+  },
+  {
+    "id": "aisa-domains",
+    "operator": "AIsa",
+    "aliases": [
+      "one.aisa/seo-domains"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://aisa.one/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/one.aisa%2Fseo-domains/versions/1.0.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.1 SEO domains WHOIS",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "WHOIS registration records",
+    "auth": "Platform API key, endpoint scope unknown",
+    "env": [],
+    "fees": "Platform bills per call, WHOIS tariff unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "SEO listing mentions WHOIS but platform documentation located does not name a standalone registration lookup operation or its result fields.",
+    "unblock": "Obtain the standalone tool ID, schema and tariff for the WHOIS operation."
+  },
+  {
+    "id": "fourzerotwo",
+    "operator": "fourzerotwo",
+    "aliases": [
+      "si.fourzerotwo/web"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://fourzerotwo.si/apis/domains/availability",
+      "https://fourzerotwo.si/openapi.json",
+      "https://fourzerotwo.si/apis/domains",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/si.fourzerotwo%2Fweb/versions/1.0.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "GET /v1/domains/availability or domains__availability",
+    "transport": "HTTPS REST JSON or MCP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Registry-based status claimed, freshness unknown",
+    "auth": "X-API-Key for free tier, x402 for paid requests",
+    "env": [],
+    "fees": "3 free/day with key then $0.002/call",
+    "quotas": "3 free calls/day for this REST operation",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The OpenAPI 200 application/json content is an empty object without output schema. Public examples cover request fields only.",
+    "unblock": "Obtain a versioned availability reply schema including name, status and source."
+  },
+  {
+    "id": "domain-radar",
+    "operator": "insight.surf",
+    "aliases": [
+      "surf.insight/domain-radar"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://github.com/tudadada/domain-radar",
+      "https://github.com/tudadada/domain-radar/blob/HEAD/src/mcp-tools.js",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/surf.insight%2Fdomain-radar/versions/1.2.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.2.0 scan_keyword_tlds, get_domain_whois and combinations",
+    "transport": "Community npm stdio MCP",
+    "capabilities": [
+      "check",
+      "suggest"
+    ],
+    "tlds": "IANA TLDs",
+    "idn": "unknown",
+    "evidence": "Local word combinations and third-party registry RDAP/WHOIS and DNS",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Wrapper around local generation and public registry sources. Broad website checks and file exports excluded. No independent registrar offer.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "dot-and-inbox",
+    "operator": "Dot & Inbox",
+    "aliases": [
+      "site.chatgpt.wasimt.dot-and-inbox/dot-and-inbox-uk-domain-email"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://dotandinbox.com/agents/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/site.chatgpt.wasimt.dot-and-inbox%2Fdot-and-inbox-uk-domain-email/versions/1.0.2"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.2 and JSON v1 bundle estimates",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": ".com, .co.uk, .uk",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Public",
+    "env": [],
+    "fees": "Free",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "No proposed name permitted.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Domain and mailbox bundles priced by ending and mailbox count only. Documentation rules out availability checks.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "sitey",
+    "operator": "Sitey",
+    "aliases": [
+      "my.sitey/subdomains"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://sitey.my/",
+      "https://github.com/jaejeonglee/sitey-free-domain",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/my.sitey%2Fsubdomains/versions/1.1.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.1.0 subdomain claim",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Creates a subdomain DNS entry. No registrable domain search.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "pwhois",
+    "operator": "Prefix WhoIs",
+    "aliases": [
+      "org.pwhois/pwhois"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://pwhois.org/mcp.who",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/org.pwhois%2Fpwhois/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 IP prefix records",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The lookup covers only IP and autonomous system records.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "pipavia-audit",
+    "operator": "Pipavia",
+    "aliases": [
+      "org.aimlds/atom-domain-portfolio-audit"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://github.com/nrupala/atom-services",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/org.aimlds%2Fatom-domain-portfolio-audit/versions/0.1.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Conduit atom portfolio audit 0.1.0",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Portfolio audit only. No documented candidate discovery or registry availability operation. Unrelated to the Atom registrar.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "activedns",
+    "operator": "ActiveDNS",
+    "aliases": [
+      "net.activedns/activedns"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://activedns.net/llms.txt",
+      "https://activedns.net/terms/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/net.activedns%2Factivedns/versions/0.1.2"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.1.2 search_dns and get_zone_summary",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Passive historical DNS observations",
+    "auth": "Public MCP or token JSON API",
+    "env": [],
+    "fees": "Public access free",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Attribution required when using observations.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Exact historical observations, subdomains and network-centric search, without registrable-name search, availability or sale listings. Separate local observation feeds already supported by the Python CLI.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "apify-health",
+    "operator": "apifmcpfactory",
+    "aliases": [
+      "io.github.apifymcpfactory-droid/domain-health-audit"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://apify.com/apifmcpfactory/domain-health-audit",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.apifymcpfactory-droid%2Fdomain-health-audit/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP Actor domain-health-audit 1.0.0",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Website and email diagnostic report. No documented registration search operation.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "apify-email",
+    "operator": "apifmcpfactory",
+    "aliases": [
+      "io.github.apifymcpfactory-droid/email-domain-checker"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://apify.com/apifmcpfactory/email-domain-checker",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.apifymcpfactory-droid%2Femail-domain-checker/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP Actor email-domain-checker 1.0.0",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Mail and DNS record checks only.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "managed-nerds",
+    "operator": "Managed Nerds",
+    "aliases": [
+      "tech.managednerds/managed-nerds"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://www.managednerds.tech/agent/openapi.json",
+      "https://www.managednerds.tech/llms.txt",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/tech.managednerds%2Fmanaged-nerds/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "API 1.0.0 GET /agent/domain-check",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Domain health report retains results for 90 days.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Operational health and transfer-lock audit for existing websites only. No registration availability field or candidate search.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "heade-lookup",
+    "operator": "heade.rs",
+    "aliases": [
+      "rs.heade/lookup"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://heade.rs/llms.txt",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/rs.heade%2Flookup/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 site lookup",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "General website analysis with bundled external activity. No scoped registration availability operation documented.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "agentexchange-web",
+    "operator": "Agent Exchange",
+    "aliases": [
+      "work.agentexchange/web-geo"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://store.agentexchange.work/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/work.agentexchange%2Fweb-geo/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 web-geo",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "Pay-per-call x402",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Publisher describes company enrichment and website tools. No standalone domain registration search or sales contract.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "do4-rdap",
+    "operator": "do4.xyz",
+    "aliases": [
+      "xyz.do4/recon"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://github.com/do4-xyz/do4-xyz",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/xyz.do4%2Frecon/versions/0.1.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.1.0 RDAP availability",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP",
+    "auth": "unknown",
+    "env": [],
+    "fees": "x402",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Paid wrapper over RDAP. No new registrar evidence or offering. Other website capabilities outside scope.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "apify-sourcewise",
+    "operator": "sourcewise on Apify",
+    "aliases": [
+      "sourcewise/rdap-domain-availability"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/sourcewise/rdap-domain-availability",
+      "https://docs.apify.com/api/v2/actor-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Run Actor rdap-domain-availability",
+    "transport": "HTTPS Actor job",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Registry RDAP, freshness unknown",
+    "auth": "Apify account API token",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Actor invocation starts a remote job and stores a dataset. Timeout may leave a job running.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community bulk RDAP wrapper. No distinct registration offer, and the Actor also starts a stored remote run.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "apify-makeclean",
+    "operator": "makeclean on Apify",
+    "aliases": [
+      "makeclean/domain-availability-rdap"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/makeclean/domain-availability-rdap/api",
+      "https://docs.apify.com/api/v2/actor-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Run Actor domain-availability-rdap",
+    "transport": "HTTPS Actor job",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Registry RDAP, freshness unknown",
+    "auth": "Apify account API token",
+    "env": [],
+    "fees": "From USD 0.80/1000",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Actor invocation starts a remote job and stores a dataset. Timeout may leave a job running.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Keyword expansion and RDAP require running an Actor with stored input and output. No read-only lookup contract identified.",
+    "unblock": "Obtain an approved read-only query interface that avoids creating Actor runs and datasets."
+  },
+  {
+    "id": "apify-lainmar",
+    "operator": "lainmar on Apify",
+    "aliases": [
+      "lainmar/domain-availability-checker-rdap"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/lainmar/domain-availability-checker-rdap/input-schema",
+      "https://docs.apify.com/api/v2/actor-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Run Actor domain-availability-checker-rdap",
+    "transport": "HTTPS Actor job",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "tlds": "unknown",
+    "idn": "Yes",
+    "evidence": "Registry RDAP, freshness unknown",
+    "auth": "Apify account API token",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Actor invocation starts a remote job and stores a dataset. Timeout may leave a job running.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Keyword expansion and RDAP require running an Actor with stored input and output. No read-only lookup contract identified.",
+    "unblock": "Obtain an approved read-only query interface that avoids creating Actor runs and datasets."
+  },
+  {
+    "id": "apify-xsi",
+    "operator": "xsi on Apify",
+    "aliases": [
+      "xsi/domain-rdap-checker"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/xsi/domain-rdap-checker/api/openapi",
+      "https://docs.apify.com/api/v2/actor-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Run Actor domain-rdap-checker",
+    "transport": "HTTPS Actor job",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Registry RDAP, freshness unknown",
+    "auth": "Apify account API token",
+    "env": [],
+    "fees": "From USD 0.25/1000. Separate x402 service is paid.",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Actor invocation starts a remote job and stores a dataset. Timeout may leave a job running.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community bulk RDAP wrapper. No distinct registration offer, and the Actor also starts a stored remote run.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "apify-lathewright",
+    "operator": "lathewright on Apify",
+    "aliases": [
+      "lathewright/domain-availability-rdap"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/lathewright/domain-availability-rdap/api",
+      "https://docs.apify.com/api/v2/actor-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Run Actor domain-availability-rdap",
+    "transport": "HTTPS Actor job",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Registry RDAP, freshness unknown",
+    "auth": "Apify account API token",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Actor invocation starts a remote job and stores a dataset. Timeout may leave a job running.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community bulk RDAP wrapper. No distinct registration offer, and the Actor also starts a stored remote run.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "apify-swatland",
+    "operator": "swatland on Apify",
+    "aliases": [
+      "swatland/domain-availability-checker"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/swatland/domain-availability-checker/input-schema",
+      "https://docs.apify.com/api/v2/actor-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Run Actor domain-availability-checker",
+    "transport": "HTTPS Actor job",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Registry RDAP, freshness unknown",
+    "auth": "Apify account API token",
+    "env": [],
+    "fees": "From USD 2/1000",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Actor invocation starts a remote job and stores a dataset. Timeout may leave a job running.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community bulk RDAP wrapper. No distinct registration offer, and the Actor also starts a stored remote run.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "apify-kumpilo",
+    "operator": "kumpilo on Apify",
+    "aliases": [
+      "kumpilo/domain-availability-checker"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/kumpilo/domain-availability-checker/api/openapi",
+      "https://docs.apify.com/api/v2/actor-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Run Actor domain-availability-checker",
+    "transport": "HTTPS Actor job",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "Yes",
+    "evidence": "Registry RDAP, freshness unknown",
+    "auth": "Apify account API token",
+    "env": [],
+    "fees": "From USD 2.50/1000",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Actor invocation starts a remote job and stores a dataset. Timeout may leave a job running.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community bulk RDAP wrapper. No distinct registration offer, and the Actor also starts a stored remote run.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "apify-skelvano",
+    "operator": "skelvano on Apify",
+    "aliases": [
+      "skelvano/rdap-domain-checker"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/skelvano/rdap-domain-checker/input-schema",
+      "https://docs.apify.com/api/v2/actor-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Run Actor rdap-domain-checker",
+    "transport": "HTTPS Actor job",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Registry RDAP, freshness unknown",
+    "auth": "Apify account API token",
+    "env": [],
+    "fees": "From USD 10/1000",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Actor invocation starts a remote job and stores a dataset. Timeout may leave a job running.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community bulk RDAP wrapper. No distinct registration offer, and the Actor also starts a stored remote run.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "apify-v0iddo",
+    "operator": "v0iddo on Apify",
+    "aliases": [
+      "v0iddo/domain-availability-checker"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/v0iddo/domain-availability-checker/api",
+      "https://docs.apify.com/api/v2/actor-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Run Actor domain-availability-checker",
+    "transport": "HTTPS Actor job",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Registry RDAP, freshness unknown",
+    "auth": "Apify account API token",
+    "env": [],
+    "fees": "USD 1/1000",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Actor invocation starts a remote job and stores a dataset. Timeout may leave a job running.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community bulk RDAP wrapper. No distinct registration offer, and the Actor also starts a stored remote run.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "apify-grggrt",
+    "operator": "grggrt on Apify",
+    "aliases": [
+      "grggrt/domain-availability"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/grggrt/domain-availability/api",
+      "https://docs.apify.com/api/v2/actor-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/storage/dataset"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Apify v2 Run Actor domain-availability",
+    "transport": "HTTPS Actor job",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Registry RDAP, freshness unknown",
+    "auth": "Apify account API token",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Actor invocation starts a remote job and stores a dataset. Timeout may leave a job running.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community bulk RDAP wrapper. No distinct registration offer, and the Actor also starts a stored remote run.",
+    "unblock": "n/a"
+  }
+]

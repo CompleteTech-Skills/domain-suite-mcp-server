@@ -1,0 +1,359 @@
+[
+  {
+    "id": "brandsight",
+    "operator": "GoDaddy Corporate Domains, LLC",
+    "aliases": [
+      "Brandsight",
+      "GCD",
+      "IANA 3786"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "Corporate registrar inventory. Exact TLD list unknown",
+    "idn": "unknown, A-label inputs only",
+    "evidence": "Only definitive=true means registry confirmation. Indexed fallback remains unknown. No local cache.",
+    "auth": "Brandsight customer with read-only scoped production key and secret. No retail credential fallback.",
+    "env": [
+      "BRANDSIGHT_API_KEY",
+      "BRANDSIGHT_API_SECRET"
+    ],
+    "fees": "Query fees unknown. Per-name base rate in currency micro-units, excluding tax and fees. Kept out of total cost rankings.",
+    "quotas": "Account-specific limits unknown. Local 60 requests/minute, additional metered cap of 50 names per call.",
+    "batchSize": 500,
+    "restrictions": "Explicit metered approval required. GoDaddy has announced future deprecation of Classic Key auth for Domains. Confirm current corporate access before enabling.",
+    "sandbox": "Separate OT&E access through account team, api.ote-godaddy.com. No sandbox run.",
+    "paths": [
+      "src/providers/hosts-ei1.ts"
+    ],
+    "tests": [
+      "tests/hosts-ei1.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "Before live use, verify corporate key eligibility and the POST envelope in authorized OT&E. No automatic fallback or alternate payload probes.",
+    "upstream": "godaddy",
+    "links": [
+      "https://developer.brandsight.com/",
+      "https://developer.godaddy.com/en/docs/api-users/concepts/how-godaddy-apis-work",
+      "https://developer.godaddy.com/en/docs/api-users/auth",
+      "https://gcd.com/solutions/domain-management/"
+    ],
+    "operation": "Brandsight 1.0.0 GET and POST /v2/domains/available (available and availableBulk), optimizeFor=ACCURACY",
+    "transport": "HTTPS REST JSON",
+    "reason": "Corporate product, credentials and v2 contract differ from godaddy retail v3 PAT. Uses formal bulk string-array schema and lowercase domains field. The vendor's example wraps the array in an object and the required-field case is inconsistent with the response properties."
+  },
+  {
+    "id": "gtld-io",
+    "operator": "Edoms / Tool Domains Ltd",
+    "aliases": [
+      "gTLD.io",
+      "Tool.Domains",
+      "IANA 3840"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Business onboarding. API keys scoped by environment, team and product",
+    "env": [],
+    "fees": "Wholesale pricing varies by volume, TLD mix and agreement. Search fee unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Business and reseller service. Bulk operations mentioned for renewal and import only",
+    "sandbox": "Separate test credentials after onboarding",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "unblock": "Request the current gTLD.io API specification and sample search envelopes for test and production from the operator.",
+    "upstream": "edoms",
+    "links": [
+      "https://edoms.com/",
+      "https://gtld.io/",
+      "https://gtld.io/contact"
+    ],
+    "operation": "Unified API domain search, version unknown",
+    "transport": "API, wire protocol unknown",
+    "reason": "The registrar documents a search API but publishes no search request, authentication header or response schema in the onboarding guide."
+  },
+  {
+    "id": "versio",
+    "operator": "Versio",
+    "aliases": [
+      "Versio.nl",
+      "Versio.eu"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Customer or reseller, current authentication requirements unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "unblock": "Obtain the current Versio REST specification for domain availability and check the replacement for DomainsCheckAvailability.",
+    "upstream": "versio",
+    "links": [
+      "https://www.versio.eu/versio-api",
+      "https://www.versio.nl/api-doc/pages/index.html",
+      "https://www.versio.eu/RESTapidoc",
+      "https://www.versio.nl/RESTapidoc/",
+      "https://packagist.org/packages/laravel-versio/laravel-versio"
+    ],
+    "operation": "Legacy DomainsCheckAvailability and current REST domain search, current version unknown",
+    "transport": "Legacy command API, HTTPS REST",
+    "reason": "Legacy changelog names the command. The current product links a REST reference that returned HTTP 500 on .eu and 403 on .nl. An old community Laravel package defers to that reference. No verified current binding."
+  },
+  {
+    "id": "global-village",
+    "operator": "Global Village GmbH",
+    "aliases": [
+      "IANA 1725"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Existing customer",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Domain object and order management",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "upstream": "global-village",
+    "links": [
+      "https://www.global-village.de/domains/",
+      "https://www.global-village.de/fileadmin/_migrated/content_uploads/gv_handbuch_domain.pdf#page=124",
+      "https://www.global-village.de/fileadmin/_migrated/content_uploads/gv_handbuch_domain.pdf#page=133"
+    ],
+    "operation": "Domain management manual 2019-10-21, INQUIRE",
+    "transport": "HTTPS POST templates and email",
+    "reason": "The API command list and INQUIRE example cover managed objects and registration orders. No public availability command appears in this version. Orders are outside scope."
+  },
+  {
+    "id": "fcmkh",
+    "operator": "Hostmedia LLC",
+    "aliases": [
+      "FCMKH",
+      "IANA 4900"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [],
+    "tlds": "Ukrainian domains including .ua and .com.ua",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "DNS management for hosted services",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "upstream": "fcmkh",
+    "links": [
+      "https://fcmkh.com/about-us/",
+      "https://fcmkh.com/domains/",
+      "https://fcmkh.com/agreement/"
+    ],
+    "operation": "API integration for DNS management, version unknown",
+    "transport": "API unspecified, registration via web interface",
+    "reason": "The Ukrainian service description places API integration under DNS management. Registration terms specify a web interface. Neither documents a programmatic availability check."
+  },
+  {
+    "id": "gdntcl-rdap",
+    "operator": "Global Domain Name Trading Center Ltd",
+    "aliases": [
+      "GDNTCL",
+      "IANA 3792"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Only names registered through this registrar",
+    "idn": "unknown",
+    "evidence": "Registrar replica with cache. Refresh interval unknown",
+    "auth": "Public subject to RDAP terms",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Rate limited, threshold unknown",
+    "batchSize": 1,
+    "restrictions": "Ownership determination only. No retention or reproduction. High-volume automated retrieval prohibited.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "upstream": "gdntcl",
+    "links": [
+      "https://www.gdntcl.com/rdap"
+    ],
+    "operation": "RDAP domain object lookup, RFC 7482",
+    "transport": "HTTPS RDAP",
+    "reason": "The explicit purpose restriction excludes domain availability, discovery and inventory screening."
+  },
+  {
+    "id": "epower",
+    "operator": "Hangzhou Dianshang Internet Technology Co., Ltd.",
+    "aliases": [
+      "ePower",
+      "第一商务",
+      "IANA 1739"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [],
+    "tlds": "Domestic, international and new TLDs, precise set unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Commercial license for storefront",
+    "env": [],
+    "fees": "Interface advertises free queries. License fees unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "User interface documents groups of 20. Programmatic limits unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "upstream": "epower",
+    "links": [
+      "https://epower.cn/yuming.html",
+      "https://www.eb.com.cn/news/107.html",
+      "https://www.eb.com.cn/domain/whois"
+    ],
+    "operation": "ePower bulk name check and domain trading interface, version unknown",
+    "transport": "Web storefront. Internal upstream API",
+    "reason": "ePower presents batch lookup and sales as storefront features. Its API reference describes upstream communication, without an external supported request or response contract."
+  },
+  {
+    "id": "enrolweb",
+    "operator": "Enrol Web Services Limited",
+    "aliases": [
+      "EnrolWeb",
+      "IANA 4566"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "upstream": "enrolweb",
+    "links": [
+      "https://enrolweb.com/domain/",
+      "https://enrolweb.com/"
+    ],
+    "operation": "Domain search and registration page, unversioned",
+    "transport": "Interactive web form",
+    "reason": "The advertised registration search is an interactive form. No programmatic operation is documented on the service page."
+  },
+  {
+    "id": "entorno",
+    "operator": "Entorno Digital, S.A.",
+    "aliases": [
+      "IANA 696"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [],
+    "tlds": "Over 800 advertised extensions",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "upstream": "entorno",
+    "links": [
+      "https://www.entorno.com/dominios",
+      "https://www.entorno.com/buscar-titular-de-dominio",
+      "https://www.entorno.com/resellers"
+    ],
+    "operation": "Domain registration and WHOIS pages, unversioned",
+    "transport": "Interactive web forms",
+    "reason": "The registration and WHOIS pages describe interactive searches. The partner offering describes an affiliate program. No supported search API is specified."
+  },
+  {
+    "id": "gesloten",
+    "operator": "Gesloten Domain N.V.",
+    "aliases": [
+      "IANA 1506"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Corporate customer",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "upstream": "gesloten",
+    "links": [
+      "https://gesloten.com/international-domain-portal/",
+      "https://gesloten.com/domain-registration/",
+      "https://www.internic.net/registrars/registrar-1506.html"
+    ],
+    "operation": "International Domain Portal, unversioned",
+    "transport": "Corporate portal",
+    "reason": "Corporate site advertises portfolio registration and management through its portal. Published product pages contain no programmatic lookup contract."
+  }
+]

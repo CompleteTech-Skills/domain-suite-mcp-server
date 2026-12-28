@@ -1,0 +1,279 @@
+[
+  {
+    "id": "alantron",
+    "operator": "Alantron",
+    "aliases": [
+      "alantron.com",
+      "Alantron BayiNet"
+    ],
+    "upstream": "alantron",
+    "links": [
+      "https://news.alantron.com/alantron-api/",
+      "https://www.alantron.com/turkce/destek/api/package/index.php?/article/AA-00201/8/Alantron-Alan-Ad%C4%B1-API/checkavailability-Alan-Ad%C4%B1-M%C3%BCsaitlik-Sorgulama.html=",
+      "https://www.alantron.com/turkce/destek/api/package/index.php?/article/AA-00227/8/Alantron-Alan-Ad%C4%B1-API/Genel-Bilgiler.html="
+    ],
+    "checked": "2026-12-27",
+    "operation": "Alantron checkavailability AA-00201, AA-00227. Optional extratlds=yes for same-label suggestions. Version unknown.",
+    "transport": "HTTPS GET JSON",
+    "capabilities": [
+      "check",
+      "suggest"
+    ],
+    "tlds": "Reseller-supported suffixes including com.tr. Complete list unknown.",
+    "idn": "unknown",
+    "evidence": "Registrar status keyed by domain. Registry freshness unknown. Recheck alternate extensions independently.",
+    "auth": "Approved reseller, API permission from support, API reseller number and password, allowlisted client IP.",
+    "env": [
+      "ALANTRON_RESELLER_NO",
+      "ALANTRON_API_PASSWORD"
+    ],
+    "fees": "unknown",
+    "quotas": "Per-IP threshold unknown. Three invalid passwords trigger ten minutes of IP blocking. Local cap two calls per tool request.",
+    "batchSize": 1,
+    "restrictions": "No inventory screening. Keep query strings private. With brief sharing enabled and at least two suffixes, Alantron checks extra extensions for a single generated label. Only requested extensions are returned.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/repeat-ae.ts"
+    ],
+    "tests": [
+      "tests/repeat-ae.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Published HTTPS request and status map for available and taken. XML exposes the same data.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "leto",
+    "operator": "Feather IT",
+    "aliases": [
+      "LETO Partner",
+      "레토",
+      "leto.kr"
+    ],
+    "upstream": "leto",
+    "links": [
+      "https://www.leto.kr/domain/api",
+      "https://www.leto.kr/en/partners",
+      "https://www.npmjs.com/package/@feather-it/partner-sdk/v/1.0.0",
+      "https://registry.npmjs.org/@feather-it/partner-sdk/-/partner-sdk-1.0.0.tgz"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Partner v1 domains.check and tlds.get from @feather-it/partner-sdk 1.0.0",
+    "transport": "HTTPS GET JSON",
+    "capabilities": [
+      "check",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "Around 300 extensions including kr, co.kr, or.kr, com and net.",
+    "idn": "Korean .kr names supported. Other scripts and wire encoding guarantees unknown.",
+    "evidence": "Registrar boolean with optional name-specific price. Registry freshness and offer period unknown. TLD price records remain estimates.",
+    "auth": "Approved API partner with tenant ID and service token",
+    "env": [
+      "LETO_TENANT_ID",
+      "LETO_SERVICE_TOKEN"
+    ],
+    "fees": "Negotiated wholesale registration rates and prepaid balance. Lookup fee unknown.",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "No inventory screening. Units and billed periods unspecified, raw amounts excluded from comparisons.",
+    "sandbox": "Partner OTE test account available by application. Adapter pins production and was tested offline.",
+    "paths": [
+      "src/providers/repeat-ae.ts"
+    ],
+    "tests": [
+      "tests/repeat-ae.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Vendor identifies the TypeScript SDK. Its v1 implementation supplies the request origin, headers and response fields.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "arsys",
+    "operator": "Arsys",
+    "aliases": [
+      "arsys.es",
+      "Gestión Multidominios"
+    ],
+    "upstream": "arsys",
+    "links": [
+      "https://www.arsys.es/dominios/reseller",
+      "https://www.arsys.net/domains/management"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Gestión Multidominios availability check, version unknown",
+    "transport": "REST, also described as CGI",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Multidomain reseller account. API authorization method unknown.",
+    "env": [],
+    "fees": "Initial EUR 100 balance plus VAT. Per-check fee unknown.",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Arsys advertises programmatic availability checks but the reseller documentation lacks the request URL, authentication and status schema.",
+    "unblock": "Obtain the current Gestión Multidominios API manual with a read request and success and failure responses."
+  },
+  {
+    "id": "cloud4africa",
+    "operator": "Cloud4Africa SA",
+    "aliases": [
+      "cloud4africa.net",
+      "C4A"
+    ],
+    "upstream": "cloud4africa",
+    "links": [
+      "https://www.cloud4africa.net/en/partners/resellers",
+      "https://www.cloud4africa.net/fr/partenaires/revendeurs",
+      "https://docs.cloud4africa.net/noms-de-domaine/comment-commander-un-nom-de-domaine/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain reseller availability check, API version unknown",
+    "transport": "unknown",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller partner access for technology companies, agencies, hosting providers and integrators. Credential format unknown.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The partner pages explicitly offer an availability API. The public ordering guide covers only the storefront and omits the protocol and status schema.",
+    "unblock": "Obtain the reseller integration guide with the approved origin, credential type, check request and response table."
+  },
+  {
+    "id": "bluehost-mcp",
+    "operator": "Bluehost",
+    "aliases": [
+      "Bluehost MCP",
+      "bluehost.com"
+    ],
+    "upstream": "bluehost",
+    "links": [
+      "https://www.bluehost.com/mcp",
+      "https://www.bluehost.com/help/article/bh-how-to-set-up-mcp",
+      "https://www.bluehost.com/help/article/bh-mcp-faq",
+      "https://www.bluehost.com/help/article/bh-mcp-overview"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain search on the first-party remote MCP, tool and version unknown",
+    "transport": "MCP over HTTPS",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Browser authorization via OAuth. Setup guide describes an account and payment method.",
+    "env": [],
+    "fees": "Connection free. Search fees unknown.",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Read-only pin required. The server also exposes billable tools.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The product page advertises domain search. The setup guide omits the read-only tool name and schemas. Older launch notes differ about domain operations.",
+    "unblock": "Obtain a vendor-confirmed tools/list export and example read result, confirm allowed OAuth scopes and pin the search operation only."
+  },
+  {
+    "id": "bluehost-reseller-referral",
+    "operator": "Bluehost",
+    "aliases": [
+      "cp.cn.bluehost.com",
+      "cp.ru.bluehost.com"
+    ],
+    "upstream": "resellerclub",
+    "links": [
+      "https://www.bluehost.com/help/article/where-to-log-in-to-your-reseller-account",
+      "https://cp.ru.bluehost.com/",
+      "https://cp.cn.bluehost.com/kb/answer/753",
+      "https://cp.cn.bluehost.com/kb/answer/764",
+      "https://cp.cn.bluehost.com/kb/answer/1427",
+      "https://cp.cn.bluehost.com/kb/answer/1085",
+      "https://cp.cn.bluehost.com/kb/answer/1948",
+      "https://cp.cn.bluehost.com/kb/answer/1029"
+    ],
+    "checked": "2026-12-27",
+    "operation": "ResellerClub referral and HTTP API documentation mirrors, v5 suggestions",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "ResellerClub account and allowlisted IP. Separate current regional offers unverified.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "The current reseller guide recommends ResellerClub. Regional documentation repeats LogicBoxes endpoints and the Russian control panel identifies ResellerClub. No separate current branded offer verified.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "1api-referral",
+    "operator": "1API GmbH",
+    "aliases": [
+      "1api.net"
+    ],
+    "upstream": "centralnic",
+    "links": [
+      "https://1api.net/",
+      "https://www.1api.net/about-us/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "CentralNic Reseller referral, no separate version",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "1API directs new resellers and developers to CentralNic Reseller for services, documentation and support.",
+    "unblock": "n/a"
+  }
+]

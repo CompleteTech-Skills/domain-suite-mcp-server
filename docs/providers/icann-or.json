@@ -1,0 +1,627 @@
+[
+  {
+    "id": "opusdns",
+    "operator": "OpusDNS",
+    "links": [
+      "https://developers.opusdns.com/",
+      "https://developers.opusdns.com/api-reference",
+      "https://github.com/OpusDNS/opusdns-go-client/blob/main/spec/openapi.yaml",
+      "https://developers.opusdns.com/products/domains/register"
+    ],
+    "operation": "v1 GET /domains/check and /domain-search/suggest including marketplaces=fruits",
+    "checked": "2026-12-27",
+    "tlds": "Organization-enabled TLDs. Marketplace stock may include other TLDs.",
+    "idn": "API supports Unicode and ACE. Send canonical ACE and validate both domain fields.",
+    "evidence": "Uncached registry check, premium action price when supplied. Full-name suggestion exact match can add an organization price. Other suggestions are best-effort. Fruits resale includes no transfer.",
+    "auth": "Wholesale API account, dashboard X-Api-Key. Fruits listings only for organizations billed in EUR.",
+    "env": [
+      "OPUSDNS_API_KEY"
+    ],
+    "fees": "Production search fee unknown. Separate marketplace transfer cost.",
+    "quotas": "API up to 500 per domains/check. Local limit 25 to bound GET URL size. Up to 100 suggestions and 100 marketplace results independently. Throughput unknown.",
+    "batchSize": 25,
+    "restrictions": "A trademark claim requires acknowledgement. No service-fee-only quote for own-accreditation accounts. Transfer not included in marketplace prices.",
+    "sandbox": "Free isolated sandbox documented. Adapter targets production only.",
+    "paths": [
+      "src/providers/icann-or.ts",
+      "src/providers/icann-or/opus.ts"
+    ],
+    "tests": [
+      "tests/icann-or.test.ts"
+    ],
+    "verification": "fixture",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "suggest",
+      "resale"
+    ],
+    "aliases": [],
+    "decision": "implemented",
+    "upstream": "opusdns",
+    "transport": "HTTPS REST JSON",
+    "unblock": "n/a",
+    "reason": "Native batch with per-name validation errors. Registry premium prices lack period metadata and stay unranked. The separate /availability and streaming variant use the same upstream and add no required search behavior."
+  },
+  {
+    "id": "connectreseller",
+    "operator": "OwnRegistrar, Inc.",
+    "links": [
+      "https://www.connectreseller.com/api/",
+      "https://helpdesk.connectreseller.com/portal/en/kb/articles/how-to-create",
+      "https://marketplace.whmcs.com/group/ConnectReseller"
+    ],
+    "operation": "ESHOP bulkDomainCheck, domainSuggestion and tldsync. Version unspecified",
+    "checked": "2026-12-27",
+    "tlds": "Reseller catalog, membership varies by account",
+    "idn": "IDN language mapping published for registration. Availability coverage unknown.",
+    "evidence": "Registrar read per request, registry freshness unspecified. TLD price list is an estimate. Only explicitly named registration fees are retained, with unknown currency and term.",
+    "auth": "Reseller account and active API key",
+    "env": [
+      "CONNECTRESELLER_API_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "200 names per bulk check, locally 25 for URL size. 50 keyword suggestions. Throughput unknown.",
+    "batchSize": 25,
+    "restrictions": "API key in query. Disable URL logging in intermediaries.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/icann-or.ts",
+      "src/providers/icann-or/resellers.ts"
+    ],
+    "tests": [
+      "tests/icann-or.test.ts"
+    ],
+    "verification": "fixture",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest",
+      "estimate",
+      "quote"
+    ],
+    "aliases": [
+      "ConnectReseller",
+      "OwnRegistrar",
+      "ownregistrar.com"
+    ],
+    "decision": "implemented",
+    "upstream": "ownregistrar",
+    "transport": "HTTPS REST JSON",
+    "unblock": "A typed yearly fee and currency response would allow initial-cost ranking.",
+    "reason": "Prefer the echoed-name bulk check and ranked keyword suggestions. The optional multi-year endpoint publishes masked sentences without an amount schema."
+  },
+  {
+    "id": "onlinenic",
+    "operator": "OnlineNIC Inc.",
+    "links": [
+      "https://wiki.onlinenic.com/",
+      "https://wiki.onlinenic.com/#!DomainFunction.md",
+      "https://www.onlinenic.com/cp_english/template_api/download/Onlinenic_API_v4.0.9.2_Reseller_Guide.pdf"
+    ],
+    "operation": "API v4 checkDomain op=1",
+    "checked": "2026-12-27",
+    "tlds": "OnlineNIC reseller TLDs",
+    "idn": "Punycode in checkDomain examples",
+    "evidence": "Registrar availability and keyed yearly registration charges on request. Registry freshness unknown.",
+    "auth": "Reseller ID, account password for the vendor token algorithm, API key and authorized IP",
+    "env": [
+      "ONLINENIC_USER",
+      "ONLINENIC_PASSWORD",
+      "ONLINENIC_API_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Partner calls require a timestamped ten-minute token. Do not send the raw password.",
+    "sandbox": "OnlineNIC OTE, separate from the production adapter",
+    "paths": [
+      "src/providers/icann-or.ts",
+      "src/providers/icann-or/resellers.ts"
+    ],
+    "tests": [
+      "tests/icann-or.test.ts"
+    ],
+    "verification": "fixture",
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "aliases": [],
+    "decision": "implemented",
+    "upstream": "onlinenic",
+    "transport": "HTTPS form POST and JSON",
+    "unblock": "n/a",
+    "reason": "Use the one-year value of the registration schedule. No response currency, so no exact ranking. Timestamp representation needs authorized interoperability testing."
+  },
+  {
+    "id": "regtons",
+    "operator": "Gransy s.r.o.",
+    "links": [
+      "https://regtons.com/en/api/",
+      "https://regtons.com/wsdl",
+      "https://regtons.com/manual/?cmd=Main",
+      "https://regtons.com/manual/?cmd=Login",
+      "https://regtons.com/manual/?cmd=Check_Domain",
+      "https://regtons.com/manual/?cmd=Prices"
+    ],
+    "operation": "SOAP 1.1 document/literal Login, Check_Domain, Prices. Manual dated 2026-11-28",
+    "checked": "2026-12-27",
+    "tlds": "Regtons TLD kit and account offerings",
+    "idn": "ACE. .info IDNs require REGTONS_INFO_LANGUAGE.",
+    "evidence": "Reseller availability and domain-specific total with trustee where supplied. Registry freshness unknown. Prices is an account estimate.",
+    "auth": "Customer or delegated administrator with API access, username and password",
+    "env": [
+      "REGTONS_LOGIN",
+      "REGTONS_PASSWORD",
+      "REGTONS_INFO_LANGUAGE"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Existing trademark claims prevent API registration.",
+    "sandbox": "Regtons demoreg.net OT&E available. Production adapter only.",
+    "paths": [
+      "src/providers/icann-or.ts",
+      "src/providers/icann-or/soap.ts"
+    ],
+    "tests": [
+      "tests/icann-or.test.ts"
+    ],
+    "verification": "fixture",
+    "capabilities": [
+      "check",
+      "quote",
+      "estimate"
+    ],
+    "aliases": [
+      "Regtons"
+    ],
+    "decision": "implemented",
+    "upstream": "regtons",
+    "transport": "HTTPS SOAP XML",
+    "unblock": "n/a",
+    "reason": "WSDL pins operation names, address and order. Unspecified terms remain unranked. Alternate EPP uses the same reseller offering."
+  },
+  {
+    "id": "r01",
+    "operator": "R01",
+    "links": [
+      "https://r01.ru/domain/partner/",
+      "https://partner.r01.ru/AB/soap_help.pdf",
+      "https://help.r01.ru/partner/en/api_reseller.html"
+    ],
+    "operation": "Partner SOAP manual 0.19, logIn, checkDomainAvailable, getAuctionDomains, logOut",
+    "checked": "2026-12-27",
+    "tlds": "R01 supported zones including .ru. Auction eligibility is account-specific.",
+    "idn": "ASCII check argument only. IDN acceptance unknown.",
+    "evidence": "One registrar status and availability flag per read. Freshness unknown. Live and pending auction search reports current and next bids only.",
+    "auth": "Partner credentials with API access and additional auction rights for resale",
+    "env": [
+      "R01_LOGIN",
+      "R01_PASSWORD"
+    ],
+    "fees": "unknown",
+    "quotas": "One name per check. Auction page sizes 10, 25, 100 and 1000. Adapter takes at most one page of up to 100.",
+    "batchSize": 1,
+    "restrictions": "Single explicit names only. No auction writes. Each operation opens and closes a dedicated session.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/icann-or.ts",
+      "src/providers/icann-or/soap.ts"
+    ],
+    "tests": [
+      "tests/icann-or.test.ts"
+    ],
+    "verification": "fixture",
+    "capabilities": [
+      "check",
+      "resale"
+    ],
+    "aliases": [],
+    "decision": "implemented",
+    "upstream": "r01",
+    "transport": "HTTPS SOAP 1.1 RPC encoded, port 1443",
+    "unblock": "n/a",
+    "reason": "The Russian partner manual documents both read methods, including success codes that do not imply availability. Recheck compatibility with the published 2016 wire revision before production use."
+  },
+  {
+    "id": "planethoster",
+    "operator": "PlanetHoster",
+    "links": [
+      "https://apidoc.planethoster.com/v4/en/",
+      "https://www.apidoc.planethoster.com/v4/fr/",
+      "https://kb.planethoster.com/guide/noms-de-domaine/domaines-api/"
+    ],
+    "operation": "v4.0.0 GET /domain/availability",
+    "checked": "2026-12-27",
+    "tlds": "PlanetHoster reseller catalog. Separate sld and tld fields.",
+    "idn": "unknown",
+    "evidence": "Registrar availability flag, premium indicator and one-year USD amounts when supplied. Registry freshness unknown.",
+    "auth": "Operator API user and API key from the member area, authorized IP address",
+    "env": [
+      "PLANETHOSTER_API_USER",
+      "PLANETHOSTER_API_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Outside IPs require evidence of assignment. Intermediaries must support a GET body.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/icann-or.ts",
+      "src/providers/icann-or/planet.ts"
+    ],
+    "tests": [
+      "tests/icann-or.test.ts"
+    ],
+    "verification": "fixture",
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "aliases": [],
+    "decision": "implemented",
+    "upstream": "planethoster",
+    "transport": "HTTPS GET with JSON body",
+    "unblock": "Confirm the premium field descriptions and GET body with an authorized fixture before relying on live prices.",
+    "reason": "v4 published request schema requires both label fields in the body. Premium amount names distinguish registration and renewal, but the English descriptions repeat renewal. No supported minimum term in the response, so kept out of exact ranking."
+  },
+  {
+    "id": "pananames",
+    "operator": "URL Solutions Inc.",
+    "links": [
+      "https://pananames.com/api",
+      "https://pananames.com/upload/docs/pananames/Registrar_API.pdf"
+    ],
+    "operation": "Registrar API v1 check and getpricelist, legacy manual",
+    "checked": "2026-12-27",
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Merchant signature and allowlisted IP",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "Staging advertised",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "capabilities": [],
+    "aliases": [
+      "Pananames"
+    ],
+    "decision": "blocked",
+    "upstream": "pananames",
+    "transport": "HTTP query and XML",
+    "unblock": "Obtain the current signed HTTPS check contract or SDK from Pananames reseller support. Do not send a merchant signature over HTTP.",
+    "reason": "The current portal promotes SDKs and staging. The older reference gives an HTTP-only production URL with a permanent merchant signature, and no verified current HTTPS production URI."
+  },
+  {
+    "id": "register-com",
+    "operator": "Register.com",
+    "links": [
+      "https://partnerships.register.com/resellertools/api.aspx"
+    ],
+    "operation": "XML reseller API program, version unknown",
+    "checked": "2026-12-27",
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Approved medium or large partner with API IP addresses",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "capabilities": [],
+    "aliases": [],
+    "decision": "blocked",
+    "upstream": "unknown",
+    "transport": "XML",
+    "unblock": "Obtain the API partner reference and verify the name-check operation and allowed query volume.",
+    "reason": "The official partner offer describes XML registration integration but does not provide a public request or response for checking new domains."
+  },
+  {
+    "id": "registrar-pt",
+    "operator": "Registrar.pt",
+    "links": [
+      "https://registrar.pt/"
+    ],
+    "operation": "Wholesale domain API, version unknown",
+    "checked": "2026-12-27",
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Selected wholesale partners only",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "capabilities": [],
+    "aliases": [],
+    "decision": "blocked",
+    "upstream": "unknown",
+    "transport": "unknown",
+    "unblock": "Request the current partner API specification and confirm read permissions.",
+    "reason": "The Portuguese wholesale overview confirms a standards-based integration but publishes no availability operation, transport or endpoint."
+  },
+  {
+    "id": "psi-japan-api",
+    "operator": "PSI-Japan, Inc.",
+    "links": [
+      "https://psi.jp/registraroc/%E3%83%86%E3%82%AF%E3%83%8E%E3%83%AD%E3%82%B8%E3%83%BC%E6%A6%82%E8%A6%81"
+    ],
+    "operation": "Registrar outsourcing interfaces including EPP 1.0, version otherwise unknown",
+    "checked": "2026-12-27",
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Registrar outsourcing partner",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "capabilities": [],
+    "aliases": [],
+    "decision": "blocked",
+    "upstream": "psi-japan",
+    "transport": "EPP, HTTPS, SOAP, XML-RPC and mail robot",
+    "unblock": "Obtain PSI-Japan onboarding reference with domain-check, authentication and quotas.",
+    "reason": "The technology overview confirms these interfaces without giving a partner endpoint, name-check dialect or response schema."
+  },
+  {
+    "id": "ahnames",
+    "operator": "AHnames",
+    "links": [
+      "https://ahnames.com/en/resellers?tab=1",
+      "https://new.ahnames.com/en/pages/api/index"
+    ],
+    "operation": "HiAPI domainsCheck, version unspecified",
+    "checked": "2026-12-27",
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller login and password",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "No drop catching through this interface. Query limits apply.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "capabilities": [],
+    "aliases": [],
+    "decision": "blocked",
+    "upstream": "ahnames",
+    "transport": "HTTPS GET or POST and JSON",
+    "unblock": "Obtain a current successful domainsCheck schema and the allowed query rate from the reseller program.",
+    "reason": "The manual gives a comma-separated request but only generic success and error envelopes. There is no documented pairing of names and availability in a successful response."
+  },
+  {
+    "id": "registrar-rdap",
+    "operator": "Registrar RDAP profiles",
+    "links": [
+      "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv",
+      "https://www.rfc-editor.org/rfc/rfc9082.html",
+      "https://psi.jp/help/rdap_guide",
+      "https://psi.jp/assets/imgs/help_rdap_url.png",
+      "https://registrar.telekom.de/rdap/help.jspx",
+      "https://registrar.telekom.de/rdap/terms_of_service.jspx",
+      "https://www.rfc-editor.org/rfc/rfc9083.html",
+      "https://tucowsdomains.com/rdap/tos/",
+      "https://www.pairdomains.com/kb/posts/740",
+      "https://rdap.domainregistry.com/",
+      "https://whois-rdap.aruba.it/",
+      "https://domain.cam/terms-of-usage.php",
+      "https://active.domains/docs/ispolzovanie-api-rdap-whois/usloviya-ispolzovaniya-servisa-rdap/",
+      "https://dotwee.com/policies/rdap",
+      "https://namefort.com/article",
+      "https://nametrust.com/legal/rdap-help",
+      "https://www.greenmark-it.de/en/whois/help",
+      "https://www.bestcerts.com/rdap",
+      "https://www.domainregistry.com/rdap/",
+      "https://active.domains/domains/",
+      "https://active.domains/docs/ispolzovanie-api-rdap-whois/usloviya-ispolzovaniya-whois-servisa/",
+      "https://nametrust.com/legal/rdap-tos",
+      "https://resellerinterface.com/en/blog-en/icann-accreditation-for-resellerinterface-what-this-means-for-customers-and-partners/",
+      "https://tucowsdomains.com/rdap/help/",
+      "https://www.webempresa.com/dominios/buscador-rdap/ayuda.html",
+      "https://vezra.com/whois",
+      "https://vezra.com/legal"
+    ],
+    "operation": "Exact domain RDAP lookup using RFC 9082 and RFC 9083. BestCert publishes a different path. DomainRegistry.com reports server v1.3.1.",
+    "checked": "2026-12-27",
+    "tlds": "Only names sponsored by the selected registrar. Local scope for 78 is .com .net, 226 is .com .net .org .info .biz .mobi, 3785 is .cam, 3866 is .ru .su .рф and 4551 is the documented .com .net .org .store .online .cloud subset. Other profiles have no verified complete TLD list.",
+    "idn": "A-labels where supported",
+    "evidence": "Matching registrar domain object only. Fetched on demand, no local retention. Registry sync delay unknown except Nametrust, which warns of minutes of lag. Absent records cannot confirm availability. Upstream is the selected service host.",
+    "auth": "Public lookup. Select one supported numeric REGISTRAR_RDAP_IANA_ID from aliases. Nametrust (4315) requires REGISTRAR_RDAP_CONTACT, a contact email sent only in that service’s User-Agent.",
+    "env": [
+      "REGISTRAR_RDAP_IANA_ID",
+      "REGISTRAR_RDAP_CONTACT"
+    ],
+    "fees": "Free for Nametrust. Unknown otherwise.",
+    "quotas": "Active.Domains 12/minute/IP. Other upstream limits unknown. Local maximum one request per minute per process across profiles.",
+    "batchSize": 1,
+    "restrictions": "Single explicit registration verification only. No automated commercial extraction, harvesting, advertising, redistribution, discovery or CLI batches. Namefort requires legitimate technical or compliance needs. Tucows profiles require a legitimate purpose and deletion as soon as it ends. No compilation, repackaging or dissemination. Vezra 4159 requires legitimate domain management purposes, no scraping or data mining.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/icann-or.ts",
+      "src/providers/icann-or/registrar-rdap.ts"
+    ],
+    "tests": [
+      "tests/icann-or.test.ts"
+    ],
+    "verification": "fixture",
+    "capabilities": [
+      "check"
+    ],
+    "aliases": [
+      "Netregistry Wholesale Pty Ltd RDAP",
+      "IANA 13",
+      "eNom, LLC RDAP",
+      "IANA 48",
+      "DomainPeople, Inc. RDAP",
+      "IANA 65",
+      "Tucows Domains Inc. RDAP",
+      "IANA 69",
+      "PSI-Japan RDAP",
+      "IANA 78",
+      "Easyspace Limited RDAP",
+      "IANA 79",
+      "Pair Domains RDAP",
+      "IANA 99",
+      "DomainRegistry.com RDAP",
+      "IANA 128",
+      "Deutsche Telekom AG RDAP",
+      "IANA 226",
+      "DreamHost, LLC RDAP",
+      "IANA 431",
+      "easyDNS Technologies Inc. RDAP",
+      "IANA 469",
+      "In2net Network Inc. RDAP",
+      "IANA 604",
+      "Aruba RDAP",
+      "IANA 896",
+      "Register.ca Inc. RDAP",
+      "IANA 1375",
+      "Wingu Networks, S.A. de C.V. RDAP",
+      "IANA 1424",
+      "Promo People, Inc. RDAP",
+      "IANA 1591",
+      "Enartia Single Member S.A. RDAP",
+      "IANA 1727",
+      "Authentic Web Inc. RDAP",
+      "IANA 1750",
+      "domain.cam RDAP",
+      "IANA 3785",
+      "Active.Domains RDAP",
+      "IANA 3866",
+      "DotWee RDAP",
+      "IANA 3870",
+      "Namefort RDAP",
+      "IANA 4314",
+      "Nametrust RDAP",
+      "IANA 4315",
+      "Greenmark IT RDAP",
+      "IANA 4551",
+      "BestCert RDAP",
+      "IANA 4563",
+      "Webempresa RDAP",
+      "IANA 3951",
+      "Porto Software LLC RDAP",
+      "Vezra RDAP",
+      "IANA 4159"
+    ],
+    "decision": "implemented",
+    "upstream": "iana-registrar-ids",
+    "transport": "HTTPS RDAP JSON",
+    "unblock": "n/a",
+    "reason": "Same protocol and access model across multiple distinct registrar profiles. Queries go to one explicitly selected registrar without fan-out. Aruba publishes a full /rdap/domain/ prefix in IANA. For BestCert the vendor’s explicit domain URL supersedes the alternative directory base. See docs/sources/hosts-d2.json for per-ID references. Webempresa 3951 uses the published IANA RDAP base. Its help page limits scope to its own registrations. Vezra and Webempresa references are in hosts-sz2 and hosts-sz3 and the independent pass."
+  },
+  {
+    "id": "regway",
+    "operator": "Regway",
+    "aliases": [],
+    "upstream": "logicboxes",
+    "links": [
+      "https://support.regway.com/knowledgebase.php?article=9",
+      "https://cp.regway.com/kb/answer/764",
+      "https://cp.regway.com/kb/answer/753",
+      "https://cp.regway.com/kb/answer/1427",
+      "https://cp.regway.com/kb/answer/1948",
+      "https://cp.regway.com/kb/answer/1085",
+      "https://cp.regway.com/kb/answer/1029",
+      "https://d.regway.com/en/pages/api"
+    ],
+    "checked": "2026-12-27",
+    "transport": "REST over HTTPS, JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Account-enabled products. Estimate limited to explicit KB 1918 key subset in logicboxes.ts. Suggestion ccTLDs limited.",
+    "idn": "Punycode exact checks via idn-available with matching per-registry IDN language code",
+    "env": [
+      "REGWAY_USER_ID",
+      "REGWAY_API_KEY",
+      "REGWAY_IDN_LANGUAGE"
+    ],
+    "fees": "Per-search fee unknown. Premium and EAP monetary fields returned without an explicit registration period. Reseller pricing currency may be absent.",
+    "quotas": "Per-call 5 strings per Donuts group, CA 15, UK 1 for right-of-registration. Other rates unknown.",
+    "batchSize": 5,
+    "sandbox": "test.httpapi.com, test account only",
+    "paths": [
+      "src/providers/icann-or.ts",
+      "src/providers/resellers/logicboxes.ts"
+    ],
+    "tests": [
+      "tests/icann-or.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "For more TLD estimates verify new product keys against the reseller product table and add them to the map.",
+    "operation": "HTTP API available, idn-available, v5/suggest-names, premium/available and products/reseller-cost-price. Other versions unspecified.",
+    "evidence": "Registry connection used for exact checks, cache age unspecified. Pricing estimates cached up to an hour. Aftermarket offers are separate.",
+    "auth": "Reseller user ID and API key, IP allowlist. Optional registry language variable for IDN.",
+    "restrictions": "One suffix and IDN mode per request. Avoid URL logging as the API requires query authentication. Resale uses the configured default TLDs when omitted.",
+    "reason": "The primary Regway support article links account activation and availability through the cp.regway.com LogicBoxes knowledge base. Retain the separate reseller account and prices with shared upstream attribution. The d.regway.com DomainContext manual does not specify the successful domainsCheck response and is not the integration linked in the support article."
+  },
+  {
+    "id": "publicdomainregistry",
+    "operator": "PDR Ltd.",
+    "links": [
+      "https://publicdomainregistry.com/partners/",
+      "https://lemon.domains/domain-registrars/publicdomainregistry"
+    ],
+    "operation": "Partner API, version unknown",
+    "checked": "2026-12-27",
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Partnership inquiry for qualifying large customers, account credentials unspecified",
+    "env": [],
+    "fees": "Volume pricing, per-request cost unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "capabilities": [],
+    "aliases": [
+      "PDR",
+      "PublicDomainRegistry",
+      "Public Domain Registry"
+    ],
+    "decision": "blocked",
+    "upstream": "unknown",
+    "transport": "unknown",
+    "unblock": "Confirm the API specification and price table with the PDR partner program. If they confirm LogicBoxes, onboard a separate account with shared upstream attribution.",
+    "reason": "The public partner program advertises an API but gives no direct request, authentication or check response. A third-party directory links PDR to LogicBoxes resellers. That association does not identify an authorized endpoint for direct partner accounts."
+  }
+]

@@ -1,0 +1,465 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Retail registrar, wholesale and regional MCP publishers assigned from the MCP Registry directory queue. Companion REST, CLI, SDK and downloadable tariff contracts reviewed as alternatives or distinct access tiers.",
+  "catalog": "docs/providers/mcp-reg.json",
+  "snapshot": "docs/sources/directory-queue.jsonl",
+  "sourceCounts": {
+    "registryNames": 39,
+    "publisherArtifactsHashed": 93,
+    "catalogRows": 39,
+    "decisions": {
+      "implemented": 22,
+      "blocked": 10,
+      "excluded": 2,
+      "duplicate": 5
+    }
+  },
+  "pagination": "Parent crawl uses the MCP Registry cursor and is recorded in docs/sources/directories.json. For each assigned server check versions/latest (one manifest). Review linked publisher developer and repository pages, first-page web searches and named package versions. No data from live provider sessions.",
+  "deduplication": "One row per distinct operator and offer. Preserve authenticated resale or wholesale pricing separately from public prices. Collapse MONA Cloud into MONA Domain, and same-service wrappers into primary API or explicit duplicate references. Exclude only subdomain allocations or non-DNS aliases.",
+  "queries": [
+    "AtakDomain reseller MCP domain check API",
+    "site:chilldomains.com.au \"search_domains\" \"available\" domains AI MCP response",
+    "site:register.domains \"public-mcp\" \"tools\" docs",
+    "site:tenten.vn mcp tên miền check domains công cụ",
+    "site:encirca.com \"mcp.encirca.com\" tools",
+    "site:domeinopmaat.nl MCP domein beschikbaar tool",
+    "site:arabyhost.com MCP API ابحث عن نطاق",
+    "site:domainnameapi.com \"check_domain_availability\" \"domain\" Müsaitlik MCP",
+    "site:domainethos.com \"listings/search\" \"listed_price\" marketplace API",
+    "site:register.gy \"availability\" \"available\" results localhost API",
+    "site:huge.gr \"availability\" \"domains\" API διαθέσιμα",
+    "\"check_domain\" \"mcp\" site:domainspace.si \"available\" schemas results",
+    "\"huge.gr\" \"availability\" domains MCP \"prices\" availability status API ελληνικό",
+    "\"search_domain\" \"register.gy\" \"price\" \"available\" documentation API support",
+    "\"domains.madover\" github check_domain_availability input schema documentation mcp",
+    "\"status\" \"availability\" site:register.gy/wp-json/rgy/v1 \"price\" check domains",
+    "site:madover.domains \"MCP\" \"output\" domains query arguments"
+  ],
+  "followUp": "A second pass through SDKs and agent documentation located Clize hosted search, DomainEthos listings, Domain Name API public tariff and the Digital Greenhouse RDAP service. Do not infer availability from those estimates or suggestions.",
+  "gaps": "Portal-only schemas, undisclosed response shapes, account restrictions and rate limits need publisher confirmation. See each reason and unblock field. No live MCP tool, authenticated query, checkout or purchase was issued. Offline fixtures are synthetic reproductions of the cited formats.",
+  "manifestVersions": {
+    "ai.aivikings/registrar": "1.0.3",
+    "ai.clize/domains": "0.35.5",
+    "au.com.chilldomains/chill-domains": "1.0.0",
+    "cloud.agentdomain/agentdomain-mcp": "1.0.1",
+    "cloud.kubana/domains": "0.1.0",
+    "com.agentdomainsearch/mcp-server": "1.0.0",
+    "com.arabyhost/domains": "1.0.1",
+    "com.domainethos/domainethos": "1.0.0",
+    "com.domainnrg/domains": "1.1.0",
+    "com.dynadot/mcp": "1.0.1",
+    "com.encirca/domains": "1.0.0",
+    "com.fairverra/domains": "1.0.0",
+    "com.hokuhost/domains": "1.1.0",
+    "com.namepiq/domains": "1.1.0",
+    "com.osir/domain-registrar": "2.5.6",
+    "com.porkbun/mcp": "0.65.32",
+    "com.unstoppabledomains/mcp-server": "1.0.0",
+    "de.betadomain/domains": "1.0.0",
+    "dev.agentregistrar/agentregistrar": "1.4.0",
+    "domains.madover/madover-domains": "1.1.1",
+    "domains.register/domain-search": "1.0.0",
+    "gr.huge/domains": "1.0.0",
+    "gy.register/domains": "1.2.0",
+    "io.github.danboabes/mcpdomain": "1.0.7",
+    "io.github.nach-dakwale/domaincheckr": "1.0.0",
+    "io.github.pepabo/muumuu-domain-mcp": "0.1.0",
+    "io.github.tashfeenahmed/agentdomains-mcp": "0.1.8",
+    "io.github.umairalisadaqat/weinc-domain": "1.0.0",
+    "net.stabledomains/registrar": "2.5.4",
+    "net.welovedomains/welovedomains": "1.0.0",
+    "nl.domeinopmaat/checks": "1.0.0",
+    "nl.domeinopmaat/order": "1.0.0",
+    "ph.launched/domains": "1.0.0",
+    "pl.netium/domains": "1.0.0",
+    "si.domainspace/domainspace": "1.2.0",
+    "vn.monadomain/monadomain-mcp": "0.1.3",
+    "vn.tenten/domain-mcp": "1.0.0",
+    "com.atakdomain/atakdomain": "1.0.0",
+    "vn.monacloud/monacloud-mcp": "0.11.1"
+  },
+  "artifacts": [
+    {
+      "url": "https://agentdomainsearch.com",
+      "sha256": "eea5053fabe01142c4a87d65eac2fbdc30c82e918b6a4a50f69d01be7abbe0e7"
+    },
+    {
+      "url": "https://agentdomainsearch.com/docs",
+      "sha256": "2e37cf59ba7f1a17acfefcdf2948987428d0e75fd1f704061ee20131f1c4d9c3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/MarsHeer/agentdomain-mcp/HEAD/agentdomain_mcp/server.py",
+      "sha256": "1b9e22d0139bc405d6ca2589f58c1a47df4003bac01edace37e355ad090a69e0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/AIvikings/aivikings-mcp/HEAD/README.md",
+      "sha256": "391c1997517d0e35c6f32c967ea5cfb2bb38a9682f623301ec81b8fb5dd69f5b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/cooldk/clize-cli/HEAD/README.md",
+      "sha256": "9ba0f1a8bf69ffc325564b79c66ecb9c48c98d66d32897542891e02ed738ba60"
+    },
+    {
+      "url": "https://aivikings.ai/docs/rest/errors/",
+      "sha256": "d0ac03956cf89ad7af5a418fa00939b92f2ed30f5b129d77b7ce36dbfac877f8"
+    },
+    {
+      "url": "https://aivikings.ai/docs/pricing-api/",
+      "sha256": "48368b27894f7f5bd8e53b0ceb949ee2c0fa85af9eebd297b88db92996620619"
+    },
+    {
+      "url": "https://aivikings.ai/docs/pricing-api/guide/",
+      "sha256": "5c0074e7c1edc7b7d42605cedc999d7063da8776a69a22e3a06d13df100d44b9"
+    },
+    {
+      "url": "https://aivikings.ai/docs/rest/operations/",
+      "sha256": "f22359cc6f8eb5983db5afab61a641f15ef6f212727d9c75f019cddc11e96832"
+    },
+    {
+      "url": "https://arabyhost.com/en/guides/domain-tools-for-ai-agents/",
+      "sha256": "64fc480e69f0047ad2151b00e291a40249a07e69cafa1019873b1d656f0120f9"
+    },
+    {
+      "url": "https://arabyhost.com/en/domain-reseller/",
+      "sha256": "f92fd4fea04549d4997849251942f6cf497ebb2d787c86311ba601035dc9831b"
+    },
+    {
+      "url": "https://arabyhost.com/openapi/domain-reseller.json",
+      "sha256": "9c8b683ecc3003ae1f5cb77913434fb0a30b7c2284078c72c00e613052f29776"
+    },
+    {
+      "url": "https://www.atakdomain.com/en/developers/api",
+      "sha256": "efcc31a63773a58bde0f51fd9169b5244d471ce120e76e55490baa7eaf5f004e"
+    },
+    {
+      "url": "https://www.atakdomain.com/en/blog/ai-domain-management",
+      "sha256": "200b23c13631231d0932be0417d87677ad01c2d9922269caa33e97841c51caa8"
+    },
+    {
+      "url": "https://chilldomains.com.au/ai-agents",
+      "sha256": "67262ac99ac5512685f9ac06eae24ce24a929bb6c1f50c2c2e5b4715fa9f5000"
+    },
+    {
+      "url": "https://betadomain.de/openapi.json",
+      "sha256": "88e71e1d0024f9e3883395e2671fd582fb3af9fb7286d04e2381bdfe85f48fe3"
+    },
+    {
+      "url": "https://digitalgreenhouse.com.au/api/tools",
+      "sha256": "d76908052bf54217eb3bd9a17cb73d14de4f7b4c017aa918926fbaa03905fb67"
+    },
+    {
+      "url": "https://chilldomains.com.au/llms.txt",
+      "sha256": "16e482a7dbbb9d344c3ba6043c95d13b95e0d414154f34390c2c41887fa12823"
+    },
+    {
+      "url": "https://clize.ai/domains/programmatic-domain-registration/",
+      "sha256": "f96e78baa80276679433f88bc85e7eed8219637618247b26eda72b3eff82c6fd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/MarsHeer/agentdomain-mcp/HEAD/README.md",
+      "sha256": "3ea43b31796794456e3948d632c36ec84aa9c0a8b7f937102de128f0a2689865"
+    },
+    {
+      "url": "https://kubana.cloud/mcp/domains",
+      "sha256": "a4123806506a3d65b04079ff2bfbfdcd671813b942d758e4a566ed1518adca1a"
+    },
+    {
+      "url": "https://arabyhost.com/en/guides/search-domain-with-ai/",
+      "sha256": "c31d5f9e29e55ad51a0df11cdd4d67bdbac4dfc5c7646599273b05520fa52093"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arabyhost/arabyhost-domains-mcp/HEAD/README.md",
+      "sha256": "72b39f933e76971001589114040d30b4f4b107d7e0786450b12db253a6300dae"
+    },
+    {
+      "url": "https://www.domainethos.com/api-docs",
+      "sha256": "f09ffbd4c0ed95f19bff6dc3fe2027129fc6c9cdc5cf47786ab0471579029932"
+    },
+    {
+      "url": "https://www.domainnrg.com/for-ai-agents/",
+      "sha256": "d2f7ec966fcf9c25d01fe6c4fcd238de5ca783cec7567d979d5a1a91f1f58610"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dynadotmarketing/dynadot-mcp/HEAD/README.md",
+      "sha256": "87fb897248108302d1e3b6b240f92b21b6f728175c3b651589c8b9f3d173592c"
+    },
+    {
+      "url": "https://www.encirca.com",
+      "sha256": "89b9d2e3f6fbaee6f4266b1cb87b48e949766ba5a76bf2eb42f52b18bbf75610"
+    },
+    {
+      "url": "https://fairverra.com",
+      "sha256": "de06b3bfa180840c818ec0abdfbb3476300b9d838290e1e2a0d10281ec4e2cb8"
+    },
+    {
+      "url": "https://www.hokuhost.com/api#mcp",
+      "sha256": "066b64cfa0f406bead2accb92decc6825c9eaf68d4e16cb18e9118ada821a47e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Osir-Inc/mcp-a2a/HEAD/README.md",
+      "sha256": "9ceb10678577c40020ee2364d75f3a430d010d1b809845b471224ae0a50e1c6a"
+    },
+    {
+      "url": "https://porkbun.com/mcp",
+      "sha256": "2cd99c5e5146d2141049aa2c93b982eb2cc6baf5ce76d48270c282ac6b30526a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/oborseth/Porkbun-MCP/HEAD/README.md",
+      "sha256": "c57ff36a41a3b01c5b706d4305186228b51e93a69500e75b7447aa9a7aaf4c13"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/unstoppabledomains/unstoppable-mcp-server/HEAD/README.md",
+      "sha256": "867448862c943c1f3a02cef1838f218af18c798ae7d5bdce31a0215e6918dac1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/danboabes/mcpdomain/HEAD/README.md",
+      "sha256": "a1c2ab17622f932f05c11a1b1d19e6f1d1b62404d9c1fc8ae0f51fe0ab39051b"
+    },
+    {
+      "url": "https://betadomain.de/entwickler/",
+      "sha256": "54bb21b62ff05aae226a2d5fe2c2a312a853129683ed7a77f8e6a4a9a684add8"
+    },
+    {
+      "url": "https://agentregistrar.dev",
+      "sha256": "44f0217c36e0bcc44cd6dacd2bee50250aa38be549222a357a983c61c5da88b5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agentregistrar/mcp/HEAD/README.md",
+      "sha256": "3d07b5388bbf60d095cdb580bde80a309e4497a6dd90211049631bdccda78f76"
+    },
+    {
+      "url": "https://www.domainnameapi.com/.well-known/mcp/server-card.json",
+      "sha256": "b8dddcf4468e6a62b18ea7a85ac8405ea4ebdded2ab0cc6be06547e76772b81a"
+    },
+    {
+      "url": "https://www.domainnameapi.com/data/tldinfo.json",
+      "sha256": "13f1bbbddf2d455af50ca5fdca1b19a8f00d1b262bd49db9302950cd88006806"
+    },
+    {
+      "url": "https://www.domainnameapi.com/llms.txt",
+      "sha256": "94350712b5e92726affe14695b1e8b5653bf6b9027c51f1e04dadc49a72247ea"
+    },
+    {
+      "url": "https://www.domainethos.com/llms-full.txt",
+      "sha256": "f0f8e9ead3eaa9879970b27e191f986ab7f63c13ad45433695c5737f90f23114"
+    },
+    {
+      "url": "https://www.domainethos.com/openapi.json",
+      "sha256": "dfec0d60620473fcb4589bb2e8ffbc242d222b1b1cb2d613c6c1551df3caeb0d"
+    },
+    {
+      "url": "https://www.domainnameapi.com/docs/mcp.md",
+      "sha256": "d0abbf9fae804e17939361615eb30b1e305d646ce247b147f886c9d62c6f27f1"
+    },
+    {
+      "url": "https://www.domainnrg.com/llms.txt",
+      "sha256": "e374857879a7e311b7369b38dcba627d27ba0dcf79773f20cbb7e828bf935ef7"
+    },
+    {
+      "url": "https://www.domainnrg.com/agent/prices.json",
+      "sha256": "50b273055047ffc19a06a8299ef2269206f7544d573ece828b7463decbb8ae10"
+    },
+    {
+      "url": "https://madover.domains",
+      "sha256": "2bf6e4650703ef1f9832650e238ff6f306666047ff9046d7e84bea54e675f99a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/JimGeek/madover-domains-mcp/HEAD/README.md",
+      "sha256": "bc61cccf872d13493cf0ccc9489f9872986750e783c39df64a49a9cf9a17e0b9"
+    },
+    {
+      "url": "https://mcp.dynadot.com/mcp/tools",
+      "sha256": "ad5db8aecadfa4f1f6ac819136c83ae18b1f9a4dcc9ab436e6d506b82e1623fb"
+    },
+    {
+      "url": "https://fairverra.com/docs",
+      "sha256": "f008ec3a28d44c2c138d91dd60ce419982361dc5688f561c9bf0faadbf0f1328"
+    },
+    {
+      "url": "https://sandbox.api.fairverra.com/v1/openapi",
+      "sha256": "c5c0b13b8a040b89c69553dd43c16c7199756aa2e63014664796dbb70aa61cbe"
+    },
+    {
+      "url": "https://huge.gr/ai/",
+      "sha256": "5f778ac3c9c013ba062feb4ea9fc519fe5cd2b8d7242cf1e704666a0e0c9c1a4"
+    },
+    {
+      "url": "https://register.gy/wp-json/rgy/v1/openapi.json",
+      "sha256": "7f94567f826d4c16ab025a2a4c86d596ab93d1d0bd44fe243330ca7cd71c53e9"
+    },
+    {
+      "url": "https://register.gy/developers/",
+      "sha256": "95ff3ca411c1180ca875999a2a4c0a7146bf4908dc7653b9c8347888ede7904b"
+    },
+    {
+      "url": "https://www.hokuhost.com/api/v1/openapi.json",
+      "sha256": "ad9fc46d18ee36d993c1ea5127a26b64f151837ae2bf04349fa24eca704a93d6"
+    },
+    {
+      "url": "https://huge.gr/domains/api/",
+      "sha256": "6aa9e68da491a1c9f15fd4788214bd0a6b4f64548ee577860e3635c63f09a017"
+    },
+    {
+      "url": "https://huge.gr/downloads/huge-api.mjs",
+      "sha256": "4b38554e95c0da914ceef719ab644bf725f33ffd88f7eec91bbf9530333b4196"
+    },
+    {
+      "url": "https://huge.gr/api/v1/openapi.json",
+      "sha256": "66e5eb2dba714948af8b10693990c479e87468e995af93e0452ad9dbe6511ab6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pepabo/muumuu-domain-mcp/HEAD/README.md",
+      "sha256": "f3d1e1d4a031453426e976895ec1a810690f7bb6c2d824e39ab335a1e624fcaf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tashfeenahmed/AgentDomains-mcp/HEAD/README.md",
+      "sha256": "bc7e01030febb94bec64230ec462ae2a042db4c2968bac6fb5dd031281a15c47"
+    },
+    {
+      "url": "https://kubana.cloud/docs",
+      "sha256": "a96fe3eada757ccad7ed95c911e8d1276fb3dd95290f4737a22f1b968c55d498"
+    },
+    {
+      "url": "https://launched.ph/.well-known/mcp/server-card.json",
+      "sha256": "a1476c4da728c41b8a9539ebd9c239119e245688c77fff8b01a6122a7ff3672a"
+    },
+    {
+      "url": "https://launched.ph/api/v1/openapi.json",
+      "sha256": "4140e3256bf513d4da0155f3ea3b676a6839578543d069156630fb547a0ccd1b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/danboabes/mcpdomain/HEAD/worker/src/index.ts",
+      "sha256": "3bed1e62fab8f10d1ac08312201cb74807cb5d989569c9579466c4e7625148e7"
+    },
+    {
+      "url": "https://monadomain.vn/docs",
+      "sha256": "40e61cc8a794cad2c9162469c3adaf06ed16aaf359d84c9a0905733ae7edc710"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mona-software/monacloud-mcp/HEAD/test/domains.test.mjs",
+      "sha256": "cde5373bb2e0ed59ceafd5c34297b9c455d79e85d8261ca4326b12cfff6271f2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mona-software/monacloud-mcp/HEAD/src/domains.ts",
+      "sha256": "ae31ef5d64bf9af774e9c37445b75191d70848c8a163f84ea9cb467abbd6e1d6"
+    },
+    {
+      "url": "https://monadomain.vn/llms-full.txt",
+      "sha256": "c54ffcb4ac0b7b4ab789ccfa5a21f6eeba29ed475fe54e56003047d2989f949a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pepabo/muumuu-domain-mcp/HEAD/lib/tools.js",
+      "sha256": "84d41c6b8dfdf240496995d2ebd382d7c6b8391dc53f678a31f2f349c4647529"
+    },
+    {
+      "url": "https://muumuu-domain.com/developers/",
+      "sha256": "10aa833841543a2837b6ee91eaf1033f815fbcc6cc2e3ced8dc3816c3660f38d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/nach-dakwale/domaincheckr-mcp/HEAD/domain_lookup.py",
+      "sha256": "4817f0ded3e84474fc144a3992a7377cc78b6b041b4b472e509241980e78569d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/nach-dakwale/domaincheckr-mcp/HEAD/README.md",
+      "sha256": "8f454dad4c63582aa1237f0d8e99cc9785eaa7a3fb367f09acddb1b6c3602daa"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/nach-dakwale/domaincheckr-mcp/HEAD/mcp_server.py",
+      "sha256": "283127a806f5a820476de5a4df5356e8a3f6fe1dfe32b6b80a91c07a3d2d1380"
+    },
+    {
+      "url": "https://namepiq.com/docs/api.md",
+      "sha256": "7bf7da74138e710425dc1a729897c4218399b6cbc714d3bf79cf47f4e9e94897"
+    },
+    {
+      "url": "https://api.namepiq.com/mcp/discovery/server-card",
+      "sha256": "6c852f33696686164fbc4d1699e4117e23c3f40222861168cc95422112bf1e61"
+    },
+    {
+      "url": "https://namepiq.com/docs/domains.md",
+      "sha256": "632bc61bb33ac1bd5cb9d5fd7e1190f8fa513ba4aaef029ee0b8849a88bf43a8"
+    },
+    {
+      "url": "https://namepiq.com/docs/mcp.md",
+      "sha256": "a3152d16a3fcd7e433896c9023968202e5b093485f801fe68fca7ed06c6d1199"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ethancain5530/stabledomains-mcp/HEAD/README.md",
+      "sha256": "c3101c2abeaac8ce3f6a7fe1b42b065de0526491d135b7829011de49c79e87ef"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/JorgeDLM/welovedomains-mcp/HEAD/README.md",
+      "sha256": "21fa9a290579ba22f4b95beba1f31f7a2cd522b135614219b267c8bedd88133e"
+    },
+    {
+      "url": "https://panel.netium.pl/api/v1/openapi.json",
+      "sha256": "0cec4b4c1dab381aea0ba72bbb355c0be677291034421818dd47af38db46d854"
+    },
+    {
+      "url": "https://domeinopmaat.nl",
+      "sha256": "09c221f1e0302c6cb2156ab084d6bcdb322e89e4e11c12e7fd72fa9ec3945a4d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Osir-Inc/mcp-a2a/HEAD/common/src/main/java/com/osir/mcp/models/suggestion/DomainSuggestionResult.java",
+      "sha256": "7d0cc0b15f6deb5fc9a89e877117ab2435f7215f8c9c9e038e222b6b57f67f18"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Osir-Inc/mcp-a2a/HEAD/common/src/main/java/com/osir/mcp/models/suggestion/DomainSuggestionsResult.java",
+      "sha256": "af6ed0585352a69519c3af4d3fbb22f9bf094e848bd57d0967bf1dc9cd8fb8c4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Osir-Inc/mcp-a2a/HEAD/mcp-server/src/main/java/com/osir/mcp/DomainRegistrarMCPServer.java",
+      "sha256": "6ea5744ef174d52c0ecba6e630d1f7fa39fe8cf3f4d3dfb9d6bdd9d926cb12b9"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Osir-Inc/mcp-a2a/HEAD/common/src/main/java/com/osir/mcp/models/DomainAvailabilityResult.java",
+      "sha256": "13b98ede2dcedccf1539d36349085a3e6078ef6f0a50a21dd3d1e6b414fdd5e2"
+    },
+    {
+      "url": "https://launched.ph/developers/agents",
+      "sha256": "7564e71bb6abd0f4bc30614b9f928c23f501b6c5e7f6ba8ede5e892d631c4eee"
+    },
+    {
+      "url": "https://panel.netium.pl/docs/api",
+      "sha256": "6194a84a86834d8088de83d180e7855523f6a19c86090f2eec99193715005397"
+    },
+    {
+      "url": "https://domainspace.si/agents",
+      "sha256": "dc0a945946e35ef5342f129d75258c849472b2405f31b07937f4800b21e64302"
+    },
+    {
+      "url": "https://stabledomains.net/docs",
+      "sha256": "f083e872515894761c4771455b1b7871f84117da116f29d247915c3871a8b91b"
+    },
+    {
+      "url": "https://stabledomains.net/api/openapi.json",
+      "sha256": "276a16518c4d82f37b6f009e9914d3c8cc17f21aea1e21048bfcda5bd0852a88"
+    },
+    {
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.umairalisadaqat%2Fweinc-domain/versions/latest",
+      "sha256": "38c9d29d9414a87982ab70e728d9c2b53b32087c4f06ca3644ff74e5b8d2bd43"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/umairalisadaqat/weinc-mcp/HEAD/README.md",
+      "sha256": "ca141bd4e173efdd1cc0ee755b4b730fa17a178b13144cc60951fa9ce6d98deb"
+    },
+    {
+      "url": "https://welovedomains.net/api",
+      "sha256": "2abb941b5d2b647e026cf59b2e6bacb1f215b51982cac9f90d730aad0792ed18"
+    },
+    {
+      "url": "https://welovedomains.net/openapi.json",
+      "sha256": "86128889908a95fe89ba8727f4f5cb1c304e66ac0395afed53d5bcc75365500f"
+    }
+  ],
+  "finalPass": "Rechecked Huge.gr, DomainSpace, Mad Over Domains, EnCirca and Register.gy. Third-party tool snapshots added input names, no documented responses for an additional adapter.",
+  "fixtureRun": {
+    "command": "ct-ci run -- node --import tsx --test tests/mcp-reg.test.ts",
+    "passed": 27,
+    "failed": 0,
+    "capabilities": 62,
+    "covered": 62,
+    "evidence": "DOMAIN_TEST_REPORT records attributed signals, quotes, suggestions and listings from the public tool helpers. No live calls."
+  },
+  "artifactHashes": "SHA-256 over the HTTP response body after transport decoding, before any HTML text extraction. The first-party links in each catalog row are the authority. Dynamic content and HEAD references can change."
+}

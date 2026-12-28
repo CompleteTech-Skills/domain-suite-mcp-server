@@ -98,7 +98,10 @@ export function assessDomain(
   const brandabilityScore = calculateBrandabilityScore(sld);
   const fit = calculateFitScore(comparison.domain, query);
   const tldScore = TLD_SCORES[tld] ?? 60;
-  const costScore = calculateCostScore(comparison.cheapestQuote?.registrationCost, budgetLimit);
+  const quote = comparison.cheapestQuote;
+  const comparable = quote?.currency === 'USD' && quote.minimumRegistrationYears === 1 &&
+    quote.unit === 'major' ? quote.totalInitialCost : undefined;
+  const costScore = calculateCostScore(comparable, budgetLimit);
   const availabilityMultiplier = comparison.consensusAvailable === false ? 0.25 : 1;
   const availabilityReason =
     comparison.consensusAvailable === false
@@ -115,13 +118,12 @@ export function assessDomain(
 
   const reasons = [availabilityReason, ...fit.reasons];
 
-  if (comparison.cheapestQuote?.registrationCost !== undefined) {
-    reasons.push(
-      `Current lowest first-year price is about $${comparison.cheapestQuote.registrationCost.toFixed(2)}.`
-    );
+  if (comparable !== undefined) {
+    reasons.push('Confirmed one-year quote of USD ' + comparable.toFixed(2) + ' from ' + quote!.registrarName + '.');
   } else {
-    reasons.push('No registrar returned a price quote, so affordability is estimated conservatively.');
+    reasons.push('No comparable exact one-year USD price. Affordability receives a neutral score.');
   }
+  if (comparison.conflict) reasons.push('Checks disagree. Verify eligibility with the registry before acting.');
 
   if (sld.includes('-')) {
     reasons.push('Hyphens usually make brand recall and verbal sharing worse.');
@@ -139,7 +141,7 @@ export function assessDomain(
     fitScore: Math.round(fit.score),
     tldScore: Math.round(tldScore),
     costScore: Math.round(costScore),
-    estimatedRegistrationCost: comparison.cheapestQuote?.registrationCost,
+    estimatedRegistrationCost: comparable,
     reasons,
   };
 }

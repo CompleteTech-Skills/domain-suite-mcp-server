@@ -1,0 +1,1146 @@
+[
+  {
+    "id": "bestname",
+    "operator": "Bestname (Ukraine)",
+    "aliases": [
+      "Besthosting.ua"
+    ],
+    "upstream": "bestname",
+    "links": [
+      "https://www.bestname.ua/reseller/api.php"
+    ],
+    "checked": "2026-12-27",
+    "operation": "POST /api/check, unversioned reseller API",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Bestname zones including .ua with applicable license requirements.",
+    "idn": "unknown",
+    "evidence": "Registrar availability flag at request time. Registry freshness unknown.",
+    "auth": "Approved reseller, key in POST body and allowlisted application IP.",
+    "env": [
+      "BESTNAME_API_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "HTTP 429. Numeric cap unknown.",
+    "batchSize": 1,
+    "restrictions": "Scalar parameters only. Do not pass the key in the URL.",
+    "sandbox": "Simulation flag possible. Simulated checks rejected.",
+    "paths": [
+      "src/providers/locales.ts",
+      "src/providers/locales/regional.ts"
+    ],
+    "tests": [
+      "tests/locales.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The availability command is independent of the registration and debug order paths.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domains-za",
+    "operator": "Diamatrix C.C.",
+    "aliases": [
+      "Domains.co.za",
+      "DiaMatrix C.C."
+    ],
+    "upstream": "domains-za",
+    "links": [
+      "https://docs.domains.co.za/",
+      "https://www.domains.co.za/knowledgebase/resellers/domains-co-za-api/",
+      "https://www.domains.co.za/api-whmcs-integration-information"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v5.0.19 GET /domain/check and GET /reseller/prices?format=tld",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "estimate"
+    ],
+    "tlds": "Account-enabled zones including .co.za. Uses separate SLD and TLD fields.",
+    "idn": "unknown",
+    "evidence": "Registrar isAvailable and premium flags. EPP relationship documented, freshness per check unknown. Account catalog at query time.",
+    "auth": "Approved reseller with an existing JWT bearer session.",
+    "env": [
+      "DOMAINS_ZA_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Use own tariff only. No delegated username or account reads.",
+    "sandbox": "Development setup available through support.",
+    "paths": [
+      "src/providers/locales.ts",
+      "src/providers/locales/resellers.ts"
+    ],
+    "tests": [
+      "tests/locales.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Uses isAvailable. Both return codes 0 and 1 occur in successful examples. The reseller prices method explicitly documents own-account tariffs when the username is omitted. Billing period unspecified.",
+    "unblock": "n/a",
+    "ianaId": 1645
+  },
+  {
+    "id": "dondominio",
+    "operator": "Soluciones Corporativas IP, S.L.",
+    "aliases": [
+      "MrDomain",
+      "DonDominio"
+    ],
+    "upstream": "dondominio",
+    "links": [
+      "https://dondominio.dev/en/api/docs/api/",
+      "https://dondominio.dev/en/api/docs/usage-policy/",
+      "https://www.dondominio.com/es/resellers/api/",
+      "https://www.dondominio.com/en/legal/46/terms-of-use-for-the-application-programming-interface-api-of-dondominio--mrdomain/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Simple-POST 1.0.27 domain/check and tool/domainsuggests",
+    "transport": "HTTPS form POST, JSON responses",
+    "capabilities": [
+      "check",
+      "quote",
+      "suggest"
+    ],
+    "tlds": "900+ offered extensions. Suggestions restricted to com, net, tv and cc.",
+    "idn": "Punycode and Unicode result fields. Zone support varies.",
+    "evidence": "Current registrar response and annual price. Registry freshness unknown. Suggestions are leads only.",
+    "auth": "Approved customer with API credentials and allowlisted address. Five active domains or EUR 50 account credit.",
+    "env": [
+      "DONDOMINIO_USER",
+      "DONDOMINIO_PASSWORD"
+    ],
+    "fees": "Five domains or EUR 50 credit required. Per-request charge unknown.",
+    "quotas": "Policy limits access to three concurrent connections and IPs. Further dynamic limits apply. Adapter allows one request per invocation.",
+    "batchSize": 1,
+    "restrictions": "Personal portfolio use by API licensee only. No mass checks, commercial use, resale or third-party API access. Explicit single checks only. No CLI.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/locales.ts",
+      "src/providers/locales/europe.ts"
+    ],
+    "tests": [
+      "tests/locales.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Native suggestions are independent of domain/check. Discovery checks suggested names through other eligible providers to avoid automated mass queries.",
+    "unblock": "n/a",
+    "ianaId": 1383
+  },
+  {
+    "id": "hosting-de",
+    "operator": "hosting.de GmbH",
+    "aliases": [
+      "hosting.de"
+    ],
+    "upstream": "hosting-de",
+    "links": [
+      "https://www.hosting.de/api/",
+      "https://www.hosting.de/helpdesk/produkte/domains/unbekannte-kontakte/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 domainStatus",
+    "transport": "HTTPS JSON RPC, XML alternate",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Supported suffixes and permission depend on account.",
+    "idn": "Accepts Unicode or ASCII. Returned domainName is ACE.",
+    "evidence": "Synchronous registrar status. Registry freshness unknown.",
+    "auth": "Authorized account token for domain service.",
+    "env": [
+      "HOSTING_DE_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "Upstream limit unknown. Local batch cap 10.",
+    "batchSize": 10,
+    "restrictions": "Pass only names permitted for the account. No domain orders.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/locales.ts",
+      "src/providers/locales/resellers.ts"
+    ],
+    "tests": [
+      "tests/locales.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Both XML and JSON are documented. Uses JSON including distinct restricted, unsupported and previously registered statuses. HTTP.NET has a similar schema, so treat corroboration cautiously.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "inwx",
+    "operator": "INWX GmbH",
+    "aliases": [
+      "InterNetworX",
+      "DomRobot"
+    ],
+    "upstream": "inwx",
+    "links": [
+      "https://www.inwx.de/en/offer/api",
+      "https://account.inwx.de/en/help/apidoc/f/ch02s09.html",
+      "https://github.com/inwx/nodejs-client/blob/v4.0.0/src/domrobot.ts",
+      "https://github.com/inwx/nodejs-client/blob/v4.0.0/src/examples/domaincheck.ts"
+    ],
+    "checked": "2026-12-27",
+    "operation": "DomRobot domain.check, domain.getPrices and domain.getalldomainprices, manual §2.9. Official Node client v4.0.0 as transport reference.",
+    "transport": "HTTPS JSON-RPC, session cookie",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "INWX-supported extensions.",
+    "idn": "A-label requests. Zone eligibility unknown.",
+    "evidence": "Only explicit EPP method can affirm. Other registrar evidence retains unknown freshness. VAT-inclusive TLD tariffs for batches and domain-specific prices for one name.",
+    "auth": "Authorized API user and password. Interactive second-factor prompts fail closed.",
+    "env": [
+      "INWX_USER",
+      "INWX_PASSWORD"
+    ],
+    "fees": "unknown",
+    "quotas": "Upstream maximum unknown. Local batch cap 10 with serialized sessions.",
+    "batchSize": 10,
+    "restrictions": "Login plus read commands and logout only. Do not use credentials requiring an interactive login.",
+    "sandbox": "Free OT&E system.",
+    "paths": [
+      "src/providers/locales.ts",
+      "src/providers/locales/europe.ts"
+    ],
+    "tests": [
+      "tests/locales.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Native multi-name operation and documented VAT pricing. Exact fee endpoint used only for one available name because response schema lacks a guaranteed name in each price row.",
+    "unblock": "n/a",
+    "ianaId": 1420
+  },
+  {
+    "id": "internetbs",
+    "operator": "Internet Domain Service BS Corp",
+    "aliases": [
+      "Internet.bs",
+      "InternetBS"
+    ],
+    "upstream": "internetbs",
+    "links": [
+      "https://internetbs.net/internet-bs-api.pdf#page=7",
+      "https://internetbs.net/internet-bs-api.pdf#page=80",
+      "https://faq.internetbs.net/hc/en-gb/articles/4517071816221-Do-you-have-any-domain-reselling-option"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain/Check and Account/PriceList/Get version 1",
+    "transport": "HTTPS form POST with JSON and structured text responses",
+    "capabilities": [
+      "check",
+      "estimate"
+    ],
+    "tlds": "Internet.bs catalog.",
+    "idn": "ASCII punycode field preferred over Unicode result.",
+    "evidence": "Exact registrar status. Registry freshness unknown. Catalog requests USD explicitly and checks the response currency.",
+    "auth": "Approved account API key and API password.",
+    "env": [
+      "INTERNETBS_API_KEY",
+      "INTERNETBS_PASSWORD"
+    ],
+    "fees": "No charge for Domain/Check. Pricing read charge unknown.",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Use account-specific API credentials. Never infer availability from the ordering capability.",
+    "sandbox": "Public API test system documented.",
+    "paths": [
+      "src/providers/locales.ts",
+      "src/providers/locales/regional.ts"
+    ],
+    "tests": [
+      "tests/locales.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The realTimeRegistration attribute describes ordering, so it cannot establish freshness of availability.",
+    "unblock": "n/a",
+    "ianaId": 2487
+  },
+  {
+    "id": "joker",
+    "operator": "CSL Computer Service Langenbach GmbH d/b/a joker.com",
+    "aliases": [
+      "Joker.com",
+      "Joker DMAPI"
+    ],
+    "upstream": "joker",
+    "links": [
+      "https://joker.com/faq/books/reseller-documentation-en/page/basics",
+      "https://joker.com/faq/books/reseller-documentation-en/page/account-and-handling",
+      "https://joker.com/faq/books/reseller-documentation-en/page/domains",
+      "https://joker.com/faq/books/reseller-documentation-en/page/code-examples"
+    ],
+    "checked": "2026-12-27",
+    "operation": "DMAPI unversioned domain-check, check-price=create, period=1",
+    "transport": "HTTPS GET with DMAPI line format and scoped session",
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "tlds": "Extensions enabled for the reseller.",
+    "idn": "Language tags supported by service, default policy depends on zone.",
+    "evidence": "Exact registrar availability and final quoted amount for the returned period at query time. Registry freshness unknown.",
+    "auth": "Joker reseller read-only API key.",
+    "env": [
+      "JOKER_API_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Use read-only keys. Protect HTTPS query logs containing API key, session or domain. Logout attempted even after a failed check.",
+    "sandbox": "OT&E documented.",
+    "paths": [
+      "src/providers/locales.ts",
+      "src/providers/locales/joker.ts"
+    ],
+    "tests": [
+      "tests/locales.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Returned price can cover more years than requested. Preserve total and premium status. Never parse the free-text domain-status-reason field.",
+    "unblock": "n/a",
+    "ianaId": 113
+  },
+  {
+    "id": "joker-das",
+    "operator": "CSL Computer Service Langenbach GmbH d/b/a joker.com",
+    "aliases": [
+      "Joker check-domain daemon"
+    ],
+    "upstream": "joker",
+    "links": [
+      "https://joker.com/faq/books/reseller-documentation-en/page/check-domain-availability"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Check-Domain-Daemon-Access domain: line, unversioned",
+    "transport": "Plaintext TCP 4343",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Joker-supported extensions and IDN languages.",
+    "idn": "ACE plus optional environment tag. Adapter requires a language tag for IDNs.",
+    "evidence": "Registrar free or registered reply. Registry freshness unknown. Language restriction can also yield a registered reply.",
+    "auth": "Reseller source IP must be approved for the check-domain daemon. No API credentials sent.",
+    "env": [
+      "JOKER_IDN_LANGUAGE"
+    ],
+    "fees": "unknown",
+    "quotas": "One line per connection, local 60/minute limit. Provider quota unknown.",
+    "batchSize": 1,
+    "restrictions": "Separate opt-in. Plaintext discloses queried names. Same Joker upstream as DMAPI.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/locales.ts",
+      "src/providers/locales/joker.ts"
+    ],
+    "tests": [
+      "tests/locales.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Alternate access for authorized IPs without a session. Count as one operator with joker.",
+    "unblock": "n/a",
+    "ianaId": 113
+  },
+  {
+    "id": "loopia",
+    "operator": "Loopia AB",
+    "aliases": [
+      "LoopiaAPI"
+    ],
+    "upstream": "loopia",
+    "links": [
+      "https://support.loopia.se/wiki/loopiaapi-oversikt/",
+      "https://support.loopia.se/wiki/loopiaapi-innan-du-borjar/",
+      "https://support.loopia.se/wiki/domainisfree/",
+      "https://support.loopia.se/wiki/status/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Unversioned domainIsFree",
+    "transport": "XML-RPC over HTTPS",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Loopia catalog.",
+    "idn": "IDN input must use ACE.",
+    "evidence": "Registrar OK or DOMAIN_OCCUPIED. Registry freshness unspecified.",
+    "auth": "Create an API user in customer or reseller zone. Credentials in XML parameters.",
+    "env": [
+      "LOOPIA_USER",
+      "LOOPIA_PASSWORD"
+    ],
+    "fees": "unknown",
+    "quotas": "60 API calls/minute overall with at most 15 domain searches/minute.",
+    "batchSize": 1,
+    "restrictions": "UTF-8 XML. Isolate faults from confirmation.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/locales.ts",
+      "src/providers/locales/europe.ts"
+    ],
+    "tests": [
+      "tests/locales.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Dedicated registration availability command with a documented per-minute search quota.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "netim",
+    "operator": "NETIM SAS",
+    "aliases": [
+      "Netim DAS"
+    ],
+    "upstream": "netim",
+    "links": [
+      "https://support.netim.com/en/docs/api-rest-3-0/get-started",
+      "https://support.netim.com/en/docs/api-rest-3-0/sessions-management/open-session",
+      "https://support.netim.com/en/docs/api-rest-3-0/domain-names/check-domain-availability",
+      "https://support.netim.com/en/docs/api-rest-3-0/api-objects/structdomaincheckresponse",
+      "https://support.netim.com/en/docs/api-rest-3-0/domain-names/get-domain-price",
+      "https://support.netim.com/en/docs/api-rest-3-0/api-objects/structdomaingetprices",
+      "https://support.netim.com/en/docs/api-rest-3-0/domain-names/get-tld-price-list",
+      "https://support.netim.com/en/docs/api-rest-3-0/api-objects/structdomainpricelist",
+      "https://support.netim.com/fr/docs/revendeurs/noms-de-domaine/service-de-recherche-de-disponibilite",
+      "https://support.netim.com/en/docs/api-soap-2-0/domain-names/check-domain-availability"
+    ],
+    "checked": "2026-12-27",
+    "operation": "REST 3.0 GET /domain/{domain}/check/, /domain/{domain}/price/ and /tlds/price-list/",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "Netim-supported zones. REST 3 specifically permits mixed-extension batches unlike older DAS notes.",
+    "idn": "unknown",
+    "evidence": "Netim describes DAS as registry-backed through accreditations and registry links. Current REST result, no independent service latency bound. Reserved and pending-application results never confirm.",
+    "auth": "Authorized Netim reseller. Supply an existing session bearer token. Session lifecycle managed by operator.",
+    "env": [
+      "NETIM_SESSION_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "Default 5,000 DAS queries/day. Adapter counts names conservatively and uses 10 per batch.",
+    "batchSize": 10,
+    "restrictions": "Use API only. Website automation forbidden. Domain-specific fee on individual checks only. Price period is unspecified.",
+    "sandbox": "OT&E documented. Production HTTPS only here.",
+    "paths": [
+      "src/providers/locales.ts",
+      "src/providers/locales/europe.ts"
+    ],
+    "tests": [
+      "tests/locales.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "REST supports semicolon-delimited checks and separate fee services. SOAP checks share this upstream. The generic HTTPS DAS guide lacks the output framing for its separate password-based interface.",
+    "unblock": "n/a",
+    "ianaId": 1519
+  },
+  {
+    "id": "neubox",
+    "operator": "NEUBOX Internet S.A. de C.V.",
+    "aliases": [
+      "NEUBOX"
+    ],
+    "upstream": "neubox",
+    "links": [
+      "https://neubox.com/developers/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Unversioned POST /searchdomains",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Supported suffix list per base, documented examples include mx, com and net.",
+    "idn": "unknown",
+    "evidence": "Registrar suffix availability list at query time. Registry freshness unknown.",
+    "auth": "Resellers, domainers, distributors or accounts with more than 50 domains. API key, API secret and base64 of user email.",
+    "env": [
+      "NEUBOX_API_KEY",
+      "NEUBOX_API_SECRET",
+      "NEUBOX_USER_EMAIL"
+    ],
+    "fees": "unknown",
+    "quotas": "10 requests/minute. Conservatively count each name as a request. Max 10 names per local batch.",
+    "batchSize": 10,
+    "restrictions": "The API groups suffixes for one label. Adapter splits labels before sending.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/locales.ts",
+      "src/providers/locales/resellers.ts"
+    ],
+    "tests": [
+      "tests/locales.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The manual includes a suffix in both answer arrays. Report contradictions and omissions per name.",
+    "unblock": "n/a",
+    "ianaId": 1483
+  },
+  {
+    "id": "regery",
+    "operator": "Devexpanse Ltd",
+    "aliases": [
+      "Regery"
+    ],
+    "upstream": "regery",
+    "links": [
+      "https://regery.com/pt/partnership/api/checkDomains",
+      "https://regery.com/pt/partnership/api/checkDomain",
+      "https://regery.com/pt/partnership/api/checkPrices",
+      "https://regery.com/pt/partnership/api/authentication"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 POST /domains/availability and GET /domains/{domain}/essential-premium-price",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "One suffix per request. Regery zone list.",
+    "idn": "notSupported also covers unsupported IDNs.",
+    "evidence": "DNS-derived availability, with possible false positives. Registry freshness unknown. Premium fee scope is separate.",
+    "auth": "Regery key and secret with granted permissions and an allowlisted IP range.",
+    "env": [
+      "REGERY_API_KEY",
+      "REGERY_API_SECRET"
+    ],
+    "fees": "unknown",
+    "quotas": "Per-scope limits on premium pricing. Numeric quota unknown. Local batch cap 10.",
+    "batchSize": 10,
+    "restrictions": "Split mixed batches by suffix. Premium fee enrichment only on a single premium result.",
+    "sandbox": "Test mode documented.",
+    "paths": [
+      "src/providers/locales.ts",
+      "src/providers/locales/regional.ts"
+    ],
+    "tests": [
+      "tests/locales.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Documented DNS checks are inconclusive regardless of a positive status. Premium price and term remain separate.",
+    "unblock": "n/a",
+    "ianaId": 4342
+  },
+  {
+    "id": "transip",
+    "operator": "TransIP B.V.",
+    "aliases": [
+      "TransIP REST",
+      "tipctl"
+    ],
+    "upstream": "transip",
+    "links": [
+      "https://api.transip.nl/rest/docs.html",
+      "https://www.transip.eu/knowledgebase/api/the-features-of-the-transip-api",
+      "https://www.transip.eu/knowledgebase/77-using-the-transip-rest-api/",
+      "https://github.com/transip/transip-api-php/blob/master/src/Repository/DomainAvailabilityRepository.php",
+      "https://github.com/transip/transip-api-php/blob/master/src/HttpClient/HttpMethodsClient.php"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v6 GET /domain-availability and /tlds/{tld}",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "tlds": "Current TransIP TLD offerings.",
+    "idn": "unknown",
+    "evidence": "Exact current registrar status. Registry freshness unknown. TLD price in cents, no currency in schema.",
+    "auth": "Operator-supplied read-only JWT. Account key and any IP restrictions handled outside this adapter.",
+    "env": [
+      "TRANSIP_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "1,000 requests/user per sliding 15 minutes. Adapter uses the published multi-check cap of 20 names.",
+    "batchSize": 20,
+    "restrictions": "Read-only resource GETs. Encode arrays like the official PHP client.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/locales.ts",
+      "src/providers/locales/europe.ts"
+    ],
+    "tests": [
+      "tests/locales.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Uses one native batch and preserves the renewal period in months. Missing currency remains unknown.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "yoncu",
+    "operator": "Yöncü",
+    "aliases": [
+      "Yoncu"
+    ],
+    "upstream": "yoncu",
+    "links": [
+      "https://www.yoncu.com/tr/api/",
+      "https://www.yoncu.com/api/openapi.json"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v3 POST /api/domain/check, GET /api/domain/tlds/{tld}, POST /api/domain/price",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "Yöncü domain product catalog.",
+    "idn": "unknown",
+    "evidence": "Current registrar response and TLD price. Optional one-year product calculation. Registry freshness unknown.",
+    "auth": "Public availability and TLD detail. Optional scoped bearer token for domain price calculations.",
+    "env": [
+      "YONCU_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "No authentication on public endpoints. Only registration product 12 calculation on the authenticated price endpoint.",
+    "sandbox": "Test mode headers and synthetic result marker explicitly rejected.",
+    "paths": [
+      "src/providers/locales.ts",
+      "src/providers/locales/regional.ts"
+    ],
+    "tests": [
+      "tests/locales.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Separates public TLD rates with unknown period from calculated one-year registration fees.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domainbox",
+    "operator": "Domainbox",
+    "aliases": [
+      "Domainbox SOAP"
+    ],
+    "upstream": "domainbox",
+    "links": [
+      "https://www.domainbox.com/domain-api/",
+      "https://live.domainbox.net/?WSDL",
+      "https://live.domainbox.net/DomainboxAPI.asmx",
+      "https://github.com/madeITBelgium/Domainbox/blob/master/src/Domainbox.php",
+      "https://github.com/madeITBelgium/Domainbox/blob/master/src/Command/Domain.php",
+      "https://github.com/madeITBelgium/Domainbox/blob/master/tests/DomainTest.php"
+    ],
+    "checked": "2026-12-27",
+    "operation": "SOAP 1.2 CheckDomains REGISTER/FULL with period 1 and CheckDomainAvailabilityPlus for name, typo and premium queries. Service version unknown.",
+    "transport": "SOAP 1.2 document/literal over HTTPS",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Domainbox reseller zones. Query suggestions and premium inventory per extension.",
+    "idn": "unknown",
+    "evidence": "Definitive FULL replies recorded as registrar evidence only, freshness unverified. Offline suggestions and premium inventory are leads.",
+    "auth": "Authorized Domainbox reseller account with username and password.",
+    "env": [
+      "DOMAINBOX_RESELLER",
+      "DOMAINBOX_USERNAME",
+      "DOMAINBOX_PASSWORD"
+    ],
+    "fees": "unknown",
+    "quotas": "Provider quota unknown. Adapter caps at ten exact names per batch.",
+    "batchSize": 10,
+    "restrictions": "Reseller restrictions unknown. Verify business rules in the authenticated portal before use. No bulk submission jobs, holds or modifications.",
+    "sandbox": "Mirrored sandbox documented.",
+    "paths": [
+      "src/providers/locales.ts",
+      "src/providers/locales/domainbox.ts"
+    ],
+    "tests": [
+      "tests/locales.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Current WSDL linked via the community Laravel SDK confirms method names, enums, parameters, service address, responses and premium listings. Portal-only details include business limits. Period units and listing currency are unknown, excluded from ranking.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "20i",
+    "operator": "20i",
+    "aliases": [
+      "My20i",
+      "StackCP"
+    ],
+    "upstream": "20i",
+    "links": [
+      "https://www.20i.com/blog/our-reseller-api-docs-just-got-a-major-upgrade/",
+      "https://docs.20i.com/api/20i-api-documentation",
+      "https://github.com/danstreeter/20i-domain-check/blob/master/README.md",
+      "https://github.com/upmind/20i-php-sdk"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller domain search, version unknown",
+    "transport": "HTTP API",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Documentation only. No data collected. Freshness unknown.",
+    "auth": "20i reseller account. Console requires login.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The 2026 release describes domain search. Current endpoint definitions and examples are in the authenticated API console. Community PHP clients reference checks but cannot establish the current primary schema.",
+    "unblock": "Obtain the My20i reseller console availability schema and quota policy from an authorized operator."
+  },
+  {
+    "id": "aeserver",
+    "operator": "AEserver",
+    "aliases": [],
+    "upstream": "aeserver",
+    "links": [
+      "https://www.aeserver.com/partner-api-integration/",
+      "https://www.aeserver.com/partner-domain-reseller/",
+      "https://my.aeserver.com/index.php/download"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain Reseller API v2 (2024). Check operation unknown.",
+    "transport": "EPP and HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Documentation only. No data collected. Freshness unknown.",
+    "auth": "AEserver partner account.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The partner page advertises an HTTP kit and EPP access but does not publish a check mapping, supported host, or authentication contract. The downloads index marks v2 documentation restricted.",
+    "unblock": "Obtain the AEserver partner integration kit or an authorized EPP profile with zone list and testing terms."
+  },
+  {
+    "id": "whogohost",
+    "operator": "GO54 Limited",
+    "aliases": [
+      "WhoGoHost"
+    ],
+    "upstream": "whogohost",
+    "links": [
+      "https://whogohost.com/domains/domain-reseller/",
+      "https://whogohost.com/blog/how-to-become-a-domain-reseller-in-nigeria/",
+      "https://knowledgebase.go54.com/en/collection/85-domain-reseller-api-documentation",
+      "https://knowledgebase.go54.com/en/article/369-introduction"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domains Reseller API (August 2026), version unknown",
+    "transport": "HTTPS JSON",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Documentation only. No data collected. Freshness unknown.",
+    "auth": "Authorized client account email and API key supplied by WhoGoHost.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The first-party collection documents orders and operations on managed domains only. No new registration availability endpoint is listed.",
+    "unblock": "n/a",
+    "ianaId": 3954
+  },
+  {
+    "id": "netcup",
+    "operator": "netcup GmbH",
+    "aliases": [],
+    "upstream": "netcup",
+    "links": [
+      "https://www.netcup.com/en/helpcenter/documentation/domain/our-api",
+      "https://www.netcup.com/en/helpcenter/documentation/netcup-api",
+      "https://www.netcup.com/en/helpcenter/documentation/domain/ordering-domain"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Legacy domain reseller API and current v1 domain and DNS methods",
+    "transport": "HTTPS XML and JSON",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Documentation only. No data collected. Freshness unknown.",
+    "auth": "Customer credentials. Legacy reseller privileges for selected methods.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "v1 OpenAPI lists account domains, ACME and DNS. Legacy reseller method list covers orders, contacts, owned inventory and a TLD price method. Neither list documents a registration availability check.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "kinghost",
+    "operator": "KingHost",
+    "aliases": [],
+    "upstream": "kinghost",
+    "links": [
+      "https://api.kinghost.net/doc/Dominio"
+    ],
+    "checked": "2026-12-27",
+    "operation": "KingAPI Dominio inventory and account hosting operations, version unknown",
+    "transport": "HTTP Digest and XML",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Documentation only. No data collected. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Published Dominio methods concern hosted domains and account details. No unregistered name check is listed.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "locaweb",
+    "operator": "Locaweb",
+    "aliases": [],
+    "upstream": "locaweb",
+    "links": [
+      "https://www.locaweb.com.br/ajuda/wiki/como-contratar-um-registro-de-dominio-na-locaweb-registro-de-dominio/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Customer registration flow, no API version",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Documentation only. No data collected. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Portuguese documentation describes choosing a domain through the online registration form. No supported programmatic search in the source checked.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "uolhost",
+    "operator": "UOL Host",
+    "aliases": [],
+    "upstream": "uolhost",
+    "links": [
+      "https://uolhost.uol.com.br/registro-de-dominio/",
+      "https://faq.uol.com.br/uolhost/content/como-funciona-o-processo-de-registro-de-dominios/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Customer registration flow, no API version",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Documentation only. No data collected. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Availability is described within the online purchase flow. No programmatic endpoint or feed is documented there.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "netdirekt-tr",
+    "operator": "Netdirekt",
+    "aliases": [],
+    "upstream": "netdirekt-tr",
+    "links": [
+      "https://trabis.netdirekt.com.tr/api_doc/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "TRABİS .TR Domain Bayi API, unversioned",
+    "transport": "HTTPS POST",
+    "capabilities": [],
+    "tlds": ".tr family",
+    "idn": "unknown",
+    "evidence": "Documentation only. No data collected. Freshness unknown.",
+    "auth": "Reseller API key and approved IP addresses.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The documented get_status method is scoped to already managed domains. renew_check and check_dnssec do not check registration availability. Registration would change the account.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "bigrock",
+    "operator": "BigRock Solutions Ltd",
+    "aliases": [
+      "BigRock India"
+    ],
+    "upstream": "bigrock",
+    "links": [
+      "https://www.bigrock.in/help/article/How-to-Register-a-Domain-Name-with-BigRock",
+      "https://www.hostgator.in/domain-search.php"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain registration instructions, no API version",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Documentation only. No data collected. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The reviewed customer flow is an interactive domain search and checkout. ResellerClub India has a separate documented reseller contract and is catalogued separately.",
+    "unblock": "n/a",
+    "ianaId": 1495
+  },
+  {
+    "id": "register365",
+    "operator": "Register365",
+    "aliases": [],
+    "upstream": "register365",
+    "links": [
+      "https://www.register365.com/support/articles/how-to-register-a-domain-name/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain registration instructions, no API version",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Documentation only. No data collected. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The cited guide only describes website search and registration. No programmatic interface is specified.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "hostpoint",
+    "operator": "Hostpoint AG",
+    "aliases": [],
+    "upstream": "hostpoint",
+    "links": [
+      "https://www.hostpoint.ch/domains/whois.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Web WHOIS form, no API version",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Documentation only. No data collected. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The reviewed lookup form documents interactive searches. It gives no supported Hostpoint programmatic WHOIS or domain availability contract.",
+    "unblock": "n/a",
+    "ianaId": 1696
+  },
+  {
+    "id": "metanet",
+    "operator": "METANET",
+    "aliases": [],
+    "upstream": "metanet",
+    "links": [
+      "https://www.metanet.ch/de/e-mail-und-domains/domains/domainabfrage"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domainabfrage, no API version",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Documentation only. No data collected. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The cited page describes a website form and manual registration. It supplies no authorized API operations.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "swizzonic",
+    "operator": "Swizzonic",
+    "aliases": [],
+    "upstream": "swizzonic",
+    "links": [
+      "https://www.swizzonic.ch/company/pricelist/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Public domain pricing page, no API version",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Documentation only. No data collected. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "A website price table alone cannot establish registration availability or support programmatic domain search.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "hostafrica-vps",
+    "operator": "HOSTAFRICA",
+    "aliases": [],
+    "upstream": "hostafrica",
+    "links": [
+      "https://api.hostafrica.com/docs/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "VPS REST API",
+    "transport": "REST",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Documentation only. No data collected. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The VPS service and SDK do not provide registration or search. See the separate hostafrica entry in icann-ei.json for the reseller program.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "transip-tipctl",
+    "operator": "TransIP B.V.",
+    "aliases": [],
+    "upstream": "transip",
+    "links": [
+      "https://github.com/transip/tipctl",
+      "https://www.transip.eu/knowledgebase/3285-transip-rest-api-using-the-client"
+    ],
+    "checked": "2026-12-27",
+    "operation": "tipctl, TransIP v6 wrapper",
+    "transport": "CLI to HTTPS",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Documentation only. No data collected. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Official CLI uses the same v6 service and account as the direct REST adapter. No additional access model or search evidence identified.",
+    "unblock": "n/a"
+  }
+]

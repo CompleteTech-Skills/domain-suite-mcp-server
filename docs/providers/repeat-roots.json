@@ -1,0 +1,446 @@
+[
+  {
+    "id": "tcinet",
+    "operator": "Technical Center of Internet (TCI)",
+    "aliases": [
+      "ТЦИ",
+      "TCI .RU and .РФ WHOIS"
+    ],
+    "upstream": "tcinet",
+    "links": [
+      "https://tcinet.ru/documents/",
+      "https://tcinet.ru/documents/whois_ru_rf.pdf",
+      "https://tcinet.ru/documents/user_agreement.pdf",
+      "https://www.rfc-editor.org/rfc/rfc3912"
+    ],
+    "checked": "2026-12-27",
+    "operation": "RFC 3912 WHOIS exact domain state, public service v1.0 effective 2022-09-12",
+    "transport": "Plaintext TCP whois.tcinet.ru:43",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".ru and .рф second-level names",
+    "idn": ".рф via IDNA A-label. Validate returned domain in either representation. Registry-specific character restrictions apply.",
+    "evidence": "On-demand WHOIS state. Local cache disabled. A missing record cannot confirm availability.",
+    "auth": "Public after acceptance of TCI terms",
+    "env": [],
+    "fees": "Free under open licence",
+    "quotas": "120 queries/minute per IP. Local ceiling one per minute per server.",
+    "batchSize": 1,
+    "restrictions": "Single explicit exact name. No bulk, spam, commercial redistribution or altering records for redistribution. Discard contact data.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/repeat-roots.ts",
+      "src/providers/eu-registry/tcp.ts"
+    ],
+    "tests": [
+      "tests/repeat-roots.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The public service manual §§2–3 identifies the RFC 3912 endpoint and mandatory state field. Only a matching domain state or a stop-list response supplies negative evidence.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "tcinet-su",
+    "operator": "Technical Center of Internet (TCI)",
+    "aliases": [
+      "ТЦИ .SU"
+    ],
+    "upstream": "tcinet",
+    "links": [
+      "https://tcinet.ru/documents/",
+      "https://tcinet.ru/documents/whois_su.pdf",
+      "https://tcinet.ru/documents/SU/Interaction%20technical%20conditions_registrar-reg%20system%20.SU.pdf"
+    ],
+    "checked": "2026-12-27",
+    "operation": "RFC 3912 registrar WHOIS exact state, v2.0 effective 2026-10-05",
+    "transport": "Plaintext TCP whois.registry.tcinet.ru:43",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".su second-level names",
+    "idn": "A-label input. Registry-specific IDN repertoire unknown.",
+    "evidence": "On-demand registrar WHOIS. No local cache. Absence and invalid registry characters can produce the same message.",
+    "auth": "Only registrars with authorized .su registry access. No credential field in WHOIS wire protocol. Requires metered opt-in.",
+    "env": [],
+    "fees": "unknown under registrar agreement",
+    "quotas": "By registrar technical policy. Local ceiling one per minute per server.",
+    "batchSize": 1,
+    "restrictions": "Single explicit name only. No bulk, spam or commercial redistribution. Confirm registrar quotas and access before use.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/repeat-roots.ts",
+      "src/providers/eu-registry/tcp.ts"
+    ],
+    "tests": [
+      "tests/repeat-roots.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "TCI v2 §§3–4 specify a distinct registrar-only host and .su stop-list response. Never infer availability from an absent record.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "registry-ug",
+    "operator": "Uganda Online / Infinity Computers and Communications Company",
+    "aliases": [
+      "i3C",
+      ".UG Registry"
+    ],
+    "upstream": "registry-ug",
+    "links": [
+      "https://registry.co.ug/docs/v2/",
+      "https://partner.i3c.co.ug/docs/ug-domain-reseller/visual-composer/",
+      "https://www.registry.co.ug/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "API v2.0.0 Check Domain Availability GET /api/v2/domains/check-availability",
+    "transport": "HTTPS GET with documented JSON request object, JSend responses",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": ".ug including registry subzones such as .co.ug",
+    "idn": "A-label input. IDN acceptance unknown.",
+    "evidence": "First-party registry check on demand. Only available=1 affirms. No local cache. Upstream caching unknown.",
+    "auth": "Accredited .ug registrars. API keys described for general account use. Check Domain Availability explicitly specifies no authentication. Requires metered opt-in.",
+    "env": [],
+    "fees": "unknown per check",
+    "quotas": "Unknown upstream maximum. Local limit six requests per minute per server. Pairs as shown in registry example.",
+    "batchSize": 2,
+    "restrictions": "Operator must confirm eligibility, fees and permitted volume before enabling. Wire path must support a GET with JSON request body.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/repeat-roots.ts",
+      "src/providers/repeat-roots/uganda.ts"
+    ],
+    "tests": [
+      "tests/repeat-roots.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Partner documentation directs registrars to v2.0.0. Follow the check section’s GET method and JSON example literally. The table also says query parameters. No fallback encodings attempted. The separate WHOIS route exposes contact data and adds no availability status.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "ugregistry-whmcs",
+    "operator": "Infinity Computers and Communications Company",
+    "aliases": [
+      "UGRegistry"
+    ],
+    "upstream": "registry-ug",
+    "links": [
+      "https://partner.i3c.co.ug/docs/ug-domain-reseller/whmcs-registrar-module/",
+      "https://registry.co.ug/docs/v2/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WHMCS Registrar Module, version unknown",
+    "transport": "WHMCS plugin over .UG Registry JSON API",
+    "capabilities": [],
+    "tlds": ".ug",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Licensed module for authorized .ug registrars",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Proprietary licensed module",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "i3C documents this module as a wrapper over the registry JSON API. No additional discovery contract identified.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "tcinet-epp",
+    "operator": "Technical Center of Internet (TCI)",
+    "aliases": [
+      "TCI-EPP"
+    ],
+    "upstream": "tcinet",
+    "links": [
+      "https://tcinet.ru/documents/",
+      "https://tcinet.ru/documents/SU/Interaction%20technical%20conditions_registrar-reg%20system%20.SU.pdf"
+    ],
+    "checked": "2026-12-27",
+    "operation": "TCI-EPP registrar availability query, version unknown",
+    "transport": "TCI-EPP",
+    "capabilities": [],
+    "tlds": ".su",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Registrar with TCI-issued certificate",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The .su interaction conditions §1.3.3 limit access to the TCI-EPP schemas to certificate holders. The extract does not establish the domain check profile.",
+    "unblock": "Obtain authorized registrar protocol schemas and a check exchange including extension requirements and endpoint assignment."
+  },
+  {
+    "id": "rotld-das",
+    "operator": "ICI București / RoTLD",
+    "aliases": [
+      "RoTLD DAS"
+    ],
+    "upstream": "rotld-das",
+    "links": [
+      "https://www.rotld.ro/partnership/",
+      "https://www.rotld.ro/blog/significant-improvements-to-the-ro-domain-names-registration-and-management-system/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Partner domain availability service, current version unknown",
+    "transport": "DAS, REST or EPP partner access",
+    "capabilities": [],
+    "tlds": ".ro",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "RoTLD partner agreement and approved IP addresses",
+    "env": [],
+    "fees": "Partnership starter package EUR 3,000 plus VAT. Check fees unknown.",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The 2013 system notice names partner DAS, EPP and REST access. The current onboarding page gives eligibility but no current DAS wire syntax, status mapping or REST/EPP check profile.",
+    "unblock": "Request the current partner integration manual and verify operation status, endpoint, request syntax and response codes."
+  },
+  {
+    "id": "bnnic",
+    "operator": "Brunei Darussalam Network Information Centre",
+    "aliases": [
+      "BNNIC"
+    ],
+    "upstream": "bnnic",
+    "links": [
+      "https://www.bnnic.bn/files/BNNIC%20Expression%20of%20Interest%20for%20Registrars.pdf",
+      "https://www.bnnic.bn/whois"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registrar domain check, version unknown",
+    "transport": "XML EPP, Java and Perl API",
+    "capabilities": [],
+    "tlds": ".bn including .com.bn, .org.bn, .net.bn and .edu.bn",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "BNNIC-accredited registrars",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The registrar expression of interest describes XML integration and SDKs without a domain check exchange. The public WHOIS form does not document automation.",
+    "unblock": "Obtain BNNIC’s current registrar technical specifications including check syntax, supported host and mandatory extensions."
+  },
+  {
+    "id": "carnet-hr",
+    "operator": "CARNET",
+    "aliases": [
+      ".HR Domene"
+    ],
+    "upstream": "carnet-hr",
+    "links": [
+      "https://domene.hr/za-registrare/",
+      "https://domene.hr/en/o-domenama/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registrar domain check, version unknown",
+    "transport": "EPP",
+    "capabilities": [],
+    "tlds": ".hr and .com.hr",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Accredited registrars with approved IP addresses",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "CARNET requires registrar IP submission for EPP. The registrar instructions and WHOIS information do not define domain check mapping or permitted public machine queries.",
+    "unblock": "Obtain the .hr registrar EPP interface specification and test profile, including authentication and required extensions."
+  },
+  {
+    "id": "nic-ci",
+    "operator": "ARTCI / NIC.CI",
+    "aliases": [
+      "NIC Côte d’Ivoire"
+    ],
+    "upstream": "nic-ci",
+    "links": [
+      "https://nic.ci/documentation",
+      "https://www.nic.ci/images/pdf/Charte_nommage_pointci.pdf"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registrar availability check, version unknown",
+    "transport": "EPP",
+    "capabilities": [],
+    "tlds": ".ci",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Accredited registrars",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The indexed NIC.CI documentation describes EPP for DNSSEC, plus a public WHOIS guide. Neither establishes the check contract. The full documentation page could not be opened.",
+    "unblock": "Obtain the registrar EPP technical manual and confirm domain check mapping or authorized WHOIS wire format."
+  },
+  {
+    "id": "trbr-vu",
+    "operator": "Telecommunications Radiocommunications and Broadcasting Regulator / GoDaddy Registry Vanuatu",
+    "aliases": [
+      "Hello .VU"
+    ],
+    "upstream": "epp-godaddy-registry",
+    "links": [
+      "https://www.hello.vu/faqs/",
+      "https://www.hello.vu/sell-vu/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registrar service via GoDaddy Registry, .vu-specific version unknown",
+    "transport": "Registry partner interface",
+    "capabilities": [],
+    "tlds": ".vu",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Accredited .vu registrars with operator-assigned access",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "TRBR identifies GoDaddy Registry as registry operator. No additional .vu machine search service established by the FAQs. Use the shared EPP profile only with an operator-approved zone and compatible profile.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "nic-do-web",
+    "operator": "NIC.DO",
+    "aliases": [
+      "MiDominio.DO"
+    ],
+    "upstream": "nic-do-web",
+    "links": [
+      "https://www.nic.do/ayuda/preguntas-frecuentes/",
+      "https://www.nic.do/dominios/registrar-y-gestionar-dominios/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MiDominio.DO search and alternatives, unversioned",
+    "transport": "Browser form",
+    "capabilities": [],
+    "tlds": ".do",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The cited registration guide describes availability and alternatives in the MiDominio.DO user interface. No supported machine contract appears there. Do not automate the form.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "ghnic-web",
+    "operator": "GH NIC Registry",
+    "aliases": [
+      "GHNIC"
+    ],
+    "upstream": "ghnic-web",
+    "links": [
+      "https://www.nic.gh/whois.html",
+      "https://www.nic.gh/restrictions.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Search Domain, unversioned",
+    "transport": "Browser WHOIS form",
+    "capabilities": [],
+    "tlds": ".gh",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The registry WHOIS page exposes a browser form only. It does not specify a permitted programmatic availability operation.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "trabis-web",
+    "operator": "TRABİS",
+    "aliases": [
+      ".tr Ağ Bilgi Sistemi"
+    ],
+    "upstream": "trabis-web",
+    "links": [
+      "https://www.trabis.gov.tr/whois",
+      "https://www.trabis.gov.tr/content/trabis-kk"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Alan Adı Sorgusu, unversioned",
+    "transport": "Browser WHOIS form",
+    "capabilities": [],
+    "tlds": ".tr",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The cited availability form requires a browser submission. No documented machine request and response profile there. Exclusion applies to the website only.",
+    "unblock": "n/a"
+  }
+]

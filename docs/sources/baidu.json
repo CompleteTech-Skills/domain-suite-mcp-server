@@ -1,0 +1,30 @@
+{
+  "checked": "2026-12-27",
+  "catalog": "docs/providers/baidu.json",
+  "scope": "Independent Chinese-language follow-up on Baidu AI Cloud BCD from the supplemental regional search.",
+  "counts": {"screened": 1, "distinct": 1, "implemented": 1, "blocked": 0, "duplicate": 0, "excluded": 0, "fixture": 1, "sandbox": 0, "production": 0},
+  "queries": [
+    "百度智能云 域名查询 API BCD 询价 签名 v1 domain",
+    "site:github.com baidubce bcd domainBasicInfoList getDomainPrice domainBasicInfoList search_domain",
+    "site:cloud.baidu.com \"bce-auth-v1\" CanonicalHeaders 签名字符串 x-bce-date",
+    "\"domainBasicInfoList\" \"transferInPrice\" BCD 域名服务 询价 bcd.baidubce.com domains price 首年实际价格",
+    "site:github.com baidubce bcd \"domain/price\" baidubce bcd client domainPrice response",
+    "site:cloud.baidu.com/doc/BCD \"注册局\" 域名查询 实时 域名状态 API 频率 价格 开放",
+    "site:cloud.baidu.com/doc/BCD \"支持\" \"注册价格\" 域名后缀 英文 中文 域名 支持类型"
+  ],
+  "pagination": "First result window per web search group. Followed introduction, overview, operation, appendix, Java SDK endpoint and BCE authorization pages. Search and price each take one domain without a pagination field.",
+  "deduplication": "Chinese and international documentation, Java SDK examples and API resources describe the same operator and BCD backend. Counted once.",
+  "snapshots": {
+    "method": "SHA-256 of decompressed HTML returned by HTTPS GET. Page chrome and content may change. No HTML retained.",
+    "https://aca.bce.baidu.com/doc/BCD/s/pjwvymihl": "3a3ae33b8962ef93f5be2243d62754156a1c2d1f7ced5a9489d3e4df9784d57d",
+    "https://aca.bce.baidu.com/doc/BCD/s/4jwvymhs7": "27f2d764779e772cc9af7ad977a84f64f533e6465ae6e4aa7d67dbe5bf6f10ee",
+    "https://aca.bce.baidu.com/doc/BCD/s/Qjwvymhgi": "50dcf0b0b2a5dbba57beddeb5c51eb9273e020705edc7e8ffda966c34a8db67c",
+    "https://aca.bce.baidu.com/doc/BCD/s/djwvymi5q": "e1debc59659dd6e11a26d7e07d35fbc377f05048e83f4c6a7225fc39e703f8e7",
+    "https://aca.bce.baidu.com/doc/BCD/s/zkprqeygq": "240899ed3cb1a84e5d2957f225cd82e06b738ccfa1494905aa30c01806bd046b",
+    "https://cloud.baidu.com/doc/Reference/s/njwvz1yfu-en": "ae5eada540aa41f8f6587460eb33072a29f77ddd92b22319ea5d8c34cef76930"
+  },
+  "gaps": [
+    "Only the field table and a malformed price example are available. The fixture tests the valid field object and rejects a mismatched echoed name.",
+    "No live validation of account access, query fees or quotas. Website search features are outside the API operation list."
+  ]
+}

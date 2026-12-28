@@ -1,0 +1,1278 @@
+[
+  {
+    "id": "aftermarket-pl",
+    "operator": "Aftermarket.pl Limited",
+    "aliases": [
+      "AfterMarket.pl"
+    ],
+    "upstream": "aftermarket-pl",
+    "links": [
+      "https://json.aftermarket.pl/__docs/?page=authentication",
+      "https://json.aftermarket.pl/__docs/?page=parameters",
+      "https://json.aftermarket.pl/__docs/?function=/domain/check",
+      "https://json.aftermarket.pl/__docs/?function=/domain/pricelist",
+      "https://json.aftermarket.pl/__docs/?function=/listing/list",
+      "https://json.aftermarket.pl/__docs/?function=/buyer/expiring/domain/list"
+    ],
+    "checked": "2026-12-27",
+    "operation": "JSON API (unversioned) /domain/check, /domain/pricelist, /listing/list, /buyer/expiring/domain/list",
+    "transport": "HTTPS POST form → JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "resale"
+    ],
+    "tlds": "Registrar price list, market and expiring inventory including .pl and multi-label extensions",
+    "idn": "Punycode name plus nameIDN",
+    "evidence": "Registration verdict and minimum-term total at request time. Registry freshness unspecified, no affirmative confirmation. Offers and drops are separate.",
+    "auth": "Basic auth with public and secret API keys authorized per operation",
+    "env": [
+      "AFTERMARKET_PL_KEY",
+      "AFTERMARKET_PL_SECRET"
+    ],
+    "fees": "unknown",
+    "quotas": "Registration names array limit unknown. Local cap 20. Listings support offset and size.",
+    "batchSize": 20,
+    "restrictions": "Search text minimum three characters for listings. Do not call /domain/add or any suspended action.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/resale.ts",
+      "src/providers/resale/aftermarket-pl.ts"
+    ],
+    "tests": [
+      "tests/resale.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Native batch and account price list. Uses the minimum period without forcing a year, omits ambiguous zero amounts, preserves exact currency.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "afternic",
+    "operator": "Afternic",
+    "aliases": [],
+    "upstream": "afternic",
+    "links": [
+      "https://www.afternic.com/partner",
+      "https://www.afternic.com/fast-transfer"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Partner marketplace listing integration",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Premium or Referral Partner enrollment",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Partner pages explain distribution without a public search endpoint or response schema. Afternic inventory can surface via other providers.",
+    "unblock": "Obtain partner search documentation and authorization. Keep Afternic as upstream when returned by other sellers."
+  },
+  {
+    "id": "backorder-com",
+    "operator": "Backorder.com",
+    "aliases": [],
+    "upstream": "backorder-com",
+    "links": [
+      "https://backorder.com/it",
+      "https://backorder.com/en/terms-and-conditions"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain backorder and auction site",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Automation and data extraction prohibited by published terms",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "No permitted machine interface identified. Service terms forbid automated gathering.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "brandbucket",
+    "operator": "BrandBucket",
+    "aliases": [],
+    "upstream": "brandbucket",
+    "links": [
+      "https://www.brandbucket.com/help/faq/sellers"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Brandable domain marketplace",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Brandable domain marketplace is presented as a user-facing feature. No supported public programmatic search contract found in the cited materials.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "catched",
+    "operator": "Catched",
+    "aliases": [],
+    "upstream": "catched",
+    "links": [
+      "https://api.catched.com/docs",
+      "https://api.catched.com/documentation"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v0.1 GET /auctions and /domains",
+    "transport": "REST",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Request API token from Catched",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Publicly indexed Swagger lists resources but omits auth header and result schema. Direct documentation access returned HTTP 403.",
+    "unblock": "Request the official OpenAPI document and a permitted read-only token from Catched. Verify auction and domain fields."
+  },
+  {
+    "id": "dan",
+    "operator": "Dan.com",
+    "aliases": [],
+    "upstream": "afternic",
+    "links": [
+      "https://dan.com/",
+      "https://blog.afternic.com/explore-transaction-assurance/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Retired standalone marketplace",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The former site redirects to the Afternic marketplace. No independent supported Dan search contract was found.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domaintoolbelt",
+    "operator": "DomainToolBelt",
+    "aliases": [
+      "DomainToolBelt MCP"
+    ],
+    "upstream": "domaintoolbelt",
+    "links": [
+      "https://domaintoolbelt.com/apis/reference",
+      "https://domaintoolbelt.com/apis/limits",
+      "https://domaintoolbelt.com/apis/availability",
+      "https://domaintoolbelt.com/apis/available-names",
+      "https://domaintoolbelt.com/apis/name-builder",
+      "https://domaintoolbelt.com/apis/name-suggest",
+      "https://domaintoolbelt.com/apis/mcp-server"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 DTB-Version 2026-11-01 POST availability, GET available-names, name-builder, for-sale, auctions, drops",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "20 public endings in auction search. Other coverage varies. Suggestions target first requested extension.",
+    "idn": "unknown",
+    "evidence": "Live service with as_of timestamp. Registration backend and term unspecified. Catalog suggestions and resale observations never confirm availability.",
+    "auth": "API bearer key. Free account may require card on file. Explicit metered opt-in.",
+    "env": [
+      "DOMAINTOOLBELT_KEY"
+    ],
+    "fees": "1 credit per availability name, per 25 rows or per builder call. Top-up credits can be consumed.",
+    "quotas": "Up to 25 checks per batch, 50 names/day free. Local rolling 20 requests/minute, 30/day, 50 names/day and 4 requests/tool. First 20 rows per list.",
+    "batchSize": 25,
+    "restrictions": "For permitted research and tools. Bulk copying, republication, resale and competing services prohibited. No CLI scanning.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/resale.ts",
+      "src/providers/resale/domaintoolbelt.ts"
+    ],
+    "tests": [
+      "tests/resale.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Combines indexed keyword search and bounded-cost builder. Same functions in MCP, whose setup page requires sign-in or key. Additional name-suggest charges for unsuccessful trials without a documented spend cap.",
+    "unblock": "For the variable-price name-suggest endpoint, obtain a hard maximum for charged trials or a provider-enforced credit cap per call."
+  },
+  {
+    "id": "domainweight",
+    "operator": "Domain Weight",
+    "aliases": [],
+    "upstream": "domainweight",
+    "links": [
+      "https://domainweight.com/tr/api",
+      "https://domainweight.com/api",
+      "https://domainweight.com/terms",
+      "https://domainweight.com/pricing",
+      "https://domainweight.com/expiring"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 GET /api/v1/expiring.csv, available or dropping filter",
+    "transport": "HTTPS CSV",
+    "capabilities": [
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Feed inventory with TLD filter",
+    "idn": "unknown",
+    "evidence": "Indexed research list with estimated scores. No proof of registration availability.",
+    "auth": "Pro API key via X-API-Key",
+    "env": [
+      "DOMAINWEIGHT_API_KEY"
+    ],
+    "fees": "Pro USD 19/month at review. Explicit metered opt-in.",
+    "quotas": "600 requests/min, first page of 50 rows only",
+    "batchSize": 1,
+    "restrictions": "Pro export, use only within licensed scope. Do not put API key into URLs.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/resale.ts",
+      "src/providers/resale/csv.ts"
+    ],
+    "tests": [
+      "tests/resale.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Filter available or dropping inventory locally by keyword. CSV must include a named domain column. The bulk inspection endpoint reports authority metrics, not registration.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domcop",
+    "operator": "Axeman Technology Solutions LLP",
+    "aliases": [
+      "DomCop"
+    ],
+    "upstream": "domcop",
+    "links": [
+      "https://www.domcop.com/terms",
+      "https://www.domcop.com/mcp",
+      "https://www.domcop.com/how-to/export-data"
+    ],
+    "checked": "2026-12-27",
+    "operation": "DomCop hosted MCP and CSV exports",
+    "transport": "MCP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Hosted Claude and ChatGPT only, no local software or redistribution",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Terms prohibit scripted use, local MCP clients and routing answers into storing tools. Do not integrate here.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "dropcatch",
+    "operator": "DropCatch.com",
+    "aliases": [],
+    "upstream": "dropcatch",
+    "links": [
+      "https://api.dropcatch.com/documentation/index.html?urls.primaryName=v2",
+      "https://api.dropcatch.com/documentation/v2/doc.json",
+      "https://www.dropcatch.com/legal/terms"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v2 Auction_GetAuctions, OpenAPI 1.0.32.0",
+    "transport": "HTTPS GET JSON",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Auction inventory, repeatable Tlds filter",
+    "idn": "unknown",
+    "evidence": "Marketplace inventory at request time. Upstream publication delay unknown. No availability inference.",
+    "auth": "Bearer JWT from DropCatch /Authorize, API client required",
+    "env": [
+      "DROPCATCH_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "Size default 50, cursor paging. First page only.",
+    "batchSize": 1,
+    "restrictions": "showAllActive for public auction search. Do not disclose private max bids or bidder details.",
+    "sandbox": "Interactive API is production. No test host indicated.",
+    "paths": [
+      "src/providers/resale.ts"
+    ],
+    "tests": [
+      "tests/resale.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Search active auctions via searchTerm and Tlds, preserve bids without guessing a currency. 404 is a documented no-match result.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "dropcatch-drops",
+    "operator": "DropCatch.com",
+    "aliases": [],
+    "upstream": "dropcatch",
+    "links": [
+      "https://api.dropcatch.com/documentation/v2/doc.json",
+      "https://www.dropcatch.com/legal/terms"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v2 Download_GetDroppingDownload, local extracted CSV domain column",
+    "transport": "Local file, no network",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Drop inventory, DaysOut0 through DaysOut4 or AllDays",
+    "idn": "unknown",
+    "evidence": "Inventory only, file mtime in asOf. Publisher lag unknown.",
+    "auth": "Authorized export via /v2/downloads/dropping/{type}, bearer required by DropCatch",
+    "env": [
+      "DROPCATCH_DROP_FILE"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Authorized snapshots only. Absolute path to a regular file <=64 MiB and at most one day old. UTF-8 name per line or name first in a CSV/TSV projection. No automated retrieval.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/resale.ts",
+      "src/providers/resale/feeds.ts"
+    ],
+    "tests": [
+      "tests/resale.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Upcoming drops distinct from active auction listings. Extract the CSV domain column locally from a licensed report before use.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "dropcatch-legacy",
+    "operator": "NameBright",
+    "aliases": [],
+    "upstream": "dropcatch",
+    "links": [
+      "https://github.com/NameBright/DropCatchBackorderExamples",
+      "https://www.dropcatch.com/hiw/dropcatch-api"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Retired DropCatch backorder examples",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "First-party repository explicitly says this API version is no longer supported. Use v2 auction search instead.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "dropcatch-node",
+    "operator": "develanet",
+    "aliases": [
+      "npm dropcatch"
+    ],
+    "upstream": "dropcatch",
+    "links": [
+      "https://github.com/develanet/dropcatch",
+      "https://www.npmjs.com/package/dropcatch"
+    ],
+    "checked": "2026-12-27",
+    "operation": "dropcatch 1.0.1 getAuctions",
+    "transport": "Community Node.js client",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Wraps the same DropCatch auction listing service. The official v2 endpoint is integrated directly.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "dynadot-auctions",
+    "operator": "Dynadot Aftermarket",
+    "aliases": [],
+    "upstream": "dynadot",
+    "links": [
+      "https://www.dynadot.com/domain/api-document",
+      "https://www.dynadot.com/domain/api-document?api-version=2.0.0",
+      "https://www.dynadot.com/ja/domain/api-document"
+    ],
+    "checked": "2026-12-27",
+    "operation": "REST v2 GET_LISTINGS, GET_LISTING_ITEM, GET_OPEN_AUCTIONS, GET_AUCTION_DETAILS, GET_EXPIRED_CLOSEOUT_DOMAINS",
+    "transport": "HTTPS GET JSON",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Market, auction and closeout inventory",
+    "idn": "UTF-8 names in list replies. Exact IDN availability depends on the TLD.",
+    "evidence": "Marketplace inventory at request time. Upstream publication delay unknown. No availability inference.",
+    "auth": "Dynadot API bearer key, subject to account permissions",
+    "env": [
+      "DYNADOT_API_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "First page per source limited to 99 locally. Auction endpoint documents up to 100. Stop on 429.",
+    "batchSize": 1,
+    "restrictions": "Read-only records, including HugeDomains inventory when returned",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/resale.ts",
+      "src/providers/resale/dynadot.ts"
+    ],
+    "tests": [
+      "tests/resale.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Exact offer and auction lookup. For keyword search, filter a bounded first page locally. Exclude pending-sale and inactive items.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "elitedomains",
+    "operator": "ELITEDOMAINS",
+    "aliases": [
+      "ELITEDOMAINS MCP",
+      "api.elitedomains.de"
+    ],
+    "upstream": "elitedomains",
+    "links": [
+      "https://api.elitedomains.de/docs",
+      "https://api.elitedomains.de/docs.openapi"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1.0.0 checkDomainAvailability, listTLDPrices, listTheDroplist",
+    "transport": "HTTPS GET JSON",
+    "capabilities": [
+      "check",
+      "quote",
+      "estimate",
+      "resale"
+    ],
+    "tlds": "Account TLD catalog and .de, .ch, .li, .at backorder inventory",
+    "idn": "Unicode/punycode, IDNs supported by drop search",
+    "evidence": "Live registry response for check. Estimate is an account tariff. Drop dates are estimates. Simulation headers fail closed.",
+    "auth": "Personal bearer token with domains:read and catcher:read",
+    "env": [
+      "ELITEDOMAINS_TOKEN"
+    ],
+    "fees": "API included with account",
+    "quotas": "Registry 100/min and 1000/day, reduced during droptime to 10/min and 100/day on same counter. Adapter applies the lower limits to all calls. Droplist first page only.",
+    "batchSize": 1,
+    "restrictions": "Shared REST and MCP limits per account. /offers is account-only and excluded.",
+    "sandbox": "Simulation token or sandbox=1. Responses carrying X-Simulation: 1 rejected.",
+    "paths": [
+      "src/providers/resale.ts",
+      "src/providers/resale/elitedomains.ts"
+    ],
+    "tests": [
+      "tests/resale.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Preserve shortest gross EUR period price, exclude monthly amounts from annual rankings, separate net promotional tariffs and expired inventory. REST and MCP expose the same operations.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "ename",
+    "operator": "易名 eName",
+    "aliases": [],
+    "upstream": "ename",
+    "links": [
+      "https://auction.ename.com/e"
+    ],
+    "checked": "2026-12-27",
+    "operation": "域名抢注 and auction search",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "域名抢注 and auction search is presented as a user-facing feature. No supported public programmatic search contract found in the cited materials.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "expireddomains-com",
+    "operator": "ExpiredDomains.com",
+    "aliases": [],
+    "upstream": "expireddomains-com",
+    "links": [
+      "https://expireddomains.com/site/index"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Expired inventory research dashboard",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Expired inventory research dashboard is presented as a user-facing feature. No supported public programmatic search contract found in the cited materials.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "expireddomains-net",
+    "operator": "ExpiredDomains.net",
+    "aliases": [],
+    "upstream": "expireddomains-net",
+    "links": [
+      "https://www.expireddomains.net/faq/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Member-area lists",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "No API and data mining prohibited",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "FAQ explicitly says there is no API and data mining risks account closure.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "flippa",
+    "operator": "Flippa",
+    "aliases": [],
+    "upstream": "flippa",
+    "links": [
+      "https://flippa.com/buy/domains"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain sales listings",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Domain sales listings is presented as a user-facing feature. No supported public programmatic search contract found in the cited materials.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "freeddomains",
+    "operator": "FreedDomains",
+    "aliases": [],
+    "upstream": "freeddomains",
+    "links": [
+      "https://freeddomains.com/api",
+      "https://freeddomains.com/faq"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Unversioned GET /api/listings with format=csv",
+    "transport": "HTTPS CSV",
+    "capabilities": [
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Registry and public drop lists with suffix filters, full coverage varies",
+    "idn": "unknown",
+    "evidence": "Indexed dropped suggestions and pending list entries. No live confirmation.",
+    "auth": "Public, scripted list requests can be refused",
+    "env": [],
+    "fees": "Free with attribution",
+    "quotas": "One request every few seconds. Locally one every four seconds, first 50 rows, no retry.",
+    "batchSize": 1,
+    "restrictions": "Display the FreedDomains source link alongside results. No raw resale, no bot check bypass.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/resale.ts",
+      "src/providers/resale/csv.ts"
+    ],
+    "tests": [
+      "tests/resale.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Uses the documented domain column of the CSV listings, rejects unexpected headers. The separate RDAP /api/check response field names and negative semantics are undocumented.",
+    "unblock": "For /api/check request the official response and error schema or obtain an authorized free sample of each status first."
+  },
+  {
+    "id": "gname",
+    "operator": "Gname",
+    "aliases": [
+      "Gname.com"
+    ],
+    "upstream": "gname",
+    "links": [
+      "https://apidoc.gname.club/",
+      "https://apidoc.gname.club/doc-2132627",
+      "https://apidoc.gname.club/doc-2132628",
+      "https://apidoc.gname.club/doc-2132629",
+      "https://apidoc.gname.club/doc-2390091",
+      "https://apidoc.gname.club/doc-2132623",
+      "https://apidoc.gname.club/doc-2132702",
+      "https://apidoc.gname.club/doc-2132687",
+      "https://apidoc.gname.club/doc-2132680",
+      "https://apidoc.gname.club/zh-cn/2105892m0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Unversioned /api/domain/check, /api/domain/price, /api/sales/list, /api/bid/list, /api/dropcatch/list",
+    "transport": "Signed HTTPS POST form → JSON",
+    "capabilities": [
+      "check",
+      "quote",
+      "estimate",
+      "resale"
+    ],
+    "tlds": "Registrar Tld catalog and market inventory",
+    "idn": "unknown",
+    "evidence": "Point-in-time registrar status, tariff, listed price and drop data. No documented registry freshness guarantee.",
+    "auth": "Reseller API application. Configure only the bare hostname supplied as API HOST by Gname.",
+    "env": [
+      "GNAME_API_HOST",
+      "GNAME_APP_ID",
+      "GNAME_APP_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "Listings support pages of 20 to 1000. Read only the first 20 or 50.",
+    "batchSize": 1,
+    "restrictions": "Read permissions only. Avoid auction entry operations that freeze deposits.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/resale.ts",
+      "src/providers/resale/gname.ts"
+    ],
+    "tests": [
+      "tests/resale.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Provider-required signed form. No assumed currency or multi-year units. Chinese drop-list documentation supplies the item response absent from the English page.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "godaddy-auctions",
+    "operator": "GoDaddy Auctions",
+    "aliases": [
+      "GoDaddy Expiry API"
+    ],
+    "upstream": "godaddy",
+    "links": [
+      "https://developer.godaddy.com/en/docs/api-users/auctions",
+      "https://developer.godaddy.com/en/docs/api-users/buy-a-domain/bidding",
+      "https://developer.godaddy.com/docs/references/rest/auctions/check-listing-availability"
+    ],
+    "checked": "2026-12-27",
+    "operation": "POST /v1/customers/MY/aftermarket/listings/available?includes=listing",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Active GoDaddy Auctions listings",
+    "idn": "unknown",
+    "evidence": "Marketplace inventory at request time. Upstream publication delay unknown. No availability inference.",
+    "auth": "Eligible Auctions account and Classic developer key pair. Personal access tokens unsupported.",
+    "env": [
+      "GODADDY_KEY",
+      "GODADDY_SECRET"
+    ],
+    "fees": "unknown",
+    "quotas": "Up to 50 exact listings per request, not a registration batch",
+    "batchSize": 1,
+    "restrictions": "Listing availability only. No payment profiles, purchase previews or bids.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/resale.ts"
+    ],
+    "tests": [
+      "tests/resale.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Exact domain or label plus tlds. Current bids exclude renewal and transfer, converted separately from micro-units.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "godaddy-inventory",
+    "operator": "GoDaddy Auctions",
+    "aliases": [],
+    "upstream": "godaddy",
+    "links": [
+      "https://developer.godaddy.com/en/docs/api-users/buy-a-domain/bidding",
+      "https://inventory.auctions.godaddy.com/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Auctions Inventory Files (unversioned), domain column projected from JSON or XML",
+    "transport": "Local file, no network",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Expired auctions and closeouts",
+    "idn": "unknown",
+    "evidence": "Inventory only, file mtime in asOf. Publisher lag unknown.",
+    "auth": "Use an authorized inventory download",
+    "env": [
+      "GODADDY_INVENTORY_FILE"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Authorized snapshots only. Absolute path to a regular file <=64 MiB and at most one day old. UTF-8 name per line or name first in a CSV/TSV projection. No automated retrieval.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/resale.ts",
+      "src/providers/resale/feeds.ts"
+    ],
+    "tests": [
+      "tests/resale.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Keyword filtering across an authorized inventory projection, independent of Classic credentials. Refresh from the official downloads and extract the name column first. Use godaddy-auctions to confirm a current bid.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "juming",
+    "operator": "聚名网",
+    "aliases": [
+      "Juming"
+    ],
+    "upstream": "juming",
+    "links": [
+      "https://www.juming.com/api.htm",
+      "https://www.juming.com/agent_api.htm"
+    ],
+    "checked": "2026-12-27",
+    "operation": "查询域名注册状态, 查询删除列表, 竞价列表, 一口价",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Paid partner enrollment",
+    "env": [],
+    "fees": "Advertised CNY 18,500/year for full API package, individual modules separately priced",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Chinese application guide lists supported registration status and sales operations and pricing, without request and response contracts.",
+    "unblock": "Obtain reseller technical documentation for the registration, auction and buy-now modules and verify permissions."
+  },
+  {
+    "id": "kifdom",
+    "operator": "KifDom",
+    "aliases": [],
+    "upstream": "kifdom",
+    "links": [
+      "https://www.kifdom.com/api/v1/docs/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "API v1",
+    "transport": "HTTPS JSON",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Official API lists owned domains and user preorders. No public inventory search or check operation. Creating orders is outside scope.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "namebio",
+    "operator": "NameBio",
+    "aliases": [
+      "Verisign Drop Order"
+    ],
+    "upstream": "verisign",
+    "links": [
+      "https://api.namebio.com/docs/#verisign",
+      "https://api.namebio.com/docs/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Verisign drop order, POST /verisign or complete report, 2026-07-18 docs",
+    "transport": "HTTPS POST JSON or operator-pinned text file",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": ".com and .net",
+    "idn": "unknown",
+    "evidence": "Scheduled pending deletion over the next six days. No registration assertion. Local mtime must be within one day.",
+    "auth": "Public, optional local NAMEBIO_DROP_FILE",
+    "env": [
+      "NAMEBIO_DROP_FILE"
+    ],
+    "fees": "Free for this endpoint",
+    "quotas": "5 requests per IP per 24 hours, up to 100 names each. Local process caps 5 requests and 2 names each.",
+    "batchSize": 1,
+    "restrictions": "Shared IP quota applies across processes. Use complete report for volume. Paid historical-sales data outside scope.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/resale.ts",
+      "src/providers/resale/feeds.ts"
+    ],
+    "tests": [
+      "tests/resale.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Search exact names or a label with .com/.net. For keyword search set the optional file path to the complete DOMAIN:EXPIRES_DATE text report (<=64 MiB), bypassing network access.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "namecheap-auctions",
+    "operator": "Namecheap Market",
+    "aliases": [],
+    "upstream": "namecheap",
+    "links": [
+      "https://www.namecheap.com/support/knowledgebase/article.aspx/10690/15/beginners-guide-to-auctions-api/",
+      "https://aftermarketapi.namecheap.com/client/swagger.json",
+      "https://www.namecheap.com/market/auctions/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "listSales v1.0.0 GET /sales",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Market auctions, comma-separated TLD filter",
+    "idn": "unknown",
+    "evidence": "Marketplace inventory at request time. Upstream publication delay unknown. No availability inference.",
+    "auth": "Bearer Market API key, separate from registrar credentials. Onboarding and verified phone required.",
+    "env": [
+      "NAMECHEAP_MARKET_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "Cursor paging, default 100 rows. First page only here.",
+    "batchSize": 1,
+    "restrictions": "Read active auctions only",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/resale.ts"
+    ],
+    "tests": [
+      "tests/resale.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Search by keyword or exact name. Market reports USD. Preserve renewal and next bid separately.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "namejet",
+    "operator": "NameJet",
+    "aliases": [],
+    "upstream": "snapnames",
+    "links": [
+      "https://snapnames.com/faqs.action",
+      "https://www.namejet.com/userguide.action"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Auction inventory",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Operator confirms identical inventory on a combined platform. Use the SnapNames snapshot adapter.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "namepros-ads",
+    "operator": "NamePros",
+    "aliases": [],
+    "upstream": "namepros-ads",
+    "links": [
+      "https://www.namepros.com/pages/dynamic-ads-api/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Dynamic Ads API",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Advertiser listing push, not a documented read operation for market inventory.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "park-io",
+    "operator": "Park.io",
+    "aliases": [],
+    "upstream": "park-io",
+    "links": [
+      "https://park.io/support",
+      "https://blog.park.io/articles/park-io-api/",
+      "https://blog.park.io/articles/rss-feeds/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "JSON and RSS domain listings and auctions",
+    "transport": "JSON, RSS",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The current support FAQ offers JSON and RSS for auctions but both linked API guides were inaccessible. The downloadable sales CSV is historical.",
+    "unblock": "Obtain the current official JSON or RSS endpoint list and response examples from support before configuring search."
+  },
+  {
+    "id": "registercompass",
+    "operator": "RegisterCompass",
+    "aliases": [],
+    "upstream": "registercompass",
+    "links": [
+      "https://www.registercompass.com/faq/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Searches and scheduled email lists",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Searches and scheduled email lists is presented as a user-facing feature. No supported public programmatic search contract found in the cited materials.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "sedo",
+    "operator": "Sedo GmbH",
+    "aliases": [
+      "Sedo Basic",
+      "Sedo Service Provider"
+    ],
+    "upstream": "sedo",
+    "links": [
+      "https://api.sedo.com/apidocs/v1/",
+      "https://api.sedo.com/apidocs/v1/Basic/functions/sedoapi_DomainSearch.html",
+      "https://api.sedo.com/apidocs/v1/ServiceProvider/functions/sedoapi_DomainSearch.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "DomainSearch v1.0",
+    "transport": "HTTPS POST form → XML",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Marketplace inventory, optional TLD filter",
+    "idn": "UTF-8 keyword, ACE names",
+    "evidence": "Marketplace inventory at request time. Upstream publication delay unknown. No availability inference.",
+    "auth": "Partner ID and signing key with Basic or Service Provider access",
+    "env": [
+      "SEDO_PARTNER_ID",
+      "SEDO_SIGN_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "Up to 1000 results, request rate unknown",
+    "batchSize": 1,
+    "restrictions": "Authorized Sedo API customers. Partner distribution agreements may apply.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/resale.ts"
+    ],
+    "tests": [
+      "tests/resale.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Domain-only keyword search. SOAP has the same function. Website offers excluded and 0.00 means no defined price.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "sedo-partner",
+    "operator": "Sedo GmbH",
+    "aliases": [],
+    "upstream": "sedo",
+    "links": [
+      "https://sedo.com/member/partner/integration.php?language=us"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Partner keysearch.php4, unversioned",
+    "transport": "HTTPS GET → hash-delimited text",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Across partner listings",
+    "idn": "unknown",
+    "evidence": "Marketplace inventory at request time. Upstream publication delay unknown. No availability inference.",
+    "auth": "Partner integration, no key in example",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Use under Sedo partner terms. Keywords appear in request URL.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/resale.ts"
+    ],
+    "tests": [
+      "tests/resale.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Alternate access to the same listings without prices. The daily rotating partner lists are subsets and recent sales are historical.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "snapnames",
+    "operator": "SnapNames",
+    "aliases": [
+      "NameJet inventory"
+    ],
+    "upstream": "snapnames",
+    "links": [
+      "https://www.snapnames.com/download.action",
+      "https://snapnames.com/faqs.action"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Auction Lists unversioned, CSV or extracted text",
+    "transport": "Local file, no network",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Available Soon, In Auction, Expiring, Deleting and Premium Partner lists",
+    "idn": "unknown",
+    "evidence": "Inventory only, file mtime in asOf. Publisher lag unknown.",
+    "auth": "Use a permitted download from SnapNames or NameJet",
+    "env": [
+      "SNAPNAMES_FILE"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Authorized snapshots only. Absolute path to a regular file <=64 MiB and at most one day old. UTF-8 name per line or name first in a CSV/TSV projection. No automated retrieval.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/resale.ts",
+      "src/providers/resale/feeds.ts"
+    ],
+    "tests": [
+      "tests/resale.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Operator explicitly invites analysis of auction list downloads. Search a local domain column extracted from the chosen list.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "spamzilla",
+    "operator": "SpamZilla",
+    "aliases": [],
+    "upstream": "spamzilla",
+    "links": [
+      "https://www.spamzilla.io/faq/domains-table-seo-metrics/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Expired domain table",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Expired domain table is presented as a user-facing feature. No supported public programmatic search contract found in the cited materials.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "ukbackorder",
+    "operator": "UK Backorder",
+    "aliases": [],
+    "upstream": "ukbackorder",
+    "links": [
+      "https://bid.ukbackorder.uk/faq.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "UK dropcatch auctions",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "UK dropcatch auctions is presented as a user-facing feature. No supported public programmatic search contract found in the cited materials.",
+    "unblock": "n/a"
+  }
+]

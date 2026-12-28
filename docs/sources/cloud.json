@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-27",
+  "scope": "Cloud registrar and hosting API contracts. Public documentation only, with no provider calls.",
+  "screened": 16,
+  "implemented": 6,
+  "distinctOperators": 14,
+  "excluded": 9,
+  "duplicate": 1,
+  "decisions": [
+    "vercel",
+    "route53",
+    "gandi",
+    "gandi-rpc",
+    "google-cloud",
+    "azure",
+    "vercel-cli",
+    "railway",
+    "firebase-hosting",
+    "replit",
+    "fly-io",
+    "shopify",
+    "hubspot",
+    "webflow",
+    "duda",
+    "site-pro"
+  ],
+  "deduplication": "Count direct and CLI interfaces sharing one upstream offer together. gandi and gandi-rpc share one registrar and price grid. AWS may use Gandi by TLD, Azure uses GoDaddy, and Google Cloud uses Squarespace. Each retains its distinct reseller contract.",
+  "discovery": [
+    {
+      "queries": [
+        "site:vercel.com docs domains availability bulk check prices limits registrar Vercel",
+        "site:vercel.com/docs/cli domains search json output Vercel --format",
+        "site:vercel.com/docs prices in USD US dollars domain purchase registration fees USD Vercel"
+      ],
+      "leads": [
+        "vercel",
+        "vercel-cli"
+      ]
+    },
+    {
+      "queries": [
+        "site:docs.aws.amazon.com Amazon Route 53 Domains limit requests per second CheckDomainAvailability suggestions costs",
+        "site:docs.aws.amazon.com Route 53 registrars Amazon Registrar Gandi registrar of record ccTLD 2026",
+        "site:aws.amazon.com route53 domains ListPrices checkdomainavailability GetDomainPrices pricing permissions"
+      ],
+      "leads": [
+        "route53"
+      ]
+    },
+    {
+      "queries": [
+        "site:api.gandi.net domain check available domains v5 multiple domains check prix",
+        "Gandi domaine disponibilité API processes=renew check v5 prix création renouvellement",
+        "Gandi legacy XML-RPC api sunset availability bulk 2026"
+      ],
+      "leads": [
+        "gandi",
+        "gandi-rpc"
+      ]
+    },
+    {
+      "queries": [
+        "site:docs.cloud.google.com domains searchDomains retrieveRegisterParameters cloud domains available new registrations sunset",
+        "site:docs.cloud.google.com Cloud Domains API quota search requests per minute",
+        "site:learn.microsoft.com domains get recommendations checkdomainavailability REST API App Service Domain",
+        "site:learn.microsoft.com App Service Domains GoDaddy supported top level domains list"
+      ],
+      "leads": [
+        "google-cloud",
+        "azure"
+      ]
+    },
+    {
+      "queries": [
+        "site:docs.railway.com domain search Railway CLI domain check availability GraphQL availability",
+        "site:github.com/railwayapp/cli domain availability search schema registerDomain",
+        "site:docs.replit.com Replit MCP API tools domain availability check names purchase search",
+        "site:fly.io/docs domain purchase custom domains availability register CLI",
+        "site:firebase.google.com/docs/reference/rest hosting CustomDomains get domains availability obtain"
+      ],
+      "leads": [
+        "railway",
+        "replit",
+        "fly-io",
+        "firebase-hosting"
+      ]
+    },
+    {
+      "queries": [
+        "site:shopify.dev domain search registration domainAvailability availability GraphQL domains register",
+        "site:developers.hubspot.com latest domains API connected domains CMS get",
+        "site:developers.webflow.com/data/reference list custom domains API",
+        "site:developer.duda.co domain search availability buy domain api",
+        "site:site.pro API search domain availability domain purchase"
+      ],
+      "leads": [
+        "shopify",
+        "hubspot",
+        "webflow",
+        "duda",
+        "site-pro"
+      ]
+    }
+  ],
+  "pagination": "Web relevance queries screened the first result set, following primary references. All fields of Railway Query were filtered by domain or registrar. Vercel paths were extracted from the complete OpenAPI document. Other contract pages are unpaginated. No directory-wide completeness implied.",
+  "snapshots": [
+    {
+      "url": "https://openapi.vercel.sh/",
+      "filter": "jq -cS '.paths | with_entries(select(.key==\"/v1/registrar/domains/search\" or .key==\"/v1/registrar/tlds/{tld}/price\"))'",
+      "sha256": "2e4f93afaa041f3706908b8216bce26e122675b83064adc3b1896292e4bfb26d"
+    },
+    {
+      "url": "https://github.com/vercel/vercel/blob/1171826449869b98c484b5932583f70cace3f924/internals/cli-core/src/commands/domains/search.ts",
+      "blob": "ef6f62d280ac5e4ce8edba93c3d6aa4a422c79e4",
+      "filter": "normalizeQuery, pageTlds.map and registrar/domains/search"
+    },
+    {
+      "url": "https://github.com/railwayapp/cli/blob/master/src/gql/schema.json",
+      "blob": "3f419b4ea26f1fd277a752338286286573b1ae39",
+      "filter": "jq '.data.__schema.types[] | select(.name==\"Query\") | .fields[] | select(.name | test(\"domain|registrar\";\"i\")) | .name'"
+    },
+    {
+      "package": "@aws-sdk/client-route-53-domains",
+      "version": "3.1197.0",
+      "filter": "dist-types/models/models_0.d.ts, CheckDomainAvailabilityResponse and PriceWithCurrency"
+    }
+  ],
+  "gaps": [
+    "No sandbox or production checks. Validate account entitlements and actual quotas before operator opt-in.",
+    "Vercel and Azure IDN search coverage is not stated in the reviewed API pages. Gandi XML-RPC requires existing legacy eligibility.",
+    "Scaleway and Netlify forwarded to the hosting group and excluded from this group count. Asian clouds are tracked separately.",
+    "Hosting group handles WordPress.com, Wix and Squarespace direct. Weebly developer domain-registration queries returned no results."
+  ],
+  "evidence": "See docs/providers/cloud.json links and tests/cloud.test.ts synthetic responses. Unknown facts remain explicit."
+}

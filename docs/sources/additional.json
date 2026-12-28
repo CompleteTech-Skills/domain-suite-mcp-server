@@ -1,0 +1,118 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Supplementary developer portals, official SDK and CLI packages, North American registrars and selected MCP directory leads.",
+  "packages": {
+    "pages": [
+      {
+        "url": "https://registry.npmjs.org/-/v1/search?text=keywords%3Adomain-registrar&size=250",
+        "count": 11,
+        "total": 11,
+        "sha256": "52f4fc2ba25f8f6c3888a7ea9eadac1944c0c4173952f29d2f10dccf34b992df",
+        "next": null
+      },
+      {
+        "url": "https://registry.npmjs.org/-/v1/search?text=keywords%3Adomain-availability&size=250",
+        "count": 46,
+        "total": 46,
+        "sha256": "5a1c3c5481fc1cfd899db4aa9c5862df080685140519830ba2904400c60d1fb6",
+        "next": null
+      },
+      {
+        "url": "https://packagist.org/search.json?q=domain%20registrar&per_page=100",
+        "count": 100,
+        "total": 127,
+        "sha256": "364fce86bec0bdb542c9767a301ab8f0956ad92d7c65340536aae4303a9f1518",
+        "next": "https://packagist.org/search.json?q=domain%20registrar&page=2&per_page=100"
+      },
+      {
+        "url": "https://packagist.org/search.json?q=domain%20registrar&page=2&per_page=100",
+        "count": 27,
+        "total": 127,
+        "sha256": "d16ad53ebc89374246362d1cd5c287c876c9e0c06f15ad594bc8ad2b9138ef98",
+        "next": null
+      }
+    ],
+    "totalRows": 184,
+    "uniqueIds": 182,
+    "hash": "SHA-256 of sorted, registry-prefixed identifiers (npm: or packagist:) joined by LF without a trailing newline. No package installation.",
+    "selectedVersions": [
+      {
+        "name": "domain-availability-mcp",
+        "version": "1.1.1",
+        "tarball": "https://registry.npmjs.org/domain-availability-mcp/-/domain-availability-mcp-1.1.1.tgz",
+        "integrity": "sha512-3flgcdJL1vEKxiNCQXUC37qSm8JS9XIHJpRHpZPJSM1SL4seLwM2up/W+OGLCPsovw+ba/FD9IFHtKU53CF0mg=="
+      },
+      {
+        "name": "nymwell",
+        "version": "0.1.0",
+        "tarball": "https://registry.npmjs.org/nymwell/-/nymwell-0.1.0.tgz",
+        "integrity": "sha512-gcEfgDuzsNhqn9v9WpSLI/xIbici7R/CcvA5pY56rhD/OdFALzmDKjGE6GeBs/hZUDbJPn6uUIzggI2knb/b+A=="
+      },
+      {
+        "name": "namedaemon",
+        "version": "0.2.1",
+        "tarball": "https://registry.npmjs.org/namedaemon/-/namedaemon-0.2.1.tgz",
+        "integrity": "sha512-jgCWt4btYPokdVgQfx7mdZwLPLW6dQyUT5yC5Z/BXybFE1jQe2VgiqwcnQ6/O/hrmuIUjmT1zyzVYDlxiE07ag=="
+      },
+      {
+        "name": "namesniper-mcp",
+        "version": "1.1.2",
+        "tarball": "https://registry.npmjs.org/namesniper-mcp/-/namesniper-mcp-1.1.2.tgz",
+        "integrity": "sha512-BH2eevLkycg32p83L2Zfo9QspYvmBCU5fIOftHpKB6eq8rQpUpwTI6ER7PMJyUM+DsTI18IdgW7DuDHmVrHboA=="
+      }
+    ]
+  },
+  "documentation": [
+    {
+      "url": "https://host.al/api/v1/openapi.json",
+      "sha256": "a78b7cceb2196d5a22c1d90e4c7796977fd6d7b8e6124bdece4df358b2089ff2"
+    },
+    {
+      "url": "https://host.al/api/v1/catalog.json",
+      "sha256": "91102ffa02e509332eb3629fbfa4f0f8477f97ab265c5b925d284217d5f5f380"
+    },
+    {
+      "url": "https://www.valuly.ai/apidocs",
+      "sha256": "6e6751aede8c86cf456510307414d11e5e8ace80e2cf627421cec43e067a8c9a"
+    },
+    {
+      "url": "https://docs.sandbox.rest.easydns.net:3001/swagger3.yaml",
+      "sha256": "6b4203d74ab6b2cc7f6857fa378755cc433a8242a1d2b95b1c05cc5a6bf4f54d"
+    },
+    {
+      "url": "https://nymwell.com/openapi.json",
+      "sha256": "c0060871f36c7c3bc5886e6ec39ef4d54362dc4c9f936a9b4574b6db18d4e49d"
+    },
+    {
+      "url": "https://nymwell.com/tlds.json",
+      "sha256": "c29f69e2f603be9df0564e666032d7b8a2ad65d1f07c408f47b9d068c0e83d7c"
+    },
+    {
+      "url": "https://namesniper.pro/openapi.yaml",
+      "sha256": "fd6bfd6608b2d6b6f7273e24d47564715dbc2d6e8fa7a678d51fb63f71d00277"
+    }
+  ],
+  "queries": [
+    "North America domain registrar API SDK check availability domain registrars NameSilo Sav Rebel easyDNS Dynadot Spaceship Canada API documentation",
+    "site:npmjs.com \"domains\" \"availability\" registrar SDK REST DNS availability domain check registrar API",
+    "site:packagist.org domain availability registrar api reseller SDK North America",
+    "site:pkg.go.dev domains registrar \"CheckAvailability\" registrar API SDK",
+    "site:canspace.ca domains registration API domain reseller WHMCS domains availability",
+    "site:rebel.com \"API\" registering domains reseller ID API availability domain names dns automation",
+    "site:docs.easydns.com domain registration registrar availability API domain availability check GET",
+    "site:dnsimple.com TLD registration cost public CSV price list json prices USD",
+    "\"check_domain_availability\" \"names\" \"openkrill\" output schema JSON startup status source names domains",
+    "site:namechan.com \"API\" JSON Output schema price available check_domains \"status\"",
+    "site:namesniper.pro \"OpenAPI\" namesniper generate domains OpenAPI.json docs sdk"
+  ],
+  "screening": "First ranked web result sets only. Follow the official links in docs/providers/additional.json. SDK keyword pages enumerated above are discovery inputs, not additional provider counts. PHP leads handed off to SDK inventory. Triage another provider only for a distinct price, supported data source or change in access.",
+  "decisionCounts": {
+    "screened": 14,
+    "implemented": 11,
+    "blocked": 1,
+    "excluded": 2
+  },
+  "dedup": "Match registry aliases and IANA numbers to operator links. Count dnsimple and dnsimple-research together by operator. Count nymwell and nymwell-lookup together by operator. Treat OpenKrill, Valuly and Nymwell as sharing upstreams where cited. Local SDK and remote MCP aliases do not add offers.",
+  "fixtures": "All synthetic. Public API examples and SDK field definitions at each catalog entry. OpenKrill nested output shape cross-checked against the listed tool schema mirror. No upstream calls or paid actions during tests.",
+  "gaps": "Search rankings and catalogs change. Hashes identify docs as reviewed. PHP and npm keyword results include DNS, generic registration code and community wrappers, and are not a census. No personal or sandbox credentials used. See per-entry unblock steps."
+}

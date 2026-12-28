@@ -1,0 +1,3279 @@
+[
+  {
+    "id": "remotify",
+    "operator": "Remotify Domain Discovery",
+    "aliases": [
+      "io.github.onlsol/domain-discovery-remotify-mcp"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://domain-discovery.remotify.run/",
+      "https://github.com/onlsol/domain-discovery.remotify.run"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 POST /v1/check or check_domains",
+    "transport": "REST JSON, equivalent Streamable HTTP or local npm bridge",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "IANA RDAP coverage and DNS",
+    "idn": "unknown",
+    "evidence": "Public DNS and IANA registry RDAP, request time, cache age unknown",
+    "auth": "anonymous or optional Bearer token for higher limits",
+    "env": [
+      "DOMAIN_DISCOVERY_API_KEY"
+    ],
+    "fees": "free",
+    "quotas": "Anonymous 20 names/request, 30 requests/min",
+    "batchSize": 20,
+    "restrictions": "Respect plan limits and notices.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-oss.ts",
+      "src/providers/mcp-oss/public.ts"
+    ],
+    "tests": [
+      "tests/mcp-oss.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "REST exposes the same results with less protocol overhead. Responses decided by DNS cannot establish registration.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "digmyname",
+    "operator": "DigMyName",
+    "aliases": [
+      "io.github.seomarlboro/domain-check-skills-mcp"
+    ],
+    "upstream": "digmyname",
+    "links": [
+      "https://digmyname.com/api",
+      "https://digmyname.com/terms",
+      "https://github.com/seomarlboro/digmyname/blob/main/supabase/functions/public-api/index.ts",
+      "https://github.com/seomarlboro/digmyname/blob/main/supabase/functions/public-api/rules.ts"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 public-api/check, search, registrars",
+    "transport": "REST JSON, equivalent local MCP",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest",
+      "estimate",
+      "resale"
+    ],
+    "tlds": "50+ advertised, search up to 12 extensions per label",
+    "idn": "A-label single checks, ASCII extensions in search",
+    "evidence": "Aggregates RDAP, DNS, Fastly. Catalog refreshed weekly, premium quotes asynchronous.",
+    "auth": "public",
+    "env": [],
+    "fees": "free",
+    "quotas": "10 requests/10s, 60/min, 5000 names/IP/UTC day",
+    "batchSize": 12,
+    "restrictions": "Link to https://digmyname.com. CLI reserves one request per domain in case each label is distinct.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-oss.ts",
+      "src/providers/mcp-oss/digmyname.ts"
+    ],
+    "tests": [
+      "tests/mcp-oss.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Multi-TLD checks per stem, catalog estimates and exact-name resale indicators. Listings are signals, not verified offers.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "tldmint",
+    "operator": "TLDMint",
+    "aliases": [
+      "io.github.cputop/tldmint-mcp"
+    ],
+    "upstream": "cloudflare-dns",
+    "links": [
+      "https://tldmint.com/openapi.json",
+      "https://tldmint.com/ai-api/",
+      "https://github.com/cputop/tldmint-mcp/blob/main/dist/tldmint-widget.min.js"
+    ],
+    "checked": "2026-12-27",
+    "operation": "OpenAPI 1.1.0 GET /api/generate, saas-ai",
+    "transport": "REST JSON, equivalent local or remote MCP",
+    "capabilities": [
+      "suggest"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Live Cloudflare DoH, DNS omission is inconclusive",
+    "auth": "public",
+    "env": [],
+    "fees": "free",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-oss.ts",
+      "src/providers/mcp-oss/public.ts"
+    ],
+    "tests": [
+      "tests/mcp-oss.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The official widget consumes results[].domain. /api/check advertises DNS bulk checks but its open object response omits field semantics.",
+    "unblock": "Obtain a publisher response schema for /api/check before adding DNS-only batch evidence."
+  },
+  {
+    "id": "domain-search-king",
+    "operator": "Domain Search King",
+    "aliases": [
+      "io.github.johnsmalls22-rgb/domain-search-king-mcp"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://domainsearchking.com/domain-availability-api",
+      "https://domainsearchking.com/mcp",
+      "https://domainsearchking.com/.well-known/mcp/server-card.json",
+      "https://github.com/johnsmalls22-rgb/domain-search-king-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "GET /api/batch and MCP 1.0.0 find_available_domains, find_available_domains_by_pattern",
+    "transport": "REST JSON and Streamable HTTP MCP",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "tlds": ".com naming, pattern search up to 6 extensions, RDAP coverage for checks",
+    "idn": "unknown",
+    "evidence": "Indexed RDAP negative up to 10 minutes, positive up to 24 hours, WHOIS fallback for pattern search",
+    "auth": "public",
+    "env": [],
+    "fees": "free",
+    "quotas": "REST fair use, MCP 10 calls/IP/UTC day",
+    "batchSize": 120,
+    "restrictions": "No-store. Contact operator for commercial or high-volume use.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-oss.ts",
+      "src/providers/mcp-oss/public.ts"
+    ],
+    "tests": [
+      "tests/mcp-oss.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Batch maps true, false or null by domain. MCP suggestions are extracted from documented register links. No checkout link is followed.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "phani-domain-finder",
+    "operator": "Sra1Phani Domain Finder",
+    "aliases": [
+      "io.github.Sra1Phani/domain-finder"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://github.com/Sra1Phani/domain-finder/blob/main/lib/mcp/register.ts",
+      "https://github.com/Sra1Phani/domain-finder/blob/main/lib/mcp/handlers.ts",
+      "https://github.com/Sra1Phani/domain-finder/blob/main/packages/core/src/brand.ts"
+    ],
+    "checked": "2026-12-27",
+    "operation": "0.1.0 check_name and generate_names",
+    "transport": "Streamable HTTP MCP",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "tlds": "IANA RDAP and operator overrides",
+    "idn": "unknown",
+    "evidence": "RDAP registration object with inferred status, cache age unknown. Generated candidates may use AI.",
+    "auth": "public",
+    "env": [],
+    "fees": "free",
+    "quotas": "10 names per check, up to 50 ideas",
+    "batchSize": 10,
+    "restrictions": "Operator records queries and checks a namespace. Do not use for sensitive briefs. No inventory scans.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-oss.ts",
+      "src/providers/mcp-oss/public.ts"
+    ],
+    "tests": [
+      "tests/mcp-oss.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The public check cannot disable all package registry searches. Requests explicitly restrict the extra namespace to npm and the domain matrix to submitted pairs.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domainroc",
+    "operator": "DomainROC",
+    "aliases": [],
+    "upstream": "domainroc",
+    "links": [
+      "https://github.com/sinianchu9/domainroc-mcp-server/blob/main/src/domainroc_mcp/server.py",
+      "https://github.com/sinianchu9/domainroc-mcp-server/blob/main/src/domainroc_mcp/account.py",
+      "https://github.com/sinianchu9/domainroc-mcp-server"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Agent MCP v0.2 check_domain via GET /api/public/domains/check",
+    "transport": "HTTPS REST JSON from official Python MCP client",
+    "capabilities": [
+      "check",
+      "estimate"
+    ],
+    "tlds": "unknown",
+    "idn": "ASCII A-label",
+    "evidence": "Instant-flow registrar preview, 45 s cache, registry freshness unknown",
+    "auth": "public",
+    "env": [],
+    "fees": "free",
+    "quotas": "5 requests/minute and 200/day per connector process",
+    "batchSize": 1,
+    "restrictions": "Only individual explicit checks. Never use account operations.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-oss.ts",
+      "src/providers/mcp-oss/public.ts"
+    ],
+    "tests": [
+      "tests/mcp-oss.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The first-party connector pins separate storefronts and a shared public read interface. Estimates retain USDT and premium status.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "namepopo",
+    "operator": "Namepopo",
+    "aliases": [],
+    "upstream": "domainroc",
+    "links": [
+      "https://github.com/sinianchu9/domainroc-mcp-server/blob/main/src/domainroc_mcp/server.py",
+      "https://github.com/sinianchu9/domainroc-mcp-server/blob/main/src/domainroc_mcp/account.py",
+      "https://github.com/sinianchu9/domainroc-mcp-server"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Agent MCP v0.2 check_domain via GET /api/public/domains/check",
+    "transport": "HTTPS REST JSON from official Python MCP client",
+    "capabilities": [
+      "check",
+      "estimate"
+    ],
+    "tlds": "unknown",
+    "idn": "ASCII A-label",
+    "evidence": "Instant-flow registrar preview, 45 s cache, registry freshness unknown",
+    "auth": "public",
+    "env": [],
+    "fees": "free",
+    "quotas": "5 requests/minute and 200/day per connector process",
+    "batchSize": 1,
+    "restrictions": "Only individual explicit checks. Never use account operations.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-oss.ts",
+      "src/providers/mcp-oss/public.ts"
+    ],
+    "tests": [
+      "tests/mcp-oss.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The first-party connector pins separate storefronts and a shared public read interface. Estimates retain USDT and premium status.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "agent-domain-service",
+    "operator": "AgentDomainService",
+    "aliases": [],
+    "upstream": "namecom",
+    "links": [
+      "https://github.com/gregm711/agent-domain-service-mcp",
+      "https://agentdomainservice.com/openapi.json",
+      "https://agentdomainservice.com/docs/domain-availability-api"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.2.0 and v1 lookup, explore, brainstorm, domains/search",
+    "transport": "REST and stdio MCP",
+    "capabilities": [
+      "check",
+      "suggest",
+      "estimate"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Name.com wrapper with unspecified cache TTL",
+    "auth": "anonymous per README",
+    "env": [],
+    "fees": "free per README",
+    "quotas": "fair use",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Both official OpenAPI and developer documentation URLs returned HTTP 503 DEPLOYMENT_PAUSED. No current operational service verified.",
+    "unblock": "Wait for the owner to restore the API and confirm the published SDK contract."
+  },
+  {
+    "id": "canyougrab",
+    "operator": "CanYouGrab",
+    "aliases": [
+      "io.github.einiba/canyougrab"
+    ],
+    "upstream": "canyougrab",
+    "links": [
+      "https://github.com/einiba/canyougrab-api/blob/main/portal/config/routes.oas.json",
+      "https://portal.canyougrab.it/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "OpenAPI 8.0.0 POST /api/check/bulk",
+    "transport": "HTTPS REST JSON, SDK MCP wrapper",
+    "capabilities": [
+      "check",
+      "batch",
+      "resale"
+    ],
+    "tlds": "Any resolvable TLD subject to restrictions",
+    "idn": "unknown",
+    "evidence": "DNS/WHOIS/RDAP and cache, original checked_at retained. Only explicit registered evidence counts.",
+    "auth": "Bearer key from developer account",
+    "env": [
+      "CANYOUGRAB_API_KEY"
+    ],
+    "fees": "Free 500 monthly lookups, paid plans including Pro 50,000/month for USD 20",
+    "quotas": "Free 30/minute, 30 names/request. Paid up to 100 names/request. Locally capped at 30 and two calls per tool.",
+    "batchSize": 30,
+    "restrictions": "Metered opt-in. Long polls can exceed the local timeout. Never replay charged lookups automatically.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-oss.ts",
+      "src/providers/mcp-oss/credits.ts"
+    ],
+    "tests": [
+      "tests/mcp-oss.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The source and timestamp distinguish RDAP, DNS, cache and closed brand TLDs. Marketplace nameserver hints are labeled and returned only for an exact listing query.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "dotslug",
+    "operator": "Dotslug",
+    "aliases": [
+      "io.github.dotslug/dotslug"
+    ],
+    "upstream": "dotslug",
+    "links": [
+      "https://dotslug.com/docs",
+      "https://github.com/dotslug/dotslug/blob/main/bin/dotslug.mjs"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 POST /api/v1/check",
+    "transport": "REST JSON, equivalent remote MCP and npm CLI",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest",
+      "estimate"
+    ],
+    "tlds": "Single-label ASCII ICANN TLDs, up to ten in a suggestion request",
+    "idn": "Adapter excludes internationalized labels to avoid slug rewriting",
+    "evidence": "RDAP, WHOIS or DNS and cache. Catalog estimates only. Original timestamp when supplied.",
+    "auth": "Anonymous or optional Bearer key",
+    "env": [
+      "DOTSLUG_API_KEY"
+    ],
+    "fees": "Anonymous 15 units/24h/IP. Optional free or prepaid account. Core costs one unit per name.",
+    "quotas": "Anonymous 3 names/request. Authenticated 5 or up to 50. Adapter caps at 3 names, 3 calls per tool, 5 requests per 24h per server.",
+    "batchSize": 3,
+    "restrictions": "Metered opt-in even for trial. Skip handle lookups and force refresh.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-oss.ts",
+      "src/providers/mcp-oss/credits.ts"
+    ],
+    "tests": [
+      "tests/mcp-oss.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The CLI and MCP use the same matrix endpoint. Partition explicit names by TLD and omit all handles. Retain the published cheapest first-year seller as an estimate.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "vee3",
+    "operator": "Vee3",
+    "aliases": [
+      "io.github.Vee3io/vee3"
+    ],
+    "upstream": "namecheap",
+    "links": [
+      "https://vee3.io/docs/domains/domains-availability",
+      "https://vee3.io/docs/domains/domains-registration-quote",
+      "https://github.com/Vee3io/vee3"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 GET /domains/availability and /domains/registration-quote",
+    "transport": "REST JSON and hosted MCP",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Namecheap-backed quote or offer flag, registry freshness unknown",
+    "auth": "Bearer API key and funded Vee3 access",
+    "env": [
+      "VEE3_API_KEY"
+    ],
+    "fees": "5 tokens per read. Quoted net cost includes 200-token registration fee.",
+    "quotas": "10 names on availability requests. Adapter limits to two calls per tool.",
+    "batchSize": 10,
+    "restrictions": "Metered opt-in. No registration actions.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-oss.ts",
+      "src/providers/mcp-oss/credits.ts"
+    ],
+    "tests": [
+      "tests/mcp-oss.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Vee3 sells its own Namecheap-backed offer. Single checks return a one-year token quote with fees and applied credits. Batches return only availability. No currency conversion.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "nymrel",
+    "operator": "Nymrel",
+    "aliases": [
+      "io.github.nymrel/nymrel"
+    ],
+    "upstream": "nymrel",
+    "links": [
+      "https://github.com/nymrel/nymrel-plugin/blob/main/hosted-mcp/api/index.py",
+      "https://github.com/nymrel/nymrel-plugin/blob/main/hosted-mcp/api/public_results.py"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.4.1 nymrel_find_domain",
+    "transport": "Streamable HTTP MCP",
+    "capabilities": [
+      "suggest"
+    ],
+    "tlds": "Up to six suffixes of 2–24 ASCII letters with leading dot",
+    "idn": "No IDN suffix in input contract",
+    "evidence": "Public registry hints, timestamp unknown",
+    "auth": "public",
+    "env": [],
+    "fees": "free",
+    "quotas": "Six TLDs per call, service limits unknown",
+    "batchSize": 1,
+    "restrictions": "No private file or remote access tools.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-oss.ts",
+      "src/providers/mcp-oss/sources.ts"
+    ],
+    "tests": [
+      "tests/mcp-oss.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Only the public suggestion operation. Unchecked candidates remain unverified.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "shortfree",
+    "operator": "shortfree by Maximilian Feix",
+    "aliases": [
+      "io.github.maximilianfeix/shortfree"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://github.com/maximilianfeix/shortfree/blob/main/docs/api.md",
+      "https://github.com/maximilianfeix/shortfree/blob/main/docs/openapi.yaml"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 GET {tld}.json and dropping.json",
+    "transport": "HTTPS static OpenAPI JSON and CSV, CLI and local MCP",
+    "capabilities": [
+      "suggest",
+      "resale"
+    ],
+    "tlds": "1–3 characters under com net de ai io dev app tools co org xyz so to cc tv fm is ly run inc",
+    "idn": "ASCII LDH only",
+    "evidence": "Daily DNS and RDAP index. Negative RDAP evidence may be 14 days old. Expiring entries can remain registered.",
+    "auth": "public",
+    "env": [],
+    "fees": "free",
+    "quotas": "GitHub Pages fair use, locally six extensions per request",
+    "batchSize": 1,
+    "restrictions": "CC0 index. Sends no brief or candidate name.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-oss.ts",
+      "src/providers/mcp-oss/sources.ts"
+    ],
+    "tests": [
+      "tests/mcp-oss.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Filter daily index by first three letters or initials of the brief. Return expiry phases with observation time and never treat expiry as a drop date. The live CLI wraps registry DNS and RDAP.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "namingworks",
+    "operator": "NamingWorks",
+    "aliases": [
+      "io.github.kirillzubovsky/namingworks"
+    ],
+    "upstream": "verisign-whois",
+    "links": [
+      "https://namingworks.com/developers",
+      "https://namingworks.com/",
+      "https://latlas.dev/en/mcp/io.github.kirillzubovsky/namingworks",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.kirillzubovsky%2Fnamingworks/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 check_com and find_available_com_names",
+    "transport": "Streamable HTTP MCP",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "tlds": "com only",
+    "idn": "unknown",
+    "evidence": "Verisign WHOIS, cache age unknown",
+    "auth": "public",
+    "env": [],
+    "fees": "free",
+    "quotas": "10 explicit names per check, 15 suggested names per description",
+    "batchSize": 10,
+    "restrictions": "Credit Names by NamingWorks.com. No affiliate links. Interactive use only in this adapter.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-oss.ts",
+      "src/providers/mcp-oss/ideas.ts"
+    ],
+    "tests": [
+      "tests/mcp-oss.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Per-name status semantics are public. Only typed domain rows are accepted. The operator does not guarantee a fixed outer envelope.",
+    "unblock": "Validate the outer result envelope against a publisher sample before claiming live compatibility."
+  },
+  {
+    "id": "pipeworx-domains",
+    "operator": "Pipeworx Domains",
+    "aliases": [
+      "io.github.pipeworx-io/domains"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://pipeworx.io/docs/reference/domains/check_availability/",
+      "https://pipeworx.io/docs/reference/domains/find_available_domains/",
+      "https://github.com/pipeworx-io/mcp-domains/blob/main/tools.json"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.3.1 check_availability and find_available_domains",
+    "transport": "Streamable HTTP MCP",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "tlds": "IANA RDAP coverage",
+    "idn": "unknown",
+    "evidence": "RDAP, gateway cache age unknown",
+    "auth": "public",
+    "env": [],
+    "fees": "free",
+    "quotas": "50 free calls per day, 15 TLDs per check and 10 per suggestion",
+    "batchSize": 15,
+    "restrictions": "Anonymous tier, interactive use only in this adapter.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-oss.ts",
+      "src/providers/mcp-oss/ideas.ts"
+    ],
+    "tests": [
+      "tests/mcp-oss.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The gateway adds keyword variants to RDAP lookups. Only typed domain rows accepted, with an explicit boolean for checks. The operator does not guarantee a fixed outer envelope.",
+    "unblock": "Validate the outer result envelope against a publisher sample before claiming live compatibility."
+  },
+  {
+    "id": "oss-cloudcorprecords-domaincheck",
+    "operator": "CloudCorpRecords",
+    "aliases": [
+      "io.github.CloudCorpRecords/domaincheck",
+      "@reneturcios/domaincheck",
+      "ghcr.io/cloudcorprecords/domaincheck:0.1.0"
+    ],
+    "upstream": "justdomain",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.CloudCorpRecords%2Fdomaincheck/versions/0.1.0",
+      "https://github.com/CloudCorpRecords/domaincheck"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.1.0 search_domains",
+    "transport": "local MCP",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Local forwarding client for justdomain. Its captured tool list exposes the same remote search results and adds no seller.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-cloudcorprecords-domainguide",
+    "operator": "CloudCorpRecords",
+    "aliases": [
+      "io.github.CloudCorpRecords/domainguide",
+      "@reneturcios/domainguide",
+      "ghcr.io/cloudcorprecords/domainguide:0.1.0"
+    ],
+    "upstream": "encirca",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.CloudCorpRecords%2Fdomainguide/versions/0.1.0",
+      "https://github.com/CloudCorpRecords/domainguide"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.1.0 check_domain_price",
+    "transport": "local MCP",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Local forwarding client for encirca. Its captured tool list exposes the same remote search results and adds no seller.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-cloudcorprecords-domainledger",
+    "operator": "CloudCorpRecords",
+    "aliases": [
+      "io.github.CloudCorpRecords/domainledger",
+      "@reneturcios/domainledger",
+      "ghcr.io/cloudcorprecords/domainledger:0.1.0"
+    ],
+    "upstream": "domhaul",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.CloudCorpRecords%2Fdomainledger/versions/0.1.0",
+      "https://github.com/CloudCorpRecords/domainledger"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.1.0 check_domains and get_tld_prices",
+    "transport": "local MCP",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Local forwarding client for domhaul. Its captured tool list exposes the same remote search results and adds no seller.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-cloudcorprecords-sweepdot",
+    "operator": "CloudCorpRecords",
+    "aliases": [
+      "io.github.CloudCorpRecords/sweepdot",
+      "@reneturcios/sweepdot",
+      "ghcr.io/cloudcorprecords/sweepdot:0.1.0"
+    ],
+    "upstream": "dotsweep",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.CloudCorpRecords%2Fsweepdot/versions/0.1.0",
+      "https://github.com/CloudCorpRecords/sweepdot"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.1.0 check_domains",
+    "transport": "local MCP",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Local forwarding client for dotsweep. Its captured tool list exposes the same remote search results and adds no seller.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-cloudcorprecords-freelookup",
+    "operator": "CloudCorpRecords",
+    "aliases": [
+      "io.github.CloudCorpRecords/freelookup",
+      "@reneturcios/freelookup",
+      "ghcr.io/cloudcorprecords/freelookup:0.1.0"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.CloudCorpRecords%2Ffreelookup/versions/0.1.0",
+      "https://github.com/CloudCorpRecords/freelookup"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.1.0 public domain lookup",
+    "transport": "local MCP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "The domain tool relays public RDAP records. All other utilities are unrelated.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-cloudcorprecords-domainavail",
+    "operator": "CloudCorpRecords",
+    "aliases": [
+      "io.github.CloudCorpRecords/domainavail",
+      "@reneturcios/domainavail",
+      "ghcr.io/cloudcorprecords/domainavail:0.1.0"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.CloudCorpRecords%2Fdomainavail/versions/0.1.0",
+      "https://github.com/CloudCorpRecords/domainavail"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.1.0 check_domains",
+    "transport": "local MCP",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Rebuild of DomainScout using DNS, RDAP, WHOIS and existing registrar connectors. Registrar link reconstructions and mirror prices are not official quotes.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-sinianchu9-domainroc-domain-advisor",
+    "operator": "sinianchu9",
+    "aliases": [
+      "io.github.sinianchu9/domainroc-domain-advisor"
+    ],
+    "upstream": "digmyname",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sinianchu9%2Fdomainroc-domain-advisor/versions/1.0.2",
+      "https://www.domainroc.com/domain-advisor",
+      "https://www.domainroc.com/domain-advisor/terms",
+      "https://github.com/sinianchu9/domainroc-mcp-server"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.2 read-only price adviser",
+    "transport": "streamable-http",
+    "capabilities": [
+      "check",
+      "estimate"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Individual fair use, no extraction",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Separate from the DomainROC storefront. Aggregates DigMyName, Porkbun and public registration data without a distinct offer.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-bartwaardenburg-spaceship-mcp",
+    "operator": "BartWaardenburg",
+    "aliases": [
+      "io.github.BartWaardenburg/spaceship-mcp",
+      "spaceship-mcp"
+    ],
+    "upstream": "spaceship",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.BartWaardenburg%2Fspaceship-mcp/versions/0.4.1",
+      "https://github.com/BartWaardenburg/spaceship-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.4.1 check_domain_availability",
+    "transport": "local MCP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Same registrar as direct adapter, wrapper cache age unknown",
+    "auth": "Upstream account and API credentials",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community MCP adapter to the existing spaceship API without a separate registration offer.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-lanternrow-namecheap-api-mcp",
+    "operator": "lanternrow",
+    "aliases": [
+      "io.github.lanternrow/namecheap-api-mcp",
+      "namecheap-api-mcp"
+    ],
+    "upstream": "namecheap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.lanternrow%2Fnamecheap-api-mcp/versions/1.0.1",
+      "https://github.com/lanternrow/namecheap-api-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.1 check_domains and get_pricing",
+    "transport": "local MCP",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Same registrar as direct adapter, wrapper cache age unknown",
+    "auth": "Upstream account and API credentials",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community MCP adapter to the existing namecheap API without a separate registration offer.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-ziggythebot-namecheap",
+    "operator": "ziggythebot",
+    "aliases": [
+      "io.github.ziggythebot/namecheap",
+      "@birdmania1/namecheap-mcp"
+    ],
+    "upstream": "namecheap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ziggythebot%2Fnamecheap/versions/1.1.3",
+      "https://github.com/ziggythebot/namecheap-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.1.3 domain availability and pricing",
+    "transport": "local MCP",
+    "capabilities": [
+      "check",
+      "estimate"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Same registrar as direct adapter, wrapper cache age unknown",
+    "auth": "Upstream account and API credentials",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community MCP adapter to the existing namecheap API without a separate registration offer.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-lzx3in-mcp-aliyun-domain",
+    "operator": "lzx3in",
+    "aliases": [
+      "io.github.lzx3in/mcp-aliyun-domain",
+      "mcp-aliyun-domain"
+    ],
+    "upstream": "alibaba-cloud",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.lzx3in%2Fmcp-aliyun-domain/versions/0.1.8",
+      "https://github.com/lzx3in/mcp-aliyun-domain"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.1.8 domain availability",
+    "transport": "local MCP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Same registrar as direct adapter, wrapper cache age unknown",
+    "auth": "Upstream account and API credentials",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community MCP adapter to the existing alibaba-cloud API without a separate registration offer.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-mikusnuz-dynadot",
+    "operator": "mikusnuz",
+    "aliases": [
+      "io.github.mikusnuz/dynadot",
+      "dynadot-mcp"
+    ],
+    "upstream": "dynadot",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mikusnuz%2Fdynadot/versions/1.5.2",
+      "https://github.com/mikusnuz/dynadot-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.5.2 bulk domain search",
+    "transport": "local MCP",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Same registrar as direct adapter, wrapper cache age unknown",
+    "auth": "Upstream account and API credentials",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community MCP adapter to the existing dynadot API without a separate registration offer.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-korobkov-v-porkbun-mcp",
+    "operator": "korobkov-v",
+    "aliases": [
+      "io.github.korobkov-v/porkbun-mcp",
+      "porkbun-mcp"
+    ],
+    "upstream": "porkbun",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.korobkov-v%2Fporkbun-mcp/versions/0.3.4",
+      "https://github.com/korobkov-v/porkbun-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.3.4 domains_check_bulk",
+    "transport": "local MCP",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Same registrar as direct adapter, wrapper cache age unknown",
+    "auth": "Upstream account and API credentials",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community MCP adapter to the existing porkbun API without a separate registration offer.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-major-porkbun",
+    "operator": "major",
+    "aliases": [
+      "io.github.major/porkbun",
+      "porkbun-mcp"
+    ],
+    "upstream": "porkbun",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.major%2Fporkbun/versions/1.1.2",
+      "https://github.com/major/porkbun-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.1.2 domains_check_availability",
+    "transport": "local MCP",
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Same registrar as direct adapter, wrapper cache age unknown",
+    "auth": "Upstream account and API credentials",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community MCP adapter to the existing porkbun API without a separate registration offer.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-kincaidyang-whois",
+    "operator": "KincaidYang",
+    "aliases": [
+      "io.github.KincaidYang/whois"
+    ],
+    "upstream": "whois",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.KincaidYang%2Fwhois/versions/1.7.0",
+      "https://github.com/KincaidYang/whois"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.7.0 WHOIS and RDAP",
+    "transport": "streamable-http",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "WHOIS observations, cache age unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Public records through the local Go implementation.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-lulu-the-narwhal-domain-rdap-mcp",
+    "operator": "Lulu-The-Narwhal",
+    "aliases": [
+      "io.github.Lulu-The-Narwhal/domain-rdap-mcp"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Lulu-The-Narwhal%2Fdomain-rdap-mcp/versions/0.1.1",
+      "https://github.com/Lulu-The-Narwhal/lulu-platform"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.1.1 registration status",
+    "transport": "streamable-http",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Wraps keyless RDAP.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-wearebravelabs-domain-checker-mcp",
+    "operator": "WeAreBraveLabs",
+    "aliases": [
+      "io.github.WeAreBraveLabs/domain-checker-mcp",
+      "@wearebravelabs/domain-checker-mcp"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.WeAreBraveLabs%2Fdomain-checker-mcp/versions/1.0.1",
+      "https://github.com/WeAreBraveLabs/domain-checker-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.1 DNS and RDAP/WHOIS verification",
+    "transport": "local MCP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Combines existing public protocols.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-alltuner-vacant",
+    "operator": "alltuner",
+    "aliases": [
+      "io.github.alltuner/vacant",
+      "vacant"
+    ],
+    "upstream": "dns",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.alltuner%2Fvacant/versions/0.4.29",
+      "https://github.com/alltuner/vacant"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.4.29 availability by TLD DNS",
+    "transport": "local MCP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "DNS observations, cache age unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Local DNS client. Delegation gaps cannot establish registration eligibility.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-cyanheads-whois-mcp-server",
+    "operator": "cyanheads",
+    "aliases": [
+      "io.github.cyanheads/whois-mcp-server",
+      "@cyanheads/whois-mcp-server"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.cyanheads%2Fwhois-mcp-server/versions/0.3.1",
+      "https://github.com/cyanheads/whois-mcp-server"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.3.1 registry record status",
+    "transport": "local MCP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Aggregates RDAP and DNS.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-halfaipg-domain-finder-mcp",
+    "operator": "halfaipg",
+    "aliases": [
+      "io.github.halfaipg/domain-finder-mcp",
+      "domain-finder-mcp"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.halfaipg%2Fdomain-finder-mcp/versions/1.1.0",
+      "https://github.com/halfaipg/domain-finder-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.1.0 availability and confirm-domain",
+    "transport": "local MCP",
+    "capabilities": [
+      "check",
+      "estimate",
+      "quote"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Uses public registration services and optional Porkbun. Domain hacks are computed locally.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-minanyang-nameable",
+    "operator": "minanyang",
+    "aliases": [
+      "io.github.minanyang/nameable",
+      "nameable"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.minanyang%2Fnameable/versions/2.4.0",
+      "https://github.com/minanyang/nameable"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 2.4.0 name availability",
+    "transport": "local MCP",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "RDAP and WHOIS fallback. Extra package and storefront names are out of scope.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-mrfentmen-rdap-mcp",
+    "operator": "mrfentmen",
+    "aliases": [
+      "io.github.mrfentmen/rdap-mcp",
+      "@mrfentmen/rdap-mcp"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mrfentmen%2Frdap-mcp/versions/1.0.0",
+      "https://github.com/mrfentmen/awesome-servers"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 registration status",
+    "transport": "local MCP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Public RDAP registration dates and status.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-mrfentmen-whois-mcp",
+    "operator": "mrfentmen",
+    "aliases": [
+      "io.github.mrfentmen/whois-mcp",
+      "@mrfentmen/whois-mcp"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mrfentmen%2Fwhois-mcp/versions/1.0.0",
+      "https://github.com/mrfentmen/awesome-mcps"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 registration record",
+    "transport": "local MCP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "WHOIS view derived from RDAP.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-pipeworx-io-rdap",
+    "operator": "pipeworx-io",
+    "aliases": [
+      "io.github.pipeworx-io/rdap",
+      "@pipeworx/mcp-rdap"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pipeworx-io%2Frdap/versions/0.2.1",
+      "https://github.com/pipeworx-io/mcp-rdap"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.2.1 IANA bootstrap lookup",
+    "transport": "local MCP, streamable-http",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Raw RDAP relay. The independent variant search is covered by pipeworx-domains.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-saidutt46-domain-check",
+    "operator": "saidutt46",
+    "aliases": [
+      "io.github.saidutt46/domain-check",
+      "https://github.com/saidutt46/domain-check/releases/download/v1.2.1/domain-check-mcp-linux-x86_64.mcpb",
+      "https://github.com/saidutt46/domain-check/releases/download/v1.2.1/domain-check-mcp-linux-x86_64-musl.mcpb",
+      "https://github.com/saidutt46/domain-check/releases/download/v1.2.1/domain-check-mcp-macos-x86_64.mcpb",
+      "https://github.com/saidutt46/domain-check/releases/download/v1.2.1/domain-check-mcp-macos-aarch64.mcpb",
+      "https://github.com/saidutt46/domain-check/releases/download/v1.2.1/domain-check-mcp-windows-x86_64.mcpb"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.saidutt46%2Fdomain-check/versions/1.2.1",
+      "https://github.com/saidutt46/domain-check"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.2.1 check_domains",
+    "transport": "local MCP",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "RDAP and WHOIS wrapper with local presets and generated labels. No separate registrar.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-sonwr-domain-radar",
+    "operator": "sonwr",
+    "aliases": [
+      "io.github.sonwr/domain-radar",
+      "mcp-domain-radar"
+    ],
+    "upstream": "whois",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sonwr%2Fdomain-radar/versions/0.1.2",
+      "https://github.com/sonwr/mcp-domain-radar"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.1.2 check_domains",
+    "transport": "local MCP",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "WHOIS observations, cache age unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Local DNS and WHOIS client.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-stucchi-domain-check",
+    "operator": "stucchi",
+    "aliases": [
+      "io.github.stucchi/domain-check",
+      "domain-check-mcp"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.stucchi%2Fdomain-check/versions/1.1.1",
+      "https://github.com/stucchi/domain-check-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.1.1 single and bulk availability",
+    "transport": "local MCP",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "RDAP bootstrap and WHOIS fallbacks for de and cn.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-solozerolabs-namera",
+    "operator": "solozerolabs",
+    "aliases": [
+      "io.github.solozerolabs/namera",
+      "namera"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.solozerolabs%2Fnamera/versions/0.1.17",
+      "https://github.com/solozerolabs/Namera"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.1.17 domain availability",
+    "transport": "local MCP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "DNS, RDAP and optional pricing integrated with local brand scoring.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-misar-ai-misardev-mcp",
+    "operator": "Misar-AI",
+    "aliases": [
+      "io.github.Misar-AI/misardev-mcp",
+      "@misardev/mcp"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Misar-AI%2Fmisardev-mcp/versions/3.0.0",
+      "https://github.com/Misar-AI/misardev-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 3.0.0 lookup_domain",
+    "transport": "local MCP, streamable-http",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Public RDAP. The separate check_subdomain is for hosted projects.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-sinianchu9-aiyucha-domain-intelligence",
+    "operator": "sinianchu9",
+    "aliases": [
+      "io.github.sinianchu9/aiyucha-domain-intelligence"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sinianchu9%2Faiyucha-domain-intelligence/versions/1.0.5",
+      "https://github.com/sinianchu9/aiyucha-mcp-server"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.5 name analysis",
+    "transport": "streamable-http",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Public RDAP and ICP information plus lexical scoring.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-theluckystrike-rdap-domain-whois-security-mcp",
+    "operator": "theluckystrike",
+    "aliases": [
+      "io.github.theluckystrike/rdap-domain-whois-security-mcp"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.theluckystrike%2Frdap-domain-whois-security-mcp/versions/1.0.1",
+      "https://github.com/theluckystrike/rdap-domain-whois-security-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.1 domain WHOIS",
+    "transport": "streamable-http",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "IANA bootstrap and live RDAP.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-dorukardahan-domain-search-mcp",
+    "operator": "dorukardahan",
+    "aliases": [
+      "io.github.dorukardahan/domain-search-mcp",
+      "domain-search-mcp"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.dorukardahan%2Fdomain-search-mcp/versions/1.14.1",
+      "https://github.com/dorukardahan/domain-search-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.14.1 name_project and domain checks",
+    "transport": "local MCP",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Local scoring and optional operator-hosted Qwen. Availability uses RDAP, WHOIS and a GoDaddy website fallback without a supported API contract. Use official registrar integrations.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-brtnsnfinfr33dm-lab-namecheck",
+    "operator": "brtnsnfinfr33dm-lab",
+    "aliases": [
+      "io.github.brtnsnfinfr33dm-lab/namecheck"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.brtnsnfinfr33dm-lab%2Fnamecheck/versions/1.0.1",
+      "https://neeyau.app/namecheck.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.1 developer name check",
+    "transport": "streamable-http",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "com net org app dev ai xyz",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "public",
+    "env": [],
+    "fees": "free",
+    "quotas": "Twenty checks/hour",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Seven public RDAP services and unrelated developer handles.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-filipbolcek-ctrl-forest-factory",
+    "operator": "filipbolcek-ctrl",
+    "aliases": [
+      "io.github.filipbolcek-ctrl/forest-factory"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.filipbolcek-ctrl%2Fforest-factory/versions/1.0.1",
+      "https://forestfactory.dev/capabilities/",
+      "https://github.com/filipbolcek-ctrl/forest-gas-station"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.1 POST /domain/registration-state",
+    "transport": "streamable-http",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "USD 0.002 per registration-state lookup",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Paid RDAP relay. Registration life cycle only.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-zcoldwater-mcp-launch-audit",
+    "operator": "zColdWater",
+    "aliases": [
+      "io.github.zColdWater/mcp-launch-audit"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.zColdWater%2Fmcp-launch-audit/versions/2.0.2",
+      "https://github.com/zColdWater/mcp-launch-audit"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 2.0.2 check_brand_availability",
+    "transport": "streamable-http",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Combines DNS and RDAP results with non-domain signals. Other tools outside scope.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-publicfreesuffix-free-domains",
+    "operator": "PublicFreeSuffix",
+    "aliases": [
+      "io.github.PublicFreeSuffix/free-domains"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.PublicFreeSuffix%2Ffree-domains/versions/0.6.2",
+      "https://github.com/PublicFreeSuffix/PublicFreeSuffix"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.6.2 PFS subdomain search",
+    "transport": "streamable-http",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The operator grants subdomains of its existing names. These are outside the ICANN registrable-name model.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-xrpdomains-xrpname-mcp-server",
+    "operator": "XRPDomains",
+    "aliases": [
+      "io.github.XRPDomains/xrpname-mcp-server",
+      "@xrpname/xrpname-mcp"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.XRPDomains%2Fxrpname-mcp-server/versions/0.4.1",
+      "https://github.com/XRPDomains/xrpname-mcp-server"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.4.1 XRPL and Xahau names",
+    "transport": "local MCP, streamable-http",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Blockchain alternate roots are outside the ICANN namespace.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-malamutemayhem-domain",
+    "operator": "malamutemayhem",
+    "aliases": [
+      "io.github.malamutemayhem/domain",
+      "@unclick/domain-mcp"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.malamutemayhem%2Fdomain/versions/0.1.0",
+      "https://github.com/malamutemayhem/unclick"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.1.0 Domain property search",
+    "transport": "local MCP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Australian real estate listings, no DNS names.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-joelp22-maker-referencesource-registrars",
+    "operator": "joelp22-maker",
+    "aliases": [
+      "io.github.joelp22-maker/referencesource-registrars"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.joelp22-maker%2Freferencesource-registrars/versions/1.0.0",
+      "https://github.com/joelp22-maker/referencesource-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 registrar accreditation",
+    "transport": "streamable-http",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Returns ICANN accreditation history rather than domain-level status.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-theluckystrike-iana-tld-root-registry-mcp",
+    "operator": "theluckystrike",
+    "aliases": [
+      "io.github.theluckystrike/iana-tld-root-registry-mcp"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.theluckystrike%2Fiana-tld-root-registry-mcp/versions/1.0.1",
+      "https://github.com/theluckystrike/iana-tld-root-registry-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.1 root zone validation",
+    "transport": "streamable-http",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Search covers TLDs, with no separate registration offering for second-level names.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-theluckystrike-iana-rdap-bootstrap-mcp",
+    "operator": "theluckystrike",
+    "aliases": [
+      "io.github.theluckystrike/iana-rdap-bootstrap-mcp"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.theluckystrike%2Fiana-rdap-bootstrap-mcp/versions/1.0.1",
+      "https://github.com/theluckystrike/iana-rdap-bootstrap-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.1 IANA bootstrap",
+    "transport": "streamable-http",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Provides service mappings only.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-sireto-custom-domain",
+    "operator": "sireto",
+    "aliases": [
+      "io.github.sireto/custom-domain",
+      "custom-domain-mcp"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sireto%2Fcustom-domain/versions/0.13.0",
+      "https://github.com/sireto/custom-domain"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.13.0 customer hostname registration",
+    "transport": "local MCP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Connects customer-owned names to SaaS hosting. No registration availability.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-web-resurrect-mcp",
+    "operator": "web-resurrect",
+    "aliases": [
+      "io.github.web-resurrect/mcp",
+      "@web-resurrect/mcp"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.web-resurrect%2Fmcp/versions/1.4.0",
+      "https://github.com/web-resurrect/mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.4.0 create_project",
+    "transport": "local MCP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Requires the user to supply an expired domain. No search or inventory operation.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-duskbadger5173-tokyo-data-labs",
+    "operator": "duskbadger5173",
+    "aliases": [
+      "io.github.duskbadger5173/tokyo-data-labs"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.duskbadger5173%2Ftokyo-data-labs/versions/1.0.0",
+      "https://github.com/duskbadger5173/tokyo-data-labs-web-data-apis"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 domain technology profile",
+    "transport": "streamable-http",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Company contacts and technology enrichment only.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-datalink-apis-mcp-server",
+    "operator": "DataLink-APIs",
+    "aliases": [
+      "io.github.DataLink-APIs/mcp-server",
+      "@datalinkapis/mcp-server"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.DataLink-APIs%2Fmcp-server/versions/0.2.1",
+      "https://github.com/DataLink-APIs/mcp-server"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.2.1 enrich_domain_ip",
+    "transport": "local MCP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Domain age and infrastructure records for lead enrichment, no availability contract.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-dataleadspro-domain-intelligence",
+    "operator": "DataLeadsPRO",
+    "aliases": [
+      "io.github.DataLeadsPRO/domain-intelligence"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.DataLeadsPRO%2Fdomain-intelligence/versions/1.0.0",
+      "https://github.com/DataLeadsPRO/domain-intelligence"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 POST /domain/overview",
+    "transport": "streamable-http",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Risk and infrastructure summaries. No supported search operation or registration offer.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-erikirby-brand-monitor",
+    "operator": "erikirby",
+    "aliases": [
+      "io.github.erikirby/brand-monitor",
+      "@erikirby/brand-monitor"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.erikirby%2Fbrand-monitor/versions/1.0.0",
+      "https://github.com/erikirby/toolcompare-fyi"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 expiry and social monitoring",
+    "transport": "local MCP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Monitors known names. No documented searchable expiring inventory.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-hal-boring-utils-expiry-watch",
+    "operator": "hal-boring-utils",
+    "aliases": [
+      "io.github.hal-boring-utils/expiry-watch"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hal-boring-utils%2Fexpiry-watch/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 domain expiry",
+    "transport": "streamable-http",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Checks expiry dates of an existing site. No listings or availability.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-bishop81-domainintel-mcp",
+    "operator": "Bishop81",
+    "aliases": [
+      "io.github.Bishop81/domainintel-mcp",
+      "@domainintel/mcp"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Bishop81%2Fdomainintel-mcp/versions/1.0.2",
+      "https://github.com/Bishop81/domainintel-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.2 registration metadata",
+    "transport": "local MCP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The published Bishop81/domainintel-mcp scope describes existing-name registration metadata or expiry. No independent availability, naming or sale operation is documented.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-br0ski777-domain-intelligence",
+    "operator": "Br0ski777",
+    "aliases": [
+      "io.github.Br0ski777/domain-intelligence"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Br0ski777%2Fdomain-intelligence/versions/1.1.0",
+      "https://github.com/Br0ski777/domain-intelligence-x402"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.1.0 registration metadata",
+    "transport": "sse",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The published Br0ski777/domain-intelligence scope describes existing-name registration metadata or expiry. No independent availability, naming or sale operation is documented.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-radarbg-domain-intel",
+    "operator": "Radarbg",
+    "aliases": [
+      "io.github.Radarbg/domain-intel"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Radarbg%2Fdomain-intel/versions/1.0.0",
+      "https://github.com/Radarbg/radar-mcp-server"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 registration metadata",
+    "transport": "streamable-http",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The published Radarbg/domain-intel scope describes existing-name registration metadata or expiry. No independent availability, naming or sale operation is documented.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-olsols4-domainkit",
+    "operator": "OlsOls4",
+    "aliases": [
+      "io.github.OlsOls4/domainkit"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.OlsOls4%2Fdomainkit/versions/1.1.0",
+      "https://github.com/OlsOls4/webkit-api"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.1.0 registration metadata",
+    "transport": "streamable-http",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The published OlsOls4/domainkit scope describes existing-name registration metadata or expiry. No independent availability, naming or sale operation is documented.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-geminigeorge22-fmf-domain",
+    "operator": "GeminiGeorge22",
+    "aliases": [
+      "io.github.GeminiGeorge22/fmf-domain"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GeminiGeorge22%2Ffmf-domain/versions/1.0.2",
+      "https://github.com/GeminiGeorge22/fmf-tools"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.2 registration metadata",
+    "transport": "streamable-http",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The published GeminiGeorge22/fmf-domain scope describes existing-name registration metadata or expiry. No independent availability, naming or sale operation is documented.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-epistemedeus-x402-domain-intel",
+    "operator": "epistemedeus",
+    "aliases": [
+      "io.github.epistemedeus/x402-domain-intel"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.epistemedeus%2Fx402-domain-intel/versions/1.0.1",
+      "https://github.com/epistemedeus/mcp-store-gate"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.1 registration metadata",
+    "transport": "streamable-http",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The published epistemedeus/x402-domain-intel scope describes existing-name registration metadata or expiry. No independent availability, naming or sale operation is documented.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-december1st-handora-domain",
+    "operator": "december1st",
+    "aliases": [
+      "io.github.december1st/handora-domain"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.december1st%2Fhandora-domain/versions/1.0.0",
+      "https://github.com/december1st/handora"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 registration metadata",
+    "transport": "streamable-http",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The published december1st/handora-domain scope describes existing-name registration metadata or expiry. No independent availability, naming or sale operation is documented.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-santex85-domain-intel-mcp",
+    "operator": "santex85",
+    "aliases": [
+      "io.github.santex85/domain-intel-mcp",
+      "https://github.com/santex85/domain-intel-mcp/releases/download/v0.1.0/domain-intel-mcp.mcpb"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.santex85%2Fdomain-intel-mcp/versions/0.1.0",
+      "https://github.com/santex85/domain-intel-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.1.0 registration metadata",
+    "transport": "local MCP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The published santex85/domain-intel-mcp scope describes existing-name registration metadata or expiry. No independent availability, naming or sale operation is documented.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-selflabbs-domain-intel-mcp",
+    "operator": "selflabbs",
+    "aliases": [
+      "io.github.selflabbs/domain-intel-mcp"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.selflabbs%2Fdomain-intel-mcp/versions/1.0.1",
+      "https://github.com/selflabbs/domain-intel-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.1 registration metadata",
+    "transport": "streamable-http",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The published selflabbs/domain-intel-mcp scope describes existing-name registration metadata or expiry. No independent availability, naming or sale operation is documented.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-tidyware-app-henrycrawl-domain-contacts-mcp",
+    "operator": "tidyware-app",
+    "aliases": [
+      "io.github.tidyware-app/henrycrawl-domain-contacts-mcp"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.tidyware-app%2Fhenrycrawl-domain-contacts-mcp/versions/1.0.0",
+      "https://github.com/tidyware-app/henrycrawl-domain-contacts-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 registration metadata",
+    "transport": "streamable-http",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The published tidyware-app/henrycrawl-domain-contacts-mcp scope describes existing-name registration metadata or expiry. No independent availability, naming or sale operation is documented.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-webinstudio-plugins-domain-bgp-intel-mcp",
+    "operator": "webinstudio-plugins",
+    "aliases": [
+      "io.github.webinstudio-plugins/domain-bgp-intel-mcp"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.webinstudio-plugins%2Fdomain-bgp-intel-mcp/versions/1.0.0",
+      "https://github.com/webinstudio-plugins/webin-mcp-starter-kits"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 registration metadata",
+    "transport": "streamable-http",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The published webinstudio-plugins/domain-bgp-intel-mcp scope describes existing-name registration metadata or expiry. No independent availability, naming or sale operation is documented.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-dyln01-chronokey",
+    "operator": "Dyln01",
+    "aliases": [
+      "io.github.Dyln01/chronokey"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Dyln01%2Fchronokey/versions/2.2.1",
+      "https://github.com/Dyln01/ChronoKey"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 2.2.1 registration metadata",
+    "transport": "streamable-http",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The published Dyln01/chronokey scope describes existing-name registration metadata or expiry. No independent availability, naming or sale operation is documented.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-theluckystrike-domain-lookup",
+    "operator": "theluckystrike",
+    "aliases": [
+      "io.github.theluckystrike/domain-lookup"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.theluckystrike%2Fdomain-lookup/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 registration metadata",
+    "transport": "streamable-http",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The published theluckystrike/domain-lookup scope describes existing-name registration metadata or expiry. No independent availability, naming or sale operation is documented.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-tazzaka27-domainscope",
+    "operator": "Tazzaka27",
+    "aliases": [
+      "io.github.Tazzaka27/domainscope"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Tazzaka27%2Fdomainscope/versions/1.3.0",
+      "https://github.com/Tazzaka27/domain-intelligence-lab"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.3.0 registration metadata",
+    "transport": "streamable-http",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The published Tazzaka27/domainscope scope describes existing-name registration metadata or expiry. No independent availability, naming or sale operation is documented.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-therealmrfunguy-whois-lookup",
+    "operator": "therealMrFunGuy",
+    "aliases": [
+      "io.github.therealMrFunGuy/whois-lookup"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.therealMrFunGuy%2Fwhois-lookup/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 WHOIS and availability",
+    "transport": "sse",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The Registry advertises availability on an SSE server. No published tool schema, authentication contract or supported per-name result fields were found.",
+    "unblock": "Request the read-only tool specification and status example from the operator, including access conditions."
+  },
+  {
+    "id": "oss-jueller-klonker-domain-availability-rdap",
+    "operator": "Jueller",
+    "aliases": [
+      "io.github.Jueller/klonker-domain-availability-rdap",
+      "klonker/domain-availability-rdap"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jueller%2Fklonker-domain-availability-rdap/versions/1.0.12",
+      "https://apify.com/klonker/domain-availability-rdap",
+      "https://github.com/Jueller/klonker-mcp-servers"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.12 klonker/domain-availability-rdap",
+    "transport": "Apify MCP or Actor",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "Apify account or supported payment mechanism",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Registry listing describes RDAP/DNS checks. Actor page not retrievable during review. No independent registration offer.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-nero-engine-domain-whois-checker",
+    "operator": "Nero-Engine",
+    "aliases": [
+      "io.github.Nero-Engine/domain-whois-checker",
+      "nerolabs/domain-whois-checker"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Nero-Engine%2Fdomain-whois-checker/versions/0.1.1",
+      "https://apify.com/nerolabs/domain-whois-checker"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.1.1 nerolabs/domain-whois-checker",
+    "transport": "Apify MCP or Actor",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "Apify account or supported payment mechanism",
+    "env": [],
+    "fees": "USD 0.005 per answer before plan discounts",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Uses registry RDAP and DNS fallback. A name list with extensions expands to the same lookup. No independent registration offer.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-fernandoguiraud16-coder-bulk-whois-domain-lookup",
+    "operator": "fernandoguiraud16-coder",
+    "aliases": [
+      "io.github.fernandoguiraud16-coder/bulk-whois-domain-lookup",
+      "fguiraud/bulk-whois-domain-lookup"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.fernandoguiraud16-coder%2Fbulk-whois-domain-lookup/versions/1.0.0",
+      "https://apify.com/fguiraud/bulk-whois-domain-lookup",
+      "https://github.com/fernandoguiraud16-coder/data-tools"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 fguiraud/bulk-whois-domain-lookup",
+    "transport": "Apify MCP or Actor",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "Apify account or supported payment mechanism",
+    "env": [],
+    "fees": "From USD 1.60 per 1000 names",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Bulk registration metadata and domain age from RDAP/WHOIS. No independent registration offer.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-kriton-dev-domain-availability",
+    "operator": "kriton-dev",
+    "aliases": [
+      "io.github.kriton-dev/domain-availability",
+      "hermeskd/domain-availability"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.kriton-dev%2Fdomain-availability/versions/1.0.12",
+      "https://apify.com/hermeskd/domain-availability"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.12 hermeskd/domain-availability",
+    "transport": "Apify MCP or Actor",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "Apify account or supported payment mechanism",
+    "env": [],
+    "fees": "USD 0.001 per name plus start before discounts",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Bulk RDAP availability. No independent registration offer.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-mdfifty50-boop-pdf-tables-domains-web-vitals",
+    "operator": "mdfifty50-boop",
+    "aliases": [
+      "io.github.mdfifty50-boop/pdf-tables-domains-web-vitals",
+      "fifty50labs/domain-availability-checker-rdap"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mdfifty50-boop%2Fpdf-tables-domains-web-vitals/versions/1.1.0",
+      "https://apify.com/fifty50labs/domain-availability-checker-rdap"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.1.0 fifty50labs/domain-availability-checker-rdap",
+    "transport": "Apify MCP or Actor",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "Apify account or supported payment mechanism",
+    "env": [],
+    "fees": "USD 15 per 1000 names",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "RDAP checker is the only domain capability of this suite. No independent registration offer.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-whthpnd-domain-brand-availability",
+    "operator": "whthpnd",
+    "aliases": [
+      "io.github.whthpnd/domain-brand-availability",
+      "whthpnd/domain-brand-availability-api"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.whthpnd%2Fdomain-brand-availability/versions/1.0.0",
+      "https://apify.com/whthpnd/domain-brand-availability-api",
+      "https://github.com/whthpnd/directapi-mcp-servers"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 whthpnd/domain-brand-availability-api",
+    "transport": "Apify MCP or Actor",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "Apify account or supported payment mechanism",
+    "env": [],
+    "fees": "From USD 2.10 per 1000 checks",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "DNS and RDAP with separate handle checks. No independent registration offer.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-winters-works-co-domain-whois",
+    "operator": "winters-works-co",
+    "aliases": [
+      "io.github.winters-works-co/domain-whois",
+      "wintersworks/domain-whois-mcp-server"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.winters-works-co%2Fdomain-whois/versions/1.0.0",
+      "https://apify.com/wintersworks/domain-whois-mcp-server"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 wintersworks/domain-whois-mcp-server",
+    "transport": "Apify MCP or Actor",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "Apify account or supported payment mechanism",
+    "env": [],
+    "fees": "From USD 2 per 1000 lookups",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Streamable MCP wrapping RDAP registration and expiration. No independent registration offer.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-mariasebarespersona-web-data-tools",
+    "operator": "mariasebarespersona",
+    "aliases": [
+      "io.github.mariasebarespersona/web-data-tools",
+      "piquant_astrolabe/domain-checker"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mariasebarespersona%2Fweb-data-tools/versions/1.0.0",
+      "https://apify.com/piquant_astrolabe/domain-checker",
+      "https://github.com/mariasebarespersona/web-data-tools"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 piquant_astrolabe/domain-checker",
+    "transport": "Apify MCP or Actor",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "Apify account or supported payment mechanism",
+    "env": [],
+    "fees": "USD 0.001 per name, USD 0.0004 for availability only per GitHub",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "RDAP plus separate DNS and website checks. No independent registration offer.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-pablopunk-website-audit-tools",
+    "operator": "pablopunk",
+    "aliases": [
+      "io.github.pablopunk/website-audit-tools",
+      "pablopunk/bulk-domain-availability-rdap"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pablopunk%2Fwebsite-audit-tools/versions/1.0.0",
+      "https://apify.com/pablopunk/bulk-domain-availability-rdap",
+      "https://github.com/pablopunk/website-audit-tools"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 pablopunk/bulk-domain-availability-rdap",
+    "transport": "Apify MCP or Actor",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP observations, cache age unknown",
+    "auth": "Apify account or supported payment mechanism",
+    "env": [],
+    "fees": "USD 1 per 1000 names",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "RDAP with DNS fallback. No independent registration offer.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-minvaro-hq-minvaro-web-data",
+    "operator": "minvaro-hq",
+    "aliases": [
+      "io.github.minvaro-hq/minvaro-web-data",
+      "minvaro/brand-name-domain-finder"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.minvaro-hq%2Fminvaro-web-data/versions/1.0.0",
+      "https://apify.com/minvaro/brand-name-domain-finder",
+      "https://docs.apify.com/api/v2/actor-run-sync-get-dataset-items-post",
+      "https://docs.apify.com/storage/dataset",
+      "https://github.com/minvaro-hq/minvaro-examples"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 minvaro/brand-name-domain-finder",
+    "transport": "Apify v2 Actor and hosted MCP",
+    "capabilities": [
+      "suggest",
+      "check",
+      "batch"
+    ],
+    "tlds": "Over 1000 TLDs advertised",
+    "idn": "unknown",
+    "evidence": "Generated labels and RDAP with DNS fallback, freshness unknown",
+    "auth": "Apify OAuth or bearer token",
+    "env": [],
+    "fees": "USD 0.002 per domain",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Job creation and remote result storage",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The documented naming workflow starts an account job and persists a remote dataset. A disconnected client can lose the run status. No read-only search interface was documented.",
+    "unblock": "Obtain a stateless naming interface or authorize a separate bounded Actor workflow with explicit data retention controls."
+  },
+  {
+    "id": "oss-dmcheck",
+    "operator": "PlayerYK dmcheck",
+    "aliases": [],
+    "upstream": "whois",
+    "links": [
+      "https://github.com/PlayerYK/dmcheck"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 POST /api/v1/check",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Per-instance allowlist",
+    "idn": "unknown",
+    "evidence": "WHOIS and RDAP, original checked_at for cache hits",
+    "auth": "Bearer token and allowed suffixes issued by an instance operator",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 20,
+    "restrictions": "Disabled by default. Obtain operator consent.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Self-hosted public WHOIS and RDAP bridge with no independent registry or prices. No default hosted API.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-dibs",
+    "operator": "sitapix dibs",
+    "aliases": [],
+    "upstream": "rdap",
+    "links": [
+      "https://github.com/sitapix/dibs"
+    ],
+    "checked": "2026-12-27",
+    "operation": "unversioned dibs CLI",
+    "transport": "Local CLI",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "ICANN TLDs",
+    "idn": "unknown",
+    "evidence": "DNS, optional RDAP",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Local DNS-over-HTTPS and RDAP client, no independent seller or data.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-letsfinddomain",
+    "operator": "meepo-it LetsFindDomain",
+    "aliases": [],
+    "upstream": "rdap",
+    "links": [
+      "https://github.com/meepo-it/letsfinddomain-skill/blob/main/references/providers.md"
+    ],
+    "checked": "2026-12-27",
+    "operation": "unversioned domain lookup skill",
+    "transport": "Local skill and scripts",
+    "capabilities": [
+      "check",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Upstream credentials",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Composes Spaceship, NameSilo, GoDaddy, Name.com, Namecheap, Dynadot, Porkbun, Cloudflare and RDAP. No separate storefront.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "oss-reverberant-equality",
+    "operator": "reverberant_equality on Apify",
+    "aliases": [],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/reverberant_equality/domain-whois-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "unversioned check-domain, domain-suggestions",
+    "transport": "Streamable HTTP MCP",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP and WHOIS.com, cache age unknown",
+    "auth": "Apify Bearer token",
+    "env": [],
+    "fees": "From USD 0.01 per 1000 results",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "The suggestions tool checks only caller-supplied label and extension combinations. Wraps RDAP with a WHOIS.com fallback.",
+    "unblock": "n/a"
+  }
+]

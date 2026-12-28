@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-27",
+  "scope": "ICANN follow-up. Parse docs/sources/directory-queue.jsonl as JSON Lines, filter source=icann and host matching ^[0-9abc] case-insensitively. Underlying snapshots and per-host IANA IDs are in the directory receipt and queue.",
+  "counts": {
+    "hosts": 124,
+    "ianaIds": 135,
+    "reviewedHosts": 21,
+    "crossReferencedHosts": 9,
+    "queryOnlyHosts": 94,
+    "directoryOnlyHosts": 0,
+    "contractDecisions": 22,
+    "implemented": 8,
+    "blocked": 8,
+    "excluded": 5,
+    "duplicate": 1
+  },
+  "deduplication": "Per-host initial triage. Cross-reference existing groups before adding decisions. Distinct Ascio versions map to one upstream and single registrar offer. 35.com mirrors West.cn. Identify common sellers by operator, not by directory ID.",
+  "pagination": "Complete filtered directory subset. One web result set per query. Inspect first returned references, typically five to seven, then linked vendor pages, OpenAPI specifications, WSDL imports or SDK examples. No provider sessions or name lookups.",
+  "queries": [
+    "Ascio api CheckAvailability domain SOAP availability site:ascio.com",
+    "site:101domain.com API availability domain check domain",
+    "site:above.com registrar api availability domain check SOAP",
+    "site:blacknight.com domain check API domain search availability",
+    "ascio API SOAP availabilitycheck ascio developers API documentation",
+    "101domain API search API registration docs",
+    "above.com Domain registrar API docs domain_check",
+    "Blacknight reseller API check availability domain",
+    "site:101domain.com domain query API POST /domains/search \"availability\" \"pricing\" response",
+    "101domain REST API bulk availability 101domain github MCP endpoint openapi",
+    "site:above.com registrar api check pricing status availability check domain",
+    "site:22.cn 域名注册接口 API 域名查询",
+    "site:combell.com API check domain availability GET",
+    "site:beget.com API домен проверка доступность checkDomain",
+    "site:cdmon.com API disponibilidad dominio comprobar",
+    "site:arsys.es API comprobar disponibilidad dominios",
+    "site:crazydomains.com.au api reseller search check domain availability",
+    "site:cosmotown.com api check domain availability",
+    "site:akky.mx API disponibilidad dominio",
+    "site:beget.com API status answer result json login passwd POST",
+    "site:aws.ascio.info AvailabilityCheck max domain v2 API login sessionId",
+    "site:aws.ascio.info availabilityinfo quality Live price DomainType domain name availability info example",
+    "site:github.com 101domain domains bulk-search API \"101domain\" status \"api.101domain.com\"",
+    "site:crazydomains.com.au \"api\" documentation reseller WHMCS Dreamscape",
+    "site:reseller.crazydomains.com domain check api search",
+    "site:aruba.it api check availability domini domini rivenditori",
+    "site:cps-datensysteme.de api domaincheck verfügbarkeit",
+    "site:cityhost.ua API проверка домена API domain check",
+    "site:35.com 域名 接口 文档 API 域名注册查询",
+    "site:bizcn.com API 域名 查询 接口 使用说明",
+    "site:cndns.com 域名查询 API 接口 代理",
+    "site:55hl.com 域名 注册 接口 API 文档",
+    "site:123-reg.co.uk API reseller domain availability check",
+    "site:afriregister.com API domain availability reseller",
+    "site:buzinessware.com availability domain API reseller",
+    "site:alantron.com API domain sorgulama uygunluk SOAP API check availability",
+    "site:aksaradata.id API domain check availability reseller",
+    "site:bookmyname.com API test disponibilité domaine",
+    "site:bb-online.com domain registration api query availability",
+    "site:brandsecurity.gmo api domain search",
+    "site:bulkregister.com reseller check domain",
+    "site:3dns.box developer api domain availability",
+    "site:irsfa.id \"domain/availability\" response data domain status api",
+    "site:github.com IRSFA availability aksara id reseller API",
+    "site:api.doc.bookmyname.com disponibilité check",
+    "\"api.bookmyname.com/apis.cgi\" SOAP domain_check php github",
+    "\"das.bookmyname.com\" \"Status\" DAS get 1.0",
+    "site:dnsbelgium.be DAS get 1.0 response AVAILABLE",
+    "site:cscdbs.com API domain availability search domain name api portfolio",
+    "site:corehub.net reseller API domain availability",
+    "site:007names.com API domain availability",
+    "site:ait.com reseller API domain check",
+    "site:active.domains API reseller domain availability",
+    "site:abion.com API domain search availability api documentation",
+    "site:bluehost.com domains API search availability",
+    "cps-datensysteme XML domain check request format API CPS whmcs github",
+    "COREhub api Domains check EPP COREhub registrar availability",
+    "site:comlaude.com api domain availability check REST api",
+    "site:aplus.net api reseller domain check",
+    "site:comlaude.com \"api.comlaude.com\" domains /v1/ API request",
+    "site:github.com api.comlaude.com domains v1 GET",
+    "(site:0.link OR site:001.ca OR site:123domain.eu) API domain reseller search availability",
+    "(site:1198.cn OR site:17domain.com OR site:22net.com OR site:51web.com OR site:59.cn OR site:72e.net OR site:8hy.hk) 域名注册接口 API 域名查询",
+    "site:1api.net domain API documentation availability registrar HEXONET",
+    "(site:123domainrenewals.com OR site:1800-website.com OR site:1st-for-domain-names.com OR site:24x7domains.com OR site:995discountdomains.com OR site:addressontheweb.com) domain reseller API documentation",
+    "(site:acens.com OR site:2imagen.net) API comprobar dominio disponibilidad registrador",
+    "(site:agent.zdns.cn OR site:aimi.com.cn OR site:brandcloud.cn OR site:cnkuai.cn OR site:com.top) 域名查询 API 开放平台",
+    "(site:alfena.com OR site:allaccessdomains.com OR site:alldomains.com OR site:alpinedomains.com OR site:anchovy.com OR site:annulet.com) domain availability reseller API documentation",
+    "(site:anytimesites.com OR site:austriadomains.com OR site:austriandomains.com OR site:azdomainz.com OR site:azprivatez.com) reseller API domain availability",
+    "(site:authenticweb.com OR site:barbero.co.uk OR site:baidu.eu OR site:bestcerts.com OR site:bfiname.com) domain availability API",
+    "site:bestnames.ru API регистрация доменов проверка доступности",
+    "site:com.top \"api.zgsj.com\" https API 域名查询",
+    "(site:bidfordomainnames.com OR site:bigdomainshop.com OR site:birich.com OR site:biznetgio.com OR site:bluefractal.com OR site:bluerazor.com) reseller API domain check",
+    "(site:bolster.ai OR site:bookmyidentity.com OR site:boterosolutions.com OR site:brandfish.com OR site:brandfocus.hk OR site:brdomain.jp) API check domain availability",
+    "(site:capitaldomains.org OR site:ccireg.com OR site:certping.com OR site:chinesedomain.cn OR site:chocolatecovereddomains.com OR site:claimeddomains.com) reseller API domain availability",
+    "(site:cloud.orange-business.com OR site:cloud4africa.net OR site:cloudys.com OR site:cluvit.com OR site:cm-tech-reg.com) API nom de domaine disponibilité",
+    "(site:cocosislandsdomains.cc OR site:columbiadomains.net OR site:commerceisland.com OR site:communityadvice.cz OR site:coolocean.com) registrar API domain availability",
+    "(site:corsearch.com OR site:cortexgrip.com OR site:costdomain.com OR site:costrar.com OR site:crispnames.com OR site:cronon.net) API domain registration availability check",
+    "(site:crystalcoal.com OR site:cscdbs.cn OR site:curiousnet.com OR site:cyandomains.com) domain availability API"
+  ],
+  "reviewed": {
+    "ascio.com": [
+      "ascio",
+      "ascio-batch"
+    ],
+    "beget.com": [
+      "beget"
+    ],
+    "cdmon.com": [
+      "cdmon"
+    ],
+    "bookmyname.com": [
+      "bookmyname"
+    ],
+    "101domain.com": [
+      "101domain"
+    ],
+    "aksaradata.id": [
+      "aksara-data"
+    ],
+    "cndns.com": [
+      "cndns"
+    ],
+    "crazydomains.com.au": [
+      "crazy-domains"
+    ],
+    "cps-datensysteme.de": [
+      "cps-datensysteme"
+    ],
+    "corehub.net": [
+      "corehub"
+    ],
+    "above.com": [
+      "above"
+    ],
+    "abion.com": [
+      "abion"
+    ],
+    "combell.com": [
+      "combell"
+    ],
+    "cscdbs.com": [
+      "csc-domain-intelligence"
+    ],
+    "35.com": [
+      "35-west-reference"
+    ],
+    "comlaude.com": [
+      "comlaude"
+    ],
+    "0.link": [
+      "zero-link"
+    ],
+    "certping.com": [
+      "certping"
+    ],
+    "com.top": [
+      "com-top"
+    ],
+    "biznetgio.com": [
+      "biznetgio"
+    ],
+    "bolster.ai": [
+      "bolster-domaintest"
+    ]
+  },
+  "otherCatalogGroups": {
+    "22.cn": "22-cn",
+    "alibabacloud.com": "alibaba-cloud",
+    "atakdomain.com": "atakdomain",
+    "ati.tn": "ati-tn",
+    "atom.com": "atom",
+    "bigrock.com": "bigrock",
+    "cloudflare.com": "cloudflare",
+    "cloudns.net": "cloudns",
+    "cp.alldomains.uz": "alldomains-uz"
+  },
+  "queuedAfterSearch": [
+    "001.ca",
+    "007names.com",
+    "1198.cn",
+    "123-reg.co.uk",
+    "123domain.eu",
+    "123domainrenewals.com",
+    "17domain.com",
+    "1800-website.com",
+    "1api.net",
+    "1st-for-domain-names.com",
+    "22net.com",
+    "24x7domains.com",
+    "2imagen.net",
+    "3dns.box",
+    "51web.com",
+    "55hl.com",
+    "59.cn",
+    "72e.net",
+    "8hy.hk",
+    "995discountdomains.com",
+    "acens.com",
+    "active.domains",
+    "addressontheweb.com",
+    "afriregister.com",
+    "agent.zdns.cn",
+    "aimi.com.cn",
+    "ait.com",
+    "akky.mx",
+    "alantron.com",
+    "alfena.com",
+    "allaccessdomains.com",
+    "alldomains.com",
+    "alpinedomains.com",
+    "anchovy.com",
+    "annulet.com",
+    "anytimesites.com",
+    "aplus.net",
+    "arsys.es",
+    "aruba.it",
+    "austriadomains.com",
+    "austriandomains.com",
+    "authenticweb.com",
+    "azdomainz.com",
+    "azprivatez.com",
+    "baidu.eu",
+    "barbero.co.uk",
+    "bb-online.com",
+    "bestcerts.com",
+    "bestnames.ru",
+    "bfiname.com",
+    "bidfordomainnames.com",
+    "bigdomainshop.com",
+    "birich.com",
+    "bizcn.com",
+    "blacknight.com",
+    "bluefractal.com",
+    "bluehost.com",
+    "bluerazor.com",
+    "bookmyidentity.com",
+    "boterosolutions.com",
+    "brandcloud.cn",
+    "brandfish.com",
+    "brandfocus.hk",
+    "brandsecurity.gmo",
+    "brdomain.jp",
+    "buzinessware.com",
+    "capitaldomains.org",
+    "ccireg.com",
+    "chinesedomain.cn",
+    "chocolatecovereddomains.com",
+    "cityhost.ua",
+    "claimeddomains.com",
+    "cloud.orange-business.com",
+    "cloud4africa.net",
+    "cloudys.com",
+    "cluvit.com",
+    "cm-tech-reg.com",
+    "cnkuai.cn",
+    "cocosislandsdomains.cc",
+    "columbiadomains.net",
+    "commerceisland.com",
+    "communityadvice.cz",
+    "coolocean.com",
+    "corsearch.com",
+    "cortexgrip.com",
+    "cosmotown.com",
+    "costdomain.com",
+    "costrar.com",
+    "crispnames.com",
+    "cronon.net",
+    "crystalcoal.com",
+    "cscdbs.cn",
+    "curiousnet.com",
+    "cyandomains.com"
+  ],
+  "queuedAfterDirectoryScreen": [],
+  "gaps": [
+    "Refer to docs/providers/icann-abc.json for individual reference links, restrictions and unblock steps. A grouped query can miss individual hosts. Queued sites need an individual portal and reseller review. No active host probes.",
+    "Blacknight offers reseller pricing but the reviewed page gives no read contract. Investigate the partner channel before deciding. https://help.blacknight.com/hc/en-us/articles/212515729-Do-you-offer-domain-reseller-accounts",
+    "Buzinessware marketing names an API, but the referenced page provided no inspectable technical schema. Follow up via partner documentation. https://www.buzinessware.com/content/reseller/domain-reseller-program-uae",
+    "Obtain a BookMyName DAS response specification before considering its optional plaintext transport. Confirm the PHP non-WSDL RPC encoding in OT&E through authorized access. The listed OT&E endpoint is plaintext.",
+    "Recheck 101domain with a permitted OpenAPI export. The public help catalog lists operation paths and scopes but does not provide the payload schema."
+  ],
+  "tests": "ct-ci run -- node --import tsx --test tests/icann-abc.test.ts. Nine offline public-tool cases and scoped strict typecheck passed. No sandbox or production verification."
+}

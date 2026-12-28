@@ -1,0 +1,224 @@
+{
+  "date": "2026-12-27",
+  "scope": "Independent availability, domain-name discovery, resale signals, registration evidence and API catalogs. No provider calls, orders or account changes.",
+  "screened": 42,
+  "implemented": 21,
+  "blocked": 17,
+  "excluded": 2,
+  "duplicate": 2,
+  "decisions": [
+    "bulksearch",
+    "lemon-domains",
+    "dotsweep",
+    "enczone",
+    "bulksearch-dropping",
+    "botoi",
+    "interweb",
+    "searchwire",
+    "monwhois",
+    "rapidapi-helenis",
+    "impakt",
+    "impakt-rapidapi",
+    "whoisxml",
+    "whoisfreaks",
+    "fastly",
+    "whoxy",
+    "api-ninjas",
+    "ip2whois",
+    "whoisjson",
+    "scrappa",
+    "domaintools",
+    "domainr-v2",
+    "domaintools-domain-search",
+    "whoisxml-rapidapi",
+    "abstractapi",
+    "whose-domains",
+    "domainsdb",
+    "whoisapi-net",
+    "arsenkin",
+    "taskcontrolfeng",
+    "rapidapi-layered",
+    "rapidapi-stellarx",
+    "rapidapi-symonegates",
+    "rapidapi-openregistry",
+    "rapidapi-steadyscrape",
+    "apify-mediapro-tools",
+    "apify-halhalha",
+    "apify-fabrikit",
+    "apify-chuchudachuchu",
+    "apify-tudorlane",
+    "apify-brasildados",
+    "apify-datagrit"
+  ],
+  "deduplication": "One direct adapter for an equivalent upstream and account. Official MCP, CLI and SDK wrappers with no additional search capabilities are listed as aliases. Fastly replaces Domainr. Bulksearch's subscription-only daily feed is a separate opt-in under the same upstream. DNS, WHOIS, RDAP and cached index sources remain indirect, even when a commercial provider says available.",
+  "snapshot": "Search engine text and manually reviewed primary documents on the date above. Per-entry links and versions in docs/providers/indirect.json. npm lemon-domains 1.2.0 commands.json and bin/lemon.js inspected for JSON shape without running vendor code. No copied payloads. Directory crosswalk uses docs/sources/directory-queue.jsonl.",
+  "pagination": "Reviewed the first web result page for each query, then provider documentation and related links. Candidate counts are screened services and notable duplicate routes, not all web hits. No authenticated pages or live provider pagination. The adapter reads one bounded page per index or feed query only.",
+  "discovery": [
+    {
+      "queries": [
+        "site:whoisxmlapi.com domain availability api making requests sample response",
+        "site:whoisxmlapi.com domain search API contains keyword domain list",
+        "site:whoisfreaks.com API domain availability bulk search exact",
+        "site:whoisfreaks.com domain availability API request limits credit",
+        "site:domainr.com docs API syntax status live domain availability API RapidAPI search",
+        "site:fastly.com domain research API Fastly search status API docs",
+        "site:github.com fastly domain_management tools suggest DomainResearchResponse",
+        "site:domaintools.com API domain search availability",
+        "site:docs.domaintools.com API domain availability lookup registered domains parsed whois new customers"
+      ],
+      "leads": [
+        "whoisxml",
+        "whoisfreaks",
+        "fastly",
+        "domainr-v2",
+        "domaintools",
+        "domaintools-domain-search"
+      ]
+    },
+    {
+      "queries": [
+        "site:api-ninjas.com api domain availability whois domain status",
+        "site:abstractapi.com WHOIS domain availability API domains",
+        "site:ip2whois.com developer API domain registration status response unavailable",
+        "site:whoxy.com documentation whois API available registration whois result",
+        "site:whoisjson.com API domains availability docs",
+        "site:domainsdb.info API search domain keyword parameters limit",
+        "site:github.com domainsdb.info API api.domainsdb.info domain search domainsdb repo official",
+        "site:whose.domains domain availability API check endpoint"
+      ],
+      "leads": [
+        "api-ninjas",
+        "abstractapi",
+        "ip2whois",
+        "whoxy",
+        "whoisjson",
+        "domainsdb",
+        "whose-domains"
+      ]
+    },
+    {
+      "queries": [
+        "domain availability bulk API free no key JSON check DNS domain registration public RDAP",
+        "site:bulksearch.domains docs domains search prefix keyword expiring domain datasets",
+        "domain API availability check API real time domain availability checker availability Domainify whoisapi pricing GET 2026",
+        "site:whoisapi.net/docs/ domain availability endpoint example status unsupported"
+      ],
+      "leads": [
+        "bulksearch",
+        "bulksearch-dropping",
+        "lemon-domains",
+        "dotsweep",
+        "searchwire",
+        "enczone",
+        "taskcontrolfeng",
+        "whoisapi-net",
+        "scrappa"
+      ]
+    },
+    {
+      "queries": [
+        "API disponibilité domaine WHOIS recherche noms de domaine JSON API plusieurs vérification gratuit",
+        "API consulta disponibilidade domínios WHOIS verificar domínio disponível gratuito em lote API",
+        "API доменов проверка свободен или занят API доступность whois название домена",
+        "site:docs.interweb.ao domains availability api preço premium autenticação cabeçalho"
+      ],
+      "leads": [
+        "monwhois",
+        "interweb",
+        "botoi",
+        "arsenkin",
+        "apify-brasildados"
+      ]
+    },
+    {
+      "queries": [
+        "site:rapidapi.com domain availability checker WHOIS bulk API domains",
+        "site:rapidapi.com whoisapi domain API availability url JSON response data",
+        "domain availability API public JSON bulk check no authentication domain availability data TLDs api language"
+      ],
+      "leads": [
+        "whoisxml-rapidapi",
+        "rapidapi-layered",
+        "rapidapi-stellarx",
+        "rapidapi-symonegates",
+        "rapidapi-helenis",
+        "rapidapi-openregistry",
+        "rapidapi-steadyscrape",
+        "apify-mediapro-tools",
+        "apify-halhalha",
+        "apify-fabrikit",
+        "apify-chuchudachuchu",
+        "apify-tudorlane",
+        "apify-brasildados"
+      ]
+    },
+    {
+      "queries": [
+        "site:whoisfreaks.com MCP server tools domain availability checks",
+        "site:github.com ip2whois mcp-ip2whois tools lookup domain",
+        "site:github.com Whoisjson mcp-server domain availability tool",
+        "site:whoisxmlapi.com MCP domain availability"
+      ],
+      "leads": [
+        "whoisxml",
+        "whoisjson",
+        "ip2whois",
+        "whoisfreaks"
+      ]
+    },
+    {
+      "queries": [
+        "\"Domain Availability & WHOIS Lookup\" \"Helenis\" API documentation request response domain RDAP X-RapidAPI-Host",
+        "\"Domain WHOIS, Age and Availability Lookup\" SymoneGates API docs domain example",
+        "\"Bulk Domain Availability Checker\" StellarX RapidAPI example response endpoint",
+        "Layered Domains API rapidapi docs domain lookup \"domains\" domain availability json",
+        "\"OpenRegistry\" RDAP domains domain availability checker OpenAPI API docs",
+        "site:impakt.dev/plughub \"Domain and Email Toolkit\" GET /domains/availability endpoint"
+      ],
+      "leads": [
+        "rapidapi-helenis",
+        "impakt",
+        "impakt-rapidapi",
+        "apify-datagrit"
+      ],
+      "result": "Publisher documentation resolved Helenis and identified a separate Impakt public demo alongside its marketplace variant."
+    },
+    {
+      "queries": [
+        "site:helenis-api.com/docs \"bulk\" \"domain\" availability RDAP API results",
+        "site:impakt.dev/plughub/apis domain availability GET RapidAPI",
+        "site:rapidapi.com \"Domain WHOIS, Age and Availability Lookup\" authentication authorization examples docs",
+        "site:rapidapi.com \"Domains API\" layered domain search products request use endpoint examples",
+        "site:whoisjson.com documentation API availability .fr .ai registrar WHOIS checker",
+        "site:monwhois.fr disponibilite API nom de domaine parametre extension réponse json"
+      ],
+      "leads": [],
+      "result": "No new eligible operations on the reviewed result pages. Dynamic marketplace pages without public request/response models remain blocked."
+    }
+  ],
+  "handoffs": "Free DomainHunt and Domain Sentinel covered by MCP team, Whois.com LogicBoxes by resellers, BestName and Regery by locales, NiceNIC by Asia.",
+  "gaps": [
+    "Commercial agreements, operator terms and limits must be verified under the intended accounts. No live or sandbox checks.",
+    "Initial web results only. No full export of RapidAPI, Apify or npm. Blocked listing-specific evidence and next steps are recorded in docs/providers/indirect.json.",
+    "The free MonWhois extension matrix and Whose.Domains bulk rows lack per-item schemas. No inferred endpoints or web UI automation."
+  ],
+  "tests": "ct-ci run -- node --import tsx --test tests/indirect.test.ts",
+  "batches": [
+    {
+      "tested": "2026-12-27",
+      "implemented": 18,
+      "passed": 29
+    },
+    {
+      "tested": "2026-12-27",
+      "implemented": 21,
+      "passed": 34
+    },
+    {
+      "tested": "2026-12-27",
+      "implemented": 21,
+      "passed": 37,
+      "notes": "Added configuration isolation, stale records and metered opt-in regressions."
+    }
+  ]
+}

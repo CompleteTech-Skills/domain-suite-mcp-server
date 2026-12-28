@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-27",
+  "scope": "Second-pass hosting MCP candidates and Central Asian APIs.",
+  "screened": 30,
+  "implemented": 17,
+  "blocked": 3,
+  "duplicate": 3,
+  "excluded": 7,
+  "decisions": [
+    "alldomains-uz",
+    "pscloud-kz",
+    "pscloud-uz",
+    "pscloud-kz-rpc",
+    "orax",
+    "gethosted",
+    "globalhostia",
+    "hostamir",
+    "izhost",
+    "evrohost",
+    "tviyhost",
+    "umbhost",
+    "tkwebhosts",
+    "badsky",
+    "hostrates",
+    "nicenic-mcp",
+    "freename",
+    "logo-com",
+    "hoaster",
+    "olacheap",
+    "ssanvps",
+    "megahost-kz",
+    "rootpanel",
+    "piv-day",
+    "hyperteo",
+    "whois-kz",
+    "oneclick-pro",
+    "alink-tools",
+    "prohost-kg",
+    "ns6-pro"
+  ],
+  "discovery": [
+    {
+      "directory": "docs/sources/directory-queue.jsonl",
+      "source": "MCP Registry v0.1 latest records, second-pass hosting and storefront hints",
+      "search": "Match reviewed aliases against the full scan. Follow repository and website from each record.",
+      "pagination": "Single /versions/latest lookup for each qualified MCP name. Full directory paging in directories.json.",
+      "aliases": [
+        "no.gethosted/gethosted",
+        "com.globalhostia/account",
+        "com.globalhostia/store",
+        "com.hostamir/hosting",
+        "com.izhost/mcp",
+        "ua.com.evrohost/hosting",
+        "ua.com.tviyhost/hosting",
+        "net.umbhost/umbhost-mcp",
+        "com.tkwebhosts/tkwebhosts",
+        "net.badsky/hosting-prices",
+        "io.github.CloudCorpRecords/hostrates",
+        "io.github.nicenic-official/nicenic-mcp",
+        "com.freename/mcp",
+        "com.logo/mcp",
+        "app.hoaster/hoaster",
+        "io.github.dang13021993/olacheap",
+        "com.ssanvps/vps-prices"
+      ]
+    },
+    {
+      "source": "Primary vendor developer portals, OpenAPI, public source releases and static tools/list snapshots",
+      "queries": [
+        "site:alldomains.uz проверка доступности домена API",
+        "site:docs.pscloud.uz graphql токен api ключ заголовок GraphQL domains",
+        "site:docs.ps.kz проверка доступности доменов API запрос domains",
+        "site:api.ps.kz kzdomain domain-check get-prices",
+        "site:orax.uz API domains check?domain= domain_name",
+        "site:izhost.com alan adı sorgulama canlı MCP",
+        "ЄвроХост MCP перевірити домен availability check_domain evrohost.com.ua",
+        "tviyhost.com.ua MCP перевірка домену check_domain ціни",
+        "site:hostamir.com domain MCP search domains check API hostamir",
+        "site:globalhostia.com domains availability search MCP API",
+        "site:tkwebhosts.com domain MCP domain search API availability",
+        "site:freename.com API domain search domain availability web2 MCP API",
+        "site:logo.com domain availability MCP API search logo.com tools",
+        "UmbHost check_domain currency domain JSON MCP tool",
+        "badsky.net check_domains parameters domains tld tools",
+        "gethosted.no search_domains schema tlds domains",
+        "site:olacheap.com docs MCP domain search domain availability OAuth custom domain"
+      ],
+      "pagination": "First ranked search results, then vendor documentation, linked examples, API specs and repository trees. Direct vendor links in catalog. No live tools invoked."
+    },
+    {
+      "source": "Independent regional follow-up",
+      "queries": [
+        "site:uz проверка доступности домена API доменов регистратора UZHOST веб хостинг api",
+        "site:kz проверка доступности домена API регистратора хостинг JSON POST .kz auth",
+        "site:kg проверка доступности домена API доменов .kg хостинг",
+        "site:tj проверка доступности API домена .tj регистратора",
+        "site:uz domen API domenni tekshirish registrar domain/check domen mavjud bo‘shligi",
+        "site:megahost.kz/upload/documents/API_domains.pdf https URL command POST auth API пароль ключ авторизация",
+        "checkDomain доступности доменного имени apikey API доменов регистрация domain avail API регистрации Ukraine",
+        "Перевірка доступності домену API українською доступність domain check hosting api .ua xml json",
+        "site:piv.day API /domains/search rate limit q domain available price key"
+      ],
+      "pagination": "First ranked results. Megahost manual via indexed pages 3, 4, 5, 8, 22. Direct PDF blocked (403). WEDOS and NiceNIC reconciled in other groups."
+    },
+    {
+      "source": "Regional repeat pass, Kazakhstan, Kyrgyzstan, Uzbekistan and Tajikistan",
+      "queries": [
+        "домен API домендік атауды қолжетімділігін тексеру тіркеуші API domain registration Kazakhstan registrar пакет",
+        "site:kg API байланыш домендерди билинг текшерүү домена checkDomain WHOIS api domain",
+        "site:tj регистратора таджикистан регистрация домены API checkDomain domain availability API tj домен .tj проверка программы",
+        "site:uz domen API mavjudligini tekshirish domen nomini JSON API registration",
+        "site:kz проверить домен API JSON domain-check массовая проверка доменов регистратора",
+        "site:ns6.com API drop feed endpoint api JSON domain API curl GET domains key price"
+      ],
+      "pagination": "First ranked results. ns6 Pro surfaced through a Kazakh page and has a documented access blocker."
+    },
+    {
+      "source": "Final targeted repeat after ns6 Pro review",
+      "queries": [
+        "проверка доступности домена API ключ site:.uz Узбекистан регистратора документация API домена checkDomain",
+        "site:kg доменов REST API проверка доступности киргизия",
+        "site:tj доменного имени API регистрации проверка доменного имени код",
+        "site:kz доменов checkDomain ключ API проверка доступности .kz регистрация мегахост -megahost.kz",
+        "қолжетімділігін домендік API іздеу доменнің тіркеу үшін site:kz"
+      ],
+      "pagination": "First ranked results. No additional eligible search provider in this pass."
+    }
+  ],
+  "snapshots": {
+    "source": "BOTERNITY MCP Index, declared_tools metadata from publisher tools/list. See catalog profile URLs. Rephrased and combined with vendor docs. CC BY 4.0.",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "capturedUTC": {
+      "com.hostamir/hosting": "2026-12-26 02:40",
+      "com.izhost/mcp": "2026-12-25 02:05",
+      "com.tkwebhosts/tkwebhosts": "2026-12-26 03:32",
+      "net.umbhost/umbhost-mcp": "2026-12-26 03:03",
+      "net.badsky/hosting-prices": "2026-12-28 01:18",
+      "ua.com.evrohost/hosting": "2026-12-27 01:43",
+      "ua.com.tviyhost/hosting": "2026-12-27 01:43",
+      "com.globalhostia/store": "2026-12-26 02:40"
+    }
+  },
+  "deduplication": "Use vendor REST over equivalent MCP where the REST response has a typed contract. Preserve distinct regional credentials and offers. Count PS.kz GraphQL and RPC as the same operator. MONA Cloud covered in mcp-reg. NiceNIC REST in asia. Hostrates forwards to izHost.",
+  "gaps": "No provider sessions, sandbox or production checks. Static MCP descriptors lack guaranteed JSON envelopes. Verify result shapes with operator-approved samples before relying on those adapters. Some local-language pages may not be indexed. No signed-in or private documentation searched.",
+  "tests": "ct-ci run -- node --import tsx --test tests/hosting-more.test.ts"
+}

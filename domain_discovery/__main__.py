@@ -9,12 +9,13 @@ import time
 
 import psutil
 
+from .bulk import BRIDGED, PROVIDERS, canonical_domain
 from .evidence import refresh_evidence
 from .inputs import DEFAULT_SOURCES, acquire, get_sources, import_local, read_json, write_json
 from .model import BASE, DEFAULT_WORK, SCANNER, build_inventory, connect, domain_sources, get_config, note_stage
 from .publish import copy_query, current_counts, export_files, queue_domains, stage_for_exports, write_sources
 from .scoring import TRADEMARK_INDEX_VERSION, build_scoring, load_trademark_cases
-from .verification import MAX_BATCH, run_verification
+from .verification import run_verification, utc_after
 
 
 def cli_parser():
@@ -44,11 +45,13 @@ def cli_parser():
     queue.add_argument("--limit", type=int, required=True)
     queue.add_argument("--mode", choices=("pairs", "science", "technology", "research", "infrastructure", "single", "best", "compare", "rdap", "dns", "premium"), default="pairs")
     queue.add_argument("--priority-file", type=Path, help="One normalized technical or commercial term per line")
+    commands.add_parser("providers", help="List read-only verification providers without making requests")
     verify = commands.add_parser("verify", help="Run bounded availability checks with a persistent checkpoint")
-    verify.add_argument("--provider", choices=tuple(MAX_BATCH), required=True)
+    verify.add_argument("--provider", choices=tuple(PROVIDERS), required=True)
+    verify.add_argument("--allow-metered", action="store_true", help="Permit this provider to consume billable checks")
     verify.add_argument("--env-file", type=Path)
     verify.add_argument("--queue", type=Path)
-    verify.add_argument("--limit", type=int, required=True)
+    verify.add_argument("--limit", type=int, required=True, help="Maximum domain slots including retries")
     verify.add_argument("--recheck-available", action="store_true")
     verify.add_argument("domains", nargs="*")
     output = commands.add_parser("export", help="Write the research CSVs or export a custom query")
@@ -58,7 +61,7 @@ def cli_parser():
     output.add_argument("--path", type=Path)
     query = commands.add_parser("query", help="Run one read-only DuckDB query")
     query.add_argument("sql")
-    compare = commands.add_parser("compare", help="Show cached exact quotes and minimum-term prices by registrar")
+    compare = commands.add_parser("compare", help="Show provider evidence and any term prices from the ranked snapshot")
     compare.add_argument("domains", nargs="+")
     commands.add_parser("summary", help="Reconcile discovery, evidence and output counts")
     commands.add_parser("report", help="Validate finished research exports and write both Markdown reports")
@@ -119,6 +122,10 @@ def sealed_query(db, sql):
 
 def main(argv=None):
     args = cli_parser().parse_args(argv)
+    if args.command == "providers":
+        print(json.dumps([{"id": name, "runtime": "node" if name in BRIDGED else "python", **spec}
+                          for name, spec in PROVIDERS.items()], indent=2))
+        return 0
     work = args.work.resolve()
     (work / "output").mkdir(parents=True, exist_ok=True)
     config, sources = get_config(args.config), get_sources(args.sources)
@@ -137,7 +144,8 @@ def main(argv=None):
         print(json.dumps(import_local(work / "inputs", source, args.path, args.snapshot, args.sha256), indent=2))
         return 0
     if command == "verify":
-        run_verification(work, config, args.provider, from_queue(args.queue, args.domains), args.limit, args.env_file, args.recheck_available)
+        run_verification(work, config, args.provider, from_queue(args.queue, args.domains), args.limit,
+                         args.env_file, args.recheck_available, args.allow_metered)
         return 0
     db_name = work / "output" / "domains.duckdb"
     readonly = command in {"query", "compare", "queue"} or command == "export" and bool(args.sql)
@@ -165,7 +173,12 @@ def main(argv=None):
             db.execute(sealed_query(db, args.sql))
             print_result(db)
         if command == "compare":
-            db.execute("SELECT * FROM registrar_quotes WHERE domain IN (SELECT unnest(?)) ORDER BY domain,initial_term_price,registrar", [args.domains])
+            names = [canonical_domain(domain) for domain in args.domains]
+            if not all(names):
+                raise ValueError("Supply registrable domain names")
+            db.execute("SELECT * FROM verification_results WHERE domain IN (SELECT unnest(?)) "
+                       "AND checked_at BETWEEN ? AND ? ORDER BY domain,exact DESC,currency,units,minimum_years,registrar",
+                       [names, utc_after(-3600 * config["cache_hours"]), utc_after(0)])
             print_result(db)
         if command in {"summary", "run-local", "report"}:
             result = current_counts(db, work)

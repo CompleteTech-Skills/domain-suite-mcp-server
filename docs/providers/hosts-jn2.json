@@ -1,0 +1,251 @@
+[
+  {
+    "id": "nextname",
+    "operator": "NextName B.V.",
+    "aliases": [
+      "RegistrarHub",
+      "mijninternetoplossing.nl",
+      "IANA 1587"
+    ],
+    "upstream": "nextname",
+    "links": [
+      "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv",
+      "https://www.nextname.nl/",
+      "https://www.nextname.nl/kb/nl/api/",
+      "https://www.nextname.nl/kb/nl/api/domains/availability",
+      "https://www.nextname.nl/kb/nl/api/tlds/pricing",
+      "https://www.nextname.nl/kb/nl/api/auth",
+      "https://www.nextname.nl/kb/nl/api/test"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v2 POST /domain-availability and GET /tlds/pricing by tld",
+    "transport": "HTTPS JSON REST",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "Account-supported extensions. Examples include .nl, .be, .eu, .com, .blog and .net.",
+    "idn": "A-labels require one operator-selected idn_language shared by this batch. Group IDNs by language.",
+    "evidence": "Wholesale registrar result on request. Registry reservation explicit. Independent source freshness unknown for free results. No local cache. Premium amounts lack term, standard estimates include period in months. Active registration promotions shown separately.",
+    "auth": "Wholesale account, IP allowlist and environment-scoped Bearer key with domain availability and TLD pricing permission.",
+    "env": [
+      "NEXTNAME_API_KEY",
+      "NEXTNAME_IDN_LANGUAGE"
+    ],
+    "fees": "Search fees unknown. Account pricing by currency and term. Taxes unknown.",
+    "quotas": "Auth reference states 120 requests per minute per IP, its header description states 60. Local limit 60 per minute. Coordinate shared IP usage.",
+    "batchSize": 3,
+    "restrictions": "Documented multi-name operation. Enforced batch of three as shown in vendor example. Production maximum unknown. Use only within authorized volume.",
+    "sandbox": "https://api-test.nextname.nl requires test credentials. Simulated data. Test requests logged for up to 30 days, capped at 10,000 requests or 1 MB. No sandbox calls.",
+    "paths": [
+      "src/providers/hosts-jn2.ts"
+    ],
+    "tests": [
+      "tests/hosts-jn2.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "First-party v2 guide provides request and per-name response examples, a typed premium amount array and a keyed response example. Use v2 because the older HTTP 1.4.9 manual requires control-panel access and no additional published search function was found.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "mastername",
+    "operator": "Registrator Domenov LLC",
+    "aliases": [
+      ".mastername",
+      "IANA 3224"
+    ],
+    "upstream": "mastername",
+    "links": [
+      "https://mastername.ru/partners/",
+      "https://mastername.ru/partners/docs/",
+      "https://mastername.ru/partners/potential-partners/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Partner gateway, availability method and version unknown",
+    "transport": "HTTP gateway, TLS support unknown",
+    "capabilities": [],
+    "tlds": ".ru, .su, .рф",
+    "idn": ".рф supported, encoding unknown",
+    "evidence": "unknown",
+    "auth": "Partner contract for legal entities and individual entrepreneurs. New applications suspended per partner page.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Gateway documentation requires a partner control-panel session.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The partner instructions describe ordering and managing services but leave gateway details behind the authenticated control panel. No documented read-only check found.",
+    "unblock": "Obtain the partner HTTP gateway specification for an existing authorized account and verify a separate read-only availability operation over TLS."
+  },
+  {
+    "id": "nametrust",
+    "operator": "Nametrust Inc.",
+    "aliases": [
+      "IANA 4315",
+      "Nametrust AI naming assistant"
+    ],
+    "upstream": "nametrust",
+    "links": [
+      "https://nametrust.com/legal/terms",
+      "https://nametrust.com/partners",
+      "https://nametrust.com/legal/rdap-help"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Organization API and naming assistant, search methods and version unknown",
+    "transport": "OpenAPI referenced in terms, transport unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Business organization API key. Permissions selected by organization.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Customer and managed-client tools only. Resale requires agreement. Registration-capable keys can place paid orders.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The terms reference OpenAPI specifications and a naming assistant. No developer reference specifying the search operation, request or response was located. A separate public RDAP service covers sponsored domains.",
+    "unblock": "Locate the published OpenAPI edition, verify an authorized read-only discovery method and distinguish it from registration and account operations."
+  },
+  {
+    "id": "mesh-digital",
+    "operator": "Mesh Digital Limited",
+    "aliases": [
+      "IANA 1390",
+      "Mesh Digital wholesale"
+    ],
+    "upstream": "domainbox",
+    "links": [
+      "https://domainbox.com/about-us/",
+      "https://www.domainbox.com/domain-api/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domainbox reseller API, see domainbox",
+    "transport": "SOAP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Mesh Digital identifies Domainbox as its wholesale API brand. The same contract and seller are covered by domainbox.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "misk-ui",
+    "operator": "Misk.com, Inc.",
+    "aliases": [
+      "IANA 401"
+    ],
+    "upstream": "misk",
+    "links": [
+      "https://www.misk.com/kb/domain-search",
+      "https://www.misk.com/kb/bulk-domain-management"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Website search and bulk search, unversioned",
+    "transport": "Browser form",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Misk describes real-time registry checks in its website.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The guide documents entering names in a form, including one domain per line. The bulk management article concerns existing registrations. No supported search API was identified in these references.",
+    "unblock": "Recheck if a supported programmatic interface is published."
+  },
+  {
+    "id": "maxinames-ui",
+    "operator": "Maxinames LTD",
+    "aliases": [
+      "IANA 3757"
+    ],
+    "upstream": "maxinames",
+    "links": [
+      "https://www.maxinames.com/kb/domain-names/searching-and-registering-domains/",
+      "https://www.maxinames.com/kb/domain-names/premium-and-aftermarket-domains/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Retail domain and premium search, unversioned",
+    "transport": "Browser form",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The vendor's search guide directs customers to the website and checkout. No programmatic access to these results is specified.",
+    "unblock": "Recheck if Maxinames publishes a domain availability or aftermarket feed contract."
+  },
+  {
+    "id": "namepal-ui",
+    "operator": "NamePal.com, LLC",
+    "aliases": [
+      "IANA 997",
+      "NamePal auctions"
+    ],
+    "upstream": "namepal",
+    "links": [
+      "https://www.namepal.com/domains/domain-search",
+      "https://www.namepal.com/auth/agreements/public-expiration-schedule.xhtml"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Website search and closeout auction, unversioned",
+    "transport": "Browser form",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The indexed official pages document manual search and closeout timing. The auction schedule lacks a supported feed or search operation. Direct page retrieval failed in the review tool.",
+    "unblock": "Revisit if the registrar supplies a documented API or authorized closeout feed."
+  }
+]

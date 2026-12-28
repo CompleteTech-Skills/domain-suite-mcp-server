@@ -1,0 +1,63 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Five vendor sites selected by the independent multilingual follow-up search for African and European reseller APIs and domain suggestion providers.",
+  "catalog": "docs/providers/followup.json",
+  "counts": {
+    "operators": 5,
+    "screened": 6,
+    "implemented": 5,
+    "blocked": 1,
+    "duplicate": 0,
+    "excluded": 0,
+    "fixture": 5,
+    "sandbox": 0,
+    "production": 0
+  },
+  "queries": [
+    "reseller domain name search API bulk check registration EPP domain provider Namibia Nigeria Africa .ng .za reseller automation",
+    "domain search suggestions API domain availability domain recommendations REST alternatives domainsbot registrar search documented",
+    "site:supporthost.com/api-docs extensions TLD prices product catalog domains registration API currency",
+    "site:domainreselling.de API checkdomains aktuelle API-Dokumentation CheckDomain CGI",
+    "site:ud-reselling.com API Domain CheckDomain CheckDomains download HTTPS Handbuch deutsch",
+    "site:reseller.co.tz domain names registrar website domains price API reseller Tanzania Swahili",
+    "site:listedhosting.com API domain resellers check domains API documentation integrations WHMCS domain status availability Nigeria",
+    "site:domai.io pricing API domain ai availability fee credit EPP",
+    "site:domai.io Suggestive Search domains suggestions endpoint POST intelligence API",
+    "site:domainreselling.de CheckDomain suggest PROPERTY[SUGGESTION]"
+  ],
+  "snapshots": [
+    {
+      "url": "https://reseller.co.tz/api-docs/domains-integration-guide.pdf",
+      "pages": 44,
+      "version": "1.0, 25 October 2026",
+      "sha256": "0a24db3ca5b2ad1a7ef382126a2a4b5dff4c32e5b27b36c413978ebfc64c7e19",
+      "review": "Sections 2, 4.4, 4.5, 5.3, 7, 8.1 and live v1 API reference."
+    },
+    {
+      "url": "https://domainreselling.de/download/API_Manual.pdf",
+      "pages": 146,
+      "version": "3.0, October 2016",
+      "sha256": "bded257c30921101a89c6cd4639f7d8b311a0b7690ff3c1690c2f751a1c21c2f",
+      "review": "Sections 0.1, 1.3, 2.3.2.1 and 2.3.2.2. Checked the German and English vendor API descriptions for ongoing support."
+    },
+    {
+      "url": "https://documentation.domai.io/api/collections/33105161/2sA2xb7GNd?segregateAuth=true&versionTag=latest",
+      "version": "Postman latest at documentation.domai.io",
+      "sha256": "9c02b0d083a7139a1bdacd076be889b9cca9fcca4355c9278d5dd72d8cf579e1",
+      "review": "Use the prefetch link in the public Postman page. Four sections: Account, Intelligence, Domains and DNS. Select the supported search, availability and market operations. The stream example uses whitespace-separated names."
+    },
+    {
+      "url": "https://supporthost.com/api-docs/working-with-domains/",
+      "version": "v1",
+      "review": "Check a domain name, catalog and sandbox pages linked in the catalog."
+    },
+    {
+      "url": "https://listedhosting.com/domain/domain-reseller/",
+      "version": "unknown",
+      "review": "Reseller product, billing integrations, documentation claim and activation FAQ. The page links to account signup."
+    }
+  ],
+  "pagination": "One result set per search string. Single static manuals, Postman collection and API reference pages. No live service pages or token requests.",
+  "deduplication": "Treat united-domains as the domainreselling.de reseller gateway. Domai Basic has a distinct price, batch and evidence contract but shares one supplier with Domai EPP. No separate count for billing modules.",
+  "gaps": "No authenticated portal review. Verify tariff, current wire format and account permissions before service use. Unsupported optional suggestion formats and missing reseller documentation are recorded on the affected rows."
+}

@@ -13,14 +13,24 @@
     "start:http": "node build/server-http.js",
     "dev": "tsx src/index.ts",
     "dev:http": "tsx src/server-http.ts",
-    "typecheck": "tsc --noEmit",
-    "prepack": "npm run build"
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.tests.json",
+    "prepack": "npm run build",
+    "test": "node --import tsx scripts/test.ts",
+    "sync:bulk": "tsx scripts/update-bulk.ts",
+    "sync:catalog": "tsx scripts/update-catalog.ts"
   },
   "dependencies": {
+    "@alicloud/openapi-util": "^0.3.3",
+    "@alicloud/tea-typescript": "^1.8.0",
+    "@aws-sdk/client-route-53-domains": "^3.1197.0",
+    "@cfworker/json-schema": "^4.2.0",
     "@modelcontextprotocol/sdk": "1.32.1",
     "cors": "^2.8.5",
     "express": "^5.1.0",
     "fast-xml-parser": "^5.7.1",
+    "saxes": "^6.0.0",
+    "tencentcloud-sdk-nodejs-common": "^4.1.220",
+    "tldts": "^7.6.10",
     "zod": "^3.25.76"
   },
   "devDependencies": {
@@ -31,12 +41,17 @@
     "typescript": "^5.9.3"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22.0.0"
   },
   "files": [
     "build/**/*.js",
     "skills/domain-buyer/SKILL.md",
     "skills/domain-buyer/agents/openai.yaml",
-    ".env.example"
+    ".env.example",
+    "docs/catalog.json",
+    "docs/providers/*.json",
+    "docs/provider-coverage.md",
+    "docs/bulk-providers.json",
+    "docs/provider-setup.md"
   ]
 }

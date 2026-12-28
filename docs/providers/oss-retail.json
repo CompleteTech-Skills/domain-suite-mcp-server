@@ -1,0 +1,791 @@
+[
+  {
+    "id": "bloomfilter",
+    "operator": "Bloomfilter (Tick)",
+    "aliases": [
+      "io.github.Eronmmer/bloomfilter",
+      "@bloomfilter/mcp-server"
+    ],
+    "upstream": "bloomfilter",
+    "links": [
+      "https://bloomfilter.xyz/docs/operations/searchdomains/",
+      "https://bloomfilter.xyz/docs/operations/gettldpricing/",
+      "https://bloomfilter.xyz/reference/rate-limits/",
+      "https://bloomfilter.xyz/reference/pricing/",
+      "https://github.com/BloomFilter-Labs/mcp-server-bloomfilter"
+    ],
+    "operation": "GET /domains/search and /domains/pricing/{tld} (unversioned API, MCP 0.1.1)",
+    "transport": "HTTPS REST JSON, equivalent stdio bridge",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "tlds": "400+ extensions. Group by label and check a CSV of TLDs.",
+    "idn": "ASCII query, A-label support unknown",
+    "evidence": "On-request availability. Registry freshness unspecified. Catalog annual registration, renewal and transfer prices in USDC.",
+    "auth": "Anonymous for search and pricing. No wallet required for these reads.",
+    "env": [],
+    "fees": "Free reads. Dynamic markup on registration.",
+    "quotas": "60 searches per minute per IP. Pricing unmetered. Local limit of 60 domain units per minute to cover requests partitioned by label.",
+    "batchSize": 10,
+    "restrictions": "One 1–63 character alphanumeric or hyphenated label per search. Local cap 10 names per adapter call, service TLD count limit unknown.",
+    "reason": "The public GET interfaces avoid a wallet-enabled MCP client. Multi-label batches are partitioned into separate native same-label requests.",
+    "checked": "2026-12-27",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/oss-retail.ts"
+    ],
+    "tests": [
+      "tests/oss-retail.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a"
+  },
+  {
+    "id": "namemyapp",
+    "operator": "NameMyApp",
+    "aliases": [
+      "io.github.Rakesh1002/namemyapp",
+      "namemy.app",
+      "@namemyapp/mcp"
+    ],
+    "upstream": "dynadot",
+    "links": [
+      "https://namemy.app/agents",
+      "https://namemy.app/api/public/openapi.json",
+      "https://namemy.app/api/v1/openapi.json",
+      "https://www.namemy.app/help/domain-pricing",
+      "https://github.com/Rakesh1002/namemyapp-mcp",
+      "https://github.com/Rakesh1002/namemyapp-mcp/blob/main/src/index.ts"
+    ],
+    "operation": "Public API 1.0 POST /api/public/domains/check and v1 POST /api/v1/names/generate",
+    "transport": "HTTPS REST JSON, corresponding remote and local MCP clients",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "suggest"
+    ],
+    "tlds": "Partner-supported TLDs. Pricing guide lists com, io, ai, co, tech and net.",
+    "idn": "unknown",
+    "evidence": "Current retail offer. Partner freshness unknown. Premium flag may include aftermarket. AI suggestions are checked afresh.",
+    "auth": "No key for bulk. AI generation requires an account API key.",
+    "env": [
+      "NAMEMYAPP_API_KEY"
+    ],
+    "fees": "Public search is free. Generation plans can charge USD 0.0005 per call beyond the quota. Requires metered opt-in.",
+    "quotas": "Public 200 POST/hour/IP and 100 GET/hour/IP. Explorer 1,000 API calls/day.",
+    "batchSize": 50,
+    "restrictions": "No short-token proposals requested. Authenticated generation shares the description, up to 50 results. The service logs attribution. Dynadot is a documented partner, actual route can vary by TLD.",
+    "reason": "Use anonymous native batches and authenticated generation. The authenticated batch route also creates held checkout proposals, so it is outside this read-only workflow. Premium resale and registration cannot be disambiguated. Show prices outside initial rankings when term unknown.",
+    "checked": "2026-12-27",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/oss-retail.ts"
+    ],
+    "tests": [
+      "tests/oss-retail.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a"
+  },
+  {
+    "id": "noclick",
+    "operator": "NoClick",
+    "aliases": [
+      "io.github.noclickapp/noclick",
+      "noclick"
+    ],
+    "upstream": "noclick",
+    "links": [
+      "https://www.noclick.com/docs/guide/domains",
+      "https://www.noclick.com/docs/reference/typescript/Domain.md",
+      "https://github.com/noclickapp/noclick/blob/main/sdk/typescript/src/domain.ts",
+      "https://github.com/noclickapp/noclick/blob/main/sdk/typescript/src/object.ts",
+      "https://github.com/noclickapp/noclick/blob/main/sdk/typescript/src/client.ts"
+    ],
+    "operation": "GET /v1/domains/search via SDK Domain.search (noclick 0.2.10)",
+    "transport": "HTTPS REST JSON following official TypeScript and Python SDKs",
+    "capabilities": [
+      "check",
+      "quote",
+      "suggest"
+    ],
+    "tlds": "TLD filter supported. Registrar and TLD dependent including .ai with a two-year minimum.",
+    "idn": "unknown",
+    "evidence": "Registrar search returning exact names, alternatives and minimum-term USD prices. Registry refresh age unknown.",
+    "auth": "Account API key in Bearer header.",
+    "env": [
+      "NOCLICK_API_KEY"
+    ],
+    "fees": "Registration charged to account. Search fee unknown.",
+    "quotas": "At most 50 offers per query. Request quota unknown.",
+    "batchSize": 1,
+    "restrictions": "Brand impersonation restrictions and trademark notices can apply. No notices accepted or purchase links followed.",
+    "reason": "Use limit 1 for exact names and retain mismatches as omissions. Treat longer-term registration and renewal totals separately from annual prices.",
+    "checked": "2026-12-27",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/oss-retail.ts"
+    ],
+    "tests": [
+      "tests/oss-retail.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a"
+  },
+  {
+    "id": "thatmgmt",
+    "operator": "Thingscorp / ThatMgmt",
+    "aliases": [
+      "io.github.Thingscorp/thatmgmt-mcp",
+      "@thatmgmt/mcp"
+    ],
+    "upstream": "thatmgmt",
+    "links": [
+      "https://thatmgmt.com/openapi.json",
+      "https://thatmgmt.com/llms.txt",
+      "https://github.com/Thingscorp/thatmgmt-mcp",
+      "https://github.com/Thingscorp/thatmgmt-mcp/blob/main/src/tools.js",
+      "https://github.com/Thingscorp/thatmgmt-mcp/blob/main/test/tools.test.js"
+    ],
+    "operation": "v1 GET /public/quote and /domains/suggestions (MCP 0.2.2)",
+    "transport": "HTTPS REST JSON, equivalent stdio MCP",
+    "capabilities": [
+      "check",
+      "quote",
+      "suggest"
+    ],
+    "tlds": "Supplier dependent. One-year requests.",
+    "idn": "ASCII input in reference MCP client, IDN support unknown",
+    "evidence": "Supplier availability and locked total, no registry freshness guarantee. Suggestions are indirect.",
+    "auth": "Anonymous quote. Suggestions require tenant Bearer key.",
+    "env": [
+      "TMGMT_API_KEY"
+    ],
+    "fees": "Public reads with no signup. Returned platform cut is part of the locked price.",
+    "quotas": "Public queries limited per IP, numeric cap unknown.",
+    "batchSize": 1,
+    "restrictions": "No quote tokens, plans or orders handled. No tenant authentication on public reads.",
+    "reason": "Public quote includes availability, reducing duplicate supplier calls. Suggestion container unspecified, only one array of domain names or domain records is accepted.",
+    "unblock": "Confirm suggestion response container in a published example or authorized fixture.",
+    "checked": "2026-12-27",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/oss-retail.ts"
+    ],
+    "tests": [
+      "tests/oss-retail.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented"
+  },
+  {
+    "id": "borglayer",
+    "operator": "BorgLayer",
+    "aliases": [
+      "io.github.borglayerdev/borglayer-mcp",
+      "BorgLayer Marketplace"
+    ],
+    "upstream": "borglayer",
+    "links": [
+      "https://borglayer.com/docs/openapi.yaml",
+      "https://github.com/borglayer/borglayer-mcp",
+      "https://github.com/borglayer/borglayer-mcp/blob/main/server.js",
+      "https://borglayer.com/terms/"
+    ],
+    "operation": "v1 GET /search and /marketplace/listings (current first-party MCP source 3.0.0)",
+    "transport": "HTTPS REST JSON. MCP registry entry 1.1.0 describes older SSE deployment.",
+    "capabilities": [
+      "suggest",
+      "resale"
+    ],
+    "tlds": "BorgLayer-supported TLDs and listed names",
+    "idn": "unknown",
+    "evidence": "Available-name suggestions and active marketplace listings at request time. Search price and registry freshness unspecified.",
+    "auth": "Scoped account key. domains.read for suggestions and marketplace.read for resale.",
+    "env": [
+      "BORGLAYER_API_KEY"
+    ],
+    "fees": "Free reads. Listings specify micro-USDC.",
+    "quotas": "100 listings per page, request quota unknown.",
+    "batchSize": 1,
+    "restrictions": "Search query length capped at 64. Marketplace keyword filter is local over offset 0, limit 100. No checkout or balance access.",
+    "reason": "Marketplace schema describes domain_name, currency and price_micro. Accept only USDC records in a single unambiguous list. No registration quotes inferred from search.",
+    "unblock": "Verify live response containers and registration price units against a published response schema or authorized fixture.",
+    "checked": "2026-12-27",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/oss-retail.ts"
+    ],
+    "tests": [
+      "tests/oss-retail.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented"
+  },
+  {
+    "id": "seo-backlinks",
+    "operator": "SEO Backlinks",
+    "aliases": [
+      "io.github.mouhabmzibra-rgb/seo-backlinks",
+      "seo-backlinks-mcp"
+    ],
+    "upstream": "seo-backlinks",
+    "links": [
+      "https://github.com/mouhabmzibra-rgb/mcp-seo-backlinks",
+      "https://github.com/mouhabmzibra-rgb/mcp-seo-backlinks/blob/main/src/index.ts",
+      "https://seo-backlinks.net/docs"
+    ],
+    "operation": "GET /drops/recent and /drops/{date}/available-bl-preview per MCP 0.1.2",
+    "transport": "HTTPS REST JSON, corresponding local MCP",
+    "capabilities": [
+      "suggest"
+    ],
+    "tlds": "Latest published domain drop preview, coverage unknown",
+    "idn": "unknown",
+    "evidence": "Common Crawl backlink metrics for dated drops. Names are ideas only and may already be registered.",
+    "auth": "User-supplied X-API-Key header, no shared demo key.",
+    "env": [
+      "SEO_BACKLINKS_API_KEY"
+    ],
+    "fees": "Credit-based plans. Requires metered opt-in.",
+    "quotas": "Free tier advertised as three checks daily. Full API may require Pro. Preview capped at 100 rows locally.",
+    "batchSize": 1,
+    "restrictions": "One date lookup then one preview request. Filter keyword locally. No CSV export or scraping.",
+    "reason": "Official MCP source defines the date and preview fields. Marketing site connection failed during review. Fixture verification only.",
+    "unblock": "Confirm deployment and plan access before enabling.",
+    "checked": "2026-12-27",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/oss-retail.ts"
+    ],
+    "tests": [
+      "tests/oss-retail.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented"
+  },
+  {
+    "id": "instadomain",
+    "operator": "InstaDomain",
+    "aliases": [
+      "io.github.nach-dakwale/instadomain",
+      "instadomain-mcp"
+    ],
+    "upstream": "opensrs",
+    "links": [
+      "https://github.com/nach-dakwale/instadomain-mcp",
+      "https://github.com/nach-dakwale/instadomain-mcp/blob/main/instadomain/routes_check.py",
+      "https://github.com/nach-dakwale/instadomain-mcp/blob/main/instadomain/mcp_server.py",
+      "https://github.com/nach-dakwale/instadomain-mcp/blob/main/domain_lookup.py"
+    ],
+    "operation": "GET /check/{domain}, POST /check and GET /suggest per MCP 1.0.0",
+    "transport": "HTTPS REST JSON, equivalent remote MCP",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "suggest"
+    ],
+    "tlds": "RDAP-backed check. Pricing depends on OpenSRS.",
+    "idn": "unknown",
+    "evidence": "RDAP absence or merged registration and failure states. Neither outcome is authoritative. Single-name retail price includes markup.",
+    "auth": "Public read-only operations.",
+    "env": [],
+    "fees": "Search fee unknown. Markup included in one-year retail price.",
+    "quotas": "50 names per batch. Request limit unknown.",
+    "batchSize": 50,
+    "restrictions": "Bulk response lacks pricing. Never forward affiliate URLs or checkout links.",
+    "reason": "Published first-party implementation provides full request and response contract. Host DNS failed here during documentation review. No claim of production availability.",
+    "unblock": "Confirm the operator still runs the advertised host before enabling.",
+    "checked": "2026-12-27",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/oss-retail.ts"
+    ],
+    "tests": [
+      "tests/oss-retail.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented"
+  },
+  {
+    "id": "cheapcheaphosting",
+    "operator": "CheapCheapHosting",
+    "aliases": [
+      "io.github.codecasastudios/cheapcheaphosting",
+      "cheapcheaphosting-mcp"
+    ],
+    "upstream": "cheapcheaphosting",
+    "links": [
+      "https://cheapcheaphosting.com/openapi.json",
+      "https://cheapcheaphosting.com/agents",
+      "https://cheapcheaphosting.com/llms-full.txt",
+      "https://github.com/codecasastudios/cheapcheaphosting-mcp"
+    ],
+    "operation": "API 1.5.0 GET /api/v1/domains/search or MCP search_domains",
+    "transport": "HTTPS REST JSON and Streamable HTTP MCP",
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Advertised live search and pricing in 22 currencies.",
+    "auth": "Public",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Agent search via published API only.",
+    "decision": "blocked",
+    "reason": "Published OpenAPI declares q and currency inputs but the success response is description only. Agent guide and CLI bridge supply no field names or unit contract.",
+    "unblock": "Obtain a documented search response schema or authorized fixture for availability, premium pricing and currencies.",
+    "checked": "2026-12-27",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation"
+  },
+  {
+    "id": "pekt",
+    "operator": "Datamynt AS / pekt",
+    "aliases": [
+      "io.github.datamynt/pekt",
+      "pekt.no"
+    ],
+    "upstream": "realtime-register",
+    "links": [
+      "https://pekt.no/ai",
+      "https://pekt.no/llms.txt",
+      "https://pekt.no/openapi.json",
+      "https://pekt.no/mcp/public/server-card"
+    ],
+    "operation": "OpenAPI 1.1.0 GET check_domain, suggest_domains and list_extensions",
+    "transport": "HTTPS REST and Streamable HTTP MCP",
+    "capabilities": [
+      "check",
+      "quote",
+      "suggest",
+      "estimate"
+    ],
+    "tlds": ".no and hundreds of extensions",
+    "idn": "Unicode supported",
+    "evidence": "NOK first-year and renewal prices with 25% VAT. Registry freshness unknown.",
+    "auth": "Public",
+    "env": [],
+    "fees": "Free reads",
+    "quotas": "Per-network lookup limits. Up to 25 suggestions.",
+    "batchSize": 1,
+    "restrictions": "No mass lookups. The returned buy_url must always be shown for a domain check.",
+    "decision": "blocked",
+    "reason": "OpenAPI success bodies specify only object, with no availability, price or renewal field mapping. The application would also need to return the required validated purchase link.",
+    "unblock": "Obtain a structured success schema and document which HTTPS purchase paths are approved for read-only display.",
+    "checked": "2026-12-27",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation"
+  },
+  {
+    "id": "karu",
+    "operator": "Karu",
+    "aliases": [
+      "io.github.lemacarl/karu",
+      "karu.host"
+    ],
+    "upstream": "karu",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.lemacarl%2Fkaru/versions/1.0.0",
+      "https://karu.host/"
+    ],
+    "operation": "MCP 1.0.0 domain purchase workflow, exact search tool unknown",
+    "transport": "Streamable HTTP MCP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "decision": "blocked",
+    "reason": "Registry metadata advertises domain purchases without a stand-alone read schema. The operator documentation host did not resolve during review.",
+    "unblock": "Confirm operator documentation and identify a read-only search operation and response independent of purchase.",
+    "checked": "2026-12-27",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation"
+  },
+  {
+    "id": "domainforagents",
+    "operator": "DomainForAgents",
+    "aliases": [
+      "io.github.midnight-rgb/mcp",
+      "@domainforagents/mcp"
+    ],
+    "upstream": "domainforagents",
+    "links": [
+      "https://www.npmjs.com/package/@domainforagents/mcp/v/1.2.1",
+      "https://domainforagents.io/docs",
+      "https://api.domainforagents.io/api/openapi.json",
+      "https://github.com/midnight-rgb/agentdomain"
+    ],
+    "operation": "v1 GET /domains/search, POST /domains/suggest per MCP 1.2.1 and indexed documentation",
+    "transport": "HTTPS REST and stdio MCP",
+    "capabilities": [
+      "check",
+      "quote",
+      "suggest"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indexed documentation distinguishes verified and unchecked suggestions, precise freshness unknown.",
+    "auth": "Account Bearer key",
+    "env": [
+      "DOMAINFORAGENTS_API_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "Indexed documentation 200 requests/minute and 5 suggestions/minute. Current quota unverified.",
+    "batchSize": 1,
+    "restrictions": "Search only after service ownership is confirmed. No key creation or payment flows.",
+    "decision": "blocked",
+    "reason": "The documentation and advertised API hosts failed TLS hostname checks. The linked repository was unavailable and indexed documentation was three months old. No current authenticated destination verified.",
+    "unblock": "Obtain an operator-confirmed current HTTPS endpoint with valid TLS and updated OpenAPI before using any account credential.",
+    "checked": "2026-12-27",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation"
+  },
+  {
+    "id": "mektup",
+    "operator": "Mektup",
+    "aliases": [
+      "io.github.WeeCi/mektup-mcp",
+      "usemektup.com"
+    ],
+    "upstream": "mektup",
+    "links": [
+      "https://usemektup.com/docs/api.md",
+      "https://github.com/WeeCi/mektup-mcp"
+    ],
+    "operation": "MCP 0.2.6 and REST v1 create_domain, list_domains, get_domain_records, verify_domain",
+    "transport": "HTTPS REST, Streamable HTTP and stdio MCP",
+    "capabilities": [],
+    "tlds": "Existing account domains",
+    "idn": "unknown",
+    "evidence": "Account data and email DNS records only",
+    "auth": "Bearer key or OAuth",
+    "env": [
+      "MEKTUP_API_KEY"
+    ],
+    "fees": "Plan dependent",
+    "quotas": "Plan dependent",
+    "batchSize": 1,
+    "restrictions": "Account and DNS management.",
+    "decision": "excluded",
+    "reason": "The documented domain operations enroll a mail domain, list account domains or modify DNS verification. No domain search or registration availability lookup.",
+    "checked": "2026-12-27",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "unblock": "n/a"
+  },
+  {
+    "id": "kleap",
+    "operator": "Kleap",
+    "aliases": [
+      "kleaphq/cli",
+      "kleap-cli",
+      "kleap domains search",
+      "Kleap MCP"
+    ],
+    "upstream": "kleap",
+    "links": [
+      "https://github.com/kleaphq/cli",
+      "https://github.com/kleaphq/cli/blob/main/kleap-mcp-server.mjs",
+      "https://github.com/kleaphq/cli/blob/main/lib/format.mjs",
+      "https://github.com/kleaphq/cli/blob/main/test/cli.mjs",
+      "https://www.npmjs.com/package/kleap-cli/v/2.2.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 POST /api/v1/domains/search from Kleap CLI 2.2.0 and MCP search_domains",
+    "transport": "HTTPS REST JSON, CLI and stdio MCP",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "One label with an array of dotted extensions. Full coverage unknown.",
+    "idn": "unknown",
+    "evidence": "Current Kleap retail result. Registry freshness and price term unspecified.",
+    "auth": "Kleap API key in a Bearer header.",
+    "env": [
+      "KLEAP_API_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 5,
+    "restrictions": "Local cap five names per adapter call. Service maximum unknown. DNS connection status and Stripe checkout are outside search.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/oss-retail.ts"
+    ],
+    "tests": [
+      "tests/oss-retail.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "reason": "Use the CLI source and operator fixture for the wire contract. Route each label separately and display unranked retail amounts when supplied."
+  },
+  {
+    "id": "popdot-ai",
+    "operator": "Popdot AI",
+    "aliases": [
+      "popdot-ai/popdot-mcp"
+    ],
+    "upstream": "popdot-ai",
+    "links": [
+      "https://github.com/popdot-ai/popdot-mcp",
+      "https://popdot.ai/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "search_domains, check_availability and get_price_quote, version unknown",
+    "transport": "Streamable HTTP and stdio MCP",
+    "capabilities": [],
+    "tlds": "Rented subdomains only",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Anonymous discovery",
+    "env": [],
+    "fees": "Hourly to monthly rentals payable in USDC",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Subdomain rental marketplace.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "reason": "The operator describes temporary subdomain leases only. No registrable domain sale or registration."
+  },
+  {
+    "id": "danohn-domainr-mcp",
+    "operator": "danohn",
+    "aliases": [
+      "danohn/domainr-mcp-server"
+    ],
+    "upstream": "fastly",
+    "links": [
+      "https://github.com/danohn/domainr-mcp-server",
+      "https://domainr.com/docs/api/v2/status"
+    ],
+    "checked": "2026-12-27",
+    "operation": "search_domains and check_domain_status via Domainr RapidAPI v2",
+    "transport": "stdio MCP to REST",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Reformats Domainr results.",
+    "auth": "RapidAPI key",
+    "env": [
+      "DOMAINR_API_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Use primary upstream terms.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "unblock": "n/a",
+    "reason": "Community wrapper for domainr-v2. The former API now directs users to Fastly Domain Research."
+  },
+  {
+    "id": "flaviocopes-cloudflare-domains",
+    "operator": "Flavio Copes",
+    "aliases": [
+      "flaviocopes/cloudflare-domains"
+    ],
+    "upstream": "cloudflare",
+    "links": [
+      "https://github.com/flaviocopes/cloudflare-domains",
+      "https://flaviocopes.com/software/cloudflare-domains/",
+      "https://developers.cloudflare.com/registrar/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registrar beta search, check and quote",
+    "transport": "MCP to Cloudflare REST",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Underlying Cloudflare results.",
+    "auth": "Cloudflare account credentials",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Use primary upstream terms.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "unblock": "n/a",
+    "reason": "Indexed project documentation describes Cloudflare Registrar delegation. Repository metadata was unavailable at review time. No distinct offer identified."
+  },
+  {
+    "id": "caiopizzol-namecheap",
+    "operator": "Caio Pizzol",
+    "aliases": [
+      "caiopizzol/namecheap-mcp",
+      "caiopizzol/namecheap"
+    ],
+    "upstream": "namecheap",
+    "links": [
+      "https://github.com/caiopizzol/namecheap",
+      "https://www.namecheap.com/support/api/intro/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "check_domains, search_domains, get_pricing via Namecheap API, wrapper version unknown",
+    "transport": "CLI, stdio and remote MCP to Namecheap XML API",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Namecheap availability and catalog prices.",
+    "auth": "Namecheap API user, key and allowlisted public IPv4.",
+    "env": [
+      "NAMECHEAP_API_USER",
+      "NAMECHEAP_API_KEY",
+      "NAMECHEAP_CLIENT_IP",
+      "NAMECHEAP_USERNAME",
+      "NAMECHEAP_SANDBOX"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 50,
+    "restrictions": "Use primary upstream terms.",
+    "sandbox": "Namecheap sandbox switch",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "unblock": "n/a",
+    "reason": "CLI and MCP reuse the Namecheap credentials and XML services already covered by the native adapter."
+  },
+  {
+    "id": "danielgtmn-domain-mcp",
+    "operator": "danielgtmn",
+    "aliases": [
+      "danielgtmn/domain-mcp",
+      "domain.mcp.danielgtmn.com",
+      "domain-mcp.gietmanic.com"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://github.com/danielgtmn/domain-mcp",
+      "https://data.iana.org/rdap/dns.json"
+    ],
+    "checked": "2026-12-27",
+    "operation": "check_domain and check_domains, version unknown",
+    "transport": "Remote MCP and stdio to RDAP and WHOIS",
+    "capabilities": [],
+    "tlds": "IANA RDAP bootstrap and custom fallback entries",
+    "idn": "unknown",
+    "evidence": "Cached registration evidence from RDAP or WHOIS.",
+    "auth": "Hosted endpoint advertised without credentials",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Registry limits apply",
+    "batchSize": 50,
+    "restrictions": "Use primary upstream terms.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "unblock": "n/a",
+    "reason": "Same registry publication as RDAP. Registry-specific usage permissions for the generic WHOIS fallback are undocumented."
+  },
+  {
+    "id": "gotchykid-domain-availability",
+    "operator": "gotchykid",
+    "aliases": [
+      "gotchykid/domain-availability-checker-mcp"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://github.com/gotchykid/domain-availability-checker-mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "check_domain, version unknown",
+    "transport": "stdio MCP to Verisign RDAP",
+    "capabilities": [],
+    "tlds": ".com, .net",
+    "idn": "unknown",
+    "evidence": "Verisign registration data only.",
+    "auth": "Public RDAP",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Use primary upstream terms.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "unblock": "n/a",
+    "reason": "Community Verisign RDAP wrapper. No separate registry check or offer."
+  },
+  {
+    "id": "domh",
+    "operator": "vkdprojects",
+    "aliases": [
+      "codeatlasdev/domain-hunter",
+      "vkdprojects/domain-hunter",
+      "domain-hunter"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://github.com/vkdprojects/domain-hunter",
+      "https://github.com/vkdprojects/domain-hunter/blob/main/cmd/mcp/main.go",
+      "https://github.com/vkdprojects/domain-hunter/blob/main/internal/scanner/providers.go",
+      "https://github.com/vkdprojects/domain-hunter/blob/main/internal/pricing/pricing.go"
+    ],
+    "checked": "2026-12-27",
+    "operation": "check_domains, check_with_preset, generate_names and get_prices, version unknown",
+    "transport": "Go CLI and stdio MCP to DNS, RDAP and WHOIS",
+    "capabilities": [],
+    "tlds": "Claims 1,437 TLDs. Fallback varies by registry.",
+    "idn": "unknown",
+    "evidence": "DNS and registration records. Static undated registrar price table.",
+    "auth": "Public registry lookups",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Use primary upstream terms.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "unblock": "n/a",
+    "reason": "Community wrapper and local phonetic generator. No independent availability upstream. get_prices reads hard-coded third-party rates without current offer data."
+  }
+]

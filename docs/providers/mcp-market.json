@@ -1,0 +1,1042 @@
+[
+  {
+    "id": "atom",
+    "operator": "Atom.com",
+    "aliases": [
+      "Atom Registrar",
+      "Squadhelp"
+    ],
+    "upstream": "atom",
+    "links": [
+      "https://apidocs.atom.com/api-reference/registrar_apis/check_domain",
+      "https://apidocs.atom.com/api-reference/registrar_apis/check_bulk_domains",
+      "https://apidocs.atom.com/api-reference/registrar_apis/get_tld_pricing",
+      "https://apidocs.atom.com/guides/registrar_apis"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registrar API v1 GET domains/check/{domain_name}, POST domains/check-bulk, GET tld-pricing",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "Registrar catalog, .ai defaults to two years",
+    "idn": "unknown",
+    "evidence": "Label-specific registrar status and USD registration terms. Unknown registry freshness, so positive answers stay inconclusive. TLD prices are estimates.",
+    "auth": "Atom Registrar API bearer token",
+    "env": [
+      "ATOM_REGISTRAR_TOKEN"
+    ],
+    "fees": "No query fee documented",
+    "quotas": "Account dashboard. 50 names per bulk check.",
+    "batchSize": 50,
+    "restrictions": "Never forward partner or auctions tokens. No order operations.",
+    "sandbox": "Development server documented at dev.atom.com. Eligibility unknown.",
+    "paths": [
+      "src/providers/mcp-market.ts",
+      "src/providers/mcp-market/atom.ts",
+      "src/providers/mcp-market/rows.ts"
+    ],
+    "tests": [
+      "tests/mcp-market.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "REST exposes label price, VAT-inclusive total and catalog separately. The bulk response leaves data structurally open. Only named records conforming to the single response are accepted.",
+    "unblock": "Validate the bulk data envelope against an authorized sandbox sample before relying on that path."
+  },
+  {
+    "id": "atom-market",
+    "operator": "Atom.com",
+    "aliases": [
+      "Atom Partnership API"
+    ],
+    "upstream": "atom",
+    "links": [
+      "https://apidocs.atom.com/api-reference/parnership_apis/partnership_search",
+      "https://apidocs.atom.com/api-reference/parnership_apis/semantic_search",
+      "https://apidocs.atom.com/api-reference/parnership_apis/new_listings"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Partnership APIs v1 GET partnership-search",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Operator portfolio, full list unknown",
+    "idn": "unknown",
+    "evidence": "Partner-eligible listings only. Prices and listing status are read at response time.",
+    "auth": "Approved partner key and Atom user ID",
+    "env": [
+      "ATOM_PARTNER_TOKEN",
+      "ATOM_PARTNER_USER_ID"
+    ],
+    "fees": "No query fee documented",
+    "quotas": "Plan-dependent. Separate daily caps on semantic search.",
+    "batchSize": 1,
+    "restrictions": "This endpoint requires key and ID in query parameters. Disable intermediary URL logging. Respect inventory licensing.",
+    "sandbox": "dev.atom.com development server. Eligibility unknown.",
+    "paths": [
+      "src/providers/mcp-market.ts",
+      "src/providers/mcp-market/atom.ts",
+      "src/providers/mcp-market/rows.ts"
+    ],
+    "tests": [
+      "tests/mcp-market.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Dedicated partner search returns fixed USD prices. Equivalent semantic discovery is covered by the public MCP tool. No seller-account inventory.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "atom-auctions",
+    "operator": "Atom.com",
+    "aliases": [
+      "Atom Auctions"
+    ],
+    "upstream": "atom",
+    "links": [
+      "https://apidocs.atom.com/api-reference/auction_apis/list_lots",
+      "https://apidocs.atom.com/guides/auction_apis",
+      "https://apidocs.atom.com/guides/auction_bidding"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Auctions API v1 GET lots, status=live",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Operator portfolio, full list unknown",
+    "idn": "unknown",
+    "evidence": "Active lots only. Current USD bid or starting price. Closing times may be extended.",
+    "auth": "Early access per account. Seller bearer key enabled for auctions and X-Atom-User-Id.",
+    "env": [
+      "ATOM_AUCTIONS_TOKEN",
+      "ATOM_AUCTIONS_USER_ID"
+    ],
+    "fees": "No query fee documented",
+    "quotas": "Per-minute account window, 100 lots per page",
+    "batchSize": 1,
+    "restrictions": "Use only with auction authorization. The API key permits bids, but the adapter reads only public lot fields and does not place bids.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-market.ts",
+      "src/providers/mcp-market/atom.ts",
+      "src/providers/mcp-market/rows.ts"
+    ],
+    "tests": [
+      "tests/mcp-market.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Dedicated credential and auction inventory. Private bidding and watchlist fields are dropped.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "atom-mcp",
+    "operator": "Atom.com",
+    "aliases": [
+      "com.atom/premium-domains"
+    ],
+    "upstream": "atom",
+    "links": [
+      "https://www.atom.com/atom-mcp-server/docs",
+      "https://github.com/atomdomains/atom-mcp-server"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 2025-03-26 search_brandable_domains",
+    "transport": "Streamable HTTP MCP",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Operator portfolio, full list unknown",
+    "idn": "unknown",
+    "evidence": "Cached premium inventory by concept. Refresh interval unknown.",
+    "auth": "Public, no account required",
+    "env": [],
+    "fees": "No query fee documented",
+    "quotas": "IP throttling and up to 100 rows per page",
+    "batchSize": 1,
+    "restrictions": "One semantic search. Only structured listing records are parsed. No checkout, contact or portfolio tools.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-market.ts",
+      "src/providers/mcp-market/atom.ts",
+      "src/providers/mcp-market/rows.ts",
+      "src/providers/mcp/client.ts"
+    ],
+    "tests": [
+      "tests/mcp-market.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Public discovery needs no partner account. Accepts the structured Atom marketplace domain_name form. A tool returning prose fails closed.",
+    "unblock": "An authorized sample would confirm proprietary MCP output fields against the partnership format."
+  },
+  {
+    "id": "atom-generator",
+    "operator": "Atom.com",
+    "aliases": [
+      "Atom OAuth generator"
+    ],
+    "upstream": "atom",
+    "links": [
+      "https://www.atom.com/atom-mcp-server/docs",
+      "https://github.com/atomdomains/atom-mcp-server"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 2025-03-26 generate_domain_names",
+    "transport": "Streamable HTTP MCP",
+    "capabilities": [
+      "suggest"
+    ],
+    "tlds": "Operator portfolio, full list unknown",
+    "idn": "unknown",
+    "evidence": "AI generation against current and premium inventories. Status not retained. Names require independent verification.",
+    "auth": "Short-lived Atom OAuth bearer with domains:read only. Obtain via approved client.",
+    "env": [
+      "ATOM_MCP_TOKEN"
+    ],
+    "fees": "No query fee documented",
+    "quotas": "Per-token throttling, result cap unknown",
+    "batchSize": 1,
+    "restrictions": "Brief sharing required. Do not grant domains:register.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-market.ts",
+      "src/providers/mcp-market/atom.ts",
+      "src/providers/mcp-market/rows.ts",
+      "src/providers/mcp/client.ts"
+    ],
+    "tests": [
+      "tests/mcp-market.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Only the authorized generator exposes fresh proposals. Only domain strings and named records accepted.",
+    "unblock": "Validate the generated-name envelope in an authorized read-only session."
+  },
+  {
+    "id": "hugedomains",
+    "operator": "HugeDomains",
+    "aliases": [
+      "com.hugedomains/catalog"
+    ],
+    "upstream": "hugedomains",
+    "links": [
+      "https://www.hugedomains.com/ai.cfm",
+      "https://api.hugedomains.com/documentation/public/doc.json",
+      "https://www.hugedomains.com/llms.txt"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Public Catalog API 1.0.0 GET domains and domains/{domainName}",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Mostly .com, repeatable TLD filter",
+    "idn": "unknown",
+    "evidence": "Live fixed-price USD offers from the owner. No registration evidence.",
+    "auth": "Public, no account required",
+    "env": [],
+    "fees": "Free lookup",
+    "quotas": "Fixed 10 rows per page, ten-page ceiling per query. Server requests at most 50 rows.",
+    "batchSize": 1,
+    "restrictions": "Complete transactions with the operator. Exact 404 only means no listing.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-market.ts",
+      "src/providers/mcp-market/public.ts",
+      "src/providers/mcp-market/rows.ts"
+    ],
+    "tests": [
+      "tests/mcp-market.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Public REST contract includes the same inventory as official MCP, with stable typed exact and keyword results.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "199-domains",
+    "operator": "199.domains",
+    "aliases": [
+      "domains.199/marketplace",
+      "$199 Domains"
+    ],
+    "upstream": "199-domains",
+    "links": [
+      "https://199.domains/",
+      "https://199.domains/openapi.json"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1.0.0 GET domains searchDomains",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": ".com, .app, .dev, .ai",
+    "idn": "unknown",
+    "evidence": "Live buy-now listings in USD. Verification cadence unknown.",
+    "auth": "Public, no account required",
+    "env": [],
+    "fees": "No search fee documented. No buyer-side fee in current schema.",
+    "quotas": "1–25 results per query",
+    "batchSize": 1,
+    "restrictions": "Read-only public listings. No bulk export.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-market.ts",
+      "src/providers/mcp-market/public.ts",
+      "src/providers/mcp-market/rows.ts"
+    ],
+    "tests": [
+      "tests/mcp-market.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "First-party REST search supports keyword and extension filters on the same inventory as MCP.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domains-fun",
+    "operator": "domains.fun",
+    "aliases": [
+      "fun.domains/public"
+    ],
+    "upstream": "domains-fun",
+    "links": [
+      "https://domains.fun/agents",
+      "https://domains.fun/openapi.json"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1.0.0 GET listings searchPublicDomains",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Operator portfolio, full list unknown",
+    "idn": "unknown",
+    "evidence": "Verified public listings. Optional USD asking price, publication date may precede query.",
+    "auth": "Public, no account required",
+    "env": [],
+    "fees": "No query fee documented",
+    "quotas": "60 requests per minute per IP, 100 records per page",
+    "batchSize": 1,
+    "restrictions": "At most 80 query characters. Public listings only, no account or buyer contacts.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-market.ts",
+      "src/providers/mcp-market/public.ts",
+      "src/providers/mcp-market/rows.ts"
+    ],
+    "tests": [
+      "tests/mcp-market.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "First-party public listing search independent of the private portfolio connector.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "globnic",
+    "operator": "GlobNIC",
+    "aliases": [
+      "io.github.PaKish-NET/globnic-domains"
+    ],
+    "upstream": "globnic",
+    "links": [
+      "https://globnic.com/llms.txt",
+      "https://globnic.com/agent-protocols.json",
+      "https://globnic.com/ai-agent-integration",
+      "https://globnic.com/agent-openapi.json"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Agent commerce v1 GET catalog",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Operator portfolio, full list unknown",
+    "idn": "unknown",
+    "evidence": "Marketplace inventory at request time. Refresh interval unknown.",
+    "auth": "Public, no account required",
+    "env": [],
+    "fees": "No query fee documented",
+    "quotas": "1–10 results. Shared abuse limit unknown.",
+    "batchSize": 1,
+    "restrictions": "No inquiry storage, contact details, quotes or grants. ASCII domain keywords only.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-market.ts",
+      "src/providers/mcp-market/public.ts",
+      "src/providers/mcp-market/rows.ts"
+    ],
+    "tests": [
+      "tests/mcp-market.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Read-only catalog returns acquisition prices in USD cents or inquiry-only listings. Same feed as the public MCP and A2A routes.",
+    "unblock": "Verify the JSON envelope against an authorized sample. Only a single list of named rows is accepted."
+  },
+  {
+    "id": "4ai",
+    "operator": "4ai.ai",
+    "aliases": [
+      "ai.4ai/domains"
+    ],
+    "upstream": "4ai",
+    "links": [
+      "https://4ai.ai/for-ai-agents/",
+      "https://4ai.ai/openapi.json",
+      "https://4ai.ai/llms.txt"
+    ],
+    "checked": "2026-12-27",
+    "operation": "OpenAPI 1.1 GET suggest",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": ".ai only",
+    "idn": "unknown",
+    "evidence": "Ranked seller-owned .ai names. Refresh interval unknown.",
+    "auth": "Public, no account required",
+    "env": [],
+    "fees": "Free",
+    "quotas": "50 results per query",
+    "batchSize": 1,
+    "restrictions": "Make-offer inventory. Valuations, minimum bids and historical sales are not asking prices.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-market.ts",
+      "src/providers/mcp-market/public.ts",
+      "src/providers/mcp-market/rows.ts"
+    ],
+    "tests": [
+      "tests/mcp-market.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "REST supports a concept or industry keyword without a session, matching the MCP suggested-domain inventory.",
+    "unblock": "OpenAPI does not specify the result envelope. Accept only a single list of structured records with a domain field pending sample verification."
+  },
+  {
+    "id": "upsnatch",
+    "operator": "Nixfix (UpSnatch)",
+    "aliases": [
+      "com.upsnatch/search-expired-domains"
+    ],
+    "upstream": "upsnatch",
+    "links": [
+      "https://upsnatch.com/developers/",
+      "https://api.upsnatch.com/openapi.yaml",
+      "https://upsnatch.com/pricing.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "OpenAPI 0.2.0 POST /v1/search/classic",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Multi-TLD catalog, full coverage unknown",
+    "idn": "Unicode or Punycode accepted by domain lookup, search normalization unknown",
+    "evidence": "Indexed expired, auction and marketplace listings. Discard explicitly ended or sold rows. Refresh varies by source.",
+    "auth": "Explorer or higher subscription, server-side bearer key",
+    "env": [
+      "UPSNATCH_API_KEY"
+    ],
+    "fees": "Search consumes result rows from the paid plan",
+    "quotas": "Explorer 30 requests/min, 200/hour and 1,000 rows/week. One request at a time. Pro and Agency higher quotas.",
+    "batchSize": 1,
+    "restrictions": "Internal research only, no dataset reconstruction. Return only the official tracked link. Limits shared by REST and MCP.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-market.ts",
+      "src/providers/mcp-market/expiry.ts",
+      "src/providers/mcp-market/rows.ts"
+    ],
+    "tests": [
+      "tests/mcp-market.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "REST offers the same fields as search_classic and charges the same quota. No need to send a second request via MCP.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "catchdoms",
+    "operator": "CatchDoms",
+    "aliases": [
+      "com.catchdoms/expired-domains"
+    ],
+    "upstream": "catchdoms",
+    "links": [
+      "https://github.com/Sambel/catchdoms-mcp",
+      "https://catchdoms.com/api",
+      "https://catchdoms.com/api/terms"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP search_domains on free endpoint, version unknown",
+    "transport": "Streamable HTTP MCP per official registry",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Marketplace and auction extensions, including multi-label suffixes",
+    "idn": "unknown",
+    "evidence": "Daily listings with intra-day bidding updates from multiple sources. Currency withheld when not explicit.",
+    "auth": "Public, no account required",
+    "env": [],
+    "fees": "Free preview",
+    "quotas": "3 searches/minute. Only the first 10 names are visible.",
+    "batchSize": 1,
+    "restrictions": "No decoding of hidden rows or gated metrics. Internal research only.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-market.ts",
+      "src/providers/mcp-market/expiry.ts",
+      "src/providers/mcp-market/rows.ts",
+      "src/providers/mcp/client.ts"
+    ],
+    "tests": [
+      "tests/mcp-market.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Public MCP grants limited catalog access without a partner key. Results must contain structured records with a name.",
+    "unblock": "Check transport compatibility before operational use. The repository labels transport SSE, the registry lists Streamable HTTP."
+  },
+  {
+    "id": "catchdoms-pro",
+    "operator": "CatchDoms",
+    "aliases": [
+      "CatchDoms Authority",
+      "CatchDoms Pro"
+    ],
+    "upstream": "catchdoms",
+    "links": [
+      "https://github.com/Sambel/catchdoms-mcp",
+      "https://catchdoms.com/api",
+      "https://catchdoms.com/api/terms"
+    ],
+    "checked": "2026-12-27",
+    "operation": "REST GET /api/domains, MCP search_pending_delete_domains, version unknown",
+    "transport": "HTTPS REST JSON and Streamable HTTP MCP",
+    "capabilities": [
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Auction TLDs and aged ccTLDs including multi-label extensions",
+    "idn": "unknown",
+    "evidence": "Daily auctions, monthly deleted ccTLD index, weekly pending deletes. Predicted drops require new verification.",
+    "auth": "Pro or above bearer key. Optional CATCHDOMS_PLAN values authority or authority-plus must match an active entitlement.",
+    "env": [
+      "CATCHDOMS_API_KEY",
+      "CATCHDOMS_PLAN"
+    ],
+    "fees": "Paid plan",
+    "quotas": "15 requests/min on Pro, 60 REST on Authority or above. Adapter enforces 15/min.",
+    "batchSize": 1,
+    "restrictions": "No third-party display without Authority+. Authority required for deleted ccTLD suggestions and Authority+ for pending deletes. No systematic copying.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-market.ts",
+      "src/providers/mcp-market/expiry.ts",
+      "src/providers/mcp-market/rows.ts",
+      "src/providers/mcp/client.ts"
+    ],
+    "tests": [
+      "tests/mcp-market.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Distinct authenticated catalog and gated feeds. Retrieval of pending deletes is supplemental if the live results do not fill the request.",
+    "unblock": "Validate pending-delete output shape on an authorized Authority+ account. Failed supplemental calls preserve other results."
+  },
+  {
+    "id": "karma-domains",
+    "operator": "Karma.Domains",
+    "aliases": [
+      "domains.karma/mcp",
+      "Karma Domains CLI"
+    ],
+    "upstream": "karma-domains",
+    "links": [
+      "https://karma.domains/en/expired-domains-api/",
+      "https://karma.domains/openapi.json",
+      "https://karma.domains/en/expired-domains-mcp/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Public API 1.0.0 GET domains/checker/expiry and POST reports/search",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "resale"
+    ],
+    "tlds": "Catalog and WHOIS coverage varies by provider",
+    "idn": "Non-ASCII must be percent-encoded, adapter sends A-labels",
+    "evidence": "Cached or live WHOIS/DNS indication, plus separately indexed sales, auction, backorder and expired reports. No positive registration guarantee.",
+    "auth": "Pro bearer API key",
+    "env": [
+      "KARMA_DOMAINS_API_KEY"
+    ],
+    "fees": "One credit per expiry lookup for Pro, eight for agent billing, cache hits free. No automatic payments.",
+    "quotas": "60 requests/minute shared with MCP, 100 reports/page. Three calls per invocation locally.",
+    "batchSize": 1,
+    "restrictions": "No paid report creation, account changes or share links. Keyword tokens require three characters.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-market.ts",
+      "src/providers/mcp-market/expiry.ts",
+      "src/providers/mcp-market/rows.ts"
+    ],
+    "tests": [
+      "tests/mcp-market.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Native REST covers search and live expiry without starting stateful checker tasks. Same upstream as CLI and MCP.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domainkits",
+    "operator": "ABTdomain (DomainKits)",
+    "aliases": [
+      "io.github.ABTdomain/domainkits-mcp",
+      "DomainKits SDK",
+      "DomainKits CLI"
+    ],
+    "upstream": "domainkits",
+    "links": [
+      "https://domainkits.com/dev/openapi.yaml",
+      "https://domainkits.com/dev/api-docs",
+      "https://github.com/ABTdomain/domainkits-mcp",
+      "https://github.com/ABTdomain/domainkits-sdk-py"
+    ],
+    "checked": "2026-12-27",
+    "operation": "REST 0.4.5 POST bulk/tld-check and GET search/{market,expired,deleted}",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "gTLDs and ccTLDs. TLD filter supports up to 10 extensions for search.",
+    "idn": "A-label TLD coverage varies. ASCII prefix 2–63 characters.",
+    "evidence": "Lifecycle index only. A returned available status is inconclusive. Expiry date and marketplace age vary by source.",
+    "auth": "Premium or Platinum API key",
+    "env": [
+      "DOMAINKITS_API_KEY"
+    ],
+    "fees": "Four search credits per TLD batch. Keyword searches use one credit per parameter.",
+    "quotas": "500 prefixes per batch. Premium 10 batches/minute and 50/day, one at a time. Adapter applies these ceilings to all requests.",
+    "batchSize": 500,
+    "restrictions": "Search requires a 2–64 character ASCII keyword. Cross-product statuses not requested are discarded. No bulk data export.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-market.ts",
+      "src/providers/mcp-market/expiry.ts",
+      "src/providers/mcp-market/rows.ts"
+    ],
+    "tests": [
+      "tests/mcp-market.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Typed REST handles exact status, native batches, dropped suggestions and listed names. SDK and CLI target the same source.",
+    "unblock": "Separate MCP available and bulk_available tools name price discovery but publish no precise inputs or output schema. Confirm the contract before accepting registrar pricing."
+  },
+  {
+    "id": "continental",
+    "operator": "continental.net",
+    "aliases": [
+      "net.continental/expiring-domains"
+    ],
+    "upstream": "continental.net",
+    "links": [
+      "https://www.continental.net/expired-domains-api/",
+      "https://www.continental.net/openapi.json"
+    ],
+    "checked": "2026-12-27",
+    "operation": "OpenAPI 2.12.59 GET drop-feed",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Operator portfolio, full list unknown",
+    "idn": "unknown",
+    "evidence": "Daily indexed expiring, dropped, auctions, closeout and backorder feeds with five-minute upstream cache. Currency not inferred from a dollar symbol.",
+    "auth": "Public, no account required",
+    "env": [],
+    "fees": "Free with attribution",
+    "quotas": "100 rows per feed. Up to five auction/expiry feeds in a call.",
+    "batchSize": 1,
+    "restrictions": "Link to https://www.continental.net/ when republishing. Local keyword filtering is limited to strongest 100 names per feed.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-market.ts",
+      "src/providers/mcp-market/expiry.ts",
+      "src/providers/mcp-market/rows.ts"
+    ],
+    "tests": [
+      "tests/mcp-market.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Documented JSON feeds let the operator search without sending the brief. Dropped names enter discovery without confirming availability.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "dropped-domains",
+    "operator": "droppeddomains.net",
+    "aliases": [
+      "net.droppeddomains/dropped-domains"
+    ],
+    "upstream": "droppeddomains.net",
+    "links": [
+      "https://droppeddomains.net/api.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Daily JSON preview or GET /api/v1/drops",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "suggest"
+    ],
+    "tlds": "13 TLDs including .com and .net",
+    "idn": "unknown",
+    "evidence": "Daily zone changes. Names may still be held or pending deletion.",
+    "auth": "No key for preview. Optional free key with the server-side bearer header.",
+    "env": [
+      "DROPPED_DOMAINS_KEY"
+    ],
+    "fees": "10-row preview free or 25 rows with free account. Optional Pro plan.",
+    "quotas": "Free key 200 calls/day. Pro 10,000/month. Adapter limits to 200/day and 25 rows.",
+    "batchSize": 1,
+    "restrictions": "Local keyword filter over the top slice only. No mass download.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-market.ts",
+      "src/providers/mcp-market/expiry.ts",
+      "src/providers/mcp-market/rows.ts"
+    ],
+    "tests": [
+      "tests/mcp-market.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Both the anonymous feed and keyed list are documented. Keep release forecasts separate from registry status.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "hunter-domains",
+    "operator": "Hunter.domains",
+    "aliases": [
+      "Hunter expired domain API"
+    ],
+    "upstream": "hunter.domains",
+    "links": [
+      "https://hunter.domains/docs/api",
+      "https://hunter.domains/index.php/docs/api",
+      "https://hunter.domains/index.php/docs/mcp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 GET /domains, /domains/available and /tools/availability",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "RDAP bootstrap coverage for checks, limited sale inventory",
+    "idn": "unknown",
+    "evidence": "Live indirect registry RDAP via Hunter. No positive availability from an absent record. Vetted daily listings and dropped candidates.",
+    "auth": "Bearer key, free account for open listings and RDAP, Pro for full dropped list",
+    "env": [
+      "HUNTER_DOMAINS_API_KEY"
+    ],
+    "fees": "Lookups free under plan limits. Never invokes credit-funded report creation.",
+    "quotas": "Free 30 queries/min, 1,000/day, 200 lookup names/hour, 20 names/check. Pro 50/check.",
+    "batchSize": 20,
+    "restrictions": "Server-side only, no alert, export, watchlist or billable report endpoints.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-market.ts",
+      "src/providers/mcp-market/expiry.ts",
+      "src/providers/mcp-market/rows.ts"
+    ],
+    "tests": [
+      "tests/mcp-market.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Provider API reference retrieved via search contains full request examples, list and state fields. Direct OpenAPI TLS handshake failed in this environment.",
+    "unblock": "Verify current service ownership and availability before supplying a production key. No live operations tested."
+  },
+  {
+    "id": "flipdomain",
+    "operator": "FlipDomain.ai",
+    "aliases": [
+      "ai.flipdomain/domain-sales"
+    ],
+    "upstream": "flipdomain",
+    "links": [
+      "https://flipdomain.ai",
+      "https://github.com/airoboagent/flipdomain-mcp",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/ai.flipdomain%2Fdomain-sales/versions/latest"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.0 search_domains",
+    "transport": "Streamable HTTP MCP",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Operator portfolio, full list unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The published marketplace URL now only redirects toward a lander. Historic tool descriptions lack parameter names and a current output contract.",
+    "unblock": "Confirm current operator control and obtain a current tool schema and response example before sending queries."
+  },
+  {
+    "id": "valtgeist",
+    "operator": "Vältgeist",
+    "aliases": [
+      "io.github.IlumCI/valtgeist-domains"
+    ],
+    "upstream": "godaddy",
+    "links": [
+      "https://valtgeist-domains.pages.dev/",
+      "https://github.com/IlumCI/valtgeist-tools",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.IlumCI%2Fvaltgeist-domains/versions/latest"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.1 auction inventory",
+    "transport": "Streamable HTTP MCP",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Operator portfolio, full list unknown",
+    "idn": "unknown",
+    "evidence": "Daily auction mirror per vendor landing page.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The registry links to a missing source repository (404). The page describes a daily GoDaddy mirror but lacks a current published call/result contract.",
+    "unblock": "Obtain a maintained operator API reference or supported schema and sample."
+  },
+  {
+    "id": "mamba-czds",
+    "operator": "Mamba Labs",
+    "aliases": [
+      "com.mambabuilt/mcp-zone-file-dropped-domains"
+    ],
+    "upstream": "icann-czds",
+    "links": [
+      "https://github.com/mambalabsdev/mcp-zone-file-dropped-domains",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.mambabuilt%2Fmcp-zone-file-dropped-domains/versions/latest"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 1.0.5 zone comparison",
+    "transport": "MCP HTTP and npm stdio",
+    "capabilities": [],
+    "tlds": "Operator portfolio, full list unknown",
+    "idn": "unknown",
+    "evidence": "Daily zone changes, never registration availability.",
+    "auth": "Apify account, licensed zones",
+    "env": [],
+    "fees": "Per actor, zone size and emitted name",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Zone licensing and daily access limits",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Apify actor writes persistent snapshot state and requires ICANN credentials or separately hosted licensed zone inputs. Forwarding CZDS access to the actor conflicts with credential isolation.",
+    "unblock": "Provide a licensed read-only change feed that requires no third-party credentials or hosted job creation."
+  },
+  {
+    "id": "vacant-domains",
+    "operator": "Monolayer Studio LLC",
+    "aliases": [],
+    "upstream": "vacant-domains",
+    "links": [
+      "https://vacant.domains/mcp",
+      "https://vacant.domains/legal/terms"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP search_available_domains and get_tld_prices, version unknown",
+    "transport": "Streamable HTTP MCP",
+    "capabilities": [
+      "suggest",
+      "estimate"
+    ],
+    "tlds": "51 extensions",
+    "idn": "unknown",
+    "evidence": "Indexed stock rechecked approximately fortnightly",
+    "auth": "Free preview or buyer OAuth",
+    "env": [],
+    "fees": "Free preview, paid lifetime access for browse",
+    "quotas": "5 names across up to three TLDs for preview",
+    "batchSize": 1,
+    "restrictions": "No scraping, automated extraction or bulk redistribution.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The advertised assistant connector conflicts with the general terms barring automated data extraction. Tool arguments and output fields are not published on the setup page.",
+    "unblock": "Obtain permission for automated downstream extraction and a supported input/output schema."
+  },
+  {
+    "id": "feedrail",
+    "operator": "Feedrail",
+    "aliases": [
+      "io.github.benthepythondev00/feedrail-expired-domains-mcp"
+    ],
+    "upstream": "feedrail",
+    "links": [
+      "https://getfeedrail.com/store/packs/expired-domains-mcp-pack",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.benthepythondev00%2Ffeedrail-expired-domains-mcp/versions/latest"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP starter pack 1.0.0 fetch_expired_domains",
+    "transport": "Local MCP",
+    "capabilities": [],
+    "tlds": "Operator portfolio, full list unknown",
+    "idn": "unknown",
+    "evidence": "Operator-supplied files only.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Vendor explicitly requires user-supplied exports. Offline normalization cannot discover inventory.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "rentadomain",
+    "operator": "RentADomain",
+    "aliases": [
+      "sh.rentadomain/rentadomain"
+    ],
+    "upstream": "rentadomain",
+    "links": [
+      "https://rentadomain.sh/for-agents",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/sh.rentadomain%2Frentadomain/versions/latest"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP rental availability, version unknown",
+    "transport": "Streamable HTTP MCP",
+    "capabilities": [],
+    "tlds": "Operator portfolio, full list unknown",
+    "idn": "unknown",
+    "evidence": "Monthly rental stock.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The operator offers monthly rentals only and expressly excludes domain sales.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "prometheus-expired",
+    "operator": "Prometheus Agency",
+    "aliases": [
+      "io.github.PrometheusAgency/expired-domain-screener"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://apify.com/prometheusagency/expired-domain-screener",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.PrometheusAgency%2Fexpired-domain-screener/versions/latest"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP 0.1.1 Apify screen mode",
+    "transport": "Streamable HTTP MCP",
+    "capabilities": [],
+    "tlds": "Operator portfolio, full list unknown",
+    "idn": "unknown",
+    "evidence": "RDAP, Wayback and zone lists.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "Per screened row",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community actor wraps registry RDAP for supplied names. The additional history and trademark indicators do not offer a distinct registration check.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "rinadelph-domain-mcp",
+    "operator": "rinadelph",
+    "aliases": [],
+    "upstream": "rdap",
+    "links": [
+      "https://github.com/rinadelph/domain-mcp",
+      "https://github.com/rinadelph/domain-mcp/blob/HEAD/main.py"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Community check_domain_availability and search_expired_domains, version unknown",
+    "transport": "Local MCP",
+    "capabilities": [],
+    "tlds": "Operator portfolio, full list unknown",
+    "idn": "unknown",
+    "evidence": "Wrapped DNS, RDAP and third-party listings.",
+    "auth": "Public",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Community wrapper combines DNS, RDAP, DomainsDB and registrar feed lookups. It supplies no independent sale quotes or registry evidence.",
+    "unblock": "n/a"
+  }
+]

@@ -1,0 +1,329 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Second pass on ICANN hosts from alldomains.com through brandfocus.hk in the pending list in docs/sources/icann-abc.json. Arsys was reassigned to repeat-ae after its initial search.",
+  "sources": [
+    "docs/sources/directory-queue.jsonl",
+    "docs/sources/icann-abc.json",
+    "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv"
+  ],
+  "counts": {
+    "slice": 31,
+    "ids": 33,
+    "assignedElsewhere": 1,
+    "hostsScreenedHere": 30,
+    "hostsWithLocalDecision": 7,
+    "implementedHere": 0,
+    "blocked": 1,
+    "excluded": 5,
+    "duplicate": 1,
+    "hostsCrossReferencedOnly": 3,
+    "primarySitesWithoutSearchContract": 5,
+    "unresolvedNoAccessiblePrimaryResult": 15,
+    "additionalPublisherOutsideSlice": 1,
+    "queryGroups": 17,
+    "queries": 94,
+    "searchResultsBeforeDeduplication": 214
+  },
+  "method": [
+    "Compare IANA IDs and displayed operators against the catalog. Search host and corporate names in local languages including Chinese, Russian, Dutch, Italian, Spanish and English. Use the initial grouped web result set from each query group and follow links to primary documentation and SDKs. The result counts include unrelated results and repeated URLs across searches. No sequential result pagination available in this search interface.",
+    "Review public landing pages from the directory where an index did not surface a contract. Inaccessible marks the web tool result, independent of whether a site is operational. A shared RDAP service does not establish equivalent reseller offers. Source labels with host-only screening stay out of the provider decision totals.",
+    "Capture the official OpenAPI JSON downloads via the anonymous documentation export button on each portal in a temporary isolated browser. Hash the exact downloaded bytes, compare both schemas and review the marked read operations only. No production, sandbox, debug or sample domain queries. Exports not retained."
+  ],
+  "localDecisions": {
+    "aplus.net": "aplus-search",
+    "authenticweb.com": "authenticweb-dns",
+    "bb-online.com": "bb-online-search",
+    "bestcerts.com": "bestcert-reseller",
+    "bfiname.com": "bf-internet-search",
+    "bluerazor.com": "bluerazor",
+    "boterosolutions.com": "botero-search"
+  },
+  "references": {
+    "arsys.es": {
+      "group": "repeat-ae",
+      "links": [
+        "https://www.arsys.es/dominios/reseller"
+      ],
+      "finding": "Reseller API includes availability. Independently assigned."
+    },
+    "aruba.it": {
+      "provider": "registrar-rdap",
+      "links": [
+        "https://whois-rdap.aruba.it/"
+      ],
+      "finding": "IANA 896. Official exact RDAP query example. Reviewed with the registrar RDAP group."
+    },
+    "bestcerts.com": {
+      "provider": "registrar-rdap",
+      "links": [
+        "https://www.bestcerts.com/rdap"
+      ],
+      "finding": "IANA 4563. Official RDAP example uses a distinct host and route from the directory. Reviewed with the registrar RDAP group. Separate reseller blocker here."
+    },
+    "bestnames.ru": {
+      "provider": "webnames-ru",
+      "links": [
+        "https://bestnames.ru/",
+        "https://www.webnames.ru/partner/api"
+      ],
+      "finding": "Webnames Limited in IANA. The directory website points to RegTime and Webnames.ru. No separate interface located."
+    },
+    "bizcn.com": {
+      "group": "hosts-or1",
+      "links": [
+        "https://www.bizcn.com/openapi",
+        "https://www.bizcn.com/openapi?product=guide&topic=prices"
+      ],
+      "finding": "BizCN WEST4 developer portal and price guide confirm a separate credentials and pricing offer. Implementation and contract receipt assigned to the shared WEST4 group."
+    },
+    "dns.com.cn": {
+      "group": "hosts-or1",
+      "links": [
+        "https://www.dns.com.cn/openapi",
+        "https://www.dns.com.cn/en-US/openapi"
+      ],
+      "finding": "Outside the initial slice. Distinct publisher surfaced by a WEST4 query and service link from BizCN. Implementation and contract receipt assigned to the shared WEST4 group."
+    }
+  },
+  "snapshots": [
+    {
+      "url": "https://www.bizcn.com/openapi",
+      "version": "1.4.2",
+      "paths": 316,
+      "bytes": 2585107,
+      "sha256": "59b31395aa1c2d67e1b75900253afe8e564fa05b381c65ee674a8ffa56e22e3f"
+    },
+    {
+      "url": "https://www.dns.com.cn/openapi",
+      "version": "1.4.2",
+      "paths": 316,
+      "bytes": 2585108,
+      "sha256": "58a841392a906d5a95783e5a093301f596131027716c02d43c7da28fa7cf1fec"
+    }
+  ],
+  "primarySitesWithoutSearchContract": {
+    "anchovy.com": {
+      "link": "https://www.anchovy.com/anchovy/ContentManagement/ICANN.aspx",
+      "finding": "Hogan Lovells publishes ICANN registration obligations. No machine check surfaced."
+    },
+    "baidu.eu": {
+      "link": "https://baidu.eu/",
+      "finding": "Baidu Europe advertises brokerage services and links to a finder. Follow-up finder and brokerage pages were inaccessible. Keep separate from Baidu BCD."
+    },
+    "barbero.co.uk": {
+      "link": "https://www.barbero.co.uk/services",
+      "finding": "Portfolio registration and management described. No search protocol located."
+    },
+    "blacknight.com": {
+      "link": "https://www.blacknight.com/resellers/",
+      "finding": "The reseller offer includes preferential prices for domains. No related public API specification surfaced."
+    },
+    "brandfocus.hk": {
+      "link": "https://brandfocus.cn/index.php/about",
+      "finding": "BrandFocus describes enterprise brand protection and domain registrations. No search integration located."
+    }
+  },
+  "unresolvedNoAccessiblePrimaryResult": [
+    "alldomains.com",
+    "alpinedomains.com",
+    "annulet.com",
+    "anytimesites.com",
+    "austriadomains.com",
+    "austriandomains.com",
+    "azdomainz.com",
+    "azprivatez.com",
+    "bidfordomainnames.com",
+    "bigdomainshop.com",
+    "birich.com",
+    "bluefractal.com",
+    "bookmyidentity.com",
+    "brandcloud.cn",
+    "brandfish.com"
+  ],
+  "gaps": [
+    "Search misses are inconclusive. Review remaining operator documentation when published, including any separately licensed partner APIs and EPP access. For each unresolved host retry the directory landing page and seek publisher support documentation using the operator from the IANA CSV.",
+    "The initial host-only lists retain identification data, unrelated web results and names with registration data services but no established authorization for automated search. Website forms are outside scope. No interface inferred from branding, a reseller listing or a shared RDAP host.",
+    "The last targeted check of Blacknight, Baidu Europe, BB Online and BestCert uncovered no new documented search operation."
+  ],
+  "queryGroups": [
+    {
+      "queries": [
+        "site:alldomains.com domain name check availability API reseller documentation",
+        "site:alpinedomains.com domain name check availability API reseller documentation",
+        "site:anchovy.com domain name check availability API reseller documentation",
+        "site:annulet.com domain name check availability API reseller documentation",
+        "site:anytimesites.com domain name check availability API reseller documentation",
+        "site:aplus.net domain name check availability API reseller documentation"
+      ],
+      "results": 11
+    },
+    {
+      "queries": [
+        "site:arsys.es disponibilidad dominios API documentación revendedores consulta API dominios libres",
+        "site:aruba.it verifica disponibilità domini API rivenditori registrazione domini webservice partner",
+        "site:austriadomains.com domain name check API reseller",
+        "site:austriandomains.com domain name check API reseller",
+        "site:authenticweb.com registrar domain check availability API integrations"
+      ],
+      "results": 12
+    },
+    {
+      "queries": [
+        "site:azdomainz.com domain registration API reseller availability",
+        "site:azprivatez.com domain registration API reseller availability",
+        "site:baidu.eu 域名注册 API 查询 是否可注册",
+        "site:barbero.co.uk availability web service domain name API",
+        "site:bb-online.com registrar domain check API reseller XML RPC domain availability",
+        "site:bestcerts.com 域名接口 域名检查 注册 API 文档",
+        "site:bestnames.ru API регистрация домена проверка доступности"
+      ],
+      "results": 12
+    },
+    {
+      "queries": [
+        "site:bfiname.com 域名接口 查询 域名注册 代理 api",
+        "site:bidfordomainnames.com domain check API auction inventory",
+        "site:bigdomainshop.com domain registrar reseller availability api",
+        "site:birich.com 域名接口 可注册 查询 批量 注册 API",
+        "site:bizcn.com 域名接口 查询域名是否可注册 API 代理 API文档",
+        "site:blacknight.com domain availability API XML reseller availability domain check"
+      ],
+      "results": 12
+    },
+    {
+      "queries": [
+        "site:bluefractal.com domains reseller API checkDomain availability",
+        "site:bluerazor.com API domain name reseller check domain availability",
+        "site:bookmyidentity.com domain api reseller availability",
+        "site:boterosolutions.com domain API reseller availability",
+        "site:brandcloud.cn 域名 API 注册商 查询 域名是否可用",
+        "site:brandfish.com domain api reseller name availability",
+        "site:brandfocus.hk 域名 查询 API 域名注册"
+      ],
+      "results": 2
+    },
+    {
+      "queries": [
+        "\"WEST4\" \"/public/domain/query\" 西部数码 域名 查询 可注册 data 返回参数",
+        "\"bizcn.com\" OpenAPI 3.1 JSON 下载 接口规范 \"v4.bizcn.com\" 域名 注册 参数",
+        "\"v4.west.cn\" query suffixs domain/public API Openapi下载",
+        "\"WEB4\" \"domain/query\" suffixs 注册接口 商务中国 接口返回"
+      ],
+      "results": 12
+    },
+    {
+      "queries": [
+        "\"Alldomains, LLC\" domain api availability reseller",
+        "\"Alpine Domains\" \"Reseller\" API domain check availability client",
+        "\"Hogan Lovells\" \"anchovy\" domain api registrar checker",
+        "\"Annulet\" registrar API documentation networksolutions domain API",
+        "\"Anytime Sites, LLC\" API domain reseller availability",
+        "\"Hostopia\" \"API\" domain registration check reseller api availability"
+      ],
+      "results": 18
+    },
+    {
+      "queries": [
+        "\"Austriadomains\" domain reseller API",
+        "\"Austriandomains\" reseller API checker",
+        "\"Authentic Web\" availability API documentation domain checking DNS integration",
+        "\"Azdomainz\" API domain name check reseller",
+        "\"Azprivatez\" API availability registrar reseller",
+        "\"Baidu Europe\" domeinnaam registratie api reseller domeinen controleren",
+        "\"BARBERO\" domini API disponibilità domini registrar API",
+        "\"Blacknight\" \"API\" module reseller domain API checkdomain availability site:blacknight.com"
+      ],
+      "results": 15
+    },
+    {
+      "queries": [
+        "\"BF Internet Limited\" 域名查询开放接口 API 域名注册",
+        "\"Bidfordomainnames\" auction API domain registrar reseller API",
+        "\"Big Domain Shop\" domain check availability API",
+        "\"Butterfly Asset Management\" birich domain API search check",
+        "Blacknight domain registration API domain availability reseller whmcs api github",
+        "\"Blue Fractal\" API domain names availability registrar",
+        "\"Blue Razor\" GoDaddy bluerazor domain registrar reseller API"
+      ],
+      "results": 24
+    },
+    {
+      "queries": [
+        "\"Ednit Software\" \"API\" Bookmyidentity domain reseller check domain",
+        "\"BoteroSolutions\" API registro de dominios comprobar reseller disponibilidad dominio",
+        "\"品牌宝\" brandcloud.cn 域名查询API 开放平台 注册商 域名",
+        "\"brandfish.com\" domain name API reseller documentation availability domains",
+        "\"Brand Focus\" HK 域名托管 API 域名 帳戶 注册 商 查询可注册",
+        "\"域名查询\" \"API\" site:kenpai.net 可用性 代理商"
+      ],
+      "results": 13
+    },
+    {
+      "queries": [
+        "site:bestcerts.com API reseller integration docs domain availability lookup \"API\" domains",
+        "\"BestCerts\" \"API\" \"domain\" check registration WHMCS github reseller",
+        "site:bestcerts.com 文档 域名接口 代理 API 是否可注册",
+        "site:bestcerts.com \"API\" guide domain reseller domain API SDK integration WHMCS check"
+      ],
+      "results": 12
+    },
+    {
+      "queries": [
+        "site:brandfocus.cn 域名 申请 API 域名查询 服务 代理",
+        "site:kenpai.net 域名注册 API 批量查询 reseller 是否可以注册",
+        "site:brandma.co 域名 API 域名注册 品牌查询 Brandcloud China API services",
+        "\"brandcloud.cn\" registrar domain name API registration reseller China \"API\" Brandma registration",
+        "site:help.blacknight.com \"API\" \"Reseller\" domains API domain availability whmcs"
+      ],
+      "results": 12
+    },
+    {
+      "queries": [
+        "site:alldomains.com API domain names Snapnames register",
+        "site:alpinedomains.com API reseller domain search",
+        "site:annulet.com domain names reseller api networksolutions",
+        "site:anytimesites.com \"domain\" registrar",
+        "site:anchovy.com \"API\" domain names register",
+        "site:hostopia.com API domain names reseller domain availability"
+      ],
+      "results": 13
+    },
+    {
+      "queries": [
+        "\"Blacknight\" registration API availability Blacknight API domains WHMCS Module GitHub \"API\" Ireland",
+        "\"Blacknight\" domain \"reseller API\" domain name API registrar support",
+        "\"BB Online\" domains registrar \"API\" reseller availability pricing register API BB-online.co.uk nominate"
+      ],
+      "results": 13
+    },
+    {
+      "queries": [
+        "\"Ednit Software\" \"dominio\" Bookmyidentity domain names API reseller docs",
+        "site:bookmyidentity.com \"reseller\" domain names API",
+        "\"Brandfish\" domain names affiliate registrar API support",
+        "\"Alpine Domains\" API site:alpinedomains.com",
+        "\"azprivatez\" \"API\" nameserver registration service names API domain registrars"
+      ],
+      "results": 15
+    },
+    {
+      "queries": [
+        "site:annulet.com \"network solutions\" registrar domain names website",
+        "site:alldomains.com \"domain\" availability",
+        "site:alpinedomains.com \"domain\" registrar prices",
+        "site:barbero.co.uk domain portfolio API manage availability domains search registering programmatic",
+        "site:authenticweb.com \"search\" domain domain names \"API\" registration domain portfolio availability API"
+      ],
+      "results": 8
+    },
+    {
+      "queries": [
+        "\"Blacknight Internet\" \"API\" domain name registrar API availability reseller modules check provide public API",
+        "\"Baidu Europe\" API domain brokerage site:baidu.eu",
+        "site:bb-online.com \"api\" reseller interface register domain availability data check programmatic",
+        "\"Bestcerts\" reseller integration public API GitHub BestCert domain \"WHMCS\""
+      ],
+      "results": 10
+    }
+  ]
+}

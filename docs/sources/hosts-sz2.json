@@ -1,0 +1,426 @@
+{
+  "checked": "2026-12-27",
+  "scope": "ICANN S–Z follow-up, sorted pendingPrimaryContracts slice in icann-sz.json from theregistrarcompany.com through webcentral.au, excluding whc.ca handled in hosts-jn1. Plus a separate referral for Startreseller from the independent search.",
+  "source": "docs/sources/directory-queue.jsonl",
+  "catalog": "docs/providers/hosts-sz2.json",
+  "directory": "IANA Registrar IDs CSV SHA-256 f0dc167a07d9d850eb6b4c199d3913474d161ed542e1cdd49d3a77ea84faeb97 matched the shared snapshot. IANA ID mappings are directory evidence only.",
+  "pagination": "All 34 assigned hosts. One web search result set per query group, number of captured title-link headings per group below. Follow important documentation links directly, including full developer reference pages and KBs. Search rank is variable.",
+  "queries": [
+    {
+      "group": "q1",
+      "queries": [
+        "site:theregistrarcompany.com domain check domain registration API reseller API EPP domeinnamen checken",
+        "site:theregistrarservice.com API domain reseller beschikbaarheid domein check",
+        "site:thinkpro.cn 域名 查询 api 开放接口 注册",
+        "site:tigertech.net registrar API domain registration search developer",
+        "site:tirupatidomains.in OR site:titanichosting.com registrar reseller domain API"
+      ],
+      "headings": 14
+    },
+    {
+      "group": "q2",
+      "queries": [
+        "site:tname.com 域名 注册 批量查询 API 接口",
+        "site:tracer.ai domain management API availability domains register hosting EPP",
+        "site:tradestarter.com OR site:triplecyber.com OR site:tropicregistry.com reseller domain availability registration API",
+        "site:tuonome.com API registrazione domini disponibilità reseller al partner",
+        "site:turhost.com bayi alan adı sorgulama API dökümanları"
+      ],
+      "headings": 14
+    },
+    {
+      "group": "q3",
+      "queries": [
+        "site:turkticaret.network OR site:turkticaret.net domain bayi alan adı API sorgulama web servisleri",
+        "site:tuvaludomains.tv API domain lookup reseller registrar",
+        "site:twt.it API registrazione verifica domini rivenditori disponibili",
+        "site:ubilibet.com API consulta registro dominio disponibilidad mayoristas",
+        "site:uk2group.com API check domain availability resellers registrar"
+      ],
+      "headings": 13
+    },
+    {
+      "group": "q4",
+      "queries": [
+        "site:ultraregistrar.com OR site:umdomain.com OR site:unifiedservers.com API domains reseller search register availability",
+        "site:uniregistrar.com API reseller domain availability check Uniregistry",
+        "site:unitedkingdomdomains.com OR site:unpower.com registrar domain availability API reseller",
+        "site:verelink.com OR site:vertexnames.com OR site:vezra.com domain search reseller API check availability",
+        "site:vip.domain.com OR site:virtualia.com OR site:visualmonster.com domain search registrar API"
+      ],
+      "headings": 12
+    },
+    {
+      "group": "q5",
+      "queries": [
+        "site:vm.com 域名 开放 API 接口 查询 域名注册",
+        "site:web.xdns.cn OR site:xdns.cn API 域名接口 查询 批量",
+        "site:webair.com API domain reseller registry availability",
+        "site:webcentral.au API reseller search availability domains SOAP api domains Australia",
+        "\"The Registrar Company\" API WHMCS Domaincheck TRC domeinen api"
+      ],
+      "headings": 15
+    },
+    {
+      "group": "q6",
+      "queries": [
+        "\"Turhost\" domain bayiliği API WHMCS Turhost.com web servisleri sorgulama",
+        "\"Turkticaret\" bayi API domain whois sorgu SOAP domain reseller",
+        "\"The Registrar Company\" oxxa domeinnamen reseller overname API Nederlands",
+        "\"domain availability\" API site:vm.com domain registration API developers OR site:vm.com domain API",
+        "\"Webcentral\" WHMCS API registrar domain reseller Australia TPP wholesale"
+      ],
+      "headings": 18
+    },
+    {
+      "group": "q7",
+      "queries": [
+        "site:xdns.cn \"API\" 国旭科技 域名业务接口",
+        "site:umdomain.com 域名代理 API 接口 代理商 开发",
+        "域名查询接口 \"thinkpro.cn\" 域名代理 API",
+        "域名查询 \"tname.com\" 注册代理 API 文档 批量注册",
+        "site:docs.vm.com API 接口 域名 openapi domain lookup"
+      ],
+      "headings": 12
+    },
+    {
+      "group": "q8",
+      "queries": [
+        "\"Turkticaret\" \"domain bayiliği\" alan adı API reseller WHMCS",
+        "\"Turhost\" api bayilik domain reseller Cizgi API Sorgulama Natro",
+        "\"Ubilibet\" domain registration API Comlaude API InterNetX registrar",
+        "\"UK2 Group\" registrar domain reseller API powered by resell.biz LogicBoxes domain availability"
+      ],
+      "headings": 19
+    },
+    {
+      "group": "q9",
+      "queries": [
+        "site:resell.biz check availability domains \"api\" reseller API documentation reseller",
+        "site:resell.biz HTTPAPI.com domain API check availability reseller domains current v2",
+        "site:tppwholesale.com.au domain check API domain availability"
+      ],
+      "headings": 16
+    },
+    {
+      "group": "q10",
+      "queries": [
+        "\"resell.biz\" HTTP API check domain availability httpapi.com reseller domains knowledgebase",
+        "\"resell.biz\" API lookup domains registration WHMCS reseller domain pricing UK2",
+        "\"resell.biz\" domains domain management reseller uk2 domain api knowledgebase manage.us2.net"
+      ],
+      "headings": 14
+    },
+    {
+      "group": "q11",
+      "queries": [
+        "site:cp.us2.net/kb \"Checking Availability\" Domains HTTP API JSON check-api check",
+        "site:cp.us2.net/kb domain check \"httpapi.com\" domain name check available suggestion availability API",
+        "site:cp.us2.net/kb GET domain name search availability suggestion API domain registration"
+      ],
+      "headings": 12
+    },
+    {
+      "group": "q12",
+      "queries": [
+        "site:cp.us2.net/kb \"Reseller Cost\" prices",
+        "site:cp.us2.net/kb reseller cost pricing \"addnewdomain\"",
+        "site:cp.us2.net/kb \"reseller-cost-price\""
+      ],
+      "headings": 2
+    },
+    {
+      "group": "q13",
+      "queries": [
+        "site:godaddy.com Uniregistry API market sunset domain API shutdown Uniregistry domain names sales",
+        "site:uniregistry.com api domains Uniregistry API registrar retirement",
+        "site:vezra.com API public RDAP domain registration endpoint terms",
+        "site:triplecyber.com domain registrar API search discovery registration API publicly documented"
+      ],
+      "headings": 9
+    },
+    {
+      "group": "q14",
+      "queries": [
+        "site:apisrs.com API ricerca disponibilità domini check SOAP domains API",
+        "\"apisrs.com\" API registrazione domini XML Tuonome integration",
+        "site:tuonome.it api verifica dominio rivenditori registrazione domini API",
+        "site:turhost.com veya site:natro.com alan adı API domain bayi api reseller sorgulama Cizgi Telekom"
+      ],
+      "headings": 18
+    }
+  ],
+  "links": [
+    "https://cp.us2.net/kb/answer/753",
+    "https://cp.us2.net/kb/node/601",
+    "https://docs.whmcs.com/9-0/domains/domain-registrar-modules/stargate/",
+    "https://cp.us2.net/kb/answer/751",
+    "https://cp.us2.net/kb/answer/750",
+    "https://cp.us2.net/kb/answer/764",
+    "https://cp.us2.net/kb/answer/1427",
+    "https://cp.us2.net/kb/answer/1948",
+    "https://cp.us2.net/kb/answer/1085",
+    "https://cp.us2.net/kb/answer/810",
+    "https://cp.us2.net/kb/answer/831",
+    "https://manage.resellerclub.com/kb/answer/1029",
+    "https://manage.resellerclub.com/kb/node/1918",
+    "https://www.startreseller.com/api-documentation",
+    "https://www.startreseller.com/api-documentation/domains",
+    "https://www.startreseller.com/about",
+    "https://www.startreseller.com/api-documentation/billing-and-orders",
+    "https://www.tigertech.net/search-for-names.shtml",
+    "https://www.turkticaret.net/toplu-domain-sorgulama",
+    "https://www.ubilibet.com/es/disponibilidad-de-dominios/",
+    "https://virtualia.com/cart.php?a=add&domain=register",
+    "https://www.umdomain.com/help/13.html",
+    "https://www.umdomain.com/site/help_article.do?id=39",
+    "https://www.turhost.com/hakkimizda/alan-adi-bayiligi/",
+    "https://docs.vm.com/",
+    "https://web.xdns.cn/",
+    "https://vezra.com/whois",
+    "https://www.oxxa.com/storage/uploads/80ea6ecb-24f1-47f1-b0ba-4252286e30b7/OXXA.com---Overstappen-brochure-2025_web.pdf#page=4",
+    "https://www.tppwholesale.com.au/api/",
+    "https://www.tppwholesale.com.au/domain-availability-check/",
+    "https://www.tppwholesale.com.au/api-legacy/"
+  ],
+  "counts": {
+    "hosts": 34,
+    "ianaIds": 34,
+    "groups": 14,
+    "queries": 59,
+    "headings": 188,
+    "decisions": 8,
+    "implemented": 2,
+    "blocked": 0,
+    "excluded": 5,
+    "duplicate": 1,
+    "primaryOrCrossReference": 9,
+    "otherFollowups": 9,
+    "groupedOnly": 16,
+    "additionalStartresellerReferral": 1
+  },
+  "method": "Screen by ICANN host and directory aliases, verify specific operations in primary documentation. Keep Resell.biz and Startreseller separate as account and pricing offers under the same LogicBoxes infrastructure. Never reuse the direct Worldwide Domain Registry access contract for Startreseller. A UI exclusion covers only the cited website interface. RDAP, wholesale and retail channels are reviewed separately.",
+  "hostOutcomes": {
+    "theregistrarcompany.com": {
+      "groups": [
+        "q1"
+      ],
+      "outcome": "theregistrarcompany-oxxa"
+    },
+    "theregistrarservice.com": {
+      "groups": [
+        "q1"
+      ],
+      "outcome": "Grouped query only. No supported registrar search contract identified in this result set."
+    },
+    "thinkpro.cn": {
+      "groups": [
+        "q1",
+        "q7"
+      ],
+      "outcome": "Grouped query only. No supported registrar search contract identified in this result set."
+    },
+    "tigertech.net": {
+      "groups": [
+        "q1"
+      ],
+      "outcome": "tigertech-form"
+    },
+    "tirupatidomains.in": {
+      "groups": [
+        "q1"
+      ],
+      "outcome": "Grouped query only. No supported registrar search contract identified in this result set."
+    },
+    "titanichosting.com": {
+      "groups": [
+        "q1"
+      ],
+      "outcome": "Grouped query only. No supported registrar search contract identified in this result set."
+    },
+    "tname.com": {
+      "groups": [
+        "q2",
+        "q7"
+      ],
+      "outcome": "Grouped query only. No supported registrar search contract identified in this result set."
+    },
+    "tracer.ai": {
+      "groups": [
+        "q2"
+      ],
+      "outcome": "Registrar product and terms found without an availability binding"
+    },
+    "tradestarter.com": {
+      "groups": [
+        "q2"
+      ],
+      "outcome": "Grouped query only. No supported registrar search contract identified in this result set."
+    },
+    "triplecyber.com": {
+      "groups": [
+        "q2",
+        "q13"
+      ],
+      "outcome": "TripleEnable validation API describes a separate product, no published registration search operation in reviewed evidence"
+    },
+    "tropicregistry.com": {
+      "groups": [
+        "q2"
+      ],
+      "outcome": "Domain selection page only in this search"
+    },
+    "tuonome.com": {
+      "groups": [
+        "q2"
+      ],
+      "outcome": "APIsrs trade name confirmed in IANA. No supported API manual found"
+    },
+    "turhost.com": {
+      "groups": [
+        "q2",
+        "q14"
+      ],
+      "outcome": "Reseller notice references Çizgi for .tr. No machine-readable search docs found"
+    },
+    "turkticaret.network": {
+      "groups": [
+        "q3"
+      ],
+      "outcome": "turkticaret-form"
+    },
+    "tuvaludomains.tv": {
+      "groups": [
+        "q3"
+      ],
+      "outcome": "Grouped query only. No supported registrar search contract identified in this result set."
+    },
+    "twt.it": {
+      "groups": [
+        "q3"
+      ],
+      "outcome": "WHOIS and business partner pages surfaced, terms for programmatic lookup remain unverified"
+    },
+    "ubilibet.com": {
+      "groups": [
+        "q3"
+      ],
+      "outcome": "ubilibet-form"
+    },
+    "uk2group.com": {
+      "groups": [
+        "q3"
+      ],
+      "outcome": "resellbiz (lead via WHMCS Stargate/UK2 integration, distinct pricing account)"
+    },
+    "ultraregistrar.com": {
+      "groups": [
+        "q4"
+      ],
+      "outcome": "Grouped query only. No supported registrar search contract identified in this result set."
+    },
+    "umdomain.com": {
+      "groups": [
+        "q4",
+        "q7"
+      ],
+      "outcome": "umdomain-form"
+    },
+    "unifiedservers.com": {
+      "groups": [
+        "q4"
+      ],
+      "outcome": "Grouped query only. No supported registrar search contract identified in this result set."
+    },
+    "uniregistrar.com": {
+      "groups": [
+        "q4"
+      ],
+      "outcome": "IANA 1659 now names GoDaddy Online Services Cayman Islands Ltd. No separate current search binding confirmed"
+    },
+    "unitedkingdomdomains.com": {
+      "groups": [
+        "q4"
+      ],
+      "outcome": "Grouped query only. No supported registrar search contract identified in this result set."
+    },
+    "unpower.com": {
+      "groups": [
+        "q4"
+      ],
+      "outcome": "Grouped query only. No supported registrar search contract identified in this result set."
+    },
+    "verelink.com": {
+      "groups": [
+        "q4"
+      ],
+      "outcome": "Grouped query only. No supported registrar search contract identified in this result set."
+    },
+    "vertexnames.com": {
+      "groups": [
+        "q4"
+      ],
+      "outcome": "Grouped query only. No supported registrar search contract identified in this result set."
+    },
+    "vezra.com": {
+      "groups": [
+        "q4",
+        "q13"
+      ],
+      "outcome": "IANA 4159 on Vezra explicit RDAP script instructions. Referred to registrar-rdap owner."
+    },
+    "vip.domain.com": {
+      "groups": [
+        "q4"
+      ],
+      "outcome": "Grouped query only. No supported registrar search contract identified in this result set."
+    },
+    "virtualia.com": {
+      "groups": [
+        "q4"
+      ],
+      "outcome": "Shopping cart found without a documented programmatic operation"
+    },
+    "visualmonster.com": {
+      "groups": [
+        "q4"
+      ],
+      "outcome": "Grouped query only. No supported registrar search contract identified in this result set."
+    },
+    "vm.com": {
+      "groups": [
+        "q5",
+        "q6",
+        "q7"
+      ],
+      "outcome": "vm-com-form"
+    },
+    "web.xdns.cn": {
+      "groups": [
+        "q5"
+      ],
+      "outcome": "Registration pages indexed, direct home page inaccessible to the reader. Partner contract remains unverified"
+    },
+    "webair.com": {
+      "groups": [
+        "q5"
+      ],
+      "outcome": "Grouped query only. No supported registrar search contract identified in this result set."
+    },
+    "webcentral.au": {
+      "groups": [
+        "q5"
+      ],
+      "outcome": "IANA 13 in registrar-rdap. Related TPP Wholesale REST and legacy API references delegated to tpp group."
+    }
+  },
+  "gaps": [
+    "An unsuccessful grouped query does not rule out a partner service. For hosts without a decision, seek a first-party reference or an authorized reseller account manual before implementing.",
+    "Startreseller linked KB pages 764, 1427, 1948, 2868 and 1085 were inaccessible to the web reader. Request paths are taken from its current Domains reference. Responses use the shared LogicBoxes KBs. Validate via a dedicated demo account only.",
+    "Resell.biz pricing uses the shared HTTP API product key and cost pricing contracts. Confirm the eligible TLD list and any account-specific rates when onboarding.",
+    "Three-label .name registration uses a separate operation and would require supported input normalization for names outside the public suffix model. No automated UI lookups.",
+    "The TPP Wholesale Swagger URL is linked from the API homepage. Shared documentation hash ca6dcb5ee04a2455a8d084dc9828d87c557075c3764c72f6d0bd6b8e265d9de6 for the 1.0.8 OpenAPI YAML. Its pricing and legacy interfaces are tracked by tpp."
+  ],
+  "tests": "ct-ci offline tests/hosts-sz2.test.ts and five shared LogicBoxes suites passed 43 tests together. No sandbox or production calls.",
+  "finalPass": "Follow-ups q12 to q14 and linked documentation yielded no further eligible search provider. Startreseller arrived independently as a lead from the final cross-team search."
+}

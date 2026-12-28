@@ -1,0 +1,758 @@
+[
+  {
+    "id": "borealhost",
+    "operator": "BorealHost.ai",
+    "checked": "2026-12-27",
+    "aliases": [
+      "ai.borealhost/mcp"
+    ],
+    "upstream": "borealhost",
+    "links": [
+      "https://borealhost.ai/en/api-docs/",
+      "https://borealhost.ai/api/v1/openapi.json",
+      "https://borealhost.ai/llms-full.txt"
+    ],
+    "operation": "BorealHost API 1.0 search_domain, GET /api/v1/domains/search/",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "estimate"
+    ],
+    "tlds": "Storefront-supported domains. Exact set unknown.",
+    "idn": "unknown",
+    "evidence": "Unspecified registrar check, freshness unknown. Estimate in CAD excludes privacy. Underlying registry confirmation not documented.",
+    "auth": "Bearer key with read scope for an existing account",
+    "env": [
+      "BOREALHOST_API_KEY"
+    ],
+    "fees": "Search cost unknown. Published registration prices are estimates.",
+    "quotas": "60 requests/minute, 10,000/day per key by default.",
+    "batchSize": 1,
+    "restrictions": "Read scope only. No registration action, even with quote_only.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/directories.ts"
+    ],
+    "tests": [
+      "tests/directories.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Directly documented GET. The official MCP server wraps the same operation. The quote path shares a billable registration endpoint and is outside the read-only interface.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domhaul",
+    "operator": "domhaul (hygo.ai)",
+    "checked": "2026-12-27",
+    "aliases": [
+      "com.domhaul/mcp"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://www.domhaul.com/mcp",
+      "https://www.domhaul.com/terms",
+      "https://www.domhaul.com/developers",
+      "https://glama.ai/mcp/connectors/com.domhaul/mcp/tools/check_domains",
+      "https://glama.ai/mcp/connectors/com.domhaul/mcp/tools/get_tld_prices"
+    ],
+    "operation": "MCP 1.0.0 check_domains, get_tld_prices",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "Public registry lookups, including multi-label ccTLDs. Checkout subset may differ.",
+    "idn": "unknown",
+    "evidence": "Live RDAP, indirect availability. Expected USD term charge through Dynadot kept separate from Namecheap retail estimates. Valuation fields ignored.",
+    "auth": "Public, no key",
+    "env": [],
+    "fees": "Free checks. Checkout includes a service fee, approximately 10% with a USD 2.50 minimum.",
+    "quotas": "50 names or 20 extensions per call. Request rate unknown.",
+    "batchSize": 50,
+    "restrictions": "User-supplied shortlist checks only. No scraping or automated bulk querying. No dictionary verifier.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/directories.ts",
+      "src/providers/directories/domhaul.ts",
+      "src/providers/mcp/client.ts"
+    ],
+    "tests": [
+      "tests/directories.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "First-party MCP is open. Published provider schemas mirrored by Glama distinguish total term prices from estimated values. REST bulk offering is on a waitlist.",
+    "unblock": "For REST, confirm the launch and applicable entitlements and terms with the operator."
+  },
+  {
+    "id": "getnamedot",
+    "operator": "GetNameDot (Fehu Marketing Limited)",
+    "checked": "2026-12-27",
+    "aliases": [
+      "com.getnamedot/mcp-server"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://getnamedot.com/domain-availability-api",
+      "https://getnamedot.com/api/v1/openapi.json",
+      "https://getnamedot.com/mcp-server",
+      "https://github.com/getnamedot/mcp-server",
+      "https://glama.ai/mcp/connectors/com.getnamedot/mcp-server/tools/suggest_domains",
+      "https://getnamedot.com/terms"
+    ],
+    "operation": "REST 1.1.0 GET /api/v1/check, MCP 1.0.1 check_domains and suggest_domains",
+    "transport": "HTTPS REST JSON and MCP Streamable HTTP",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "600+ listed extensions. Up to three extensions per suggestion call.",
+    "idn": "unknown",
+    "evidence": "Point-in-time RDAP with DNS fallback. Exact-name registry auction flags, per-TLD retail estimates and likely premium flag. No affirmative registry check.",
+    "auth": "Anonymous MCP. Optional REST search key from a 2FA-enabled account, never sent to the MCP server.",
+    "env": [
+      "GETNAMEDOT_API_KEY"
+    ],
+    "fees": "Free within limits.",
+    "quotas": "Without key, 200 checks/day per network and 10 idea requests/hour. REST free key 1,000 names/month, 60 requests/minute. 20 names per call.",
+    "batchSize": 20,
+    "restrictions": "Search keys only. No account/cart operations. Use a complete domain as the auction query. Brief length ≤200, up to 10 suggested labels.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/directories.ts",
+      "src/providers/directories/getnamedot.ts",
+      "src/providers/mcp/client.ts"
+    ],
+    "tests": [
+      "tests/directories.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "One adapter for both interfaces. A configured REST key selects the OpenAPI check operation. Public MCP supports discovery and unkeyed checks. Only structured name rows are accepted, never prose.",
+    "unblock": "The publisher does not declare a suggest_domains output schema. Confirm the structured row layout with an authorized public smoke check before relying on suggestions."
+  },
+  {
+    "id": "namebeta",
+    "operator": "NameBeta",
+    "checked": "2026-12-27",
+    "aliases": [
+      "com.namebeta/namebeta"
+    ],
+    "upstream": "namebeta",
+    "links": [
+      "https://docs.namebeta.com/zh",
+      "https://docs.namebeta.com/api",
+      "https://api.namebeta.com/v1/openapi.json",
+      "https://docs.namebeta.com/api/reference/check-availability-batch",
+      "https://docs.namebeta.com/api/reference/tld-prices",
+      "https://docs.namebeta.com/api/quotas",
+      "https://docs.namebeta.com/mcp/tools/suggest-domains",
+      "https://docs.namebeta.com/mcp/tools/check-availability",
+      "https://docs.namebeta.com/mcp/quotas",
+      "https://namebeta.com/",
+      "https://namebeta.com/tos"
+    ],
+    "operation": "API 1.0.0 POST /v1/domains/availability and GET /v1/tlds/{tld}/prices, MCP 1.1.0 suggest_domains and check_availability",
+    "transport": "HTTPS REST JSON and MCP Streamable HTTP",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Full public domain names, exact set unknown. Bare-label listing search uses the upstream default TLD set.",
+    "idn": "Unicode or Punycode input. API returns Unicode lower-case domain names.",
+    "evidence": "Timestamped statuses combine DNS and public records. No affirmative registry verification. Pricing is first-year and annual renewal per seller, potentially converted at the provider rate. Separate forsale flags provide no asking price.",
+    "auth": "Bearer API token on Pro, Business or Enterprise. Internal use only. Operator must enable metered providers.",
+    "env": [
+      "NAMEBETA_API_TOKEN"
+    ],
+    "fees": "Paid subscription. Suggestions spend no quota.",
+    "quotas": "50 names per REST request, one unit per valid name. Pro 120/hour and 360/day, Business 300/hour and 900/day, Enterprise unlimited. MCP consumes a separate call against the applicable shared bucket.",
+    "batchSize": 50,
+    "restrictions": "Internal or personal tools only. No proxy service, resale or redistribution. 64 characters per suggestion request.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/directories.ts",
+      "src/providers/directories/namebeta.ts",
+      "src/providers/mcp/client.ts"
+    ],
+    "tests": [
+      "tests/directories.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "REST supplies larger batches and dated statuses. Pinned MCP adds domain hacks and listing discovery. The terms require a paid plan even though separate MCP setup pages describe interactive free OAuth.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "namestation",
+    "operator": "NameStation",
+    "checked": "2026-12-27",
+    "aliases": [
+      "com.namestation/namestation"
+    ],
+    "upstream": "namestation",
+    "links": [
+      "https://www.namestation.com/integrations/api",
+      "https://api.namestation.com/v1/openapi.json",
+      "https://www.namestation.com/integrations"
+    ],
+    "operation": "REST OpenAPI 1.6.1 POST /v1/domains/check, /find, /alternatives, /aftermarket",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Supported extensions in the input, up to eight for suggestions and one for aftermarket listings. Unsupported results retained.",
+    "idn": "unknown",
+    "evidence": "Only an affirmative live registry result can confirm. Free registry_list mode is indexed evidence. Sedo and GoDaddy listings are separate.",
+    "auth": "Personal API key as Bearer. Requires explicit metered-provider opt-in.",
+    "env": [
+      "NAMESTATION_API_KEY"
+    ],
+    "fees": "OpenAPI quotes USD 0.002 per live domain, 0.08 for successful find, 0.04 for alternatives and 0.01 for aftermarket results from the API balance. Check plan pricing before enabling.",
+    "quotas": "Adapter caps at 50 domains per request due to the integration guide. OpenAPI lists 1,000. Two HTTP requests per tool. Other limits depend on plan.",
+    "batchSize": 50,
+    "restrictions": "No account changes, purchases or unbounded all-extensions search. The provider can charge API credit for reads. First requested extension only for alternatives and aftermarket.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/directories.ts",
+      "src/providers/directories/namestation.ts"
+    ],
+    "tests": [
+      "tests/directories.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Direct REST covers MCP search functions. A complete domain as a brief uses alternatives. Use find for general suggestions and a keyword for aftermarket listings.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "dreamit",
+    "operator": "DreamIT Solutions Pty. Ltd.",
+    "checked": "2026-12-27",
+    "aliases": [
+      "DreamIT Host",
+      "IANA 4554"
+    ],
+    "upstream": "dreamit",
+    "links": [
+      "https://www.icann.org/en/contracted-parties/accredited-registrars/list-of-accredited-registrars?page=20",
+      "https://dreamithost.com.au/domain-reselling",
+      "https://help.dreamithost.com.au/knowledgebase/article/how-to-install-the-dreamit-host-domains-module-for-whmcs-2"
+    ],
+    "operation": "Wholesale domain API and WHMCS registrar module. Public read operation and version unknown.",
+    "transport": "Reseller API, WHMCS and Blesta modules",
+    "capabilities": [],
+    "tlds": ".au, .com, .net advertised among others",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Approved wholesale account. Portal issues an API email address and key.",
+    "env": [],
+    "fees": "Wholesale page lists AUD 49 once or an AUD 199 initial deposit. API search charges unknown.",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Wholesale access required.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "In ICANN export, absent from the IANA ID export on this date. Wholesale and installation pages describe credentials and module setup without a standalone check request or result schema.",
+    "unblock": "Obtain the reseller API availability reference, access rules, status vocabulary and limits from DreamIT."
+  },
+  {
+    "id": "icann-predelegation-test",
+    "operator": "ICANN Pre-Delegation Testing Registrar #1",
+    "checked": "2026-12-27",
+    "aliases": [
+      "IANA 9995"
+    ],
+    "upstream": "icann",
+    "links": [
+      "https://www.iana.org/assignments/registrar-ids",
+      "https://www.icann.org/en/contracted-parties/accredited-registrars/list-of-accredited-registrars/csvdownload?page=1"
+    ],
+    "operation": "Reserved transaction reporting identifier",
+    "transport": "none",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "No registrar product",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Reserved for pre-delegation testing reports.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Appears in the ICANN export, but IANA designates 9995 for testing reports. It is not a registration or discovery service.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "biznamechecker",
+    "operator": "BizNameChecker",
+    "checked": "2026-12-27",
+    "aliases": [
+      "com.biznamechecker/biznamechecker"
+    ],
+    "upstream": "biznamechecker",
+    "links": [
+      "https://biznamechecker.com/mcp-server",
+      "https://biznamechecker.com/mcp-server/setup/getting-started",
+      "https://glama.ai/mcp/connectors/com.biznamechecker/biznamechecker/tools/check_domain_availability"
+    ],
+    "operation": "MCP 1.7.1 check_domain_availability",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "A single label across up to 30 extensions",
+    "idn": "unknown",
+    "evidence": "Nightly zone index, live DNS and RDAP. Indirect.",
+    "auth": "Public, no key",
+    "env": [],
+    "fees": "Free",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Some clients receive affiliate links.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The published machine schema describes only the overall domain operation status (ok or missed). It omits each name, status, and evidence source inside the result. Website examples are presentation-only.",
+    "unblock": "Obtain a provider-supported response example or row schema and confirm per-name errors and source labels."
+  },
+  {
+    "id": "nameflow",
+    "operator": "NameFlow",
+    "checked": "2026-12-27",
+    "aliases": [
+      "dev.nameflow/nameflow"
+    ],
+    "upstream": "nameflow",
+    "links": [
+      "https://nameflow.dev/mcp/tools",
+      "https://nameflow.dev/help/availability-check",
+      "https://nameflow.dev/help/faq",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/dev.nameflow%2Fnameflow/versions/latest",
+      "https://glama.ai/mcp/connectors/dev.nameflow/nameflow"
+    ],
+    "operation": "MCP 1.0.0 find_domain_names and check_domains",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest",
+      "estimate"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Help center describes live registrar availability and roughly 30-minute price refreshes.",
+    "auth": "Search URL advertised without an account. Registry lists a different general-purpose endpoint.",
+    "env": [],
+    "fees": "Search advertised free.",
+    "quotas": "Help center quotes around 5/min and 30/day per IP for AI searches. MCP-specific rates unknown.",
+    "batchSize": 50,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The public documentation hostname did not resolve during recheck. Indexed tool pages describe operations, but neither an active machine schema nor payload examples could be verified. Registry metadata alone is insufficient.",
+    "unblock": "Verify the working search-only server with NameFlow, then obtain its published tool schemas and result examples."
+  },
+  {
+    "id": "brandmeweb",
+    "operator": "BrandMeWeb",
+    "checked": "2026-12-27",
+    "aliases": [
+      "com.brandmeweb/agent-mcp"
+    ],
+    "upstream": "brandmeweb",
+    "links": [
+      "https://brandmeweb.com/en/tools/mcp-server"
+    ],
+    "operation": "MCP 1.0.1 check_domain_availability_and_ttfb",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "DNS and HTTP diagnostics only.",
+    "auth": "Public, no key",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The publisher explicitly defines availability as site reachability and response timing. No registration, discovery or marketplace check.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "dotsweep-mcp",
+    "operator": "dotsweep",
+    "checked": "2026-12-27",
+    "aliases": [
+      "com.dotsweep/dotsweep"
+    ],
+    "upstream": "dotsweep",
+    "links": [
+      "https://dotsweep.com/docs",
+      "https://dotsweep.com/"
+    ],
+    "operation": "MCP 1.2.1 availability and prices",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "tlds": "Multiple registry TLDs",
+    "idn": "unknown",
+    "evidence": "Same DNS and RDAP engine as the direct API.",
+    "auth": "Public, no key",
+    "env": [],
+    "fees": "Free",
+    "quotas": "See direct API.",
+    "batchSize": 10,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "The first-party MCP and JSON API use the same service. Count once under the direct adapter.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "zoneproof",
+    "operator": "ZoneProof by Creasework",
+    "checked": "2026-12-27",
+    "aliases": [
+      "com.creasework.zoneproof/zoneproof"
+    ],
+    "upstream": "zoneproof",
+    "links": [
+      "https://zoneproof.creasework.com/docs",
+      "https://zoneproof.creasework.com/openapi.json",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.creasework.zoneproof%2Fzoneproof/versions/1.0.0"
+    ],
+    "operation": "OpenAPI 1.0.0 GET /v1/availability/{domain}, POST /v1/bulk",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Extensions covered by RDAP or WHOIS. Results vary by registry.",
+    "idn": "Unicode or Punycode",
+    "evidence": "Cached RDAP, WHOIS or DNS registration evidence. Availability method caches responses up to 10 minutes. Retain timestamps. No positive registration verdict.",
+    "auth": "Bearer key. Bulk requires a credit pack. Enable metered access.",
+    "env": [
+      "ZONEPROOF_KEY"
+    ],
+    "fees": "One credit per successful request, including a bulk request. Free keys include 500 monthly.",
+    "quotas": "50 requests per second per endpoint, 5 for bulk, up to 10 in flight. Adapter caps at three requests per tool.",
+    "batchSize": 20,
+    "restrictions": "Free keys support singleton checks. Use paid pack for batches.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/directories.ts",
+      "src/providers/directories/zoneproof.ts"
+    ],
+    "tests": [
+      "tests/directories.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Documented status and WHOIS schemas across public API and MCP. Direct JSON excludes contacts from returned evidence.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "scopeweb",
+    "operator": "Scopeweb",
+    "checked": "2026-12-27",
+    "aliases": [
+      "io.scopeweb/scopeweb"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://scopeweb.io/api-docs",
+      "https://scopeweb.io/openapi.json",
+      "https://scopeweb.io/llms.txt",
+      "https://scopeweb.io/pricing",
+      "https://scopeweb.io/terms",
+      "https://glama.ai/mcp/connectors/io.scopeweb/scopeweb/tools/check_live",
+      "https://glama.ai/mcp/connectors/io.scopeweb/scopeweb/tools/quote_domain",
+      "https://glama.ai/mcp/connectors/io.scopeweb/scopeweb/tools/suggest_names",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.scopeweb%2Fscopeweb/versions/0.2.0"
+    ],
+    "operation": "OpenAPI 0.2.1 POST /browse, /scan/live, /quote",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest",
+      "estimate",
+      "quote"
+    ],
+    "tlds": "Defaults com, io, app, dev, co. Other extensions may require an explicit filter.",
+    "idn": "unknown",
+    "evidence": "Live RDAP check. A missing record never confirms. Optional TLD rate in USD, exact term price via Tucows on singleton queries when supplied, currency unknown unless explicit.",
+    "auth": "Anonymous or optional Bearer token.",
+    "env": [
+      "SCOPEWEB_API_TOKEN"
+    ],
+    "fees": "Anonymous read access free. No checkout.",
+    "quotas": "Anonymous per IP per day, 10 combined scans or discovery and 15 quotes. Three live names and ten suggestions per anonymous call. Adapter caps at ten total requests daily.",
+    "batchSize": 3,
+    "restrictions": "Shortlists only. No dictionary scans. Never open confirmation links.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/directories.ts",
+      "src/providers/directories/scopeweb.ts"
+    ],
+    "tests": [
+      "tests/directories.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "REST covers the read-only MCP checks. Keep registration evidence independent from sellability, estimates and quoted totals. No account projects or budget modifications.",
+    "unblock": "Confirm response row layouts and term fields in authorized testing. OpenAPI and published MCP schema give fields and arrays without complete per-item types."
+  },
+  {
+    "id": "zonewright",
+    "operator": "BxE Labs LLC (Zonewright)",
+    "checked": "2026-12-27",
+    "aliases": [
+      "dev.zonewright/zonewright"
+    ],
+    "upstream": "zonewright",
+    "links": [
+      "https://zonewright.dev/docs/",
+      "https://zonewright.dev/openapi.json",
+      "https://zonewright.dev/llms.txt",
+      "https://zonewright.dev/fees",
+      "https://zonewright.dev/terms",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/dev.zonewright%2Fzonewright/versions/0.4.4"
+    ],
+    "operation": "OpenAPI 0.4.4 POST /v1/search_names and /v1/check_domains. Pricing via /v1/get_pricing pending result schema.",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "tlds": "Default search includes com, dev, app, io, co, xyz, net, ai. Full set unknown.",
+    "idn": "unknown",
+    "evidence": "Current official check specifies live registrar confirmation only for available with can_register true. Premium names are not offered.",
+    "auth": "Anonymous search and checks.",
+    "env": [],
+    "fees": "No account needed to search. Published registration rate adds USD 2 per domain-year before tax.",
+    "quotas": "25 names per check and 25 suggestions. Other limits unknown.",
+    "batchSize": 25,
+    "restrictions": "Read-only checks and name search. No accounts or plans created.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/directories.ts",
+      "src/providers/directories/zonewright.ts"
+    ],
+    "tests": [
+      "tests/directories.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The OpenAPI reference publishes verdict names and request inputs. Accept only strict structured rows with domain echoes. Price fields lack a machine-readable unit contract even though the fee page displays USD.",
+    "unblock": "Confirm response envelope with an authorized fixture. Obtain first-year, renewal, tax, fee and term field definitions for get_pricing and check_domains to add numeric prices."
+  },
+  {
+    "id": "galon",
+    "operator": "Galon AI Ltd",
+    "checked": "2026-12-27",
+    "aliases": [
+      "ai.galon/galon"
+    ],
+    "upstream": "galon",
+    "links": [
+      "https://github.com/Galon-AI/galon-mcp",
+      "https://cloud.galon.ai/cloud/docs/services/domains",
+      "https://cloud.galon.ai/llms/domains.txt",
+      "https://cloud.galon.ai/cloud/docs/openapi.json",
+      "https://cloud.galon.ai/cloud/docs/platform/quotas",
+      "https://glama.ai/mcp/connectors/ai.galon/galon/tools/check_domain",
+      "https://glama.ai/mcp/connectors/ai.galon/galon/tools/quote_domain",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/ai.galon%2Fgalon/versions/1.0.9"
+    ],
+    "operation": "REST 1.0.0 GET /v1/tools, POST /v1/jobs (domain.lookup or domain.quote only), GET /v1/jobs/{job_id}",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "Registrar-supported set unknown. Single domain per read job.",
+    "idn": "unknown",
+    "evidence": "Asynchronous registry result and completion timestamp on live projects. Test projects cannot confirm registration. Lookup price kept separate from a one-year exact create quote in USD cents.",
+    "auth": "Bearer key with domain:lookup, job:read and optional domain:quote permissions on the same project.",
+    "env": [
+      "GALON_API_KEY"
+    ],
+    "fees": "Lookup and quote are free. Quotes expire after 15 minutes.",
+    "quotas": "120 writes per minute per client address. Adapter caps all HTTP requests at nine per call. Three polls per job.",
+    "batchSize": 1,
+    "restrictions": "Project-scoped read jobs only. No approval, order, DNS operation or transfer.",
+    "sandbox": "Test project keys available. Fixture tests only.",
+    "paths": [
+      "src/providers/directories.ts",
+      "src/providers/directories/galon.ts"
+    ],
+    "tests": [
+      "tests/directories.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "First-party docs give job types, idempotency rules and final result fields. Prefer these narrow job inputs over universal action tooling.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "netapi",
+    "operator": "NetAPI",
+    "checked": "2026-12-27",
+    "aliases": [
+      "com.netapi/mcp"
+    ],
+    "upstream": "netapi",
+    "links": [
+      "https://netapi.com/help/api/",
+      "https://netapi.com/help/mcp/",
+      "https://netapi.com/tos/",
+      "https://netapi.com/help/faq/",
+      "https://netapi.com/lists-all-domains/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.netapi%2Fmcp/versions/0.2.0"
+    ],
+    "operation": "GET /api-json/ lookup-domain and search-new. Optional /api2/ name list, filter_type=deleted, format=plain. JSON version unspecified. MCP 0.2.0.",
+    "transport": "HTTPS REST JSON and optional local UTF-8 list",
+    "capabilities": [
+      "check",
+      "suggest"
+    ],
+    "tlds": "More than 1,400 TLDs. tld filter on one extension, local filtering for multiple.",
+    "idn": "Zone parameters in Punycode. Individual coverage unknown.",
+    "evidence": "Recent registrations or removals from daily lists are discovery hints only. Exact lookup returns an index observation, including the last WHOIS date where known. A delisting proves neither availability nor sale.",
+    "auth": "Public search-new. Free Bearer token required for lookup-domain. Owner-licensed daily deleted list optional.",
+    "env": [
+      "NETAPI_TOKEN",
+      "NETAPI_DELETED_FILE"
+    ],
+    "fees": "No-cost search and token allowance. Paid plan to download deletion lists.",
+    "quotas": "Anonymous search 6 per minute and 50 per day, maximum 100 rows. Free account exact lookups 60 per minute, 50 daily. Adapter uses the lower limits and a seven-day search window.",
+    "batchSize": 1,
+    "restrictions": "Credit NetAPI for CC BY 4.0 data. Keep paid lists local under license. Optional NETAPI_DELETED_FILE selects one-name-per-line daily file, absolute path, up to 64 MiB. No automatic download, email or contact data.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/directories.ts",
+      "src/providers/directories/netapi.ts",
+      "src/providers/resale/feeds.ts"
+    ],
+    "tests": [
+      "tests/directories.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The JSON API exposes recent registrations by substring. The optional local file substitutes deleted-name discovery. Recheck all results.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "nomok",
+    "operator": "Nomok",
+    "checked": "2026-12-27",
+    "aliases": [
+      "app.nomok/nomok"
+    ],
+    "upstream": "nomok",
+    "links": [
+      "https://nomok.app/en/ai",
+      "https://glama.ai/mcp/connectors/app.nomok/nomok/tools/check_domains",
+      "https://glama.ai/mcp/connectors/app.nomok/nomok/tools/suggest_names",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/app.nomok%2Fnomok/versions/1.0.0"
+    ],
+    "operation": "MCP 1.0.0 check_domains and suggest_names",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "tlds": "32 listed extensions including .fr, .nl, .ch, .eu, .ca and .gg.",
+    "idn": "unknown",
+    "evidence": "DNS and RDAP, cached ten minutes. Indirect.",
+    "auth": "Anonymous.",
+    "env": [],
+    "fees": "Free.",
+    "quotas": "About 30 checks per minute per IP. Up to ten labels across chosen extensions.",
+    "batchSize": 10,
+    "restrictions": "Fair use only.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Official guide and mirrored tool list publish input fields but no machine result format or reliable mapping of each label and extension to returned statuses. Manual and failed states must stay inconclusive.",
+    "unblock": "Obtain per-domain and suggestion result schemas, including the failure states, or authorized response fixtures from Nomok."
+  },
+  {
+    "id": "nameonrecord",
+    "operator": "VestAI LTD (Name on Record)",
+    "checked": "2026-12-27",
+    "aliases": [
+      "com.nameonrecord/names"
+    ],
+    "upstream": "nameonrecord",
+    "links": [
+      "https://nameonrecord.com/names/",
+      "https://glama.ai/mcp/connectors/com.nameonrecord/names",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.nameonrecord%2Fnames/versions/1.0.0"
+    ],
+    "operation": "MCP 1.0.0 name check, read tool name unknown",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Domain registry coverage unknown.",
+    "idn": "unknown",
+    "evidence": "Dated records from domain, company and trademark registers. Freshness unspecified.",
+    "auth": "A connected account spends credits.",
+    "env": [],
+    "fees": "MCP credit cost unknown. Site lookup free.",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Name lookup only. No watches or account changes.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Provider confirms a credit-consuming connector but publishes no read-tool contract on the documentation page. The directory mirror has no successful tool list.",
+    "unblock": "Request read-only scope, price limits and the connector's domain result schema from VestAI."
+  }
+]

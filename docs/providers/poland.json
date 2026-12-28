@@ -1,0 +1,38 @@
+[
+  {
+    "id": "domeny-tv",
+    "operator": "DOMENY.TV MSERWIS Sp. z o.o.",
+    "aliases": ["Domeny.tv", "DTVBinding", "SOAP API Domain Reseller"],
+    "upstream": "domeny-tv",
+    "links": [
+      "https://www.domeny.tv/regapi/soap.wsdl.xml",
+      "https://www.domeny.tv/files/API2_documentation.pdf#page=4",
+      "https://www.domeny.tv/files/API2_documentation.pdf#page=18",
+      "https://www.domeny.tv/files/API2_documentation.pdf#page=40",
+      "https://www.domeny.tv/files/API2_documentation.pdf#page=51",
+      "https://www.domeny.tv/files/API2_dokumentacja.pdf#page=56",
+      "https://www.domeny.tv/files/API2_reseller.pdf",
+      "https://www.domeny.tv/reseller"
+    ],
+    "checked": "2026-12-27",
+    "operation": "SOAP API v3.62 (2026-03-23) checkDomain with getPrice for ordinary availability or checkDomainExtended for result 1002 only",
+    "transport": "HTTPS SOAP 1.1 RPC/encoded",
+    "capabilities": ["check", "quote", "estimate"],
+    "tlds": "Partner catalog including Polish, global and national extensions. Static list in manual p.3. Current set via pricelist.",
+    "idn": "A-labels only where supported. Codes 9078 and 9079 indicate IDN restrictions. Full language matrix unknown.",
+    "evidence": "Registrar indication with unknown underlying registry freshness. Check cache 60 seconds. Estimate cache 24 hours. No affirmative registry confirmation.",
+    "auth": "Partner account, login, password and authorized IP. Active test access, required testing and prepaid balance for production. DOMENY_TV_PARTNER_WEBSITE must attest authorized use on the partner website.",
+    "env": ["DOMENY_TV_LOGIN", "DOMENY_TV_PASSWORD", "DOMENY_TV_PARTNER_WEBSITE"],
+    "fees": "Production requires at least PLN 500 net prepaid. Per-read charges unknown. Metered opt-in required. Catalog rates in net PLN per year. Premium quote is a net amount, currency and term unspecified.",
+    "quotas": "Default 1000 commands daily, adjustable by operator. Serialized, no retries, at most two commands per explicit lookup. The service operator must enforce account limits across clients and restarts.",
+    "batchSize": 1,
+    "restrictions": "Confidential partner website use only. One authorized process. No duplicate commands, periodic polling, concurrent commands, automated discovery or bulk CLI. Local repeat suppression lasts one day in memory. No forwarding results to unauthorized third parties.",
+    "sandbox": "https://www.domeny.tv/regapi/test/soap.wsdl.xml requires activation, a domain and allowlisted IP. Synthetic .pl only. Adapter pins production.",
+    "paths": ["src/providers/poland.ts"],
+    "tests": ["tests/poland.test.ts"],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Current partner manual, binding and appendix document a single-name read. The extended premium command is restricted to explicit premium indications. Eligibility and confidential handling must be verified before enabling.",
+    "unblock": "n/a"
+  }
+]

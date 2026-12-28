@@ -16,12 +16,16 @@ from .scoring import AVAILABLE_OR_POTENTIAL, OPEN, VIABLE
 
 RANK_ORDER = "overall_score DESC NULLS LAST, label, extension"
 VIABLE_FILTER = f"availability_status IN {VIABLE} AND NOT coalesce(explicit_unavailable,false)"
-KNOWN_TAKEN = "('REGISTERED','RESERVED','INVALID')"
+KNOWN_TAKEN = "('REGISTERED','RESERVED','RESTRICTED','INVALID')"
 
 
 def queue_domains(db, output, limit, mode, priority_words=()):
     if limit < 1:
         raise ValueError("Queue size must be positive")
+    if not priority_words and mode in {"pairs", "compare", "science", "technology", "research", "infrastructure"}:
+        paired = db.execute("SELECT count(*) FROM extensions WHERE extension IN ('com','ai')").fetchone()[0]
+        if paired != 2:
+            raise ValueError("Pair queues require com and ai in extensions. Use --mode best for other suffixes.")
     if priority_words:
         # Select terms before expanding variants. Source-specific signals remain in the ranking.
         words = ",".join(literal(word) for word in priority_words)
@@ -66,7 +70,7 @@ def queue_domains(db, output, limit, mode, priority_words=()):
     else:
         extra = "AND variant_id IN (SELECT variant_id FROM variants WHERE prefix='' AND suffix='') AND lexical_single_word" if mode == "single" else ""
         query = f"""SELECT domain FROM score_inventory
-          WHERE availability_status IN ('POTENTIALLY_AVAILABLE','UNKNOWN','VERIFICATION_FAILED')
+          WHERE availability_status IN ('POTENTIALLY_AVAILABLE','UNKNOWN','VERIFICATION_FAILED','UNSUPPORTED')
             AND NOT coalesce(unavailable,false) {extra}
           ORDER BY {RANK_ORDER} LIMIT {limit}"""
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -247,12 +251,16 @@ def export_files(db, work, only=None):
     relation = "export_candidates" if storage else "all_candidates"
     queries = {
         "all_candidates": "SELECT * FROM all_candidates",
+        "registrar_quotes": "SELECT * FROM registrar_quotes ORDER BY domain,exact DESC,currency,units,minimum_years,registrar",
+        "verification_results": "SELECT * FROM inventory_provider_results ORDER BY domain,provider",
         "registered_domains": "SELECT * FROM all_candidates WHERE availability_status='REGISTERED'",
         "potentially_available": "SELECT * FROM all_candidates WHERE availability_status='POTENTIALLY_AVAILABLE'",
         "confirmed_available": f"SELECT * FROM all_candidates WHERE availability_status IN {OPEN} ORDER BY {RANK_ORDER}",
         "dual_extension_available": f"""SELECT a.*, b.domain AS ai_domain, b.registrar AS ai_registrar,
            b.registration_price_usd AS ai_registration_price_usd, b.renewal_price_usd AS ai_renewal_price_usd,
            b.minimum_registration_years AS ai_minimum_registration_years, b.initial_term_price_usd AS ai_initial_term_price_usd,
+           b.quote_currency AS ai_quote_currency, b.registration_price AS ai_registration_price,
+           b.renewal_price AS ai_renewal_price, b.initial_term_price AS ai_initial_term_price,
            b.verification_timestamp AS ai_verification_timestamp, b.premium_domain AS ai_premium_domain
            FROM all_candidates a JOIN all_candidates b USING(label)
            WHERE a.extension='com' AND b.extension='ai' AND a.both_extensions_available
@@ -261,8 +269,8 @@ def export_files(db, work, only=None):
         "single_word_domains": f"SELECT * FROM all_candidates WHERE prefix='' AND suffix='' AND lexical_single_word AND availability_status IN {AVAILABLE_OR_POTENTIAL}",
         "premium_domains": f"SELECT * FROM all_candidates WHERE availability_status='PREMIUM_AVAILABLE' ORDER BY {RANK_ORDER}",
         "ranked_company_names": f"SELECT * FROM all_candidates WHERE {VIABLE_FILTER}",
-        "verification_failures": """SELECT * FROM all_candidates WHERE verification_issue IS NOT NULL AND
-          (availability_status IN ('UNKNOWN','VERIFICATION_FAILED') OR contains(verification_issue,'omitted'))""",
+        "verification_failures": """SELECT * FROM all_candidates WHERE conflict OR (verification_issue IS NOT NULL AND
+          (availability_status IN ('UNKNOWN','UNSUPPORTED','VERIFICATION_FAILED') OR contains(verification_issue,'omitted')))""",
     }
     extension_count, = db.execute("SELECT count(*) FROM extensions").fetchone()
     if not only or any(name.startswith("top_") for name in only):
@@ -274,13 +282,14 @@ def export_files(db, work, only=None):
        QUALIFY row_number() OVER (PARTITION BY label ORDER BY overall_score DESC NULLS LAST, extension DESC)=1
        ORDER BY {RANK_ORDER} LIMIT 25"""
     order = ("top_25", "top_100", "top_1000", "top_10000", "confirmed_available", "dual_extension_available",
-             "premium_domains", "verification_failures", "registered_domains", "single_word_domains",
+             "premium_domains", "verification_failures", "verification_results", "registrar_quotes",
+             "registered_domains", "single_word_domains",
              "all_candidates", "potentially_available", "ranked_company_names")
     if only and not set(only) <= set(order):
         raise ValueError(f"Unknown export names: {set(only) - set(order)}")
     ledger = read_json(work / "export_receipts.json", {})
     revisions = read_json(work / "runtime.json", {}).get("rank", [])
-    snapshot = fingerprint(["csv-v3", revisions[-1:] if revisions else [], read_json(work / "inventory.json", {}).get("label_hash")])
+    snapshot = fingerprint(["csv-v4", revisions[-1:] if revisions else [], read_json(work / "inventory.json", {}).get("label_hash")])
     for name in order:
         if only and name not in only:
             continue
@@ -318,7 +327,8 @@ def current_counts(db, work):
         statuses[default] += valid_labels - sum(amount for _, amount in changes)
         statuses.update(dict(changes))
     statuses["INVALID"] = result["invalid_candidates"]
-    for state in ("REGISTERED", "RESERVED", "CONFIRMED_AVAILABLE", "PREMIUM_AVAILABLE", "POTENTIALLY_AVAILABLE", "UNKNOWN", "VERIFICATION_FAILED", "INVALID"):
+    for state in ("REGISTERED", "RESERVED", "RESTRICTED", "UNSUPPORTED", "CONFIRMED_AVAILABLE", "PREMIUM_AVAILABLE",
+                  "POTENTIALLY_AVAILABLE", "UNKNOWN", "VERIFICATION_FAILED", "INVALID"):
         statuses.setdefault(state, 0)
     if sum(statuses.values()) != result["unique_candidates"]:
         raise RuntimeError("Availability totals do not reconcile with candidate rows")
@@ -331,19 +341,22 @@ def current_counts(db, work):
           WHERE com_status='CONFIRMED_AVAILABLE' AND ai_status='CONFIRMED_AVAILABLE'""").fetchone()
     result["network_checks"] = [dict(zip(("provider", "requests", "domain_slots", "completed"), row)) for row in db.execute("""
             SELECT provider,count(*),sum(domains_count),count(finished_at) FROM verification_requests GROUP BY provider ORDER BY provider""").fetchall()]
-    result["authoritatively_queried_candidates"], = db.execute("""SELECT count(DISTINCT domain) FROM (SELECT label FROM labels WHERE is_valid) l
-          JOIN verification_events v ON l.label=split_part(v.domain,'.',1)
-          JOIN extensions e ON e.extension=split_part(v.domain,'.',2)
-          WHERE provider IN ('cloudflare','porkbun','rdap') AND status<>'VERIFICATION_FAILED'""").fetchone()
-    result["authoritatively_resolved_candidates"], = db.execute(f"""SELECT count(*) FROM (SELECT label FROM labels WHERE is_valid) l
-          JOIN domain_facts f USING(label) JOIN extensions e USING(extension)
-          WHERE live_providers IS NOT NULL AND availability_status IN ('REGISTERED','RESERVED','CONFIRMED_AVAILABLE','PREMIUM_AVAILABLE')""").fetchone()
+    # An indirect negative combined with an RDAP miss is still unresolved. The
+    # authoritative observation itself must substantiate the final status.
+    result["authoritatively_queried_candidates"], result["authoritatively_resolved_candidates"] = db.execute("""
+        SELECT count(DISTINCT v.domain), count(DISTINCT v.domain) FILTER (
+            WHERE NOT f.conflict AND v.status=f.availability_status
+              AND v.status IN ('REGISTERED','RESERVED','RESTRICTED','CONFIRMED_AVAILABLE','PREMIUM_AVAILABLE'))
+        FROM latest_provider_results v JOIN inventory_domains i USING(domain)
+        JOIN domain_facts f USING(label,extension)
+        WHERE v.evidence IN ('registry','rdap') AND v.status NOT IN ('VERIFICATION_FAILED','UNSUPPORTED','INCONCLUSIVE')
+        """).fetchone()
     result["bulk_hit_counts"] = [dict(zip(("source", "extension", "matched_unique"), row)) for row in db.execute("""
             SELECT source,extension,count(*) FROM bulk_hits GROUP BY source,extension ORDER BY source,extension""").fetchall()]
     result["bulk_observed_unique_candidates"], = db.execute("SELECT count(*) FROM bulk_summary").fetchone()
     result["us_word_mark_index_rows"], = db.execute("SELECT count(*) FROM us_word_marks").fetchone()
     result["snapshot_at"] = now()
-    result["external_api_cost_usd"] = 0
+    result["external_api_cost_usd"] = None
     write_json(work / "summary.json", result)
     return result
 

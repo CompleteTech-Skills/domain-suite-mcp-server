@@ -1,0 +1,315 @@
+{
+  "checked": "2026-12-27",
+  "source": "docs/sources/directory-queue.jsonl",
+  "scope": "Follow-up of 28 ICANN hosts from namezero.com to nuxit.com in the J–N primary-contract queue. Namify, Navicosoft and NordName assigned separately to repeat-fn. Filter source=icann and match the exact host and numeric ID below.",
+  "counts": {
+    "hosts": 28,
+    "ianaIds": 28,
+    "withCatalogDecision": 14,
+    "otherPrimaryReferences": 5,
+    "searchOnly": 9,
+    "externalLeadsFromNhanHoa": 2,
+    "decisions": 16,
+    "implemented": 2,
+    "duplicate": 1,
+    "blocked": 2,
+    "excluded": 11
+  },
+  "pagination": "One returned set per web query. Initial searches grouped in sets of four from netart-registrar.com after a temporary web search throttle. Missing results were cross-checked using individual searches or narrower grouped queries. Changed search indexes and host aliases can change recall. No authenticated or automated name lookups were attempted.",
+  "deduplication": "No inference of shared offers from adjacent hosts. Nominate is a BB Online trading name per its footer. NRS offers a separate reseller agreement under the same Nominet registry. NRS and direct Dragon credentials are isolated. VNWHO partner bulk is tracked separately because eligibility and search evidence differ. Do not count it as another implementation.",
+  "catalog": "docs/providers/hosts-jn3.json",
+  "queue": [
+    {
+      "host": "namezero.com",
+      "ianaId": 606,
+      "query": "site:namezero.com domain API availability registrar reseller",
+      "result": "No primary search-operation reference surfaced. Retry by the current registered company and trading names before classification."
+    },
+    {
+      "host": "namware.com",
+      "ianaId": 1664,
+      "query": "site:namware.com \"API\" registrar availability reseller domains",
+      "result": "No primary search-operation reference surfaced. Retry by the current registered company and trading names before classification."
+    },
+    {
+      "host": "nawang.cn",
+      "ianaId": 1655,
+      "query": "site:nawang.cn 域名查询 API 文档 代理 接口",
+      "catalog": [
+        "nawang-retail"
+      ]
+    },
+    {
+      "host": "nawang.com.cn",
+      "ianaId": 4905,
+      "query": "site:nawang.com.cn 域名注册 批量查询 接口 文档",
+      "result": "No primary search-operation reference surfaced. Retry by the current registered company and trading names before classification."
+    },
+    {
+      "host": "nayana.com",
+      "ianaId": 3841,
+      "query": "site:nayana.com 도메인 등록 가능 API 리셀러",
+      "catalog": [
+        "nayana-rdap-ui"
+      ]
+    },
+    {
+      "host": "needservers.com",
+      "ianaId": 1124,
+      "query": "site:needservers.com availability domains API reseller",
+      "result": "No primary search-operation reference surfaced. Retry by the current registered company and trading names before classification."
+    },
+    {
+      "host": "neen.it",
+      "ianaId": 1492,
+      "query": "site:neen.it disponibilità dominio registrar rivenditori API",
+      "catalog": [
+        "neen"
+      ]
+    },
+    {
+      "host": "net-chinese.com.tw",
+      "ianaId": 1336,
+      "query": "site:net-chinese.com.tw 網域名稱 申請 API 經銷商 查詢",
+      "catalog": [
+        "net-chinese-portfolio"
+      ]
+    },
+    {
+      "host": "netart-registrar.com",
+      "ianaId": 1456,
+      "query": "site:netart-registrar.com API reseller partner domain check",
+      "catalog": [
+        "netart-whois-ui"
+      ]
+    },
+    {
+      "host": "netjuggler.com",
+      "ianaId": 1100,
+      "query": "site:netjuggler.com domain registrar API check reseller",
+      "result": "No primary search-operation reference surfaced. Retry by the current registered company and trading names before classification."
+    },
+    {
+      "host": "networksavior.com",
+      "ianaId": 1102,
+      "query": "site:networksavior.com API registrar domain search reseller",
+      "result": "No primary search-operation reference surfaced. Retry by the current registered company and trading names before classification."
+    },
+    {
+      "host": "netzone.ch",
+      "ianaId": 2918,
+      "query": "site:netzone.ch Domain Verfügbarkeit API Reseller",
+      "links": [
+        "https://www.netzone.ch/de/partner",
+        "https://www.netzone.ch/de/domainregistrierung"
+      ],
+      "result": "White-label reselling and registration platform described. No developer specification in the reviewed pages. Request the current NetZone reseller integration materials."
+    },
+    {
+      "host": "newdentity.com",
+      "ianaId": 448,
+      "query": "site:newdentity.com domain reseller availability API",
+      "result": "No primary search-operation reference surfaced. Retry by the current registered company and trading names before classification."
+    },
+    {
+      "host": "nfly.com",
+      "ianaId": 3790,
+      "query": "site:nfly.com API reseller 域名 查询 注册",
+      "catalog": [
+        "nfly-retail"
+      ]
+    },
+    {
+      "host": "nhanhoa.com",
+      "ianaId": 1710,
+      "query": "site:nhanhoa.com API kiểm tra tên miền đại lý tên miền",
+      "catalog": [
+        "nhanhoa-toolbox",
+        "vnwho",
+        "vnwho-partner-bulk"
+      ]
+    },
+    {
+      "host": "nicco.com",
+      "ianaId": 840,
+      "query": "site:nicco.com domain API reseller availability",
+      "links": [
+        "https://www.nicco.com/"
+      ],
+      "result": "The accreditation statement covers .com and .net only. No API specification found. Request any current integration reference."
+    },
+    {
+      "host": "nicreg.com",
+      "ianaId": 1253,
+      "query": "site:nicreg.com registrar reseller availability API",
+      "links": [
+        "https://nicreg.com/terms_of_use.html",
+        "https://www.nicreg.com/"
+      ],
+      "result": "Reseller terms describe account settings. Obtain the professional reseller guide to verify any automation support."
+    },
+    {
+      "host": "nikonic.com",
+      "ianaId": 4891,
+      "query": "site:nikonic.com domain reseller registrar API",
+      "catalog": [
+        "nikonic-market"
+      ]
+    },
+    {
+      "host": "niuedomains.nu",
+      "ianaId": 870,
+      "query": "site:niuedomains.nu reseller domain API check",
+      "result": "No primary search-operation reference surfaced. Retry by the current registered company and trading names before classification."
+    },
+    {
+      "host": "no1host.com",
+      "ianaId": 1712,
+      "query": "site:no1host.com API registrar domain availability reseller",
+      "result": "No primary search-operation reference surfaced. Retry by the current registered company and trading names before classification."
+    },
+    {
+      "host": "nomeo.be",
+      "ianaId": 4148,
+      "query": "site:nomeo.be domein API beschikbaarheid reseller",
+      "links": [
+        "https://www.nomeo.be/"
+      ],
+      "result": "Hosting, registration and partner program mentioned. No developer contract found. Review partner documentation when published."
+    },
+    {
+      "host": "nominalia.com",
+      "ianaId": 76,
+      "query": "site:nominalia.com API dominios disponibilidad documentación revendedores",
+      "catalog": [
+        "nominalia-retail"
+      ]
+    },
+    {
+      "host": "nominate.com",
+      "ianaId": 134,
+      "query": "site:nominate.com domain availability API reseller check",
+      "catalog": [
+        "nominate-search"
+      ]
+    },
+    {
+      "host": "nominetregistrar.co.uk",
+      "ianaId": 1708,
+      "query": "site:nominetregistrar.co.uk domain API availability registrar check",
+      "catalog": [
+        "epp-nominet-nrs"
+      ]
+    },
+    {
+      "host": "nominus.com",
+      "ianaId": 4150,
+      "query": "site:nominus.com domain API registrar availability",
+      "catalog": [
+        "nominus-generator"
+      ]
+    },
+    {
+      "host": "nordnet.net",
+      "ianaId": 68,
+      "query": "site:nordnet.net API revendeur domaine disponibilité enregistrement",
+      "catalog": [
+        "nordnet-check"
+      ]
+    },
+    {
+      "host": "nowdigitaleasy.com",
+      "ianaId": 4572,
+      "query": "site:nowdigitaleasy.com reseller API domain availability WHMCS",
+      "links": [
+        "https://www.nowdigitaleasy.com/",
+        "https://www.nowdigitaleasy.com/dns-manager"
+      ],
+      "result": "DNS management and general product information surfaced. No availability API found. Request a current domain developer reference."
+    },
+    {
+      "host": "nuxit.com",
+      "ianaId": 820,
+      "query": "site:nuxit.com documentation API disponibilité domaine revendeur",
+      "catalog": [
+        "nuxit-store"
+      ]
+    }
+  ],
+  "additionalQueries": [
+    "site:nomeo.be API reseller domeinnaam",
+    "site:nominetregistrar.co.uk registrar registrants portal",
+    "site:niuedomains.nu availability domain API",
+    "site:no1host.com reseller names",
+    "\"needservers.com\" \"API\" registrar HTTPAPI",
+    "\"newdentity.com\" registrar DNS domain API",
+    "\"networksavior.com\" domains \"netjuggler.com\" API",
+    "\"nfly.com\" 域名 API 接口",
+    "\"nicco.com\" domain registrar API",
+    "\"namware\" site:namware.com domain",
+    "\"namezero\" site:namezero.com reseller",
+    "site:nawang.com.cn 纳网 渠道 域名",
+    "site:needservers.com reseller web hosting",
+    "site:18925.cn 域名 API 文档 接口",
+    "site:niuedomains.nu whois reseller",
+    "site:no1host.com domain",
+    "site:netjuggler.com domains",
+    "site:networksavior.com registrar",
+    "site:newdentity.com registrar",
+    "site:nfly.com domain",
+    "site:nicco.com registrar",
+    "\"Nominet Registrar Services\" XML EPP reseller .wales .cymru EPP registrar setup",
+    "site:registrars.nominet.uk NRS reseller .wales EPP XML check domains",
+    "site:nominetregistrar.co.uk reseller portal EPP XML API",
+    "site:registrars.nominet.uk/dragon reseller NRS registrars EPP account clientID registrar compliance .wales reseller",
+    "site:registrars.nominet.uk \"reseller\" EPP \"credentials\" dragon registry .cymru",
+    "site:vnwho.com API VNWHO.COM registration .vn PHP API tài liệu",
+    "\"vnwho.com/api\" dịch vụ API tên miền kiểm tra tên miền miễn phí API .vn 2026",
+    "site:muabandomain.com API tên miền sàn đấu giá",
+    "site:vnwho.com \"domain/check\" \"available\" premium \"domains\" WHOIS JSON data",
+    "\"api.vnwho.com\" \"/domain/check\" available GET v1 body JSON github response",
+    "site:vnwho.com/docs \"/whois/bulk\" \"status\" response results",
+    "\"neen.it\" \"API\" domini registrazione API neen.do disponibilità whois documentazione",
+    "site:neen.do API domains check availability api documentation",
+    "github \"neen\" API domini registrar WHMCS dominio neen.it registrazione",
+    "\"API\" \"OrderBox\" \"Neen\" domains check \"httpapi.com\" HTTP neen.it",
+    "site:neen.it \"OrderBox\" API URL reseller partner registrar",
+    "\"neen\" resellerclub domain check API \"api-keys\" DOMAIN orderbox",
+    "site:neen.it \"api\" \"registrazione\" pannello API Key domini orderbox URL",
+    "\"網路中文\" API 申請 經銷商 \"網域名稱\" 網址註冊 Domain Check API",
+    "\"Net-Chinese\" API reseller WHMCS domain registration check",
+    "\"Net-Chinese\" API registrar entry SOAP 域名注册接口",
+    "\"NowDigitalEasy\" domain API check availability partner WHMCS",
+    "site:nowdigitaleasy.com \"API\" domains \"reseller\" hosting API",
+    "site:nominus.com \"API\" registrar domain name investor search",
+    "\"niuedomains.nu\" reseller domain registration API pricing WHOIS",
+    "\"no1host.com\" registrar Asia domain registration developer api",
+    "\"needservers.com\" registrar PHP API \"WHMCS\" reseller domain",
+    "\"netjuggler.com\" domain Registrar API reseller",
+    "\"nawang.com.cn\" 域名纳网科技接口代理产品平台",
+    "\"nawang.cn\" 域名注册 接入 API 文档 系统跨平台 代理商",
+    "\"no1host.com\" 網域名稱 查詢 代理商 第一網頁寄存 API",
+    "\"NetZone\" domain check API Schweiz API Schnittstelle registrar DNS jsonrpc",
+    "\"Nominus\" registrar \"API\" domain availability WHMCS premium reseller API site:nominus.com",
+    "\"nominalia\" \"reseller\" API availability domain XML revendedor site:nominalia.com",
+    "site:nuxit.com \"API\" documentation nom de domaine revendeur",
+    "site:nomeo.be \"API\" partner domeinnamen \"Reseller\"",
+    "site:nuxit.com \"API\" domaine \"revendeur\"",
+    "site:nominus.com \"domain search\" availability registrar tool",
+    "site:nowdigitaleasy.com \"domain search\" domain availability",
+    "site:netart-registrar.com \"Whois\" domain name data lookup"
+  ],
+  "observations": [
+    "Nominet Registrar Services reseller agreement section 1.1.12 explicitly names EPP. Its technical support directs customers to Nominet Registrar Resources for gTLDs. That site specifies TLS and domain:check, fee extension and Welsh A-labels. This is a direct customer query workflow only.",
+    "VNWHO first-party API v1 documentation and service summary were indexed four months before review. The English and Vietnamese searches independently recovered its API reference. A direct fetch of the documentation and home page returned HTTP 503 on review day. Never send partner credentials through this adapter. The public interface uses only documented available and premium flags. The historical PHP snippet on Nhân Hòa is not a current binding.",
+    "Authority and freshness of the cache used for VNWHO WHOIS-derived availability remain unknown. Anonymous calls produce indications only. No API requests or sandbox calls made."
+  ],
+  "gaps": [
+    "Search misses and reseller program marketing are triage outcomes only. No exclusivity claim for any operator. Keep the unclassified hosts queued alongside the original ICANN IDs.",
+    "Obtain the current NEEN supported domain API contract and VNWHO partner bulk response schema. Keep the anonymous VNWHO adapter disabled until the operator verifies service status."
+  ],
+  "verification": [
+    "ct-ci run -- node --import tsx --test tests/hosts-jn3.test.ts tests/epp.test.ts passed 44/44 offline",
+    "Scoped strict TypeScript check passed. No sandbox or production validation."
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-27",
+  "scope": "East and Southeast Asian registrars, cloud services, and additional providers found in regional-language queries. Official links and operation versions accompany each decision in docs/providers/asia.json.",
+  "screened": 26,
+  "implemented": 17,
+  "blocked": 9,
+  "excluded": 0,
+  "duplicate": 0,
+  "decisions": [
+    "alibaba-cloud",
+    "huawei-cloud",
+    "tencent-cloud",
+    "domani",
+    "computing-id",
+    "dewabiz",
+    "dotly",
+    "muumuu-domain",
+    "nicenic",
+    "value-domain",
+    "west-cn",
+    "yoodomain",
+    "onamae",
+    "gabia",
+    "dotname-korea",
+    "22-cn",
+    "xinnet",
+    "tenten-direct",
+    "dmcheck",
+    "rarist",
+    "register-ly",
+    "truehost",
+    "truehost-ke",
+    "hostmenow",
+    "nabtech",
+    "tencent-intl"
+  ],
+  "deduplication": "One row per supported offer. Aliyun regional hosts and provider SDKs remain one provider. Separate reseller pricing for GMO, MuuMuu and Value Domain. Huawei Cloud names Xinnet and West.cn as possible upstreams. Domani may report secondary Sedo or Afternic offers. Shared upstreams do not provide independent votes. Truehost documents separate credentials, price lists and balances for its two example sites. They are distinct offers with the same operator.",
+  "discovery": [
+    {
+      "queries": [
+        "site:help.aliyun.com 域名 查询 域名是否可以注册 CheckDomain 批量 API 推荐 域名",
+        "site:api.aliyun.com \"QueryDomainRealTimePrice\" 域名 实时价格 注册",
+        "\"CheckIntlFixPriceDomainStatus\" 阿里云",
+        "site:help.aliyun.com \"domain-intl.aliyuncs.com\" endpoint",
+        "site:cloud.tencent.com/document/product/242 CheckDomain 接口 检查域名 可以注册 腾讯云",
+        "site:cloud.tencent.com 腾讯云 API 域名价格 元 CheckDomain RealPrice 单位",
+        "site:support.huaweicloud.com 域名注册 服务 终端节点 endpoint 查询域名是否可用"
+      ],
+      "leads": [
+        "alibaba-cloud",
+        "tencent-cloud",
+        "huawei-cloud"
+      ]
+    },
+    {
+      "queries": [
+        "域名 可注册 查询 API 代理 文档 易名中国 新网 西部数码 爱名网",
+        "site:22.cn 接口 API 域名 查询 注册 API 文档 参数",
+        "site:xinnet.com 域名 代理 api 查询 注册接口 文档",
+        "網域名稱 API 可用 查詢 網址 經銷商 台灣 申請 戰國策 網路中文",
+        "Hong Kong reseller domain API check availability hk Registrar \"API\" hosting HK",
+        "site:nicenic.com reseller API check domain available Domain Registration API"
+      ],
+      "leads": [
+        "west-cn",
+        "22-cn",
+        "xinnet",
+        "nicenic"
+      ]
+    },
+    {
+      "queries": [
+        "ドメイン 空き検索 API ドメイン登録 日本 GMO お名前.com レジストラ リセラー API",
+        "site:onamae.com ドメイン API 空き リセラー API 仕様",
+        "ドメイン空き状況検索",
+        "ドメインの空き状況を検索する",
+        "도메인 등록 가능 여부 확인 API 리셀러 가비아 후이즈 대한민국",
+        "도메인 리셀러 API 도메인 등록 검색 사이트 API Regist 도메인 등록가능 여부"
+      ],
+      "leads": [
+        "value-domain",
+        "domani",
+        "yoodomain",
+        "onamae",
+        "muumuu-domain",
+        "gabia",
+        "dotname-korea",
+        "dmcheck"
+      ]
+    },
+    {
+      "queries": [
+        "domain API reseller Indonesia cek domain tersedia API dokumentasi reseller registrar",
+        "site:tenten.vn tài liệu API kiểm tra tên miền reseller domain check"
+      ],
+      "leads": [
+        "dotly",
+        "computing-id",
+        "dewabiz",
+        "tenten-direct"
+      ]
+    },
+    {
+      "queries": [
+        "site:hostmenow.org \"/domains/lookup\" response reseller API domain availability",
+        "\"/domains/lookup\" \"tldsToInclude\" \"DomainsReseller\" API lookup response modulesgarden",
+        "도메인 리셀러 API 도메인 등록 검색 사이트 API Regist 도메인 등록가능 여부"
+      ],
+      "leads": [
+        "hostmenow",
+        "nabtech",
+        "truehost",
+        "truehost-ke",
+        "register-ly",
+        "rarist"
+      ]
+    }
+  ],
+  "pagination": "First relevance result sets in each language. Followed vendor links, including Swagger UI URL declarations and embedded OpenAPI ReDoc path and response definitions. Vendor references are single documents. Compared full Node SDK action inventories against permission lists for Alibaba Cloud and Tencent. No authenticated pages, production, sandbox or paid provider requests.",
+  "snapshots": [
+    {
+      "source": "@alicloud/domain20180129@5.1.2",
+      "hash": "sha512-GvLpjEgbSz6J5MDgmjSsWjF5y4s7N1J8UhRO8UQj9vLwr4vAL5apTI4XW8Dua3ekNDgQ6elIwKCLsTq/ko3EEQ=="
+    },
+    {
+      "source": "@alicloud/openapi-util@0.3.3",
+      "hash": "sha512-vf0cQ/q8R2U7ZO88X5hDiu1yV3t/WexRj+YycWxRutkH/xVXfkmpRgps8lmNEk7Ar+0xnY8+daN2T+2OyB9F4A=="
+    },
+    {
+      "source": "tencentcloud-sdk-nodejs-domain@4.1.203",
+      "hash": "sha512-0UnZuMhA5hqXYRIO2OmES/ENDOIORtzEOuSOsD22xMyHNtwSQy0Szzh/rgcwmDC6d4CWRMh1VjwFlO0/gsGdAg=="
+    },
+    {
+      "source": "tencentcloud-sdk-nodejs-common@4.1.220",
+      "hash": "sha512-FlRJzgFYqSz1blKyN39Jhy/WdK3VuyFkn2+naKJfpwWcSpLF0F9AqSzPAtgorb5/Ezs8sLmFSCuaqFcCw+uIWw=="
+    },
+    {
+      "source": "https://api.dewabiz.co.id/swagger/v1",
+      "hash": "b12a8b44334b56740ad5b9041e034ad4cecb380682beeeb2fad72ca0e11dd5f5"
+    },
+    {
+      "source": "https://api.computing.id/domainreseller/v1/openapi.yaml",
+      "hash": "69baa495d0eb1bc6b4b87461a5c3c1de9c2b5ebf690bd5532ad39cf46992b889"
+    },
+    {
+      "source": "https://domani.run/.well-known/openapi.json",
+      "hash": "c4a45508e9429fe19873d359438966692b660d0f9bb58f768eceb36144d34ce5"
+    },
+    {
+      "source": "https://muumuu-domain.com/developers/openapi-me.html",
+      "hash": "d9dbc8d643bef2728b14e12cdfb2d462b46da135951c34f37ed15002674fbbe5"
+    },
+    {
+      "source": "https://www.value-domain.com/api/doc/domain/",
+      "hash": "c22692024ff8664aa8ec4f52da7bd17b7276ea56aac0ceba5c0c2c479e59fa7d"
+    },
+    {
+      "source": "https://rarist.net/api/public/v1/openapi.yaml",
+      "hash": "4aa6e1f2d7ed187c1bb5a4f8a76c8eaa84ae5758a8cdc07f92ba9d37127838b5"
+    }
+  ],
+  "method": "For webpages SHA-256 of curl -fsSL bytes. For npm packages npm view <spec> dist.integrity and stream distribution tarballs to inspect declarations. HTML and release hashes can change. For NiceNIC, follow its published sandbox response image to inspect the v2 check mapping.",
+  "gaps": [
+    "Incomplete directory screening. Taiwan results primarily led to web forms and ccTLD registry services, which are screened separately. General cloud search operators may have additional private methods.",
+    "Web search initially returned 429 on a multi-query pass. Successful individual searches are in discovery. No access controls were bypassed.",
+    "Some market feeds advertise a downloadable URL without a current row schema. No arbitrary feed URLs are followed.",
+    "All adapter tests are synthetic. Verify account quotas and terms with the corresponding service before enabling."
+  ],
+  "internationalFollowup": {
+    "queries": [
+      "site:tencentcloud.com international cloud domain CheckIntlDomainNew domain check service discontinued deprecated Domain Registration API 2026"
+    ],
+    "primary": "https://www.tencentcloud.com/document/api/242/54244",
+    "selection": "CheckIntlDomainNew documented separately from mainland China, found by independent pass 7. See docs/sources/independent.json."
+  }
+}

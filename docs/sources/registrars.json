@@ -1,0 +1,122 @@
+{
+  "checked": "2026-12-27",
+  "timezone": "America/New_York",
+  "batch": "registrars",
+  "scope": "Targeted registrar REST, RPC and XML contracts. Paired MCP integrations and auction feeds tracked separately.",
+  "queries": [
+    "site:developer.godaddy.com v3 check-availability api price quote token",
+    "site:developer.godaddy.com \"registration-quotes\" requires \"read\" \"contact\" availability quote",
+    "site:developer.godaddy.com \"v1/domains/available\" \"checkType\" support API access permissions check multiple domains",
+    "site:name.com API search domain searchAvailability pricing API docs",
+    "site:docs.name.com 50 live registry check domains:checkAvailability real time zone check",
+    "site:dynadot.com \"BULK_SEARCH Command\" \"domain_name\" \"domain_list\" \"show_price\" \"available\"",
+    "site:dynadot.com \"SUGGESTION_SEARCH Command\" \"domain_name\" \"domain_list\"",
+    "site:dynadot.com \"domain_result_list\" \"timeout\" \"unit\" domain registry available",
+    "site:github.com dynadot official dynadot github rest api search client",
+    "site:docs.spaceship.dev availability domain check bulk suggest",
+    "site:namesilo.com/api-reference/pages API limitations rate limit domains check",
+    "site:namesilo.com/api-reference automated requests /apibatch URL checkRegisterAvailability format",
+    "site:namesilo.com/api-reference/pages \"Get Prices\" registration renewal transfer JSON",
+    "site:namebright.com domain check availability API docs",
+    "site:epik.com registrar API check domain availability /domains",
+    "site:cloudns.net wiki API domain registrar check availability domain registration",
+    "site:cloudns.net wiki domains API resellers get prices tlds domains pricing GET user",
+    "site:reg.ru API домен проверка доступность domain/check domain/check_many",
+    "site:reg.ru API 2 \"domain/check\" премиум price currency registration price \"is_premium\"",
+    "site:reg.ru \"подбор имени домена\" \"поле\" api2doc",
+    "site:reg.ru \"domain/get_deleted\" \"domain_name\" \"hidereg\" домены фильтр поисковому запросу",
+    "site:reg.ru api2doc \"domain/get_rereg_data\" дата домены освобождающиеся домены",
+    "site:unstoppabledomains.com \"availability\" real-time ICANN DNS API availability registry",
+    "site:sav.com \"API\" \"whitelist\" Key Domain registration",
+    "site:hover.com developer API \"API\" domain availability developer access",
+    "site:networksolutions.com \"API\" \"Reseller\" API REST domains search \"API\"",
+    "site:lemon.domains \"search\" domains availability API check registration registrar list",
+    "ClouDNS domain prices client API pricing-list.json swagger GitHub reseller API sdk CloudNS domain price list",
+    "site:sav.com \"API\" \"domain lookup\" documentation developers API access pricing sdk available check domain",
+    "site:networksolutions.com \"Reseller API\" \"domain name lookup\" DNS API SOAP \"search\" registrar partner"
+  ],
+  "indices": [
+    "https://docs.name.com/llms.txt",
+    "https://docs.unstoppabledomains.com/llms.txt"
+  ],
+  "snapshots": [
+    {
+      "url": "https://developer.godaddy.com/openapi/domains-v3.json",
+      "sha256": "a251c228f425f7e999bda78cb752da66c54e5a017e81bc01c5074d3d059c3ccd"
+    },
+    {
+      "url": "https://docs.name.com/api/v1/reference/domains/check-availability.md",
+      "sha256": "83a06a485cfc6b9faac3f3d8e584d3552a9748cc56ce6aa18c0e71403439cf17"
+    },
+    {
+      "url": "https://docs.name.com/api/v1/reference/domains/search.md",
+      "sha256": "f02527f074ab3aa97e2be278373180957f297f330eb6d4a2a3f6f3c9808db7aa"
+    },
+    {
+      "url": "https://docs.name.com/api/v1/reference/domains/get-pricing-for-domain.md",
+      "sha256": "ac1d90d9e51c2123335bbbf63736914f18339e4d0779cbb1962c6c026db435e6"
+    },
+    {
+      "url": "https://docs.name.com/api/v1/reference/tld-pricing/tld-price-list.md",
+      "sha256": "efd8d6070edf54c6f6e062db901d88914cfc6be4a5188142d1fa1dc0bf12c1d9"
+    },
+    {
+      "url": "https://docs.spaceship.dev/",
+      "sha256": "03ce676627a544fe9ab9c0772a8c1dc28c8c5cacd920358daf7e45082ba7b227"
+    },
+    {
+      "url": "https://api.namebright.com/documentation/current/doc.json",
+      "sha256": "9ee4c92cf2e9ba1bcbfcfedea42aa344b473e7a29f7caff48a4e39a05b61638b"
+    },
+    {
+      "url": "https://docs.unstoppabledomains.com/_bundle/apis/reseller/openapi.yaml",
+      "sha256": "54dec86a13db243f44677dd7284b2aaf909e1d8440873d3c5ceca1624aa4f69f"
+    },
+    {
+      "url": "https://docs.unstoppabledomains.com/_bundle/apis/user-api/openapi.yaml",
+      "sha256": "2892713898d0faeed87bd23a011a09620ee719652b59a66ca694263e2fbd564f"
+    }
+  ],
+  "reproduce": "Start with the listed web searches, then open the linked primary references from docs/providers/registrars.json. Repeat snapshot hashes with curl -fsSL URL | sha256sum. Spaceship embeds the OpenAPI spec in its redoc_state document. Hashes may change on documentation edits or rebuilds.",
+  "pagination": "First search result page per targeted query. No directory crawl in this group. Inspected single-file references or operation pages via documentation indexes. No API result pages were fetched. Runtime listing requests use page one and apply tool limits.",
+  "deduplication": "One ID per distinct registrar offer. Legacy API generations are duplicates. Keep distinct Unstoppable reseller access and set the shared upstream. Lemon Domains is handled by indirect providers. Auctions and MCP wrappers are reconciled in their own groups.",
+  "counts": {
+    "screened": 16,
+    "distinct": 14,
+    "implemented": 11,
+    "blocked": 2,
+    "duplicate": 2,
+    "excluded": 1
+  },
+  "ids": [
+    "godaddy",
+    "godaddy-domains-v1",
+    "namecom",
+    "dynadot",
+    "dynadot-api3",
+    "spaceship",
+    "namesilo",
+    "namebright",
+    "epik",
+    "cloudns",
+    "regru",
+    "unstoppable",
+    "unstoppable-reseller",
+    "sav",
+    "network-solutions",
+    "hover"
+  ],
+  "gaps": [
+    "Registrar scope is restricted to the linked references and searches. Private partner portals not inspected.",
+    "Dynadot and REG.RU served browser challenges to direct documentation requests. Used publicly indexed first-party references including multilingual versions. No access controls bypassed.",
+    "ClouDNS publishes status codes without a success JSON example. Only explicit name-to-0/1 results are recognized. Pricing fields require a documented response schema.",
+    "Availability without documented live registry provenance stays unconfirmed. No live or sandbox requests."
+  ],
+  "tests": {
+    "command": "ct-ci run -- node --import tsx --test tests/registrars.test.ts",
+    "passed": 14,
+    "fixtureSource": "Synthetic normalized examples using the published field names and enums in each catalog entry. No customer data or real auth material.",
+    "sandbox": 0,
+    "production": 0
+  }
+}

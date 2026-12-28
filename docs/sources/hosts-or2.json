@@ -1,0 +1,459 @@
+{
+  "checked": "2026-12-27",
+  "scope": "ICANN O–R second review, purpleit.com through rumahweb.com inclusive. The pending hosts come from docs/sources/icann-or.json. Two related services were found while researching Register.it.",
+  "replay": [
+    "Use scripts/snapshot-sources.py --refresh to refresh directory metadata or consult docs/sources/directory-queue.jsonl. Filter source=icann to the listed hosts and verify IANA IDs.",
+    "Join IANA Registrar Name by ID. Match exact aliases and existing links to docs/providers/*.json. Search the recorded queries, following published reseller references, without submitting names or contacting service endpoints.",
+    "Only integrate published, authorized read operations with enough detail to construct and validate a result. Review unresolved sites via their supported documentation channels."
+  ],
+  "counts": {
+    "hosts": 25,
+    "uniqueIanaIds": 25,
+    "hostsWithDecisions": 5,
+    "hostsWithoutContractDecisions": 20,
+    "directCatalogDecisions": 5,
+    "additionalCatalogDecisions": 2,
+    "implemented": 2,
+    "blocked": 3,
+    "excluded": 2,
+    "duplicates": 0,
+    "searchRequests": 20,
+    "queries": 75
+  },
+  "pagination": "Each query group is one web search request with a single returned ranked result set. No pagination or stable total was offered. Count visible result headings per group, including repeated links and unrelated results. An initial set of 20 rate-limited site requests was discarded and regrouped after backoff. Search misses indicate incomplete evidence.",
+  "deduplication": "Count a single Virtualname implementation for the documented JSON and XML representations. Keep the Italian and Portuguese Euromnt offers distinct pending confirmation of the shared API. Registrar IDs, corporate aliases and operator-hosted RDAP references do not by themselves establish unique services or rights to automate.",
+  "sources": "ICANN CSV and IANA registrar IDs CSV replayed for this pass. Both checksums matched docs/sources/directories.json. All hosts appear in the list below. Sources under docs/providers/hosts-or2.json supply detailed contract links.",
+  "snapshots": [
+    {
+      "url": "https://www.resellerid.com",
+      "sha256": "a222f962682feead2d90ee5fb505f44a7234caed3f3655472e7d18c262e34ffb"
+    },
+    {
+      "url": "https://tecnocratica.net/servicios/dominios/",
+      "sha256": "f9cc8075c83d641345776dc02e8afc09161017ab70aef2a1a82023db5b43e6d4"
+    },
+    {
+      "url": "https://tecnocratica.net/servicios/dominios/api/",
+      "sha256": "ca3e8f7e32235d279ad69124dab585746d9b3994bc198a275a57f2ff197c4091"
+    },
+    {
+      "url": "https://developers.virtualname.net",
+      "sha256": "558cb9b9da2cf303ba3d7002b585b38d3e8f262014f15401ad292c12c7292154"
+    },
+    {
+      "url": "https://console.openapi.com/apis/domains/documentation",
+      "sha256": "efb16c31afd44fb82d5c7cd895475929d5880178274d4d46eea99d9560e49760"
+    },
+    {
+      "url": "https://console.openapi.com/oas/en/domains.openapi.json",
+      "sha256": "f3ed023138fe9feb3bee8c2c56b7d1d18d1149399e40881eef58589a65e2a5f5"
+    },
+    {
+      "url": "https://console.openapi.com/apis/domains/pricing",
+      "sha256": "afaac5d291eaf552c4b0033bb3185285e7007995a9e545d0ffdb77674ec6469c"
+    }
+  ],
+  "snapshotMethod": "SHA-256 of the decoded UTF-8 text of the cited public references over HTTPS. Dynamic page fragments can change independently of the contract.",
+  "hosts": [
+    {
+      "host": "purpleit.com",
+      "ianaId": 3861,
+      "operator": "Purple IT Ltd",
+      "outcome": "Company service list and registration offering. No domain availability contract surfaced.",
+      "source": "https://www.purpleit.com/services/",
+      "decisions": []
+    },
+    {
+      "host": "qianxiyun.com",
+      "ianaId": 3825,
+      "operator": "Xi'an Qianxi Network Technology Co. Ltd.",
+      "outcome": "Registration page and historical WHOIS web results. No documented API found in the Chinese-language results.",
+      "source": "https://www.qianxiyun.com/domain.html",
+      "decisions": []
+    },
+    {
+      "host": "qidaodao.com",
+      "ianaId": 3955,
+      "operator": "Hainan Meijieda Technology Limited",
+      "outcome": "Web check form and terms surfaced, without a published search operation for clients.",
+      "source": "https://www.qidaodao.com/domain/check",
+      "decisions": []
+    },
+    {
+      "host": "quantumnames.com",
+      "ianaId": 143,
+      "operator": "Quantum Names LLC",
+      "outcome": "No relevant first-party result from site-specific and company name searches. Verify with registrar.",
+      "source": "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv",
+      "decisions": []
+    },
+    {
+      "host": "quedomain.com",
+      "ianaId": 3759,
+      "operator": "Mfro Inc.",
+      "outcome": "Customer manual and website search. No registration check for programmatic use located.",
+      "source": "https://www.quedomain.com/support/manual/2019/11/415",
+      "decisions": []
+    },
+    {
+      "host": "rankusa.com",
+      "ianaId": 961,
+      "operator": "Rank USA, LLC",
+      "outcome": "Only third-party references and shared registrar RDAP hosting. No published partner API located.",
+      "source": "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv",
+      "decisions": []
+    },
+    {
+      "host": "rayname.com",
+      "ianaId": 4570,
+      "operator": "SevenX LLC",
+      "outcome": "Bulk WHOIS web tool. No supported programmatic access documented in these references.",
+      "source": "https://www.rayname.com/bulk-whois",
+      "decisions": []
+    },
+    {
+      "host": "rdap.funcionalia.com",
+      "ianaId": 4585,
+      "operator": "Servytec Networks, S.L. (Funcionalia)",
+      "outcome": "ICANN information and domain search web form. No integration reference.",
+      "source": "https://www.funcionalia.com/soluciones/hosting-alojamiento-web/registro-dominios",
+      "decisions": []
+    },
+    {
+      "host": "rdap.hosteur.com",
+      "ianaId": 1378,
+      "operator": "Hosteur SARL",
+      "outcome": "French availability guide explicitly directs users to the WHOIS website. Reseller overview provides no check contract.",
+      "source": "https://www.hosteur.com/ressources/aide/p-47-comment-verifier-la-disponibilite-dun-domaine",
+      "decisions": []
+    },
+    {
+      "host": "register.ca",
+      "ianaId": 1375,
+      "operator": "Register.ca Inc.",
+      "outcome": "Registration and website WHOIS. Tucows RDAP hosting or account relationships cannot establish a reseller integration.",
+      "source": "https://register.ca/en/whois.php",
+      "decisions": []
+    },
+    {
+      "host": "register.it",
+      "ianaId": 168,
+      "operator": "Register S.p.A.",
+      "outcome": "Partner terms point to a separate Euromnt contract. Italian search also found the independent Openapi service. Portuguese legal terms refer to a distinct reseller offer.",
+      "source": "https://www.register.it/company/legal/ods-registrazione-nomi-dominio.html",
+      "decisions": [
+        "register-it-euromnt",
+        "openapi-it",
+        "amen-pt-euromnt"
+      ]
+    },
+    {
+      "host": "register.paimi.com",
+      "ianaId": 776,
+      "operator": "Zhuimi Inc",
+      "outcome": "No relevant primary result. The shared park.io RDAP host alone does not prove a common registration or marketplace offer.",
+      "source": "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv",
+      "decisions": []
+    },
+    {
+      "host": "register4less.com",
+      "ianaId": 1082,
+      "operator": "Register4Less, Inc.",
+      "outcome": "Service guide describes backorder monitoring for a fee. No technical reference for read-only availability surfaced.",
+      "source": "https://register4less.com/info/services",
+      "decisions": []
+    },
+    {
+      "host": "registermatrix.com",
+      "ianaId": 1114,
+      "operator": "Media Elite Holdings Limited, S.A.",
+      "outcome": "Retail cart only. No client API contract identified.",
+      "source": "https://www.registermatrix.com/cart.php?a=add&domain=register",
+      "decisions": []
+    },
+    {
+      "host": "registernames.com",
+      "ianaId": 658,
+      "operator": "Register Names, LLC",
+      "outcome": "No relevant primary result. The SnapNames RDAP host alone does not establish marketplace eligibility.",
+      "source": "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv",
+      "decisions": []
+    },
+    {
+      "host": "registrador.es",
+      "ianaId": 1600,
+      "operator": "Tecnocrática Centro de Datos, S.L.",
+      "outcome": "Matched IANA operator to the Spanish reseller documentation and linked Virtualname API.",
+      "source": "https://tecnocratica.net/servicios/dominios/api/",
+      "decisions": [
+        "virtualname"
+      ]
+    },
+    {
+      "host": "registrar.twnic.tw",
+      "ianaId": 1897,
+      "operator": "Taiwan Network Information Center",
+      "outcome": "ICANN registrar contact only. The separate .tw registry RDAP service is already recorded in regional.json.",
+      "source": "https://www.registrar.twnic.tw/",
+      "decisions": []
+    },
+    {
+      "host": "registrarsafe.com",
+      "ianaId": 3237,
+      "operator": "RegistrarSafe, LLC",
+      "outcome": "Combined RegistrarSafe and RegistrarSEC public page. Web lookup only in results checked, no authorized automation contract.",
+      "source": "https://www.registrarsec.com/about/lookup",
+      "decisions": []
+    },
+    {
+      "host": "registrarsec.com",
+      "ianaId": 2475,
+      "operator": "RegistrarSEC LLC",
+      "outcome": "Combined public presence with RegistrarSafe, distinct IANA ID. Terms and form provide no API integration reference.",
+      "source": "https://www.registrarsec.com/about/lookup",
+      "decisions": []
+    },
+    {
+      "host": "registrygate.com",
+      "ianaId": 1328,
+      "operator": "RegistryGate GmbH",
+      "outcome": "WHOIS restrictions and support site reviewed.",
+      "source": "https://registrygate.com/en/whois/",
+      "decisions": [
+        "registrygate-whois"
+      ]
+    },
+    {
+      "host": "regne.net",
+      "ianaId": 3854,
+      "operator": "Access Japan Co, Ltd. dba REGne",
+      "outcome": "Japanese terms and WHOIS web interface. No reseller check specification surfaced.",
+      "source": "https://www.regne.net/ja/terms",
+      "decisions": []
+    },
+    {
+      "host": "resellerid.com",
+      "ianaId": 1503,
+      "operator": "PT Ardh Global Indonesia",
+      "outcome": "Indexed results sparse. Inspected official reseller landing page, which identifies an API program but links legacy documentation.",
+      "source": "https://www.resellerid.com/",
+      "decisions": [
+        "resellerid"
+      ]
+    },
+    {
+      "host": "rockenstein.de",
+      "ianaId": 605,
+      "operator": "rockenstein AG",
+      "outcome": "Web services and general terms surfaced. No API contract surfaced in the German search.",
+      "source": "https://www.rockenstein.de/cloud-as-a-service/web-dienste.html",
+      "decisions": []
+    },
+    {
+      "host": "rolr.eu",
+      "ianaId": 2482,
+      "operator": "Stichting Registrar of Last Resort Foundation",
+      "outcome": "Special-purpose organization, quarantine focus.",
+      "source": "https://www.rolr.eu/goals.en.html",
+      "decisions": [
+        "rolr"
+      ]
+    },
+    {
+      "host": "rumahweb.com",
+      "ianaId": 1675,
+      "operator": "CV. Rumahweb Indonesia",
+      "outcome": "Consumer guide and ICANN accreditation. No documented reseller search API surfaced.",
+      "source": "https://blog.rumahweb.com/cara-beli-domain/",
+      "decisions": []
+    }
+  ],
+  "searches": [
+    {
+      "queries": [
+        "site:purpleit.com domain availability API reseller documentation"
+      ],
+      "resultHeadings": 5
+    },
+    {
+      "queries": [
+        "site:qianxiyun.com 域名 查询 注册 API文档 代理"
+      ],
+      "resultHeadings": 12
+    },
+    {
+      "queries": [
+        "site:qidaodao.com 域名 开放API 域名注册 接口"
+      ],
+      "resultHeadings": 7
+    },
+    {
+      "queries": [
+        "site:quantumnames.com domain reseller API availability"
+      ],
+      "resultHeadings": 0
+    },
+    {
+      "queries": [
+        "site:quedomain.com ドメイン API 登録 空き 検索"
+      ],
+      "resultHeadings": 10
+    },
+    {
+      "queries": [
+        "site:amen.pt domínio \"Euromnt\" API serviço Registry"
+      ],
+      "resultHeadings": 1
+    },
+    {
+      "queries": [
+        "site:developers.virtualname.net \"register/available\" \"domains\" api disponibilidad registro Virtualname API"
+      ],
+      "resultHeadings": 3
+    },
+    {
+      "queries": [
+        "site:regne.net API registrar dominios disponibilidad",
+        "site:resellerid.com API domain check reseller",
+        "site:rockenstein.de Domain Schnittstelle API Verfügbarkeit Domains",
+        "site:rolr.eu domains registration reseller API documentation",
+        "site:rumahweb.com domain reseller API cek ketersediaan domain",
+        "site:resellerid.com \"httpapi.com\" availability API",
+        "site:regne.net ドメイン登録 API 確認"
+      ],
+      "resultHeadings": 13
+    },
+    {
+      "queries": [
+        "site:registrador.es API disponibilidad dominios revendedor",
+        "site:registrar.twnic.tw 申請 網域 查詢 API 註冊",
+        "site:registrarsafe.com domain registrar API registration",
+        "site:registrarsec.com domain registration availability API",
+        "site:registrygate.com Domain Verfügbarkeit API Abfrage Domainschnittstelle",
+        "site:tecnocratica.net API dominios disponibilidad registro comprobar",
+        "site:registrygate.com API registrar check domain"
+      ],
+      "resultHeadings": 12
+    },
+    {
+      "queries": [
+        "site:register.it API domini disponibilità verificare rivenditori",
+        "site:register.paimi.com 域名 注册 查询 API 代理商",
+        "site:register4less.com domain reseller API availability",
+        "site:registermatrix.com reseller domain API availability",
+        "site:registernames.com reseller domain API availability",
+        "site:register.it dominio API rivenditore XML servizio gestione domini",
+        "site:register4less.com 'api' reseller check domain registration"
+      ],
+      "resultHeadings": 17
+    },
+    {
+      "queries": [
+        "site:rankusa.com domain registration reseller API",
+        "site:rayname.com 域名查询 API 文档 Domain registrar API",
+        "site:funcionalia.com API registrar de dominios disponibilidad",
+        "site:hosteur.com API disponibilité noms de domaine revendeurs",
+        "site:register.ca domain reseller API lookup",
+        "site:hosteur.com domaine API nom revendeur intégration documentation",
+        "site:funcionalia.com registrador dominios api revendedor"
+      ],
+      "resultHeadings": 12
+    },
+    {
+      "queries": [
+        "“ResellerID” \"domaincheck.httpapi.com\" WHMCS documentation API Indonesia resellerID.com",
+        "\"PT Ardh Global Indonesia\" \"API\" WHMCS resellerid reseller Indonesia",
+        "site:register4less.com \"API\" registration domain name",
+        "site:rankusa.com registration API domain",
+        "site:quantumnames.com registered domain contact partner API",
+        "site:register.paimi.com 域名 服务 查询",
+        "site:registernames.com API domain name registrar"
+      ],
+      "resultHeadings": 12
+    },
+    {
+      "queries": [
+        "site:rolr.eu registre domains beheer Registrar of Last Resort Foundation",
+        "site:registrarsec.com registrar domain name registration API",
+        "site:registrarsafe.com domain registration domain name reseller",
+        "site:registrar.twnic.tw ICANN registrar 網域名稱",
+        "site:resellerid.com whmcs domain reseller API",
+        "site:register4less.com domain name registration"
+      ],
+      "resultHeadings": 17
+    },
+    {
+      "queries": [
+        "EuroMNT API Register.it disponibilità dominio rivenditore integrazione WHMCS",
+        "\"euromnt\" domain check API Register disponibilità domini xml rpc api domains API",
+        "site:register.it \"API\" Euromnt Registry"
+      ],
+      "resultHeadings": 17
+    },
+    {
+      "queries": [
+        "site:console.openapi.com domains check .it registrar check domain sandbox availability openapi.it",
+        "site:openapi.it check dominio disponibile domain.openapi.it response check/{domain}",
+        "site:openapi.com check domain availability .it API domain registration"
+      ],
+      "resultHeadings": 12
+    },
+    {
+      "queries": [
+        "site:openapi.com \"Login OK\" domain \"not available\" domains.altravia",
+        "site:openapi.it \"Login OK\" dominio \"non è disponibile\" altravia api",
+        "site:console.openapi.com \"GET\" \"/check/{domain}\" prices plans credits domains"
+      ],
+      "resultHeadings": 8
+    },
+    {
+      "queries": [
+        "\"Quantum Names LLC\" \"API\" domain reseller names registration technical services \"quantumnames\"",
+        "\"Rank USA\" \"Rankusa.com\" domain registrar partner API service provision \"API\"",
+        "\"Register.Paimi.com\" \"API\" registrar domain search 域名 Zhuimi",
+        "\"registernames.com\" \"register names, llc\" registrar accreditations API availability document",
+        "site:registrarsafe.com/about api registrations registrar"
+      ],
+      "resultHeadings": 12
+    },
+    {
+      "queries": [
+        "\"RegistryGate\" api \"domain check\" reseller domain modules Registrygate GmbH API Registrare Verfügbarkeit",
+        "\"purpleit\" api domain reseller register whmcs domain lookup purpleit.com",
+        "\"rumahweb\" API reseller \"cek domain\" WHMCS github Indonesia",
+        "\"hosteur\" API WHMCS module revendeur domaine api disponibilité",
+        "“Rayname” domain register API documentation for developers domain checking"
+      ],
+      "resultHeadings": 13
+    },
+    {
+      "queries": [
+        "site:virtualname.es \"API\" precios dominios consulta disponibilidad clientes",
+        "site:developers.virtualname.net extensión API consulta dominio IDN limite registro available",
+        "site:openapi.com domains it check limited domain cost get .it domain realtime availability",
+        "site:resellerid.com domain pricing API documentation GET /domains/available",
+        "site:registrador.es api dominio disponibilidad dominios virtualname"
+      ],
+      "resultHeadings": 12
+    },
+    {
+      "queries": [
+        "site:amen.pt \"Euromnt\" API domínios verificar disponibilidade",
+        "site:openapi.com \"Openapi\" \"SpA\" Terms ",
+        "site:openapi.com \"Openapi\" \"S.r.l.\" legal"
+      ],
+      "resultHeadings": 18
+    }
+  ],
+  "fixtures": {
+    "virtualname": "v1 Formatting, Domain availability for registration and Extensions, synthetic full names and rates with intentionally reordered, omitted and malformed answers.",
+    "openapi-it": "Domains 1.0.0 OAS GET /check/{domain} HTTP 200 and 412 message examples with names replaced. Check exact echoed names, code 202, account opt-in and unsupported suffixes."
+  },
+  "verification": "Four offline public MCP tool tests in tests/hosts-or2.test.ts and scoped strict TypeScript check passed under ct-ci. No sandbox, live, account or chargeable requests.",
+  "gaps": [
+    "Client-only documentation and websites missing from the index may publish separate APIs. For hosts with no decision, seek current primary technical references. Do not automate web forms.",
+    "Details of deferred partners are in docs/providers/hosts-or2.json. The historical reseller knowledge base could not be verified over TLS. No insecure retrieval attempted.",
+    "A separate IANA registrar RDAP base describes the operator’s records, with usage terms needing review. No inference of availability from absence. See the common registry and registrar RDAP coverage.",
+    "The follow-up search for missed operations across these services and local-language terms found no additional supported contract after the Virtualname and Openapi discoveries."
+  ]
+}

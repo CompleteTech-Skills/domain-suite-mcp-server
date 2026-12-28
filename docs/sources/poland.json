@@ -1,0 +1,32 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Domeny.tv follow-up identified in independent multilingual SOAP search",
+  "queries": ["site:domeny.tv api2 api soap domena dostępność API domeny.tv checkDomain WSDL"],
+  "pagination": "One ranked result set. Followed public technical manual, reseller policy and binding. All three hashed sources are single public documents.",
+  "screened": 1,
+  "implemented": 1,
+  "deduplication": "Polish and English editions, billing rates, WSDL operation variants and the vendor module represent one reseller offer.",
+  "snapshots": [
+    {
+      "url": "https://www.domeny.tv/files/API2_documentation.pdf",
+      "sha256": "c561c873ba3060fd5b33de7fbaab08d62aa53e496761509528570c3d884bbeea",
+      "review": "Version 3.62. Access, availability, premium price, getPrice, price record and restrictions on pages 2–5, 18–19, 40 and 44–53."
+    },
+    {
+      "url": "https://www.domeny.tv/files/API2_dokumentacja.pdf",
+      "sha256": "70a872be7d3610116db87c6edd57b3e35ba9bb01e6750993ab262fc89aee7b4b",
+      "review": "Version 3.62. Confirmed Polish partner restrictions in appendix 3 and net rate conventions for getPrice."
+    },
+    {
+      "url": "https://www.domeny.tv/regapi/soap.wsdl.xml",
+      "sha256": "2d361b4c59fef6aa465b23881073b68ef3d3601d50fa95f01fc3f628dc037ad0",
+      "review": "DTVPortType, DTVBinding, SOAP action and service address, request and response message part names. No operation invoked."
+    }
+  ],
+  "gaps": [
+    "No authenticated sample. Confirm SOAP serialization and whether checkDomain emits premium code 1002 under partner authorization before production use. No recurring calls to checkDomainExtended.",
+    "Current TLD list and actual account quota require partner access. No documentation of a premium currency, term or registry freshness guarantee.",
+    "Web preview of the reseller landing page denied access. Indexed program description and the public manuals and WSDL were sufficient. No access controls bypassed."
+  ],
+  "queue": []
+}

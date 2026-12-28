@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-27",
+  "scope": "Selected regional registrars and hosting providers surfaced by local-language searches and linked API documentation. Counts refer to named catalog entries in this group only.",
+  "screened": 30,
+  "implemented": 15,
+  "distinctImplementedOffers": 14,
+  "blocked": 2,
+  "excluded": 12,
+  "duplicate": 1,
+  "decisions": [
+    "bestname",
+    "domains-za",
+    "dondominio",
+    "hosting-de",
+    "inwx",
+    "internetbs",
+    "joker",
+    "joker-das",
+    "loopia",
+    "netim",
+    "neubox",
+    "regery",
+    "transip",
+    "yoncu",
+    "domainbox",
+    "20i",
+    "aeserver",
+    "whogohost",
+    "netcup",
+    "kinghost",
+    "locaweb",
+    "uolhost",
+    "netdirekt-tr",
+    "bigrock",
+    "register365",
+    "hostpoint",
+    "metanet",
+    "swizzonic",
+    "hostafrica-vps",
+    "transip-tipctl"
+  ],
+  "deduplication": "Group aliases and example clients under the documented offer. TransIP CLI duplicates REST. Joker daemon and reseller sessions differ in access requirements and share one upstream. The HostAfrica VPS API is distinct from its domain reseller API covered by icann-ei.json.",
+  "pagination": "Search engine first result set per query with manual follow-up of primary links, support articles and API manuals. Dynamic result order may change. No authenticated consoles, provider queries or orders. Cross-group leads are identified in the snapshots and omitted from this count.",
+  "sources": "Public primary links and operation versions in docs/providers/locales.json. Follow official links to check for current changes. All implemented entries tested through the public MCP tools with synthetic contract fixtures only.",
+  "receipts": [
+    {
+      "url": "https://live.domainbox.net/?WSDL",
+      "encoding": "decompressed bytes",
+      "sha256": "15833a558b8f202aaf27cd9440425be09518db1a24694c17b2d589d270067d64"
+    }
+  ],
+  "discovery": [
+    {
+      "queries": [
+        "site:inwx.de API Domain check XMLRPC availability domain.check status registrierung",
+        "site:inwx.com domain.check domainCheck resData domain.check price INWX API documentation",
+        "site:hosting.de domainSingleCheck domainCheck domain availability API documentation",
+        "site:netcup.com API checkdomain CCP domain availability",
+        "site:joker.com domain availability api check reseller dmapi"
+      ],
+      "leads": [
+        "inwx",
+        "hosting-de",
+        "netcup",
+        "joker",
+        "joker-das"
+      ],
+      "snapshot": "Follow INWX developer resources to account manual §2.9 and official Node v4.0.0. Inspect hosting.de v1 domainStatus and netcup embedded OpenAPI 3.1 domain path list plus Legacy methods. Joker has two access methods with one operator."
+    },
+    {
+      "queries": [
+        "site:transip.eu rest api domain availability domain checks examples",
+        "site:api.transip.nl domains availability check domain check REST",
+        "site:github.com/transip domainNames domain-availability domainNames[] query get",
+        "site:loopia.se API domän ledig getDomainStatus getDomainAvailable",
+        "site:api.domeneshop.no check availability search domain available domains API"
+      ],
+      "leads": [
+        "transip",
+        "transip-tipctl",
+        "loopia"
+      ],
+      "snapshot": "TransIP REST v6 examples and official PHP DomainAvailabilityRepository / HttpMethodsClient. Loopia SupportWiki API overview, domainIsFree, status and quota pages. Domeneshop sent to ICANN D group."
+    },
+    {
+      "queries": [
+        "site:dondominio.com api dominio disponibilidad check domain mrDomain",
+        "API vérification disponibilité nom domaine hébergeur OVH alternative France API netim bookmyname internet.bs",
+        "site:support.netim.com REST API netim domainCheck swagger netim domain price",
+        "site:internetbs.net API JSON domain/check API domain registrar current api.internet.bs",
+        "site:hostpoint.ch OR site:swizzonic.ch OR site:metanet.ch API Domain Prüfen Reseller Verfügbarkeit prüfen"
+      ],
+      "leads": [
+        "dondominio",
+        "netim",
+        "internetbs",
+        "hostpoint",
+        "metanet",
+        "swizzonic"
+      ],
+      "snapshot": "DonDominio manual version 1.0.27 sections 3.3 and 5.1 with use policy and access terms. Check Netim REST 3.0 compared with SOAP 2.0 and French DAS guide. Search Internet.bs PDF pp. 7 and 80 for status and price example."
+    },
+    {
+      "queries": [
+        "site:uk.123-reg.co.uk OR site:docs.20i.com OR site:my.20i.com REST API availability domain check registration",
+        "site:register365.com OR site:domainbox.net OR site:domainbox.com availability domaincheck api technical documentation domain search api",
+        "site:uk2.net OR site:easyspace.com OR site:20i.com reseller API domain availability api search docs"
+      ],
+      "leads": [
+        "20i",
+        "domainbox",
+        "register365"
+      ],
+      "snapshot": "Supplier sites and 20i 2026 API-console release. Public overview does not unlock reseller documentation."
+    },
+    {
+      "queries": [
+        "site:domains.co.za API domain availability check reseller registrar ZA domains API documentation",
+        "site:docs.domains.co.za API search domains JWT CheckDomain docs domains.co.za domain lookup",
+        "site:hostafrica.com OR site:whogohost.com OR site:truehost.co.ke API check domain availability developer reseller documentation",
+        "site:whogohost.com domain reseller api checking domain availability developer WHMCS hosted domain registration API endpoint"
+      ],
+      "leads": [
+        "domains-za",
+        "hostafrica-vps",
+        "whogohost"
+      ],
+      "snapshot": "Use Domains.co.za current JWT REST 5.0.19 check and reseller prices docs. Ignore historical PDF implementation. Truehost Kenya reconciled in asia.json."
+    },
+    {
+      "queries": [
+        "site:locaweb.com.br API registro dominios verificar disponibilidade manual",
+        "api registro dominios reseller disponibilidade Brasil API KingHost uol host",
+        "site:hostgator.mx OR site:neubox.com api registro dominio disponibilidad reseller documentación"
+      ],
+      "leads": [
+        "locaweb",
+        "kinghost",
+        "uolhost",
+        "neubox"
+      ],
+      "snapshot": "Read public Mexican NEUBOX API Búsqueda de Dominios and rate errors. Brazilian provider forms cannot be used as APIs."
+    },
+    {
+      "queries": [
+        "Türkiye alan adı API müsaitlik kontrol bayi alan adı sorgulama API örneği",
+        "تسجيل النطاقات طلب التحقق من توفر النطاق API موزع نطاقات",
+        "site:ae.server OR site:aeserver.com domain availability API docs reseller",
+        "domain availability api reseller India BigRock HostingRaja India provider API domain registration",
+        "site:aftermarket.pl API sprawdzanie dostępności domeny api check WHOIS",
+        "site:vedos.cz domain-check wapi API příkaz registrace domény dostupnost"
+      ],
+      "leads": [
+        "yoncu",
+        "netdirekt-tr",
+        "aeserver",
+        "bigrock",
+        "regery",
+        "bestname"
+      ],
+      "snapshot": "Yöncü developer examples matched against OpenAPI 3.1 domain/check, domain/tlds and domain/price. Also followed independent group leads to Regery's Portuguese API and Bestname's Ukrainian reseller manual. WEDOS assigned to the ICANN S–Z group, Aftermarket.pl to resale.json and ResellerClub India to resellers.json."
+    }
+  ],
+  "followups": [
+    {
+      "queries": [
+        "\"20i\" package api domainSearch availability 20i.com API js php domaincheck site:github.com OR site:apiary.io",
+        "site:github.com \"Domainbox\" \"CheckDomainAvailability\" SOAP DomainboxAPI",
+        "site:domainbox.net OR site:domainbox.com \"CheckDomainAvailability\" SOAP \"DomainBox\"",
+        "site:20i.com OR site:20i.docs.apiary.io \"domain\" API \"domainSearch\" check domains",
+        "site:aeServer.com docs API EPP domain check availability endpoint",
+        "site:whogohost.com API endpoint \"domain check\" domain availability request reseller API checkdomain docs",
+        "site:20i.com manage reseller domain check API site:apiary.io reseller domain search endpoint"
+      ],
+      "leads": [
+        "domainbox",
+        "20i",
+        "whogohost",
+        "aeserver"
+      ],
+      "snapshot": "Domainbox community PHP SDK references live WSDL, which confirmed two checks and the authentication contract. Integrated after checking method and response schemas. 20i community tools lack current public first-party documentation."
+    },
+    {
+      "queries": [
+        "site:docs.20i.com domain availability API search sample domain-check JSON response command",
+        "site:whogohost.com OR site:go54.com reseller API documentation domain search availability command JSON endpoint",
+        "site:aeserver.com documentation EPP availability check API reseller documentation",
+        "site:locaweb.com.br desenvolvedores API dominio registro disponibilidade documentação",
+        "site:knowledgebase.go54.com \"Check Domain Availability\" API GET reseller endpoint"
+      ],
+      "leads": [
+        "whogohost",
+        "20i",
+        "aeserver",
+        "locaweb"
+      ],
+      "snapshot": "No additional eligible APIs found in this pass. The first-party GO54 reseller collection lists orders and account management only. AEserver marks v2 documentation restricted. No new evidence of public 20i method schemas or a Locaweb availability contract."
+    }
+  ],
+  "gaps": [
+    "20i console and AEserver v2 documentation require authorized access. Follow unblock instructions in docs/providers/locales.json.",
+    "Fixtures do not confirm credentials, commercial terms, quotas or current production behavior.",
+    "Coverage is limited to these specific searches and reachable linked documentation. Closed reseller offers and unindexed services remain possible."
+  ]
+}

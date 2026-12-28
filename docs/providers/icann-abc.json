@@ -1,0 +1,804 @@
+[
+  {
+    "id": "ascio",
+    "operator": "Ascio Technologies",
+    "aliases": [
+      "ascio.com"
+    ],
+    "upstream": "ascio",
+    "links": [
+      "https://www.ascio.com/",
+      "https://aws.ascio.info/api-v3/soap/availabilityinfo",
+      "https://aws.ascio.info/api-v3/soap/getprices",
+      "https://aws.ascio.com/v3/aws.wsdl"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Web Service v3 AvailabilityInfo and GetPrices",
+    "transport": "SOAP 1.1 over HTTPS",
+    "capabilities": [
+      "check",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "Ascio supported ccTLDs, gTLDs and new gTLDs with Live support",
+    "idn": "A-labels by TLD. Status 415 indicates unsupported IDN.",
+    "evidence": "Live quality requests an authoritative registry lookup. Old data remains inconclusive.",
+    "auth": "Ascio domain partner account with allowlisted IP",
+    "env": [
+      "ASCIO_ACCOUNT",
+      "ASCIO_PASSWORD"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Single-name Live quality. One TLD and period per catalog request. No impersonation.",
+    "sandbox": "https://aws.demo.ascio.com/v3/aws.wsdl",
+    "paths": [
+      "src/providers/icann-abc.ts",
+      "src/providers/icann-abc/ascio.ts"
+    ],
+    "tests": [
+      "tests/icann-abc.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Live single-name results can distinguish premium and reserved names. GetPrices is a separate catalog estimate. A one-year rate alone does not establish a minimum term.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "ascio-batch",
+    "operator": "Ascio Technologies",
+    "aliases": [
+      "ascio.com"
+    ],
+    "upstream": "ascio",
+    "links": [
+      "https://aws.ascio.info/domains-api-v2/soap/availabilitycheck",
+      "https://aws.ascio.com/2012/01/01/AscioService.wsdl",
+      "https://aws.ascio.com/2012/01/01/AscioService.xml"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Web Service v2 LogIn, AvailabilityCheck, LogOut",
+    "transport": "SOAP 1.1 over HTTPS",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Ascio supported ccTLDs, gTLDs and new gTLDs with Live support",
+    "idn": "A-labels by TLD. Status 415 indicates unsupported IDN.",
+    "evidence": "Live quality requests an authoritative registry lookup. Old data remains inconclusive.",
+    "auth": "Ascio domain partner account with allowlisted IP",
+    "env": [
+      "ASCIO_ACCOUNT",
+      "ASCIO_PASSWORD"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 10,
+    "restrictions": "Local cap 10. Use only for small authorized batches. One session at a time. No premium price on this interface.",
+    "sandbox": "https://aws.demo.ascio.com/2012/01/01/AscioService.wsdl",
+    "paths": [
+      "src/providers/icann-abc.ts",
+      "src/providers/icann-abc/ascio.ts"
+    ],
+    "tests": [
+      "tests/icann-abc.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The v2 operation supports several labels in one check. Grouping by suffix avoids a cross product of unrequested names. Count once with Ascio v3.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "beget",
+    "operator": "Beget",
+    "aliases": [
+      "beget.com"
+    ],
+    "upstream": "beget",
+    "links": [
+      "https://beget.com/en/kb/api/functions-for-work-with-domains",
+      "https://beget.com/ru/kb/api/funkczii-dlya-raboty-s-domenami",
+      "https://beget.com/en/kb/api/basic-principles-of-operation-with-api"
+    ],
+    "checked": "2026-12-27",
+    "operation": "domain/getZoneList and domain/checkDomainToRegister, version unspecified",
+    "transport": "HTTPS form POST with JSON",
+    "capabilities": [
+      "check",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "Per account zone list",
+    "idn": "Gate on zone is_idn. Catalog estimate uses non-IDN baseline only.",
+    "evidence": "WHOIS lookup, unspecified freshness. Account bonus, balance and in-system rules can prevent registration.",
+    "auth": "Beget API login and API password",
+    "env": [
+      "BEGET_LOGIN",
+      "BEGET_API_PASSWORD"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "One name per request. One year requested. Balance and account details omitted.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/icann-abc.ts"
+    ],
+    "tests": [
+      "tests/icann-abc.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The per-name price and account eligibility are separate from a registration confirmation. The account currency is absent in this contract.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "cdmon",
+    "operator": "10dencehispahard S.L. (cdmon)",
+    "aliases": [
+      "cdmon.com"
+    ],
+    "upstream": "cdmon",
+    "links": [
+      "https://www.cdmon.com/es/dominios/api",
+      "https://api-domains-docs.cdmon.com/es/description/introduction",
+      "https://api-domains-docs.cdmon.com/openapi/reseller-tool/en/openapi.yaml"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domains and DNS API 1.0.0 POST /check",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "cdmon supported domains",
+    "idn": "unknown",
+    "evidence": "Synchronous availability boolean. Registry source and freshness unknown.",
+    "auth": "Enable API key in cdmon control panel",
+    "env": [
+      "CDMON_API_KEY"
+    ],
+    "fees": "Check free of additional charge",
+    "quotas": "3 requests/second and 10,000/day",
+    "batchSize": 1,
+    "restrictions": "Single name, paced locally at 335 ms.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/icann-abc.ts"
+    ],
+    "tests": [
+      "tests/icann-abc.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Reports registrar availability without inferring registry backing or prices.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "bookmyname",
+    "operator": "BookMyName (Scaleway)",
+    "aliases": [
+      "bookmyname.com"
+    ],
+    "upstream": "bookmyname",
+    "links": [
+      "https://www.bookmyname.com/revendeur_de_nom_de_domaine.html",
+      "https://api.doc.bookmyname.com/",
+      "https://api.doc.bookmyname.com/domain-name-reseller"
+    ],
+    "checked": "2026-12-27",
+    "operation": "SOAP domain_check and domain_multicheck, unversioned",
+    "transport": "SOAP 1.1 RPC over HTTPS",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Partner tariff list. Pass requested suffixes only.",
+    "idn": "unknown",
+    "evidence": "Registrar result on demand. Registry-negative status -4 is explicit. Positive freshness unspecified.",
+    "auth": "Contracted reseller with at least 300 managed names and validated OT&E scenarios",
+    "env": [
+      "BOOKMYNAME_ID",
+      "BOOKMYNAME_PASSWORD"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 10,
+    "restrictions": "Local cap 10. Group per SLD. French municipality-only results are reserved.",
+    "sandbox": "api.dev.bookmyname.com OT&E, HTTP. Not used by this adapter.",
+    "paths": [
+      "src/providers/icann-abc.ts",
+      "src/providers/icann-abc/bookmyname.ts"
+    ],
+    "tests": [
+      "tests/icann-abc.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The SOAP binding covers both single and per-label multi-extension checks. The optional plaintext DAS for eight historic extensions has no separate response schema in the partner documentation. Use the TLS SOAP interface instead.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "101domain",
+    "operator": "101domain GRS Limited",
+    "aliases": [
+      "101domain.com"
+    ],
+    "upstream": "101domain",
+    "links": [
+      "https://www.101domain.com/domain-api.htm",
+      "https://help.101domain.com/kb/api-endpoints-reference",
+      "https://api.101domain.com/api/documentation",
+      "https://help.101domain.com/kb/api-key-limits",
+      "https://help.101domain.com/kb/api-key-scopes-and-permissions"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 GET /domains/search, POST /domains/bulk-search and /tlds/bulk-lookup",
+    "transport": "HTTPS REST JSON and equivalent first-party MCP",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate",
+      "quote"
+    ],
+    "tlds": "Global ccTLDs and gTLDs",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Scoped account bearer token. Availability and TLD lookup work without additional scopes.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Account-wide per second and per hour. Numeric limits in developer settings.",
+    "batchSize": 50,
+    "restrictions": "No aftermarket support. API and MCP use is logged.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The help site confirms the operations but defers the request and response fields to the interactive API documentation, which returned an access challenge. No equivalent static MCP tool schema located.",
+    "unblock": "Obtain the authorized OpenAPI export or published MCP request and response examples, including availability values, units and per-name errors."
+  },
+  {
+    "id": "aksara-data",
+    "operator": "Aksara Data Digital",
+    "aliases": [
+      "aksaradata.id"
+    ],
+    "upstream": "irsfa",
+    "links": [
+      "https://api.aksaradata.id/#domain-POSTapi-rest-v3-domain-availability"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v3 POST /api/rest/v3/domain/availability",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Developer OAuth client credentials grant",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "api2.sandbox.irsfa.id listed over HTTP. Not used.",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The official success example has an empty data object. The response table gives no availability field or status mapping and the general error 404 is not an availability result.",
+    "unblock": "Obtain typed availability results for both available and unavailable names from IRSFA."
+  },
+  {
+    "id": "cndns",
+    "operator": "美橙互联 CNDNS",
+    "aliases": [
+      "cndns.com"
+    ],
+    "upstream": "cndns",
+    "links": [
+      "https://www.cndns.com/help/help_con.aspx?hid=472"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller integration API6, version unknown",
+    "transport": "Control panel integration",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller API credentials",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Official reseller instructions document a Xinnet-compatible integration in a control panel and show an HTTP host. There is no supported secure wire-level check example.",
+    "unblock": "Request the CNDNS HTTPS check specification and supported status codes directly from the reseller program."
+  },
+  {
+    "id": "crazy-domains",
+    "operator": "Crazy Domains",
+    "aliases": [
+      "crazydomains.com.au"
+    ],
+    "upstream": "crazy-domains",
+    "links": [
+      "https://www.crazydomains.com.au/resellers/api/",
+      "https://www.crazydomains.com.au/resellers/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller domain search, version unknown",
+    "transport": "unknown",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller account",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "Reseller sandbox offered",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Reseller program confirms programmatic searches but provides no public request or result contract on the reviewed pages.",
+    "unblock": "Get the current reseller API documentation for search endpoint, authentication, caps and response schema."
+  },
+  {
+    "id": "cps-datensysteme",
+    "operator": "CPS-Datensysteme",
+    "aliases": [
+      "cps-datensysteme.de"
+    ],
+    "upstream": "cps-datensysteme",
+    "links": [
+      "https://www.cps-datensysteme.de/produkte/domain-reseller/api-funktionen/",
+      "https://www.cps-datensysteme.de/produkte/domain-reseller/domain-management-console/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domainverwaltung XML API, version unknown",
+    "transport": "XML over HTTPS",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller account",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "TRYOUT by request",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The public API page lists reseller functions and bulk orders, without a read-only availability contract. The on-premise console documentation download requires a license.",
+    "unblock": "Obtain TRYOUT partner documentation and confirm whether an independent availability read exists."
+  },
+  {
+    "id": "corehub",
+    "operator": "COREhub",
+    "aliases": [
+      "corehub.net"
+    ],
+    "upstream": "corehub",
+    "links": [
+      "https://corehub.net/services/registrar-platform/",
+      "https://corehub.net/join/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "NextGen Registrar Platform API, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Registrar or reseller",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The NextGen Registrar Platform advertises a registrar and reseller API. No check message or protocol schema is included on the public platform page.",
+    "unblock": "Obtain the platform integration reference and confirm a supported domain check."
+  },
+  {
+    "id": "above",
+    "operator": "Above.com",
+    "aliases": [
+      "above.com"
+    ],
+    "upstream": "above",
+    "links": [
+      "https://support.above.com/api-queries",
+      "https://support.above.com/api-queries-check-pricing"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registrar API pricing and account operations, version unknown",
+    "transport": "HTTPS XML",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Approved API key",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The registrar API operation list contains no name availability operation. Pricing returns all TLDs without accepting a name. Registering a domain is not a lookup.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "abion",
+    "operator": "Abion",
+    "aliases": [
+      "abion.com"
+    ],
+    "upstream": "abion",
+    "links": [
+      "https://abion.com/expertise/api/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Abion Core DNS Management API, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The documented Abion Core API exposes DNS and portfolio listings only.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "combell",
+    "operator": "Combell",
+    "aliases": [
+      "combell.com"
+    ],
+    "upstream": "combell",
+    "links": [
+      "https://api.combell.com/v2/documentation",
+      "https://api.combell.com/v2/documentation/swagger-v2.json"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v2 GetDomains and GetDomain",
+    "transport": "HTTPS JSON",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller account",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "OpenAPI domain reads cover resource inventory. The registration operation creates a registration. No availability search operation is defined.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "csc-domain-intelligence",
+    "operator": "CSC Digital Brand Services",
+    "aliases": [
+      "cscdbs.com"
+    ],
+    "upstream": "csc-domain-intelligence",
+    "links": [
+      "https://www.cscdbs.com/en/solutions/domain-name-intelligence-api/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain Name Security Intelligence API, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The named intelligence API reports security activity to SIEM and SOAR platforms. It does not advertise registration discovery or marketplace search.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "35-west-reference",
+    "operator": "35.com",
+    "aliases": [
+      "35.com"
+    ],
+    "upstream": "west-cn",
+    "links": [
+      "https://www.35.com/CustomerCenter/doc/domain_v2.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "西部数码 v2 /domain/query/",
+    "transport": "HTTPS form POST",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "The located reference on 35.com is branded West.cn and describes its v2 operations. No independent 35.com offer is inferred from this copy.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "comlaude",
+    "operator": "Com Laude",
+    "aliases": [
+      "comlaude.com"
+    ],
+    "upstream": "comlaude",
+    "links": [
+      "https://api.comlaude.com/docs",
+      "https://api.comlaude.com/openapi/v1?docs.json"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 POST /domains/check domain_names",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Supported registrar suffixes, exact list unknown",
+    "idn": "A-label inputs. Service scope unknown.",
+    "evidence": "Live DNS delegation read. Both available and taken are inconclusive for registration.",
+    "auth": "Com Laude bearer token",
+    "env": [
+      "COMLAUDE_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1000,
+    "restrictions": "Only exact names. Do not expand bare SLDs over every extension.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/icann-abc.ts"
+    ],
+    "tests": [
+      "tests/icann-abc.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The published DNS operation distinguishes undelegated, delegated and undetermined. The experimental group check response exposes only names with no outcome field.",
+    "unblock": "Obtain a supported response schema for the experimental per-group synchronous check before adding its status."
+  },
+  {
+    "id": "zero-link",
+    "operator": "0.link",
+    "aliases": [
+      "0.link"
+    ],
+    "upstream": "zero-link",
+    "links": [
+      "https://docs.0.link/api/endpoints/domains",
+      "https://docs.0.link/api/rate-limiting",
+      "https://docs.0.link/api/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Unversioned POST /api/domains/search and /api/domains/quote",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "suggest"
+    ],
+    "tlds": "Registrar-supported TLDs. Search sends the requested set.",
+    "idn": "unknown",
+    "evidence": "Registrar quote and availability flag. Freshness unspecified.",
+    "auth": "Bearer API key with read access",
+    "env": [
+      "ZERO_LINK_API_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "60 requests/minute",
+    "batchSize": 10,
+    "restrictions": "Local limit of ten one-year quotes per batch. Search limited to a label and explicit TLDs.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/icann-abc.ts",
+      "src/providers/icann-abc/discovery.ts"
+    ],
+    "tests": [
+      "tests/icann-abc.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Search results supply candidate names. The exact one-year quote supplies separate registration and total amounts.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "certping",
+    "operator": "CertPing (SeAIONL Inc.)",
+    "aliases": [
+      "certping.com"
+    ],
+    "upstream": "certping",
+    "links": [
+      "https://docs.certping.com/docs/developers/domain-search/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 GET /domains/availability (domain or name) and /domains/prices",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "quote",
+      "estimate",
+      "suggest"
+    ],
+    "tlds": "Popular endings for name searches and catalog rates. Exact checks for sold TLDs.",
+    "idn": "unknown",
+    "evidence": "Registry-derived registrar response may be cached for one minute with no check timestamp.",
+    "auth": "Company account. Domain search and prices scope. Optional IP allowlist.",
+    "env": [
+      "CERTPING_API_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "60 availability checks per minute across organization. Local cap also counts rate requests.",
+    "batchSize": 1,
+    "restrictions": "Server-side only. Catalog prices cached for three minutes. Popular suffixes filtered locally after search.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/icann-abc.ts",
+      "src/providers/icann-abc/discovery.ts"
+    ],
+    "tests": [
+      "tests/icann-abc.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Verifies suggestions separately and preserves minimum terms and totals when no first-year rate is available.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "com-top",
+    "operator": "江苏邦宁科技有限公司 (中数)",
+    "aliases": [
+      "com.top"
+    ],
+    "upstream": "zgsj",
+    "links": [
+      "https://www.com.top/help/hetong/%E4%B8%AD%E6%95%B0%E4%BA%A7%E5%93%81%E4%BB%A3%E7%90%86API%E6%96%87%E6%A1%A3.pdf#page=10"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v2.16 domaincheck and domainfeecheck",
+    "transport": "HTTP POST with GBK and XML",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller account and signed requests",
+    "env": [],
+    "fees": "Auxiliary lookup free",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The documented host uses plaintext HTTP, exposing both search inputs and credential-derived signatures.",
+    "unblock": "Obtain an officially supported HTTPS endpoint and verify current request signing and response semantics."
+  },
+  {
+    "id": "biznetgio",
+    "operator": "Biznet Gio",
+    "aliases": [
+      "biznetgio.com"
+    ],
+    "upstream": "biznetgio",
+    "links": [
+      "https://partner.biznetgio.com/reseller-domain/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller API, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller account",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The Indonesian partner page promotes API access but does not document any domain check endpoint or response.",
+    "unblock": "Request the current partner reference for read-only search or availability checks and response values."
+  },
+  {
+    "id": "bolster-domaintest",
+    "operator": "Bolster",
+    "aliases": [
+      "bolster.ai"
+    ],
+    "upstream": "bolster-domaintest",
+    "links": [
+      "https://bolster.ai/kbarticles/domaintest-api"
+    ],
+    "checked": "2026-12-27",
+    "operation": "DomainTest API, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The operation reports security disposition membership. The response contains no name availability or for-sale data.",
+    "unblock": "n/a"
+  }
+]

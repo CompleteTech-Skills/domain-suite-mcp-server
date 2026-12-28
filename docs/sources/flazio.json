@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-27",
+  "scope": "Single final-pass Flazio lead.",
+  "screened": 1,
+  "distinct": 1,
+  "implemented": 0,
+  "blocked": 1,
+  "excluded": 0,
+  "duplicate": 0,
+  "decisions": [
+    "flazio"
+  ],
+  "seeds": [
+    "https://domains.flazio.com/en/api",
+    "https://domains.flazio.com/api",
+    "https://domains.flazio.com/es/api",
+    "https://domains.flazio.com/en/tutorial",
+    "https://domains.flazio.com/en/faq"
+  ],
+  "queries": [
+    "site:flazio.com \"registrar\" \"Flazio Domains API\" domain availability API domains reseller",
+    "site:domains.flazio.com documentazione API rivenditori dominio disponibilità controlla dominio JSON endpoint",
+    "\"Flazio Domains\" API domini .it rivenditori integrazione API disponibilità documentazione GitHub",
+    "site:flazio.com \"Flazio Domains API\" \"check\" domain API token client endpoint JSON",
+    "site:flazio.com OR site:flazio.org \"Domains API\" documentation endpoints REST swagger available domain availability reseller",
+    "site:github.com flazio domains api domain availability documentation PHP SDK endpoint",
+    "\"domains.flazio.com\" API token \"domain\" .it disponibilità API registrazione \"endpoint\"",
+    "site:domains.flazio.com \"api\" \"endpoint\" payload api disponibilidad dominios documentación API reseller",
+    "site:postman.com Flazio domain API check domain",
+    "site:flazio.com domains \"base URL\" domain registrar api available domains check endpoint",
+    "site:flazio.com \"Flazio Domains\" api \"REST\" Swagger OpenAPI payload verifica disponibilità",
+    "\"Flazio Domains\" \"API\" \"GET\" \"Bearer\" check availability domains.flazio.com endpoint autenticazione token",
+    "\"flazio domains\" \"API\" \"REST\" rivendi verifica disponibilità documento pdf applicazione use API token"
+  ],
+  "pagination": "First result set for each query. Checked English, Italian and Spanish reseller pages and linked guides. No linked machine-readable API export in the public HTML.",
+  "snapshots": [
+    {
+      "url": "https://domains.flazio.com/en/api",
+      "date": "2026-12-27",
+      "description": "HTML metadata identifies REST domain checks. The Flazio Domains API section contains a heading without the specification in accessible text."
+    },
+    {
+      "url": "https://domains.flazio.com/api",
+      "description": "Indexed Italian content describes real-time checks on any extension. Redirects to the English reseller page in this environment."
+    }
+  ],
+  "deduplication": "Localized product pages represent one service.",
+  "gaps": [
+    "The rendered reference may contain the missing details. Browser access was unavailable and public text extraction yielded no complete method definitions. No customer accounts or live domain requests used."
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-27",
+  "scope": "Wholesale and reseller channels with documented search contracts. Public documents only, synthetic registration checks and listings.",
+  "screened": 14,
+  "implemented": 13,
+  "duplicate": 1,
+  "excluded": 0,
+  "blocked": 0,
+  "decisions": [
+    "domainnameapi",
+    "atakdomain",
+    "logicboxes",
+    "resellerclub",
+    "resellerclub-india",
+    "netearthone",
+    "whois-com",
+    "openprovider",
+    "centralnic",
+    "hexonet",
+    "internetx",
+    "netistrar",
+    "enom",
+    "opensrs"
+  ],
+  "deduplication": "One row per distinct reseller API account and commercial offer. HTTPAPI reseller brands retain separate credentials and are attributed to LogicBoxes. A common KB or search backend is not independent confirmation. Enom and OpenSRS retain different Tucows contracts. Key-Systems and RRPproxy are CentralNic aliases. HEXONET migration is a duplicate. SDK transports implementing the same operation are evidence, not extra providers.",
+  "pagination": "First search result page per query. Follow linked vendor guides, endpoint pages, schema links, and SDK controllers. OpenAPI and SDK files were read individually with no pagination. KB entry numbers do not represent pages of results.",
+  "replay": "Run the queries below and open the corresponding entries' links in docs/providers/resellers.json. For each snapshot use curl -fsSL URL | sha256sum. Compare operation schemas including status, currency, term and auth fields. Re-run ct-ci run -- node --import tsx --test tests/resellers.test.ts. No authenticated traffic needed.",
+  "snapshots": [
+    {
+      "url": "https://developer.openprovider.com/data/swagger.spec.js",
+      "sha256": "a2962d93173fb1653fcfe4dbd56af236d8b43fe41bfac294742619c08be0bbb5"
+    },
+    {
+      "url": "https://api.atakdomain.com/openapi/v1.json",
+      "sha256": "36520b03a494ae4db9b198f9c521d5f670e6bf8f02f7ae04da9db94808cca0fd"
+    },
+    {
+      "url": "https://rest.rrpproxy.net/v1/openapi.json",
+      "sha256": "916ffca1ad6ecf285ef5608372acec51e1d56b6284b19c529b9e5c30bb2f4cce"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/InterNetX/domainrobot-api/master/src/domainrobot.json",
+      "sha256": "44344ea9f47486a37cb90025a5a470699f6744b8febf0867efa5ea4ce5416e50"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Netistrar/reseller-api-php/master/src/Netistrar/ClientAPI/Controllers/domains.php",
+      "sha256": "dac17064b80c364f8fb24877735a80101e6b066db67a4a7dde0978692cb29318"
+    }
+  ],
+  "discovery": [
+    {
+      "queries": [
+        "site:domainnameapi.com Domain Name API domain availability check reseller developer docs",
+        "site:atakdomain.com domain availability API REST",
+        "site:atakdomain.com API uygunluk sorgula toplu API dokümantasyonu alan adı uygunluğu"
+      ],
+      "leads": [
+        "domainnameapi",
+        "atakdomain"
+      ]
+    },
+    {
+      "queries": [
+        "site:manage.resellerclub.com API availability domains check json suggestions",
+        "site:manage.resellerclub.com pricing reseller cost products domains API",
+        "site:manage.netearthone.com check availability domain-name api domaincheck",
+        "site:manage.logicboxes.com check availability domain-name API auth-userid"
+      ],
+      "leads": [
+        "logicboxes",
+        "resellerclub",
+        "resellerclub-india",
+        "netearthone",
+        "whois-com"
+      ],
+      "follow": "Cross-check KB 764, 1085, 1948 and 753 on each branded portal. Product keys KB 1918 and response formats KB 754."
+    },
+    {
+      "queries": [
+        "site:domains.opensrs.guide domain lookup bulk check name suggestion",
+        "site:enom.com Enom api Check command domain availability",
+        "site:opensrs.com reseller account currency USD",
+        "site:openprovider.com domains check domains API endpoint returns availability prices"
+      ],
+      "leads": [
+        "opensrs",
+        "enom",
+        "openprovider"
+      ]
+    },
+    {
+      "queries": [
+        "site:kb.centralnicreseller.com checkdomains registrar status code",
+        "site:kb.centralnicreseller.com queryaftermarketlist prices domain sedo",
+        "Hexonet closing transition CentralNic migration reseller",
+        "site:netistrar.com checkdomain API",
+        "InterNetX AutoDNS API domain check Domainrobot JSON",
+        "site:internetx.com DomainStudio Preis Verfügbarkeit"
+      ],
+      "leads": [
+        "centralnic",
+        "hexonet",
+        "netistrar",
+        "internetx"
+      ]
+    }
+  ],
+  "gaps": [
+    "No account, production, sandbox, or commercial eligibility validation. Account-specific terms and entitlements must be confirmed before use.",
+    "The LogicBoxes estimate map covers only listed products. No authoritative maximum found for Openprovider batches or DomainStudio custom lists. Local caps apply.",
+    "Realtime Register research passed to SDK group. NameSRS, OnlineNIC, Ascio and Resell.biz assigned to directory groups. Additional branded resellers may use this upstream."
+  ]
+}

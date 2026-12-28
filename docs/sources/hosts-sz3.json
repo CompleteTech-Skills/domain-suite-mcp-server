@@ -1,0 +1,394 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Webdrive through 瑞吉思.网址 of the 104 pending S–Z hosts in docs/sources/icann-sz.json, omitting whc.ca which was assigned to hosts-jn1. See docs/sources/directory-queue.jsonl for host and IANA ID correspondence.",
+  "method": "Screen by grouped site-restricted queries, native-language follow-ups, products and aliases from IANA, commercial partners, public SDK and API docs. Match by actual offer. A shared RDAP server alone does not establish a shared search contract. Registrar records and commercial offers require separate verification. No automated website lookups, provider calls or paid operations.",
+  "directory": {
+    "source": "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv",
+    "sha256": "f0dc167a07d9d850eb6b4c199d3913474d161ed542e1cdd49d3a77ea84faeb97",
+    "snapshot": "Full public CSV, same digest as directories.json, no pages."
+  },
+  "counts": {
+    "hosts": 35,
+    "ianaIds": 37,
+    "hostDecisionsAndCrossReferences": 13,
+    "relatedWebOnly": 10,
+    "unresolved": 12,
+    "queries": 63,
+    "screened": 16,
+    "implemented": 3,
+    "blocked": 1,
+    "duplicate": 1,
+    "excluded": 11,
+    "distinct": 14
+  },
+  "pagination": "First returned search page per group, qualifying result hosts from captured titles. No index pagination. Followed vendor links for SiteHost API 1.5 and all six XXAPI domain catalog listings, including three price views, two WHOIS plans and out-of-scope ICP filing. No live provider pages of results fetched.",
+  "reviewed": {
+    "webdrive.co.nz": "freeparking-nz",
+    "webempresa.com": "webempresa-form, registrar-rdap",
+    "webhero.com": "webhero-form",
+    "webslice.com": "webslice-beta and SiteHost from SiteHost NZ service address",
+    "whois.co.kr": "whois-kr-form",
+    "world4you.com": "world4you-form",
+    "xiamendomains.com": "xz-form (same IANA RDAP sponsor service, no conclusion about other offers)",
+    "xz.com": "xz-form",
+    "ymw.cn": "ymw-form",
+    "zzy.cn": "china-source-form, xxapi and xxapi-realtime",
+    "zysm.wang": "zysm-form",
+    "zxnic.cn": "zxnic-form",
+    "瑞吉思.网址": "knetreg (hosts-jn1)"
+  },
+  "relatedWebOnly": [
+    "www190.vip",
+    "yovole.com",
+    "webtuga.pt",
+    "webworld.ie",
+    "your.tube",
+    "zerofox.com",
+    "zomro.com",
+    "zw.cn",
+    "yuminghome.com",
+    "z.com"
+  ],
+  "unresolved": [
+    "webmasters.com",
+    "wjbrands.com",
+    "wwwmonitor.com",
+    "xn--26qv08d.xn--3ds443g",
+    "yellowstart.com",
+    "yourdomainking.com",
+    "zdns.hk",
+    "zhuoyue.wang",
+    "zname.com",
+    "zonecasting.com",
+    "zuffix.com",
+    "zuuq.cn"
+  ],
+  "queries": [
+    {
+      "group": "a",
+      "queries": [
+        "site:webdrive.co.nz api domain check availability registrar api documentation reseller",
+        "site:webempresa.com api registro dominios documentación consultar disponibilidad dominios api revendedor",
+        "site:webhero.com domain availability API reseller documentation OR site:webmasters.com",
+        "site:webslice.com domain reseller API registrar domain availability",
+        "site:webtuga.pt revenda domínios API disponibilidade domínio WHMCS",
+        "site:webworld.ie registrar reseller domain WHMCS availability API"
+      ],
+      "hits": [
+        "webslice.com",
+        "www.webempresa.com",
+        "www.webhero.com",
+        "webhero.com",
+        "mail.webtuga.pt",
+        "www.clientes.webtuga.pt"
+      ]
+    },
+    {
+      "group": "b",
+      "queries": [
+        "site:whois.co.kr 도메인 등록 API 도메인 검색 가능 여부 리셀러 연동 매뉴얼 후이즈",
+        "site:wjbrands.com 域名 API 接口 注册 查询",
+        "site:world4you.com API Verfügbarkeitsprüfung Domain Reseller Schnittstelle WHMCS",
+        "site:www190.vip OR site:xiamendomains.com OR site:xz.com 域名注册 查询 接口API 开发文档",
+        "site:wwwmonitor.com OR site:yellowstart.com domain registration availability api for reseller"
+      ],
+      "hits": [
+        "domain.whois.co.kr",
+        "www.whois.co.kr",
+        "whois.co.kr",
+        "whois.xz.com",
+        "homepage.whois.co.kr",
+        "m.whois.co.kr",
+        "agentbackend.xz.com"
+      ]
+    },
+    {
+      "group": "c",
+      "queries": [
+        "site:ymw.cn OR site:yovole.com OR site:yuminghome.com 域名可注册 查询 供应商 API 对接文档",
+        "site:your.tube OR site:yourdomainking.com domain availability API domain name reseller",
+        "site:z.com domain reseller check domain availability API WHMCS reseller api",
+        "site:zdns.hk API 域名注册 查询 开发文档接口",
+        "site:zerofox.com domain registrar availability registration API documentation"
+      ],
+      "hits": [
+        "www.ymw.cn",
+        "www.yuminghome.com",
+        "cloud.yovole.com",
+        "web.z.com",
+        "yovole.com",
+        "your.tube",
+        "www.zerofox.com"
+      ]
+    },
+    {
+      "group": "d",
+      "queries": [
+        "site:zhuoyue.wang OR site:zname.com OR site:zuuq.cn 域名 注册 查询 API 文档",
+        "site:zomro.com документация API реселлинг проверка доступности доменов поиск домена регистрация",
+        "site:zonecasting.com OR site:zuffix.com domain API availability reseller API",
+        "site:zw.cn OR site:zxnic.cn OR site:zysm.wang OR site:zzy.cn 域名注册 查询 接口 API 代理 商",
+        "site:瑞吉思.网址 OR site:xn--26qv08d.xn--3ds443g 域名查询 API 接口 注册"
+      ],
+      "hits": [
+        "zomro.com",
+        "api.zzy.cn",
+        "www.zysm.wang",
+        "www.zw.cn",
+        "www.zzy.cn",
+        "www.zxnic.cn"
+      ]
+    },
+    {
+      "group": "e",
+      "queries": [
+        "\"Web Drive\" \"Domain API\" availability documentation OpenHost New Zealand reseller WebDrive domain Check",
+        "\"Web World\" Irish domain reseller integration API domain WHMCS \"webworld.ie\"",
+        "\"Webmasters.com\" domain API reseller check availability developers whmcs",
+        "\"world4you\" reseller API Domain registrieren Verfügbarkeit API Österreich Dokumentation",
+        "WebTuga API dominios revenda integração WHMCS clientes dominio api"
+      ],
+      "hits": [
+        "mail.webtuga.pt",
+        "www.domaindetails.com",
+        "www.crunchbase.com",
+        "who.is",
+        "manage.webworld.ie",
+        "www.aneli.at",
+        "lemon.domains",
+        "www.webtuga.pt",
+        "www.mcx.at",
+        "www.world4you.com",
+        "webworld.ie",
+        "webcache-eu.datareporter.eu",
+        "www.youtube.com"
+      ]
+    },
+    {
+      "group": "f",
+      "queries": [
+        "\"中资源\" \"API\" 域名注册 中资源域名接口 文档 zzy.cn 代理商 下载",
+        "\"中万网络\" \"域名接口\" 代理商 域名注册 查询 API",
+        "\"XZ域名\" \"API\" 查询域名可注册 XZ.com 域名开放接口",
+        "\"中资源\" 域名注册 插件 WHMCS github zzy 域名查询"
+      ],
+      "hits": [
+        "help.zzy.cn",
+        "api.zzy.cn",
+        "www.hkirc.hk",
+        "www.zzy.com",
+        "xxapi.cn",
+        "www.zzy.cn",
+        "www.west.cn",
+        "blog.sinzy.net",
+        "xmzzy.net"
+      ]
+    },
+    {
+      "group": "g",
+      "queries": [
+        "site:xxapi.cn/doc/ 查询域名是否注册 可注册 whois 接口 domain status",
+        "site:xxapi.cn/doc/ 域名价格查询 所有注册商 获取域名后缀 最低价 查询",
+        "site:zomro.com \"API\" регистрация доменов биллинг домен API availability"
+      ],
+      "hits": [
+        "xxapi.cn"
+      ]
+    },
+    {
+      "group": "h",
+      "queries": [
+        "\"z.com\" \"API\" domain reseller API documentation check available domain GMO Japan Thailand Z.com",
+        "\"z.com\" ドメイン API ドメイン取得可否 検索 GMO リセラー お名前.com ドメインnavi API",
+        "\"world4you\" registrar API developer domain check availability API my.world4you",
+        "\"후이즈\" \"도메인\" \"API\" 리셀러 제공 등록 매뉴얼 도메인 확인 API site:whois.co.kr",
+        "\"webworld.ie\" Whois reseller API WHMCS registration domain name check API site:webworld.ie"
+      ],
+      "hits": [
+        "github.com",
+        "ca.trustpilot.com",
+        "domain.z.com",
+        "cloud.z.com",
+        "urlscan.io",
+        "www.nic.at",
+        "qiita.com",
+        "www.world4you.com",
+        "ir.group.gmo",
+        "webcache-eu.datareporter.eu",
+        "www.aneli.at",
+        "fs2.magicalir.net",
+        "www.youtube.com"
+      ]
+    },
+    {
+      "group": "i",
+      "queries": [
+        "\"域名注册\" \"开放接口\" \"zname.com\" OR \"xz.com\" OR \"zdns.hk\" 查询 API 合作 代理商",
+        "域名经销商 \"域名注册\" \"API\" \"zzy.cn\" 中资源 API 开发文档中资源自动注册接口",
+        "\"誉名网\" API 开放平台 接口注册域名 代理商接口文档 网址",
+        "\"瑞吉思\" 域名 代理商 API 查询 注册 接口",
+        "site:zxnic.cn 域名 接口 文档 交易 API"
+      ],
+      "hits": [
+        "domain.miit.gov.cn",
+        "logo.knet.cn",
+        "xn--9pry4znmq.xn--ses554g",
+        "knetreg.cn",
+        "www.ymw.cn",
+        "www.hkirc.hk"
+      ]
+    },
+    {
+      "group": "j",
+      "queries": [
+        "site:xn--9pry4znmq.xn--ses554g OR site:knetreg.cn API 域名注册 代理 域名查询 接口 文档 下载",
+        "\"注册.在线\" API 对接文档 代理商 注册域名 可注册 网站",
+        "\"site:zzy.cn\" \"域名注册\" \"接口\" API 注册域名 EPP",
+        "\"webdrive.co.nz\" \"domain API\" domain availability check webdrive nameserver reseller register",
+        "\"webmasters.com\" \"API\" availability domain reseller \"register\" software site:webmasters.com"
+      ],
+      "hits": [
+        "tname.net",
+        "help.ename.cn",
+        "www.22net.com",
+        "www.22.cn",
+        "api.west.cn",
+        "iisp.com",
+        "help.zzy.cn",
+        "h.zzy.cn",
+        "www.west.cn",
+        "www.1688mai.com",
+        "namefi.io",
+        "yuminglab.com"
+      ]
+    },
+    {
+      "group": "k",
+      "queries": [
+        "site:freeparking.co.nz availability domain API reseller documentation WHMCS support",
+        "\"Freeparking\" NZ \"Reseller API\" domain check Freeparking reseller API integrations domain",
+        "site:sundns.com 域名 查询 域名注册 代理商 API 接口文档",
+        "site:190.vip 域名 接口文档 注册 域名交易 API",
+        "site:domain.z.com API การเชื่อมต่อระบบ ตัวแทนจำหน่าย เช็คชื่อโดเมน"
+      ],
+      "hits": [
+        "www.freeparking.co.nz",
+        "www.sundns.com",
+        "domain.z.com",
+        "www.190.vip"
+      ]
+    },
+    {
+      "group": "l",
+      "queries": [
+        "site:sitehost.nz OR site:sitehost.co.nz API domain availability check domain SiteHost API check domains registration",
+        "site:webslice.com API Domains New Zealand SiteHost domains availability documentation",
+        "\"Sitehost\" NZ domain API availability check api github reseller"
+      ],
+      "hits": [
+        "docs.sitehost.nz",
+        "sitehost.nz",
+        "kb.sitehost.nz",
+        "webslice.com",
+        "lemon.domains"
+      ]
+    },
+    {
+      "group": "m",
+      "queries": [
+        "site:docs.sitehost.nz api key request header version authentication API key usage rate limit sitehost",
+        "site:sitehost.nz SiteHost API v1.6 domain available SRS current version",
+        "site:docs.sitehost.nz v2 domain availability available API srs SiteHost"
+      ],
+      "hits": [
+        "docs.sitehost.nz",
+        "sitehost.nz"
+      ]
+    },
+    {
+      "group": "n",
+      "queries": [
+        "\"SiteHost\" \"domain_available\" API newest docs \"SRS\" availability bulk search API SiteHost domain name New Zealand IDN",
+        "site:xxapi.cn 域名 查询 whois 接口 可注册 API 价格 列表",
+        "site:wjbrands.com OR site:zname.com OR site:zdns.hk 域名 接口 查询 API 注册 文档 OpenAPI",
+        "\"zomro\" \"reseller API\" domain availability Zomro registrar WHMCS documentation"
+      ],
+      "hits": [
+        "docs.sitehost.nz",
+        "marketplace.whmcs.com",
+        "xxapi.cn",
+        "zomro.com",
+        "www.whtop.com"
+      ]
+    }
+  ],
+  "links": [
+    "https://agentbackend.xz.com/site/index",
+    "https://api.zzy.cn/domain/",
+    "https://docs.sitehost.nz/api/v1.5/?action=GET&path=%2Fsrs%2Fdomain_available",
+    "https://docs.sitehost.nz/api/v1.5/?action=GET&path=%2Fsrs%2Fdomain_tlds_available",
+    "https://docs.sitehost.nz/api/v1.5/?action=GET&path=%2Fsrs%2Fget_domain_price",
+    "https://docs.sitehost.nz/api/v1.5/?action=GET&path=%2Fsrs%2Fwhois",
+    "https://docs.sitehost.nz/api/v1.5/?path=%2Fsrs",
+    "https://docs.sitehost.nz/api/v1/?action=GET&path=%2Fsrs%2Fdomain_available",
+    "https://docs.sitehost.nz/changelog/",
+    "https://docs.sitehost.nz/developer-notes/",
+    "https://docs.sitehost.nz/versioning/",
+    "https://domain.whois.co.kr/include/whois_stipulation_partner.htm",
+    "https://domain.whois.co.kr/regist/dom.php?view=bulk",
+    "https://domain.z.com/th/en/",
+    "https://domain.z.com/th/en/program/",
+    "https://github.com/NerLOR/World4YouApi",
+    "https://github.com/acmesh-official/acme.sh/blob/master/dnsapi/dns_world4you.sh",
+    "https://help.zzy.cn/app/right_homepage_page.php?aid=1011&id=48&level=2&type=1",
+    "https://help.zzy.cn/app/right_homepage_page.php?aid=600&level=2&type=1",
+    "https://kb.sitehost.nz/developers/api",
+    "https://kb.sitehost.nz/developers/whmcs-registrar-module",
+    "https://mail.webtuga.pt/whmcs",
+    "https://manage.webworld.ie/index.php/knowledgebase/90/Privacy-Statement.html",
+    "https://qiita.com/hondam/items/f0fddeec1b026589d065",
+    "https://sitehost.nz/services/sitehost-api",
+    "https://tname.net/agent",
+    "https://web.z.com/us/",
+    "https://webhero.com/domains",
+    "https://webslice.com/domains",
+    "https://whois.xz.com/",
+    "https://www.190.vip/dnreg",
+    "https://www.freeparking.co.nz/ppc/domain-names",
+    "https://www.sundns.com/main_md_domain_ac_whois.html",
+    "https://www.webempresa.com/condiciones-servicios-contratados-webempresa.html",
+    "https://www.webempresa.com/dominios/buscador-rdap.html",
+    "https://www.webempresa.com/dominios/buscador-rdap/ayuda.html",
+    "https://www.webtuga.pt/home/legal/tos",
+    "https://www.world4you.com/en/domain/domain-name",
+    "https://www.ymw.cn/aboutUs",
+    "https://www.ymw.cn/domains",
+    "https://www.ymw.cn/whois",
+    "https://www.yuminghome.com/news_in/news/2461",
+    "https://www.zerofox.com/pricing/",
+    "https://www.zw.cn/Domain/",
+    "https://www.zxnic.cn/",
+    "https://www.zysm.wang/",
+    "https://www.zzy.cn/domain/whois.html",
+    "https://www.zzy.cn/site/daili.html",
+    "https://xn--9pry4znmq.xn--ses554g/help.shtml",
+    "https://xxapi.cn/doc/getDomainRegistrarList",
+    "https://xxapi.cn/doc/getRegistrarDomainList",
+    "https://xxapi.cn/doc/getRegistrarDomainPrice",
+    "https://xxapi.cn/doc/realtimewhois",
+    "https://xxapi.cn/doc/whois",
+    "https://xxapi.cn/market?category_id=6",
+    "https://xxapi.cn/terms",
+    "https://your.tube/",
+    "https://yuminglab.com/",
+    "https://zomro.com/rus/domains"
+  ],
+  "decisions": "UI exclusions apply only to the named workflows. The SiteHost profile is distinct from the Webslice private beta. XXAPI paid and free access are counted once as one operator. Only the cross-registrar catalog view is used for pricing. The alternative seller and suffix views overlap that operation. Direct SiteHost checks supersede its contact-bearing WHOIS function.",
+  "gaps": [
+    "Remaining grouped-query misses have no supported interface confirmed. Revisit individually when vendor documentation is published. Do not infer that a search miss excludes an operator.",
+    "Search engines can suppress individual sites within grouped queries. Review product language aliases and eligibility for remaining registrar RDAP services.",
+    "WebTuga WHMCS page inaccessible to research tool. SiteHost availability and API pricing require authorized validation. XXAPI premium access, WHOIS coverage and pricing terms remain untested in production."
+  ],
+  "tests": "Five offline tests through tests/hosts-sz3.test.ts and strict TypeScript typecheck passed on Lighthouse. All responses synthesized from the vendor reference pages, no sandbox or live checks.",
+  "finalPass": "Group n returned SiteHost, XXAPI, WHMCS directory and related web pages. No additional eligible interface in that result set."
+}

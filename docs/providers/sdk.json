@@ -1,0 +1,1147 @@
+[
+  {
+    "id": "apiverve",
+    "operator": "APIVerve",
+    "upstream": "apiverve",
+    "operation": "v1 domainavailability GET and POST /batch",
+    "links": [
+      "https://docs.apiverve.com/ref/domainavailability",
+      "https://docs.apiverve.com/batch-requests",
+      "https://apiverve.com/marketplace/domainavailability/faq",
+      "https://packagist.org/packages/apiverve/domainavailability"
+    ],
+    "aliases": [
+      "apiverve/domainavailability"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "tlds": "Vendor reports 1,500+ including ccTLDs",
+    "idn": "unknown",
+    "evidence": "RDAP or WHOIS at lookup time. A negative cannot prove eligibility. Paid price ranges refreshed weekly, with low estimates exposed separately from quotes.",
+    "auth": "x-api-key. A paid plan is required for the advertised bulk workflow.",
+    "env": [
+      "APIVERVE_API_KEY"
+    ],
+    "fees": "10 credits per successful lookup. A free plan is offered.",
+    "quotas": "By plan. 200 inputs per batch. One call per invocation locally.",
+    "batchSize": 200,
+    "restrictions": "Metered opt-in. Rate limits apply to items in a batch. Never forward owner fields.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/sdk.ts",
+      "src/cli-check.ts",
+      "domain_discovery/bulk.py"
+    ],
+    "tests": [
+      "tests/sdk.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "reason": "Single and native batch evidence. Returned parked and for-sale indicators are heuristics without a listing contract."
+  },
+  {
+    "id": "nicnames",
+    "operator": "NicNames",
+    "upstream": "nicnames",
+    "operation": "v2 GET /2/domain/{domainName}/check",
+    "links": [
+      "https://api.nicnames.com/docs/2/",
+      "https://nicnames.com/en/legal/api-access-agreement",
+      "https://packagist.org/packages/luchaninov/nicnames-client"
+    ],
+    "aliases": [
+      "luchaninov/nicnames-client"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Registrar CREATE eligibility with exact period prices. Registry freshness unspecified.",
+    "auth": "API user with x-api-key under the API Access Agreement",
+    "env": [
+      "NICNAMES_API_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "API agreement and any reseller eligibility requirements apply.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/sdk.ts"
+    ],
+    "tests": [
+      "tests/sdk.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "reason": "ISO 4217 numeric prices and operation codes distinguish registration, renewal and transfer. Unknown currency numbers are retained in notes."
+  },
+  {
+    "id": "metaregistrar",
+    "operator": "Metaregistrar",
+    "upstream": "metaregistrar",
+    "operation": "REST REPP POST /domain/check, version unspecified",
+    "links": [
+      "https://metaregistrar.dev/docu/metaapi/",
+      "https://metaregistrar.dev/docu/metaapi/requests/post_Check_domain_availability.html",
+      "https://metaregistrar.dev/docu/metaapi/requests/fragment_domain_CheckResult.html",
+      "https://github.com/metaregistrar/api-client/blob/d34855d2e67f481f9b4c6cf161971ef7d2da4fff/src/Request/DomainCheckRequest.php"
+    ],
+    "aliases": [
+      "MAPI",
+      "metaregistrar/api-client"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "unknown",
+    "idn": "A-labels in the request name array",
+    "evidence": "Registrar response with optional premium surcharge and recurring amount. Registry freshness, billing term and units unspecified.",
+    "auth": "Reseller API token in token header",
+    "env": [
+      "METAREGISTRAR_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "Vendor limit unknown. Local cap 5 names per call.",
+    "batchSize": 5,
+    "restrictions": "Requires an active reseller account. Surcharge excludes ordinary registration costs.",
+    "sandbox": "api-ote.metaregistrar.com",
+    "paths": [
+      "src/providers/sdk.ts",
+      "src/cli-check.ts",
+      "domain_discovery/bulk.py"
+    ],
+    "tests": [
+      "tests/sdk.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "reason": "First-party REST array contract. Premium surcharges are retained as reported amounts and omitted from total price comparisons."
+  },
+  {
+    "id": "oxxa",
+    "operator": "OXXA.com",
+    "upstream": "oxxa",
+    "operation": "v1.99 DOMAIN_CHECK and PRICECHECK (pp. 10, 32, 64)",
+    "links": [
+      "https://www.oxxa.com/domeinnamen/api",
+      "https://www.oxxa.com/storage/uploads/6ebd9e48-c14c-413d-8f49-3bc4e331d3b4/oxxa-api-v1.99.pdf",
+      "https://github.com/CyberfusionIO/php-cyberfusion-oxxa/blob/75fd7cb748bc13f56154d3d9cd96b52f23aaf38a/src/Enum/StatusCode.php"
+    ],
+    "aliases": [
+      "cyberfusion/oxxa"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS GET, ISO-8859-1 XML",
+    "capabilities": [
+      "check",
+      "estimate"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Registrar status, freshness unspecified. One-period catalog rates only.",
+    "auth": "Reseller API username and password",
+    "env": [
+      "OXXA_API_USER",
+      "OXXA_API_PASSWORD"
+    ],
+    "fees": "Unknown. Top-level price is the API charge, excluded from domain pricing.",
+    "quotas": "9,999 availability checks per day. Local cap also charges pricing requests.",
+    "batchSize": 1,
+    "restrictions": "Credentials in query string are required. Disable URL logging.",
+    "sandbox": "Documented test flag for write operations only.",
+    "paths": [
+      "src/providers/sdk.ts"
+    ],
+    "tests": [
+      "tests/sdk.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "reason": "Provider specifies the operation and taken code. Community PHP library corroborates the positive status code, treated as registrar evidence only."
+  },
+  {
+    "id": "nameslink",
+    "operator": "NamesLink",
+    "upstream": "nameslink",
+    "operation": "domain-discovery.nameslink.com/v1 domain check and domain search --json",
+    "links": [
+      "https://www.nameslink.com/en/cli",
+      "https://www.nameslink.com/help-center/en/docs/intro/cli/domain-and-dns",
+      "https://www.npmjs.com/package/nameslink/v/1.1.19",
+      "https://registry.npmjs.org/nameslink/-/nameslink-1.1.19.tgz"
+    ],
+    "aliases": [
+      "NamesLink CLI"
+    ],
+    "checked": "2026-12-27",
+    "transport": "Local official CLI 1.1.19 with public HTTPS backend",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Registrar availability with unknown upstream freshness, indicative prices and separate ON_SALE candidates.",
+    "auth": "Anonymous CLI. Operator must install nameslink@1.1.19 and set NAMESLINK_CLI_SCRIPT to the absolute path of bin/nameslink.mjs.",
+    "env": [
+      "NAMESLINK_CLI_SCRIPT"
+    ],
+    "fees": "unknown",
+    "quotas": "20 names per check, 50 per search. Local cap 4 invocations. CLI can perform multiple underlying reads.",
+    "batchSize": 20,
+    "restrictions": "MCP only. Anonymous disposable profile. Inputs are visible as local process arguments. Skill provisioning, telemetry and keyring disabled.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/sdk.ts",
+      "src/providers/sdk/nameslink.ts"
+    ],
+    "tests": [
+      "tests/sdk.test.ts",
+      "tests/fixtures/sdk/bin/nameslink.mjs"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "reason": "Official command supports multiple names, including fallback to individual reads. No purchase plan or private endpoint is invoked. Display amounts have unspecified term."
+  },
+  {
+    "id": "realtime-register",
+    "operator": "Realtime Register",
+    "upstream": "realtime-register",
+    "operation": "IsProxy STARTTLS, LOGIN, ENABLE premium, IS, QUIT and REST v2 customer pricelist",
+    "links": [
+      "https://dm.realtimeregister.com/docs/api/isproxy",
+      "https://dm.realtimeregister.com/docs/api/acceptable_use",
+      "https://dm.realtimeregister.com/docs/api/access",
+      "https://dm.realtimeregister.com/docs/api/customers/pricelist",
+      "https://dm.realtimeregister.com/docs/api/domains/check",
+      "https://github.com/realtimeregister/realtimeregister-php/blob/31f6fb0fe7e4f4cb94230adfcb9c97c112103720/tests/Domain/data/price_valid.php"
+    ],
+    "aliases": [
+      "YourSRS",
+      "realtimeregister/realtimeregister-php"
+    ],
+    "checked": "2026-12-27",
+    "transport": "TCP 2001 with mandatory STARTTLS, HTTPS JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Direct registrar response, registry freshness unspecified. IsProxy premium amount scale unspecified. Customer catalog is in cents, term unspecified.",
+    "auth": "Reseller API key. Optional REALTIME_REGISTER_CUSTOMER handle for account price list.",
+    "env": [
+      "REALTIME_REGISTER_API_KEY",
+      "REALTIME_REGISTER_CUSTOMER"
+    ],
+    "fees": "unknown",
+    "quotas": "At least one second between bulk requests. Limit proportional to account size. Local cap 10 names per session, 2 requests per invocation.",
+    "batchSize": 10,
+    "restrictions": "No drop catching or excessive queries. Use the supported IsProxy checks in preference to repeated WHOIS or REST checks. Configure sequential CLI batches.",
+    "sandbox": "is.yoursrs-ote.com and api.yoursrs-ote.com",
+    "paths": [
+      "src/providers/sdk.ts",
+      "src/providers/sdk/realtime.ts",
+      "src/cli-check.ts",
+      "domain_discovery/bulk.py"
+    ],
+    "tests": [
+      "tests/sdk.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "reason": "IsProxy is the preferred bulk interface and supports reordered results. REST account pricing is optional."
+  },
+  {
+    "id": "realtime-adac",
+    "operator": "Realtime Register",
+    "upstream": "realtime-register",
+    "operation": "ADAC POST /action check and suggest, version unspecified",
+    "links": [
+      "https://dm.realtimeregister.com/docs/api/adac",
+      "https://dm.realtimeregister.com/docs/api/adac/check",
+      "https://dm.realtimeregister.com/docs/api/adac/suggest",
+      "https://dm.realtimeregister.com/docs/api/acceptable_use",
+      "https://github.com/realtimeregister/adac-api-client"
+    ],
+    "aliases": [
+      "ADAC"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS streamed JSON",
+    "capabilities": [
+      "check",
+      "quote",
+      "suggest"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Registrar status from check. Registry freshness unspecified. Premium amount in cents with unknown term. Suggestions are candidates only.",
+    "auth": "Independent ADAC dashboard key",
+    "env": [
+      "REALTIME_ADAC_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "Local serial pacing at one second. Commercial limits unknown.",
+    "batchSize": 1,
+    "restrictions": "Input may reach suggestion tools enabled on the reseller account. No excessive queries or drop catching.",
+    "sandbox": "OT&E via provider support",
+    "paths": [
+      "src/providers/sdk.ts",
+      "src/providers/sdk/realtime.ts"
+    ],
+    "tests": [
+      "tests/sdk.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "reason": "Additional access and native suggestions from a separate ADAC key. Same upstream as IsProxy. The obsolete AJAX route is not used."
+  },
+  {
+    "id": "epp-hostmaster-ua",
+    "operator": "Hostmaster Ltd.",
+    "upstream": "hostmaster-ua",
+    "operation": "EPP 1.0 domain:check, Hostmaster domain-1.1",
+    "links": [
+      "https://epp-test.hostmaster.ua/help/commands/?dchk",
+      "https://epp-test.hostmaster.ua/help/commands/?login",
+      "https://epp-test.hostmaster.ua/help/?prop",
+      "https://www.iana.org/domains/root/db/ua.html"
+    ],
+    "aliases": [
+      "Hostmaster UA"
+    ],
+    "checked": "2026-12-27",
+    "transport": "EPP XML over TLS/TCP",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": ".ua zones served by the registry",
+    "idn": "unknown",
+    "evidence": "Registry response at command time. Check indicates current eligibility for the authenticated registrar.",
+    "auth": "Approved IP, client ID, password, client certificate and key. Optional CA file.",
+    "env": [
+      "EPP_HOSTMASTER_UA_ID",
+      "EPP_HOSTMASTER_UA_PASSWORD",
+      "EPP_HOSTMASTER_UA_CERT_FILE",
+      "EPP_HOSTMASTER_UA_KEY_FILE",
+      "EPP_HOSTMASTER_UA_CA_FILE"
+    ],
+    "fees": "unknown",
+    "quotas": "10 names per check. 1,000 commands/min across sessions, IP connection limits 50/s, 1,200/min and 3,000/5 min. Local limit 333 sessions/min.",
+    "batchSize": 10,
+    "restrictions": "Explicit names, authorized production registrars only. Rate and connection limits also apply across clients.",
+    "sandbox": "epp-test.hostmaster.ua",
+    "paths": [
+      "src/providers/sdk.ts",
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/cli-check.ts",
+      "domain_discovery/bulk.py"
+    ],
+    "tests": [
+      "tests/sdk.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "reason": "Registry-specific XML namespace with explicit per-name eligibility flag. Port and hostname published by registry."
+  },
+  {
+    "id": "epp-pandi",
+    "operator": "Pengelola Nama Domain Internet Indonesia",
+    "upstream": "pandi",
+    "operation": "EPP 1.0 domain:check and optional fee class",
+    "links": [
+      "https://dev.pandi.id/dokumentasi-epp/docs/domain-check.html",
+      "https://dev.pandi.id/dokumentasi-epp/docs/epp-connection.html",
+      "https://dev.pandi.id/dokumentasi-epp/docs/registrar-account.html",
+      "https://dev.pandi.id/dokumentasi-epp/docs/pandi-fee-extension.html",
+      "https://dev.pandi.id/dokumentasi-epp/docs/command-limits.html",
+      "https://dev.pandi.id/dokumentasi-epp/docs/sandbox-environments.html"
+    ],
+    "aliases": [
+      "PANDI"
+    ],
+    "checked": "2026-12-27",
+    "transport": "EPP XML over TLS/TCP",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": ".id registry zones",
+    "idn": "Use A-labels only when supported by registry policy",
+    "evidence": "Registry response at command time. Check indicates current eligibility for the authenticated registrar.",
+    "auth": "Allowlisted registrar IP, assigned production host, ID and password. Client certificate and key if required by agreement. Optional CA and port.",
+    "env": [
+      "EPP_PANDI_ID",
+      "EPP_PANDI_PASSWORD",
+      "EPP_PANDI_HOST",
+      "EPP_PANDI_CA_FILE",
+      "EPP_PANDI_PORT",
+      "EPP_PANDI_CERT_FILE",
+      "EPP_PANDI_KEY_FILE"
+    ],
+    "fees": "unknown",
+    "quotas": "Per registrar agreement. Local cap 5 names per check.",
+    "batchSize": 5,
+    "restrictions": "Explicit names, authorized production registrars only. Rate and connection limits also apply across clients.",
+    "sandbox": "Separate credentials, host and port through authorized channel",
+    "paths": [
+      "src/providers/sdk.ts",
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/cli-check.ts",
+      "domain_discovery/bulk.py"
+    ],
+    "tests": [
+      "tests/sdk.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "reason": "Registry documents multiple names and an optional premium classification. Classification alone does not carry a price."
+  },
+  {
+    "id": "epp-nixi",
+    "operator": "National Internet Exchange of India",
+    "upstream": "nixi",
+    "operation": "EPP domain:check under .IN technical accreditation, tests 2 and 5",
+    "links": [
+      "https://www.registry.in/step-3-technical-qualification",
+      "https://www.registry.in/system/files/IN_Technical_OTE_Certificaiton-v2.pdf",
+      "https://www.rfc-editor.org/rfc/rfc5731.html"
+    ],
+    "aliases": [
+      "NIXI",
+      ".IN Registry"
+    ],
+    "checked": "2026-12-27",
+    "transport": "EPP XML over TLS/TCP",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": ".in registry zones",
+    "idn": "unknown",
+    "evidence": "Registry response at command time. Check indicates current eligibility for the authenticated registrar.",
+    "auth": "Accredited .IN registrars with accepted certificate, key, IP range, production EPP host, login and password. Optional port and CA file.",
+    "env": [
+      "EPP_NIXI_ID",
+      "EPP_NIXI_PASSWORD",
+      "EPP_NIXI_CERT_FILE",
+      "EPP_NIXI_KEY_FILE",
+      "EPP_NIXI_HOST",
+      "EPP_NIXI_CA_FILE",
+      "EPP_NIXI_PORT"
+    ],
+    "fees": "unknown",
+    "quotas": "Vendor maximum unknown. Local cap 2 per demonstrated test.",
+    "batchSize": 2,
+    "restrictions": "Explicit names, authorized production registrars only. Rate and connection limits also apply across clients.",
+    "sandbox": "Mandatory .IN OT&E certification",
+    "paths": [
+      "src/providers/sdk.ts",
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/cli-check.ts",
+      "domain_discovery/bulk.py"
+    ],
+    "tests": [
+      "tests/sdk.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "reason": "Current qualification page links the v2 checklist requiring a two-name EPP check. Requires the registrar to verify the production service advertises standard EPP domain mapping. The newer linked v3 PDF link returned a 404 error page with HTTP 200."
+  },
+  {
+    "id": "checkdomain-de",
+    "operator": "checkdomain GmbH",
+    "upstream": "checkdomain-de",
+    "operation": "PHP client for REST and interactive domain search",
+    "links": [
+      "https://github.com/checkdomain/api-client-php/blob/master/README.MD",
+      "https://developer.checkdomain.de/guide",
+      "https://www.checkdomain.de/"
+    ],
+    "aliases": [
+      "checkdomain/api-client"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS JSON",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "unblock": "Obtain current checkdomain domain search API documentation and access terms from the operator.",
+    "reason": "Generic SDK points to a developer guide which redirects to the consumer search page. The SDK does not expose a documented availability request and response."
+  },
+  {
+    "id": "epp-metaregistrar",
+    "operator": "Metaregistrar",
+    "upstream": "metaregistrar",
+    "operation": "EPP 1.0 domain:check via reseller gateway",
+    "links": [
+      "https://www.metaregistrar.com/docs/examples/domains/domain-check.html",
+      "https://www.metaregistrar.com/docs/examples/login.html",
+      "https://www.metaregistrar.com/docs/epp-connections.html",
+      "https://www.metaregistrar.com/docs/php-epp-client.html",
+      "https://www.metaregistrar.com/docs/api-specification.html"
+    ],
+    "aliases": [
+      "metaregistrar/php-epp-client"
+    ],
+    "checked": "2026-12-27",
+    "transport": "EPP XML over TLS/TCP",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Operator-selected permitted zone per deployment",
+    "idn": "Registry IDN policy applies. A-labels sent.",
+    "evidence": "Gateway response. Registry freshness unknown. Shares its upstream with the REST interface.",
+    "auth": "Metaregistrar EPP user and password, assigned production host, explicit zone. Optional CA file and assigned port, default 7000.",
+    "env": [
+      "EPP_METAREGISTRAR_ID",
+      "EPP_METAREGISTRAR_PASSWORD",
+      "EPP_METAREGISTRAR_ZONE",
+      "EPP_METAREGISTRAR_HOST",
+      "EPP_METAREGISTRAR_CA_FILE",
+      "EPP_METAREGISTRAR_PORT"
+    ],
+    "fees": "unknown",
+    "quotas": "Maximum unknown. Local cap five names per check.",
+    "batchSize": 5,
+    "restrictions": "Explicit names under a permitted suffix. Use the assigned production service only.",
+    "sandbox": "Separate test server documented in PHP client setup.",
+    "paths": [
+      "src/providers/sdk.ts",
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/cli-check.ts",
+      "domain_discovery/bulk.py"
+    ],
+    "tests": [
+      "tests/sdk.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "reason": "The reseller EPP login works independently of a REST token. No duplicate evidence from the SDK itself."
+  },
+  {
+    "id": "registry-hu",
+    "operator": "Council of Hungarian Internet Providers (CHIP)",
+    "upstream": "registry-hu",
+    "operation": "WHOIS whois.nic.hu listed in IANA",
+    "links": [
+      "https://www.iana.org/domains/root/db/hu.html",
+      "https://www.domain.hu/domain-search/"
+    ],
+    "aliases": [],
+    "checked": "2026-12-27",
+    "transport": "WHOIS",
+    "capabilities": [],
+    "tlds": ".hu",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Automated access permission unverified.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "unblock": "Obtain the .hu operator’s current permitted machine query, response contract and usage limits.",
+    "reason": "The public WHOIS is interactive. The registrar program requires separate access to system documentation."
+  },
+  {
+    "id": "registry-ir",
+    "operator": "Institute for Research in Fundamental Sciences",
+    "upstream": "registry-ir",
+    "operation": "WHOIS whois.nic.ir listed in IANA",
+    "links": [
+      "https://www.iana.org/domains/root/db/ir.html",
+      "https://www.nic.ir/"
+    ],
+    "aliases": [],
+    "checked": "2026-12-27",
+    "transport": "WHOIS",
+    "capabilities": [],
+    "tlds": ".ir",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Automated access permission unverified.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "unblock": "Obtain the .ir operator’s current permitted machine query, response contract and usage limits.",
+    "reason": "The official site returned HTTP 403 during research. No permitted check schema could be verified."
+  },
+  {
+    "id": "registry-pk",
+    "operator": "PKNIC",
+    "upstream": "registry-pk",
+    "operation": "WHOIS whois.pknic.net.pk listed in IANA",
+    "links": [
+      "https://www.iana.org/domains/root/db/pk.html",
+      "https://www.pknic.net.pk/faq.html"
+    ],
+    "aliases": [],
+    "checked": "2026-12-27",
+    "transport": "WHOIS",
+    "capabilities": [],
+    "tlds": ".pk",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Automated access permission unverified.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "unblock": "Obtain the .pk operator’s current permitted machine query, response contract and usage limits.",
+    "reason": "The registration FAQ and services describe website-based availability. No authorized machine request format verified."
+  },
+  {
+    "id": "registry-az",
+    "operator": "IntraNS",
+    "upstream": "registry-az",
+    "operation": "Interactive or registrar channel only",
+    "links": [
+      "https://www.iana.org/domains/root/db/az.html",
+      "http://www.whois.az/"
+    ],
+    "aliases": [],
+    "checked": "2026-12-27",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": ".az",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Automated access permission unverified.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "unblock": "Obtain the .az operator’s current permitted machine query, response contract and usage limits.",
+    "reason": "IANA links a website without a listed WHOIS or RDAP server. No published check route verified."
+  },
+  {
+    "id": "registry-bd",
+    "operator": "Posts and Telecommunications Division",
+    "upstream": "registry-bd",
+    "operation": "WHOIS whois.btcl.net.bd listed in IANA",
+    "links": [
+      "https://www.iana.org/domains/root/db/bd.html",
+      "https://www.domain.btcl.gov.bd/"
+    ],
+    "aliases": [],
+    "checked": "2026-12-27",
+    "transport": "WHOIS",
+    "capabilities": [],
+    "tlds": ".bd",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Automated access permission unverified.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "unblock": "Obtain the .bd operator’s current permitted machine query, response contract and usage limits.",
+    "reason": "BTCL documents reseller eligibility and interactive registration. The WHOIS server in IANA lacks a verified automation policy and reply contract."
+  },
+  {
+    "id": "rdap-bh",
+    "operator": "Telecommunications Regulatory Authority (TRA)",
+    "upstream": "rdap",
+    "operation": "RFC 9082 registry domain lookup",
+    "links": [
+      "https://www.iana.org/domains/root/db/bh.html",
+      "https://domains.bh/faqs/",
+      "https://data.iana.org/rdap/dns.json"
+    ],
+    "aliases": [],
+    "checked": "2026-12-27",
+    "transport": "HTTPS RDAP",
+    "capabilities": [],
+    "tlds": ".bh",
+    "idn": "unknown",
+    "evidence": "Matching registry object supports registration. Negative remains inconclusive.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Registry RDAP usage policy applies.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "unblock": "n/a",
+    "reason": "IANA publishes Bahrain registry RDAP. The FAQ describes WHOIS and registrars but no alternate concrete interface."
+  },
+  {
+    "id": "registry-iq",
+    "operator": "Communications and Media Commission (CMC)",
+    "upstream": "registry-iq",
+    "operation": "WHOIS whois.cmc.iq listed in IANA",
+    "links": [
+      "https://www.iana.org/domains/root/db/iq.html",
+      "https://registrar.cmc.iq"
+    ],
+    "aliases": [],
+    "checked": "2026-12-27",
+    "transport": "WHOIS",
+    "capabilities": [],
+    "tlds": ".iq",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Automated access permission unverified.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "unblock": "Obtain the .iq operator’s current permitted machine query, response contract and usage limits.",
+    "reason": "IANA lists CMC and its WHOIS host. No permitted automation contract or EPP specification verified."
+  },
+  {
+    "id": "registry-jo",
+    "operator": "Ministry of Digital Economy and Entrepreneurship (MoDEE)",
+    "upstream": "registry-jo",
+    "operation": "WHOIS whois.nic.net.jo listed in IANA",
+    "links": [
+      "https://www.iana.org/domains/root/db/jo.html",
+      "https://dns.jo/FirstPageEn.aspx"
+    ],
+    "aliases": [],
+    "checked": "2026-12-27",
+    "transport": "WHOIS",
+    "capabilities": [],
+    "tlds": ".jo",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Automated access permission unverified.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "unblock": "Obtain the .jo operator’s current permitted machine query, response contract and usage limits.",
+    "reason": "MoDEE describes its search interface. A machine-readable reply and permitted automation limits were not verified."
+  },
+  {
+    "id": "registry-kg",
+    "operator": "AsiaInfo Telecommunication Enterprise",
+    "upstream": "registry-kg",
+    "operation": "WHOIS whois.kg listed in IANA",
+    "links": [
+      "https://www.iana.org/domains/root/db/kg.html",
+      "https://www.cctld.kg/ru/support"
+    ],
+    "aliases": [],
+    "checked": "2026-12-27",
+    "transport": "WHOIS",
+    "capabilities": [],
+    "tlds": ".kg",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Automated access permission unverified.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "unblock": "Obtain the .kg operator’s current permitted machine query, response contract and usage limits.",
+    "reason": "The Russian guidance describes interactive WHOIS. No supported scripted response format or limits verified."
+  },
+  {
+    "id": "registry-kh",
+    "operator": "Telecommunication Regulator of Cambodia (TRC)",
+    "upstream": "registry-kh",
+    "operation": "Interactive or registrar channel only",
+    "links": [
+      "https://www.iana.org/domains/root/db/kh.html",
+      "http://www.trc.gov.kh"
+    ],
+    "aliases": [],
+    "checked": "2026-12-27",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": ".kh",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Automated access permission unverified.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "unblock": "Obtain the .kh operator’s current permitted machine query, response contract and usage limits.",
+    "reason": "The root record lists no RDAP or WHOIS host. The search returned no contract from TRC."
+  },
+  {
+    "id": "registry-la",
+    "operator": "Lao National Internet Center (LANIC), Ministry of Technology and Communications",
+    "upstream": "registry-la",
+    "operation": "WHOIS whois.nic.la listed in IANA",
+    "links": [
+      "https://www.iana.org/domains/root/db/la.html",
+      "https://whois.nic.la/"
+    ],
+    "aliases": [],
+    "checked": "2026-12-27",
+    "transport": "WHOIS",
+    "capabilities": [],
+    "tlds": ".la",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Automated access permission unverified.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "unblock": "Obtain the .la operator’s current permitted machine query, response contract and usage limits.",
+    "reason": "No automated read contract for the linked operator could be established from the .la WHOIS page."
+  },
+  {
+    "id": "registry-lk",
+    "operator": "Council for Information Technology LK Domain Registrar",
+    "upstream": "registry-lk",
+    "operation": "Interactive or registrar channel only",
+    "links": [
+      "https://www.iana.org/domains/root/db/lk.html",
+      "https://rs.domains.lk/faqDomains"
+    ],
+    "aliases": [],
+    "checked": "2026-12-27",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": ".lk",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Automated access permission unverified.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "unblock": "Obtain the .lk operator’s current permitted machine query, response contract and usage limits.",
+    "reason": "The registry FAQ refers to its search area and web registration. No API specification verified."
+  },
+  {
+    "id": "registry-mn",
+    "operator": "Datacom Co., Ltd.",
+    "upstream": "registry-mn",
+    "operation": "WHOIS whois.nic.mn listed in IANA",
+    "links": [
+      "https://www.iana.org/domains/root/db/mn.html",
+      "https://datacom.mn/en/whois"
+    ],
+    "aliases": [],
+    "checked": "2026-12-27",
+    "transport": "WHOIS",
+    "capabilities": [],
+    "tlds": ".mn",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Automated access permission unverified.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "unblock": "Obtain the .mn operator’s current permitted machine query, response contract and usage limits.",
+    "reason": "The Datacom WHOIS page describes interactive searches. No programmatic permission and negative-result schema verified."
+  },
+  {
+    "id": "registry-mo",
+    "operator": "Macao Post and Telecommunications Bureau (CTT)",
+    "upstream": "registry-mo",
+    "operation": "WHOIS whois.monic.mo listed in IANA",
+    "links": [
+      "https://www.iana.org/domains/root/db/mo.html",
+      "https://www.monic.mo/monic/faces/whois"
+    ],
+    "aliases": [],
+    "checked": "2026-12-27",
+    "transport": "WHOIS",
+    "capabilities": [],
+    "tlds": ".mo",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Automated WHOIS collection prohibited.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "reason": "MONIC WHOIS terms prohibit automated collection of domain registration data."
+  },
+  {
+    "id": "registry-np",
+    "operator": "Mercantile Communications Pvt. Ltd.",
+    "upstream": "registry-np",
+    "operation": "Interactive or registrar channel only",
+    "links": [
+      "https://www.iana.org/domains/root/db/np.html",
+      "https://register.com.np/registry-policy"
+    ],
+    "aliases": [],
+    "checked": "2026-12-27",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": ".np",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Automated access permission unverified.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "unblock": "Obtain the .np operator’s current permitted machine query, response contract and usage limits.",
+    "reason": "The Nepal policy and web lookup do not provide a machine-readable protocol. IANA lists no WHOIS or RDAP service."
+  },
+  {
+    "id": "registry-om",
+    "operator": "Telecommunications Regulatory Authority (TRA)",
+    "upstream": "registry-om",
+    "operation": "WHOIS whois.registry.om listed in IANA",
+    "links": [
+      "https://www.iana.org/domains/root/db/om.html",
+      "https://www.registry.om/oman/ar/?page_id=201"
+    ],
+    "aliases": [],
+    "checked": "2026-12-27",
+    "transport": "WHOIS",
+    "capabilities": [],
+    "tlds": ".om",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Automated access permission unverified.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "unblock": "Obtain the .om operator’s current permitted machine query, response contract and usage limits.",
+    "reason": "The TRA publishes a WHOIS page. No permitted automated syntax or response schema established."
+  },
+  {
+    "id": "registry-ps",
+    "operator": "Ministry of Telecommunications & Information Technology, Government Computer Center",
+    "upstream": "registry-ps",
+    "operation": "Interactive or registrar channel only",
+    "links": [
+      "https://www.iana.org/domains/root/db/ps.html",
+      "https://www.pnina.ps/how-to-register-a-ps-domain/"
+    ],
+    "aliases": [],
+    "checked": "2026-12-27",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": ".ps",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Automated access permission unverified.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "unblock": "Obtain the .ps operator’s current permitted machine query, response contract and usage limits.",
+    "reason": "PNINA directs searches through its website and registration via registrars. No programmatic read contract verified."
+  },
+  {
+    "id": "registry-tl",
+    "operator": "Autoridade Nacional de Comunicações",
+    "upstream": "registry-tl",
+    "operation": "WHOIS whois.nic.tl listed in IANA",
+    "links": [
+      "https://www.iana.org/domains/root/db/tl.html",
+      "http://www.nic.tl"
+    ],
+    "aliases": [],
+    "checked": "2026-12-27",
+    "transport": "WHOIS",
+    "capabilities": [],
+    "tlds": ".tl",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Automated access permission unverified.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "unblock": "Obtain the .tl operator’s current permitted machine query, response contract and usage limits.",
+    "reason": "IANA lists a WHOIS host. Neither a .tl-specific protocol or the terms for automated checks could be verified."
+  },
+  {
+    "id": "rdap-uz",
+    "operator": "Single Integrator for Creation and Support of State Information Systems UZINFOCOM",
+    "upstream": "rdap",
+    "operation": "RFC 9082 registry domain lookup",
+    "links": [
+      "https://www.iana.org/domains/root/db/uz.html",
+      "https://www.cctld.uz/",
+      "https://data.iana.org/rdap/dns.json"
+    ],
+    "aliases": [],
+    "checked": "2026-12-27",
+    "transport": "HTTPS RDAP",
+    "capabilities": [],
+    "tlds": ".uz",
+    "idn": "unknown",
+    "evidence": "Matching registry object supports registration. Negative remains inconclusive.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Registry RDAP usage policy applies.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "unblock": "n/a",
+    "reason": "IANA publishes the .uz registry RDAP service. No additional authoritative registration-check contract verified."
+  }
+]

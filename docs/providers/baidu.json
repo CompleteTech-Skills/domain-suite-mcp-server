@@ -1,0 +1,36 @@
+[
+  {
+    "id": "baidu-bcd",
+    "operator": "Baidu AI Cloud",
+    "aliases": ["百度智能云", "域名服务 BCD", "Baidu Cloud Domains"],
+    "upstream": "baidu-bcd",
+    "links": [
+      "https://aca.bce.baidu.com/doc/BCD/s/Qjwvymhgi",
+      "https://aca.bce.baidu.com/doc/BCD/s/pjwvymihl",
+      "https://aca.bce.baidu.com/doc/BCD/s/4jwvymhs7",
+      "https://aca.bce.baidu.com/doc/BCD/s/djwvymi5q",
+      "https://aca.bce.baidu.com/doc/BCD/s/zkprqeygq",
+      "https://cloud.baidu.com/doc/Reference/s/njwvz1yfu-en"
+    ],
+    "checked": "2026-12-27",
+    "operation": "BCD v1 GET /v1/domain/search?domain and GET /v1/domain/price?domain",
+    "transport": "HTTPS REST JSON, BCE v1 authorization",
+    "capabilities": ["check", "quote"],
+    "tlds": "BCD appendix default sets for ASCII and Chinese domains, including com, cn and 中国. ASCII labels also support com.cn, net.cn and org.cn.",
+    "idn": "Han labels and Chinese suffixes according to separate BCD defaults. Send A-labels, cap the complete encoded name at 64 characters.",
+    "evidence": "Current exact registrar observation. BCD identifies registered and reserved names. UNREGISTERED has no documented freshness guarantee or positive registry commitment, so consensus remains unknown.",
+    "auth": "Baidu Cloud account with BCD Open API permission and access keys. The introduction calls the API generally open. If the documented AccessForbidden response occurs, request authorization through Baidu support.",
+    "env": ["BAIDU_ACCESS_KEY_ID", "BAIDU_SECRET_ACCESS_KEY"],
+    "fees": "Per-read fee unknown. Domain-specific first-year, renewal and transfer-in prices in CNY. Minimum term and mandatory fee inclusion unknown.",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Single full name. Search and price query parameters contain the domain. The API guide does not document an inventory scan, suggestion or aftermarket listing operation.",
+    "sandbox": "unknown",
+    "paths": ["src/providers/baidu.ts"],
+    "tests": ["tests/baidu.test.ts"],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The published read-only contracts support checking and pricing one domain. The price table uses domain while its malformed example uses domainName and a different example name. Only a valid JSON field object identifying the requested name is accepted. No estimate or purchasable total is inferred.",
+    "unblock": "An authorized read-only sample or corrected vendor schema would verify the production price envelope. Request documentation of a registry-backed affirmative result before treating UNREGISTERED as confirmation."
+  }
+]

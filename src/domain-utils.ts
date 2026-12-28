@@ -1,12 +1,36 @@
-const COMPOUND_TLDS = new Set([
-  'co.uk',
-  'org.uk',
-  'me.uk',
-  'com.au',
-  'net.au',
-  'co.nz',
-  'com.br',
-]);
+import { domainToASCII, domainToUnicode } from 'node:url';
+import { parse } from 'tldts';
+
+function validated(input: string) {
+  const invalid = () => new Error('Expected one registrable domain under a public suffix.');
+  if (typeof input !== 'string' || input.length > 1024) throw invalid();
+  const name = input.trim().replace(/[。．｡]/g, '.').replace(/\.$/, '');
+  // The URL parser otherwise silently accepts ports, paths and percent escapes.
+  if (/[^\p{L}\p{M}\p{N}.\-\u200c\u200d\u00b7]/u.test(name)) throw invalid();
+  const ascii = domainToASCII(name);
+  if (!ascii || ascii.length > 253 || ascii.split('.').some(label =>
+    !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label) ||
+    (label.slice(2, 4) === '--' && !label.startsWith('xn--')))) throw invalid();
+  const unicode = domainToUnicode(ascii);
+  if (!unicode || /[^\p{L}\p{M}\p{N}.\-\u200c\u200d\u00b7]/u.test(unicode) ||
+      /(?<!l)·|·(?!l)/u.test(unicode)) throw invalid();
+  const info = parse(ascii, { allowPrivateDomains: false });
+  if (!info.isIcann || info.domain !== ascii || !info.publicSuffix || !info.domainWithoutSuffix) throw invalid();
+  return { domain: ascii, sld: info.domainWithoutSuffix, tld: info.publicSuffix };
+}
+
+export function normalizeDomain(input: string): string {
+  return validated(input).domain;
+}
+
+export function splitDomain(input: string): { sld: string; tld: string } {
+  const { sld, tld } = validated(input);
+  return { sld, tld };
+}
+
+export function normalizeTld(input: string): string {
+  return splitDomain('example.' + input.trim().replace(/^\./, '')).tld;
+}
 
 const STOP_WORDS = new Set([
   'a',
@@ -24,38 +48,12 @@ const STOP_WORDS = new Set([
   'with',
 ]);
 
-export function normalizeDomain(input: string): string {
-  return input.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
-}
-
-export function splitDomain(domain: string): { sld: string; tld: string } {
-  const normalized = normalizeDomain(domain);
-  const labels = normalized.split('.').filter(Boolean);
-
-  if (labels.length < 2) {
-    throw new Error(`Invalid domain: ${domain}`);
-  }
-
-  const lastTwo = labels.slice(-2).join('.');
-  if (labels.length >= 3 && COMPOUND_TLDS.has(lastTwo)) {
-    return {
-      sld: labels.slice(0, -2).join('.'),
-      tld: lastTwo,
-    };
-  }
-
-  return {
-    sld: labels.slice(0, -1).join('.'),
-    tld: labels.at(-1) ?? '',
-  };
-}
-
 export function tokenizeQuery(input: string): string[] {
   return Array.from(
     new Set(
       input
         .toLowerCase()
-        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/[^\p{L}\p{N}\p{M}\s]/gu, ' ')
         .split(/\s+/)
         .map((part) => part.trim())
         .filter((part) => part.length > 1 && !STOP_WORDS.has(part))
@@ -101,10 +99,15 @@ export function generateBaseNames(query: string, maxBaseNames = 12): string[] {
     results.add(`${words[0]}${words[1][0]}`);
   }
 
-  return Array.from(results)
-    .map((item) => item.toLowerCase().replace(/[^a-z0-9-]/g, ''))
-    .filter((item) => item.length >= 3 && item.length <= 63)
-    .slice(0, maxBaseNames);
+  const valid = new Set<string>();
+  for (const item of results) {
+    try {
+      const label = splitDomain(item + '.com').sld;
+      if (label.length >= 3) valid.add(label);
+    } catch { /* skip overlong or invalid combinations, including split code points */ }
+    if (valid.size >= maxBaseNames) break;
+  }
+  return [...valid];
 }
 
 export function expandDomains(baseNames: string[], tlds: string[]): string[] {

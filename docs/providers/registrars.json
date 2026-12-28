@@ -1,0 +1,678 @@
+[
+  {
+    "id": "godaddy",
+    "operator": "GoDaddy",
+    "aliases": [
+      "GoDaddy Domains API",
+      "gddy"
+    ],
+    "upstream": "godaddy",
+    "links": [
+      "https://developer.godaddy.com/openapi/domains-v3.json",
+      "https://developer.godaddy.com/en/docs/api-users/domains/search",
+      "https://developer.godaddy.com/en/docs/api-users/changelog/domains-batch-availability-check",
+      "https://developer.godaddy.com/en/docs/references/rest/domains/v3/quote-domain-registration",
+      "https://developer.godaddy.com/en/pricing/domains",
+      "https://developer.godaddy.com/en"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v3.1 POST check-availability with ACCURACY, GET suggestions, POST registration-quotes",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Supported GoDaddy inventory, subject to account restrictions",
+    "idn": "Punycode A-label",
+    "evidence": "Registry only with definitive=true or authoritative single-name quote. Cached zone fallback and suggestions remain inconclusive. No result cache.",
+    "auth": "Personal access token with domains.domain:read. Account billing and complete default contacts required to receive locked pricing.",
+    "env": [
+      "GODADDY_PAT"
+    ],
+    "fees": "No API fee. Simple Money uses ISO 4217 minor units. Indicative and locked registration rates exclude tax and ICANN fees. Marketplace acquisition fees distinct.",
+    "quotas": "60 requests/minute, suggestions 1–50 results, keyword at most 100 characters",
+    "batchSize": 25,
+    "restrictions": "PAT only. Single-name read-only quote uses profile defaults and discards quoteToken and resolved identities. Auctions separate.",
+    "sandbox": "unknown for v3",
+    "paths": [
+      "src/providers/registrars.ts",
+      "src/providers/registrars/common.ts"
+    ],
+    "tests": [
+      "tests/registrars.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Documented v3 discovery with inventory types distinguishing registry premium and third-party offers. Exact rates on individual eligible checks only. No order endpoint.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "godaddy-domains-v1",
+    "operator": "GoDaddy",
+    "aliases": [],
+    "upstream": "godaddy",
+    "links": [
+      "https://developer.godaddy.com/en/docs/api-users/domains",
+      "https://developer.godaddy.com/en/docs/references/rest/domains/v1/available-bulk"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 POST /domains/available",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "PAT or legacy key pair",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Legacy key authentication scheduled for deprecation in 2026. Vendor directs new integrations to PATs.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Same registrar and REST search operation. New integration uses v3 PAT and explicit inventory source.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "namecom",
+    "operator": "Name.com",
+    "aliases": [
+      "Name.com Core",
+      "Name.com v4"
+    ],
+    "upstream": "namecom",
+    "links": [
+      "https://docs.name.com/api/v1/overview",
+      "https://docs.name.com/api/v1/reference/domains/check-availability",
+      "https://docs.name.com/api/v1/reference/domains/search",
+      "https://docs.name.com/api/v1/reference/domains/zone-check",
+      "https://docs.name.com/api/v1/reference/domains/get-pricing-for-domain",
+      "https://docs.name.com/api/v1/reference/tld-pricing/tld-price-list",
+      "https://docs.name.com/guides/domain-pricing",
+      "https://docs.name.com/resources/faq"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Core v1 (1.37.0) domains:checkAvailability, domains:search, domains/{name}:getPricing, tldpricing",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Account-supported registration TLDs, Search filter up to 50 TLDs",
+    "idn": "Punycode domains. Catalog accepts ASCII TLD filters, returns Unicode.",
+    "evidence": "Real-time Check Availability. Discovery prices indicate a minimum-term total. Registry pricing for individual names. Zone Check cached twice daily is superseded by live Check Availability.",
+    "auth": "HTTP Basic with enabled account username and API token. Account 2FA/API access settings apply.",
+    "env": [
+      "NAMECOM_USERNAME",
+      "NAMECOM_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "20 requests/second, 50 domains per availability request, search timeout 0.5–12 seconds",
+    "batchSize": 50,
+    "restrictions": "Registration searches filter purchaseType. Resale includes eligible aftermarket, expiring and backorder offers only.",
+    "sandbox": "https://api.dev.name.com with separate test username and token",
+    "paths": [
+      "src/providers/registrars.ts",
+      "src/providers/registrars/common.ts"
+    ],
+    "tests": [
+      "tests/registrars.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Separate term quote for a single domain where eligible, priced at one year or two years for .ai. Bulk checks retain discovery prices as estimates. Name.com Search allows third-party acquisition offers.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "dynadot",
+    "operator": "Dynadot",
+    "aliases": [
+      "Dynadot RESTful API"
+    ],
+    "upstream": "dynadot",
+    "links": [
+      "https://www.dynadot.com/domain/api-document?api-version=2.0.0",
+      "https://www.dynadot.com/ru/domain/api-document",
+      "https://www.dynadot.com/domain/api",
+      "https://www.dynadot.com/help/question/find-API-settings"
+    ],
+    "checked": "2026-12-27",
+    "operation": "REST v2 domains/bulk_search and domains/{domain_name}/suggestion_search",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "suggest"
+    ],
+    "tlds": "Dynadot-supported TLDs",
+    "idn": "Lowercase fully qualified ASCII input. Per-TLD IDN restrictions unknown.",
+    "evidence": "Explicit source=registry with timeout requested and no low confidence. Cached fallback remains unknown.",
+    "auth": "Bearer API key. Enable API access and comply with IP restrictions.",
+    "env": [
+      "DYNADOT_API_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "Per account level. Bulk maximum 5 regular, 10 bulk, 20 super bulk on v2.",
+    "batchSize": 5,
+    "restrictions": "Regular-tier limit applied. Suggestions use one generated fully-qualified seed and TLD filters.",
+    "sandbox": "API sandbox supported for both operations",
+    "paths": [
+      "src/providers/registrars.ts",
+      "src/providers/registrars/common.ts"
+    ],
+    "tests": [
+      "tests/registrars.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "REST v2 bulk reports provenance and registration pricing. No minimum term is specified, so the amount stays unranked. See separate auction adapter.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "dynadot-api3",
+    "operator": "Dynadot",
+    "aliases": [],
+    "upstream": "dynadot",
+    "links": [
+      "https://www.dynadot.com/domain/api-commands",
+      "https://www.dynadot.com/domain/api"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Legacy API3 search",
+    "transport": "HTTPS GET with XML or JSON",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "API key",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Legacy API puts credentials in URLs",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Same registrar search available through preferred REST v2. Key never needs to appear in the query string.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "spaceship",
+    "operator": "Spaceship",
+    "aliases": [],
+    "upstream": "spaceship",
+    "links": [
+      "https://docs.spaceship.dev/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 POST domains/available, POST domains/pricing/query, GET tlds/{tld}/pricing",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "Spaceship catalog, subject to operation and registry restrictions",
+    "idn": "ASCII A-label",
+    "evidence": "Exact registration availability status. Registry freshness unspecified. Available does not independently confirm registration.",
+    "auth": "API Manager key and secret headers, domains:read permission",
+    "env": [
+      "SPACESHIP_API_KEY",
+      "SPACESHIP_API_SECRET"
+    ],
+    "fees": "unknown",
+    "quotas": "Availability and bulk pricing each 30 requests per 30 seconds. Pricing 25 requests per 5 seconds across operations. Same TLD price maximum 5 per 300 seconds.",
+    "batchSize": 20,
+    "restrictions": "One-second local request pacing. 60-second TLD cache. Promotion limits apply.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/registrars.ts",
+      "src/providers/registrars/common.ts",
+      "src/providers/registrars/spaceship.ts"
+    ],
+    "tests": [
+      "tests/registrars.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Matches domain-level prices by name. Uses pricing/query instead of deprecated premiumPricing. TLD pricing is an estimate.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "namesilo",
+    "operator": "NameSilo",
+    "aliases": [],
+    "upstream": "namesilo",
+    "links": [
+      "https://www.namesilo.com/api-reference",
+      "https://www.namesilo.com/api-reference/pages?uid=domains%2Fcheck-register-availability",
+      "https://www.namesilo.com/api-reference/pages?uid=account%2Fget-prices",
+      "https://www.namesilo.com/blog/en/api/namesilo-api-rate-limiting-avoiding-429-errors"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 /apibatch/checkRegisterAvailability, /apibatch/getPrices",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "NameSilo registration catalog",
+    "idn": "unknown",
+    "evidence": "Registrar availability and account pricing. Registry freshness unspecified.",
+    "auth": "Enabled API key in mandatory GET query",
+    "env": [
+      "NAMESILO_API_KEY"
+    ],
+    "fees": "Free API for resellers. Currency absent from documented responses.",
+    "quotas": "Endpoint ceiling 200. Automation recommendation 30–40 domains, 1 request per second and ≤5 connections per IP, ≥2 seconds between repeats.",
+    "batchSize": 40,
+    "restrictions": "Automation must use /apibatch exclusively. Local spacing 2 seconds between all requests. Suppress URL logging including proxy logs.",
+    "sandbox": "Contact NameSilo for sandbox account",
+    "paths": [
+      "src/providers/registrars.ts",
+      "src/providers/registrars/common.ts",
+      "src/providers/registrars/accounts.ts"
+    ],
+    "tests": [
+      "tests/registrars.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Automated URI and batch size follow rate-limit guidance. Price and duration preserved, unknown currency prevents ranking.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "namebright",
+    "operator": "NameBright",
+    "aliases": [
+      "TurnCommerce NameBright"
+    ],
+    "upstream": "namebright",
+    "links": [
+      "https://api.namebright.com/documentation/index.html",
+      "https://api.namebright.com/documentation/current/doc.json"
+    ],
+    "checked": "2026-12-27",
+    "operation": "NameBrightPublicApi 0.1.39.0 GET /purchase/availability/{domain}",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "tlds": "Published route restricts the final label to 2–6 ASCII letters",
+    "idn": "ASCII input only, IDN TLDs outside route syntax",
+    "evidence": "Registrar unit price and registration status. Registry freshness unspecified.",
+    "auth": "Provide a bearer access token issued by /auth/token through OAuth client credentials. Client IP restrictions apply.",
+    "env": [
+      "NAMEBRIGHT_ACCESS_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Refresh credentials outside the server. API reference mentions a replacement path, but only /purchase/availability/{domain} has the complete published operation.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/registrars.ts",
+      "src/providers/registrars/common.ts",
+      "src/providers/registrars/accounts.ts"
+    ],
+    "tests": [
+      "tests/registrars.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The OpenAPI registration status enum distinguishes renewal. Currency and minimum term omitted from unit price.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epik",
+    "operator": "Epik",
+    "aliases": [],
+    "upstream": "epik",
+    "links": [
+      "https://registrar.epik.com/docs/epik-API.pdf#page=3",
+      "https://registrar.epik.com/docs/epik-API.pdf#page=4",
+      "https://registrar.epik.com/docs/epik-API.pdf#page=12"
+    ],
+    "checked": "2026-12-27",
+    "operation": "User API check, version unknown",
+    "transport": "HTTPS form POST, XML result",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Epik-supported registries, unsupported names explicitly identified",
+    "idn": "unknown",
+    "evidence": "EPP request via Epik User API. Fresh successful check with available=true.",
+    "auth": "User API signature issued through support",
+    "env": [
+      "EPIK_SIGNATURE"
+    ],
+    "fees": "unknown",
+    "quotas": "Unknown vendor ceiling. Local batch of four follows published example.",
+    "batchSize": 4,
+    "restrictions": "Sensitive signature submitted only in POST body. No XML entities.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/registrars.ts",
+      "src/providers/registrars/common.ts",
+      "src/providers/registrars/accounts.ts"
+    ],
+    "tests": [
+      "tests/registrars.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Vendor documents EPP requests including batch check. Current account provisioning and endpoint operation require separate authorized validation.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "cloudns",
+    "operator": "ClouDNS",
+    "aliases": [],
+    "upstream": "cloudns",
+    "links": [
+      "https://www.cloudns.net/wiki/article/96/",
+      "https://www.cloudns.net/wiki/article/297/",
+      "https://www.cloudns.net/wiki/article/42/",
+      "https://github.com/ClouDNS/cloudns-php-sdk"
+    ],
+    "checked": "2026-12-27",
+    "operation": "domains/check-available.json, version unknown",
+    "transport": "HTTPS form POST, JSON",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Single name with multiple extensions",
+    "idn": "unknown",
+    "evidence": "Name-keyed registrar response with 1 or 0. Registry freshness unspecified.",
+    "auth": "Primary API user ID and password. Excludes sub-users.",
+    "env": [
+      "CLOUDNS_AUTH_ID",
+      "CLOUDNS_AUTH_PASSWORD"
+    ],
+    "fees": "unknown",
+    "quotas": "Unknown vendor ceiling. Two extensions per shared label locally, per example.",
+    "batchSize": 2,
+    "restrictions": "Only one label per request. Other labels incur separate requests.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/registrars.ts",
+      "src/providers/registrars/common.ts",
+      "src/providers/registrars/accounts.ts"
+    ],
+    "tests": [
+      "tests/registrars.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Availability return contract specifies name and status. Pricing-list docs omit success fields and amount units. No pricing adapter for this provider.",
+    "unblock": "Obtain an official pricing-list success schema including TLD keys, amounts, currency and term before adding estimates."
+  },
+  {
+    "id": "regru",
+    "operator": "REG.RU",
+    "aliases": [
+      "Рег.ру",
+      "Рег.API",
+      "Reg.Choice"
+    ],
+    "upstream": "regru",
+    "links": [
+      "https://www.reg.ru/reseller/api2doc"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Рег.API 2 domain/check, get_prices, get_suggest, get_deleted and get_rereg_data",
+    "transport": "HTTPS form POST with input_data JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Partner catalog. Suggested labels limited to listed search zones. Deletion and expiring inventory only .ru, .su and .рф.",
+    "idn": "Cyrillic supported in selected zones. API distinguishes some IDN prices.",
+    "evidence": "Registrar check, unspecified registry freshness. Deleted list covers most recent deletion date. Expiring inventory refreshes every 30 minutes.",
+    "auth": "Partner account credentials",
+    "env": [
+      "REGRU_USERNAME",
+      "REGRU_PASSWORD"
+    ],
+    "fees": "unknown",
+    "quotas": "Unknown account ceiling. Check size follows nine-name example, suggestions up to 100, deleted list up to 50,000, all inputs bounded locally.",
+    "batchSize": 9,
+    "restrictions": "Serial requests. Additional bid fields require at least 256 active domains. The domain name pattern starts at position zero. Only latest bid is reported.",
+    "sandbox": "Vendor documents test authentication, separate host unknown",
+    "paths": [
+      "src/providers/registrars.ts",
+      "src/providers/registrars/common.ts",
+      "src/providers/registrars/accounts.ts"
+    ],
+    "tests": [
+      "tests/registrars.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Annual premium pricing preserved separately from ordinary catalog prices. Suggestions and recently released names are rechecked. Expiring listings are separate.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "unstoppable",
+    "operator": "Unstoppable Domains",
+    "aliases": [
+      "Unstoppable Domains User API",
+      "ud CLI"
+    ],
+    "upstream": "unstoppable",
+    "links": [
+      "https://docs.unstoppabledomains.com/apis/user-api/openapi",
+      "https://docs.unstoppabledomains.com/apis/user-api/openapi/domain-search/domainssearch",
+      "https://docs.unstoppabledomains.com/apis/user-api/openapi/domain-search/tldlist",
+      "https://docs.unstoppabledomains.com/apis/user-api/openapi/backorders/expiredslist",
+      "https://docs.unstoppabledomains.com/user-api/overview"
+    ],
+    "checked": "2026-12-27",
+    "operation": "User API 1.0.0 POST ud_tld_list, ud_domains_search and ud_expireds_list",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "ICANN names supported by ud_tld_list. No Web3-only names.",
+    "idn": "unknown",
+    "evidence": "Registrar response. Registry freshness unspecified. User API includes UD, Sedo and Afternic inventory, plus pending-delete and backorder feeds.",
+    "auth": "User API bearer key from Unstoppable Domains account",
+    "env": [
+      "UNSTOPPABLE_API_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "Unknown request rate. Up to 10 queries, five explicit TLDs at once. Search 1–100 per page, expireds 1–500.",
+    "batchSize": 10,
+    "restrictions": "Separate credentials from reseller API. Search across requested suffixes in groups of five. Only first page within caller's limit.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/registrars.ts",
+      "src/providers/registrars/common.ts",
+      "src/providers/registrars/unstoppable.ts"
+    ],
+    "tests": [
+      "tests/registrars.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Registration requires marketplace.status=available. available alone includes resale. Amounts in cents converted once. Additional listings identify external marketplaces.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "unstoppable-reseller",
+    "operator": "Unstoppable Domains",
+    "aliases": [
+      "Unstoppable Domains Reseller API"
+    ],
+    "upstream": "unstoppable",
+    "links": [
+      "https://docs.unstoppabledomains.com/apis/reseller/quick-start",
+      "https://docs.unstoppabledomains.com/apis/reseller/implementation-guide",
+      "https://docs.unstoppabledomains.com/apis/reseller/openapi",
+      "https://docs.unstoppabledomains.com/_bundle/apis/reseller/openapi.yaml"
+    ],
+    "checked": "2026-12-27",
+    "operation": "partner/v3 GET domains, suggestions/domains, pricing/dns/domains/{name}, pricing/dns/tlds/{tld}, marketplace/domains/listings",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "DNS registration catalog. Marketplace requests require an explicit TLD list.",
+    "idn": "unknown",
+    "evidence": "Reseller status with registration subtotal. Registry freshness unspecified. Only ACTIVE aftermarket listings.",
+    "auth": "Approved reseller account, partner JWT as bearer credential",
+    "env": [
+      "UNSTOPPABLE_RESELLER_KEY"
+    ],
+    "fees": "API balance invoiced by vendor, registration search charge unknown. Sandbox free.",
+    "quotas": "Unknown request rate. Queries × suffixes ≤50. Marketplace 1–100 per page.",
+    "batchSize": 50,
+    "restrictions": "Account-specific terms. Marketplace adapter requests first page and drops owner and payout identities.",
+    "sandbox": "https://api.ud-sandbox.com/partner/v3",
+    "paths": [
+      "src/providers/registrars.ts",
+      "src/providers/registrars/common.ts",
+      "src/providers/registrars/unstoppable.ts"
+    ],
+    "tests": [
+      "tests/registrars.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Separate reseller access, offer and pricing. The same operator is not independent registration evidence.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "sav",
+    "operator": "Sav.com",
+    "aliases": [
+      "Sav"
+    ],
+    "upstream": "sav",
+    "links": [
+      "https://www5.sav.com/terms/reseller",
+      "https://sav.com/pt/legal/reseller",
+      "https://api.sav.com/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller domain lookup, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller program",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Reseller terms mention name lookup but the public API landing page did not provide request or response contracts for registration availability.",
+    "unblock": "Obtain current Sav reseller lookup documentation with access restrictions, endpoint and response schema."
+  },
+  {
+    "id": "network-solutions",
+    "operator": "Network Solutions",
+    "aliases": [],
+    "upstream": "network-solutions",
+    "links": [
+      "https://www.networksolutions.com/partners/wholesale/index.jsp",
+      "https://vdeck.networksolutions.com/legal/legal-dom-reg-reseller-agreement.html",
+      "https://www.networksolutions.com/domain-advisor"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Wholesale reseller domain lookup, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Partner or wholesale enrollment",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Wholesale and reseller programs are documented. Their public pages do not describe a supported availability endpoint or result schema. Domain Advisor is interactive.",
+    "unblock": "Obtain the current partner API or SDK reference and eligibility for programmatic lookup."
+  },
+  {
+    "id": "hover",
+    "operator": "Hover",
+    "aliases": [],
+    "upstream": "Tucows",
+    "links": [
+      "https://www.hover.com/resell-domains",
+      "https://www.hover.com/hover-connect"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Hover Connect co-branded landing page, version unknown",
+    "transport": "Interactive website",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The documented Hover integration directs visitors to an interactive search page. Programmatic reseller integrations use OpenSRS, screened separately.",
+    "unblock": "n/a"
+  }
+]

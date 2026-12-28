@@ -1,0 +1,813 @@
+{
+  "checked": "2026-12-27",
+  "catalog": "docs/providers/mcp-oss.json",
+  "queue": "docs/sources/directory-queue.jsonl",
+  "scope": "Independent io.github.* publishers, community bridges and related first-party HTTP, SDK and feed contracts. Search applies to ICANN registrable names.",
+  "counts": {
+    "queueNames": 277,
+    "initialPass": 136,
+    "additions": 126,
+    "metadataReviewed": 262,
+    "titleOnly": 15,
+    "coveredByOtherGroups": 36,
+    "metadataFalsePositives": 141,
+    "registryNamesCataloged": 85,
+    "otherCandidates": 7,
+    "catalogRows": 92,
+    "decisions": {
+      "implemented": 14,
+      "blocked": 3,
+      "duplicate": 48,
+      "excluded": 27
+    }
+  },
+  "registry": {
+    "url": "https://registry.modelcontextprotocol.io/v0.1/servers",
+    "searches": [
+      "domain",
+      "whois",
+      "rdap",
+      "registrar",
+      "tld",
+      "namecheap",
+      "porkbun",
+      "dynadot",
+      "spaceship",
+      "hostinger"
+    ],
+    "pagination": "GET with search, version=latest and limit=100. Follow metadata.nextCursor as cursor until absent (safety cap 15 pages per term, never hit). Intersect names with io.github.* in the shared queue. Fetch unmatched first-pass manifests and second-pass entries except host apify.com by their directory version.",
+    "versionUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/{URL-encoded-name}/versions/{version}",
+    "pages": [
+      {
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=domain&version=latest&limit=100",
+        "count": 100,
+        "sha256": "d7a949b68d64b2490edf16c39cbff8740b3b05ff35d1759d94ed05b95dbc3392"
+      },
+      {
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=domain&version=latest&limit=100&cursor=com.zrazu%2Fdomain-passport%3A1.0.1",
+        "count": 100,
+        "sha256": "378c0c51f9d6f66067e7f7304c03d30918834c70ec1111cd5c4fa1c3769dcc83"
+      },
+      {
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=domain&version=latest&limit=100&cursor=io.github.Spacemandomains%2Flibrary-mcp%3A1.2.0",
+        "count": 100,
+        "sha256": "e2a1e0a4f3be072f5035e4666a8668c2ab85d53e95dd9d5209d8b9b6e778e7da"
+      },
+      {
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=domain&version=latest&limit=100&cursor=jp.domain-bannin%2Fdomain-bannin%3A0.2.0",
+        "count": 28,
+        "sha256": "41da4bc09b241b237526568cb88869f61f2dd2164f1194d0f6fdbfdef57df724"
+      },
+      {
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=dynadot&version=latest&limit=100",
+        "count": 2,
+        "sha256": "3e3e73d0b64881e36e5f7384a0882fbdf47f2dc473fb343b66179a385181c808"
+      },
+      {
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=hostinger&version=latest&limit=100",
+        "count": 2,
+        "sha256": "fafc7bde0a232a9482e8a2c102ccdcd620c1efc26748db74dcdb14232f1ff5b3"
+      },
+      {
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=namecheap&version=latest&limit=100",
+        "count": 3,
+        "sha256": "450c8c18ed328a811c32e6922e5ddbdc910c5c1d1dd9653b088fc51ee6a512d0"
+      },
+      {
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=porkbun&version=latest&limit=100",
+        "count": 5,
+        "sha256": "f429dd579b8cbbe653f0a18fdc15c81e4910ab8a424f0925b298a7fd61f1212c"
+      },
+      {
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=rdap&version=latest&limit=100",
+        "count": 24,
+        "sha256": "701e024f4faa8225b4081be3b679f2e93aaaf9a03f9b669165e05f30838cb2da"
+      },
+      {
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=registrar&version=latest&limit=100",
+        "count": 11,
+        "sha256": "9a2bf083678528f19169309e51f0155b5d9cf0ba38e10d05eadcb3a2c97c83cc"
+      },
+      {
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=spaceship&version=latest&limit=100",
+        "count": 3,
+        "sha256": "83a5490989fc26f7f880d47fb35883e66ada1dd0606460ac9626e6798c1760e4"
+      },
+      {
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=tld&version=latest&limit=100",
+        "count": 19,
+        "sha256": "94170c665d17df12be13788ae3f479420a7496df335655b4983e7861e8ef0737"
+      },
+      {
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=whois&version=latest&limit=100",
+        "count": 43,
+        "sha256": "cf073fa13f1b99b423b573dc1ed8aad93eaede5567c5f09c1c14ed0cda75b8e3"
+      }
+    ],
+    "versionLookups": 133,
+    "versionSetSha256": "83c35550e9e62684656c61c370427077f0469fce2ec0e030a2f37d529e1db89d",
+    "versionHashMethod": "Sort the individual version URLs lexically. Concatenate their binary SHA-256 response digests and hash the result with SHA-256.",
+    "titleOnly": [
+      "io.github.AnshumanAtrey/company-contact-list",
+      "io.github.GeminiGeorge22/email-verifier-mcp",
+      "io.github.apifymcpfactory-droid/career-site-posting-index",
+      "io.github.apifymcpfactory-droid/google-search-position-review",
+      "io.github.biome-venture/apify-b2b-workflows",
+      "io.github.bkeller-research/google-ads-transparency-center",
+      "io.github.bkeller-research/google-play-app-check",
+      "io.github.bkeller-research/hiring-signal-check",
+      "io.github.danielhagever/career-site-jobs",
+      "io.github.deepakshe/youtube-channel-sponsor-email-lead-finder-mcp-api",
+      "io.github.fxjima/shopify-woocommerce-store-intelligence",
+      "io.github.kriton-dev/dns-and-email-auth",
+      "io.github.qiaoxutaoa-sketch/donecove-b2b-saas-enricher-mcp",
+      "io.github.sumitrmardy/website-contact-finder",
+      "io.github.winters-works-co/bulk-email-verifier"
+    ],
+    "otherCatalogs": {
+      "io.github.ABTdomain/domainkits-mcp": "mcp-market",
+      "io.github.CloudCorpRecords/hostrates": "hosting-more",
+      "io.github.Eronmmer/bloomfilter": "oss-retail",
+      "io.github.IlumCI/valtgeist-domains": "mcp-market",
+      "io.github.PaKish-NET/globnic-domains": "mcp-market",
+      "io.github.PrometheusAgency/expired-domain-screener": "mcp-market",
+      "io.github.Rakesh1002/namemyapp": "oss-retail",
+      "io.github.Thingscorp/thatmgmt-mcp": "oss-retail",
+      "io.github.WeeCi/mektup-mcp": "oss-retail",
+      "io.github.WhoisFreaks/whoisfreaks-mcp-server": "indirect",
+      "io.github.Whoisjson/mcp-server": "indirect",
+      "io.github.apifymcpfactory-droid/domain-health-audit": "mcp-more",
+      "io.github.apifymcpfactory-droid/email-domain-checker": "mcp-more",
+      "io.github.benthepythondev00/feedrail-expired-domains-mcp": "mcp-market",
+      "io.github.borglayerdev/borglayer-mcp": "oss-retail",
+      "io.github.codecasastudios/cheapcheaphosting": "oss-retail",
+      "io.github.danboabes/mcpdomain": "mcp-reg",
+      "io.github.dang13021993/olacheap": "hosting-more",
+      "io.github.datamynt/pekt": "oss-retail",
+      "io.github.hostinger/hostinger-api-mcp": "hosting",
+      "io.github.ip2whois/mcp-ip2whois": "indirect",
+      "io.github.kody-w/rapp-domains": "mcp-data",
+      "io.github.kody-w/rapp-name-finder": "mcp-data",
+      "io.github.kody-w/raptr-domains": "mcp-data",
+      "io.github.kody-w/raptr-names": "mcp-data",
+      "io.github.lemacarl/karu": "oss-retail",
+      "io.github.midnight-rgb/mcp": "oss-retail",
+      "io.github.mouhabmzibra-rgb/seo-backlinks": "oss-retail",
+      "io.github.nach-dakwale/domaincheckr": "mcp-reg",
+      "io.github.nach-dakwale/instadomain": "oss-retail",
+      "io.github.nicenic-official/nicenic-mcp": "hosting-more",
+      "io.github.noclickapp/noclick": "oss-retail",
+      "io.github.pepabo/muumuu-domain-mcp": "mcp-reg",
+      "io.github.tashfeenahmed/agentdomains-mcp": "mcp-reg",
+      "io.github.umairalisadaqat/weinc-domain": "mcp-reg",
+      "io.github.whois-api-llc/mcp-whoisxmlapi": "indirect"
+    },
+    "metadataScreenOnly": [
+      "io.github.Ahmedmkarrar/simpleverifier",
+      "io.github.AnshumanAtrey/domain-history-contact-osint",
+      "io.github.Berrkaydev/company-email-finder-by-domain",
+      "io.github.BigBoyWeazle/mailmoose",
+      "io.github.Br0ski777/email-finder",
+      "io.github.Burapa-J/apexsignal-b2b-mcp-suite",
+      "io.github.CPOFPUNJAB/domain-whois-ssl-dmarc-mcp",
+      "io.github.Check-Domain-Rating/checkdomainrating",
+      "io.github.CloudCorpRecords/answerscope",
+      "io.github.CloudCorpRecords/domainshield",
+      "io.github.CollinJ0/vendorcheck",
+      "io.github.CyberMax-tools/creative-commons-images",
+      "io.github.CyberMax-tools/domain-authority",
+      "io.github.CyberMax-tools/domain-intel",
+      "io.github.CyberPunk11147/cyberwarex-domain-intel",
+      "io.github.DataLeadsPRO/company-enrichment",
+      "io.github.Dawaxwx/email-check",
+      "io.github.Devansh-365/moz-domain-authority",
+      "io.github.Evozim/domain-authority-checker-mcp",
+      "io.github.Evozim/domain-dnssec-trust-verifier-mcp",
+      "io.github.Fiction000/yomeru-mcp",
+      "io.github.GhazwanAlemara/cre-dominion",
+      "io.github.HealthCheckEmail/mcp-server",
+      "io.github.Integrity-Os/deliverability-doctor",
+      "io.github.Joshuv-AI/tower-of-babel",
+      "io.github.Jueller/klonker-domain-stack-profiler",
+      "io.github.Lucasyeer/domain-intel-mcp",
+      "io.github.Maffiay/outbound-armor-b2b-domain-kyb-mcp",
+      "io.github.MagzhanSan/snowleo-risk",
+      "io.github.MatchKraft/matchkraft-mcp",
+      "io.github.Monkeydscraping/google-ads-domain-checker",
+      "io.github.NELPROINC/nel-veil",
+      "io.github.NadaHo/domain-authority-checker",
+      "io.github.OrtaMarco/domain-security-mcp-server",
+      "io.github.Radarbg/bulk-website-contacts",
+      "io.github.Radarbg/disposable-email-check",
+      "io.github.Radarbg/ssl-certificate-check",
+      "io.github.Rafi-siddiq/domain-intelligence",
+      "io.github.Red-Center-Studio/rcs-tools",
+      "io.github.SandeepAi369/searchwala",
+      "io.github.Spacemandomains/mcp-registry-search",
+      "io.github.TaroSchenker/tarot-card-data",
+      "io.github.TudorLane/tudorlane-monitors-watches",
+      "io.github.addshoppers/minty-mcp",
+      "io.github.addychang/miniurl",
+      "io.github.aiispower/easyserp",
+      "io.github.aiterra-il/israel-mcp",
+      "io.github.akshaycu777-ui/bouncelens-email-check",
+      "io.github.allengoldon/rdap-asn-bgp-whois-radar-mcp",
+      "io.github.aloth/cred-1",
+      "io.github.andacuzel/citehound",
+      "io.github.bepolabs/domain-rdap",
+      "io.github.bkeller-research/domain-intel-check",
+      "io.github.chomkaevan/public-domain-check",
+      "io.github.chtwebllc/counterparty-check",
+      "io.github.chunyunglo/domain-dns-trust-checker",
+      "io.github.clytjpgemini/domain-security-audit",
+      "io.github.cognesian/rgpd-asset-check",
+      "io.github.cyanheads/interpro-mcp-server",
+      "io.github.datadmon/company-domain-finder",
+      "io.github.dev-shiki/outbound-domain-preflight",
+      "io.github.devinkso/x402-utility-mcp",
+      "io.github.dfrausto9/document-apis",
+      "io.github.disclose/lookup-disclose-io",
+      "io.github.dlove-png/price-point-plus",
+      "io.github.dominion525/familiar-mcp",
+      "io.github.drix93/domain-intel-mcp",
+      "io.github.ebi-wp/ebisearch-mcp",
+      "io.github.fernandoguiraud16-coder/website-tech-dns-whois-ssl",
+      "io.github.findemailapi/findemailapi-mcp",
+      "io.github.firebearss/korean-shop-business-check",
+      "io.github.forgemeshlabs/library-mcp",
+      "io.github.futurebets/placement-api",
+      "io.github.gridinsoft/inspector",
+      "io.github.gyunduz/alba-domain-monitor",
+      "io.github.hernaninverso/eleion-scanner-mcp",
+      "io.github.hgreene624/domain-techstack-dns-osint",
+      "io.github.hushmind3/dominion-invite-mcp",
+      "io.github.iparadise71/x402-web-tools",
+      "io.github.james-robson/push-realm",
+      "io.github.jbobbink/glippy-mcp",
+      "io.github.johnnywon/plaramail",
+      "io.github.liujiayi7-vic/company-domain-intel",
+      "io.github.mcp-dir/detran_mg_reg_intencao_venda-mcp",
+      "io.github.mettini/domain-lookup",
+      "io.github.miguelgandia/enchantedcolony",
+      "io.github.mrfentmen/dnstwister-mcp",
+      "io.github.mrfentmen/interpro-mcp",
+      "io.github.mrfentmen/poetrydb-mcp",
+      "io.github.mrfentmen/registrar-audit-mcp",
+      "io.github.mrfentmen/registrar-checklist-mcp",
+      "io.github.mrfentmen/registrar-compare-mcp",
+      "io.github.mrfentmen/registrar-guide-mcp",
+      "io.github.mrfentmen/registrar-planner-mcp",
+      "io.github.mrfentmen/registrar-tracker-mcp",
+      "io.github.mrfentmen/wikisource-mcp",
+      "io.github.muammar-yacoob/bottled",
+      "io.github.muammar-yacoob/sellular",
+      "io.github.nerdydata/mcp",
+      "io.github.openIE-dev/commons-scholar",
+      "io.github.overwatchdominion-stack/x402-sec-defi-data-mcp",
+      "io.github.pagecraftAPI/domain-whois-lookup",
+      "io.github.pagecraftAPI/lead-contact-enricher",
+      "io.github.parnasheps-eng/dark-search-protocol",
+      "io.github.pcp183/domain-check",
+      "io.github.pcp183/email-verify",
+      "io.github.physics-star-cat/databutler-provenance",
+      "io.github.pipeworx-io/nl-rechtspraak",
+      "io.github.pipeworx-io/snov",
+      "io.github.pubsign/pubsign",
+      "io.github.pucilpet/linkcensus-mcp",
+      "io.github.richelo/isitdisposable-mcp",
+      "io.github.rz-apiflow-studio/domain-intel-mcp",
+      "io.github.saravanaspar/zevuki-connect",
+      "io.github.scott2121/bookstore4agents",
+      "io.github.seanpark1222/edgeradar-b2b-battlecard-pricing-monitor",
+      "io.github.serkandrgn/glympt",
+      "io.github.serper-live/serper-live-mcp",
+      "io.github.shawmena-dotcom/creative-commons-images",
+      "io.github.shawmena-dotcom/domain-authority",
+      "io.github.shawmena-dotcom/domain-intel",
+      "io.github.siopenany/ai-search-visibility-mcp",
+      "io.github.snowtimber/serp-cloud",
+      "io.github.stellalytics/website-domain-intelligence",
+      "io.github.storewatch-tools/domain-lookup",
+      "io.github.theluckystrike/apnic-rdap-apac-network-mcp",
+      "io.github.theluckystrike/arin-rdap-ip-org-lookup-mcp",
+      "io.github.theluckystrike/backlink-checker",
+      "io.github.theluckystrike/ripe-ncc-rdap-network-intel-mcp",
+      "io.github.theluckystrike/subdomain-finder-mcp",
+      "io.github.troyhunt/hibp",
+      "io.github.vdineshk/dominion-observatory",
+      "io.github.vmoranv/jshookmcp",
+      "io.github.w0h1v/shodan",
+      "io.github.whoisgloom/domain-tech-intel-mcp-server",
+      "io.github.whthpnd/wayback-machine-domain-history",
+      "io.github.wrenfielddata/seo-data",
+      "io.github.xinxinhenaixin/emailfinder-mcp",
+      "io.github.yasaiiko/vetto",
+      "io.github.yun87457-web/google-ads-transparency-mcp",
+      "io.github.yvonne-chow/htmlpub-mcp"
+    ],
+    "metadataRule": "Name and description filter for domain availability, registration data, registrar pricing, brand naming, sale or expiry inventory. Other results advertise unrelated email, network, SEO, risk, content or non-DNS domain services. Title-only Apify entries matched the broad scan but no registration search term in their names. Recheck titles and manifests for new operations on resume."
+  },
+  "followupQueries": [
+    "CloudCorpRecords domainavail domaincheck domain name availability api github",
+    "DomainROC domain advisor MCP 官方 文档 域名 可用性 查询",
+    "site:pipeworx.io domains MCP check_availability find_available_domains",
+    "site:namingworks.com developers check_com",
+    "site:forestfactory.dev domain preflight RDAP domain names tools",
+    "io.github.therealMrFunGuy whois-lookup availability MCP",
+    "site:github.com/cputop/tldmint-mcp /api/check domain available status",
+    "site:tldmint.com /api/check JSON domains example status",
+    "site:github.com/domainscout domain availability RDAP Spaceship Cloudflare Name.com"
+  ],
+  "followupMethod": "Review first page of web results, official links from the manifest and explicit paths in the source list. Read operator website documentation, OpenAPI and public repository blobs without invoking tools or installing packages. The catalog links the primary source for each decision and further investigation.",
+  "deduplication": "Collapse versions by full Registry name. Direct vendor endpoints replace wrappers when the operation is equivalent. Group generic public data relays by protocol and retain distinct seller prices, bulk access, generated ideas, feeds and mixed services with shared upstream identifiers.",
+  "snapshots": {
+    "officialDocs": [
+      {
+        "url": "https://www.domainroc.com/domain-advisor",
+        "sha256": "db2e20c77cd172a48e9be54495940b67d9e27ff2e83ba372d2acb151e1a7b3aa"
+      },
+      {
+        "url": "https://digmyname.com/api",
+        "sha256": "7b1024bcfe0687f095ee0de5b55b6b7a7f7cd5810750204dcc1a9d9f2ed95c56"
+      },
+      {
+        "url": "https://dotslug.com/docs",
+        "sha256": "4d007cbfbddb0326bd5bbc719ccc4783fb7afe087fcd713d8e782d087dec0d44"
+      },
+      {
+        "url": "https://domainsearchking.com/domain-availability-api.md",
+        "sha256": "d14a8571e9a42f3f321bf5985acb875c65d584933cdbaa8484a3eb61a53bb69d"
+      },
+      {
+        "url": "https://domainsearchking.com/.well-known/mcp/server-card.json",
+        "sha256": "8baa5db5b0c42b4589f4a0ef4b60cd9066f2adf3d537be3d9255c7febb0d3873"
+      },
+      {
+        "url": "https://domainsearchking.com/skill.md",
+        "sha256": "24508560d61d0b58d069c35ad9ea80ecbf704c7f67de68d3fca02ea4b191e854"
+      },
+      {
+        "url": "https://domainsearchking.com/llms.txt",
+        "sha256": "c685be7fccdd6380f72d2d8b706713ce423199beb28d6953c2d6c64ace1166b8"
+      },
+      {
+        "url": "https://domainsearchking.com/mcp",
+        "sha256": "ca8d114c66dc1b1ec401c6386666aaf192c62989e35884a10f6163d788f881e6"
+      },
+      {
+        "url": "https://namingworks.com/developers",
+        "sha256": "6ddf4604905920faf9995ff3831444680bd4d4d2d801deca55e2cf1464341f64"
+      },
+      {
+        "url": "https://namingworks.com",
+        "sha256": "fd149ff3f14964507ada25f61fa3a0e52cb832efd5aee5f55c2f4252b9910339"
+      },
+      {
+        "url": "https://neeyau.app/namecheck.html",
+        "sha256": "4600f3c3f1a592a1e6e0747adf5cadce722eca777f1bdeb16340a604ae8d94ea"
+      },
+      {
+        "url": "https://domain-discovery.remotify.run",
+        "sha256": "e416d3dbcee663dc0add5fb49e5d8641d44a23b023446266cb271ec80cea0b1e"
+      },
+      {
+        "url": "https://tldmint.com/ai-api/",
+        "sha256": "9e7041c657f14b2f5caa717ade64e6e753428fbd5b23779d089cdcf96c8febd3"
+      },
+      {
+        "url": "https://tldmint.com/openapi.json",
+        "sha256": "cc7dd31f2bad01dc1ef61a08b50a1505b110a776098c4283df45311c224028a5"
+      },
+      {
+        "url": "https://vee3.io/docs/domains/domains-availability",
+        "sha256": "71326cb23a6ee20142b55a2b9aa21fb351498655a2ed3e3bdbd83972197c0d5e"
+      },
+      {
+        "url": "https://vee3.io/docs",
+        "sha256": "f5d47ba9c91a7b5d6be38994b2976d1d74d911e07675c7504c735103d8a33bbc"
+      },
+      {
+        "url": "https://vee3.io/capabilities/domains",
+        "sha256": "bef00399f91be6d781351b829c81e044148309ae25ac3cc49355659f3b2984fe"
+      },
+      {
+        "url": "https://vee3.io/docs/domains/domains-registration-quote",
+        "sha256": "441097ff9891252d20b2d95a24d8e181d7a3f0732233c5c551d9b5d8d7e8656b"
+      },
+      {
+        "url": "https://vee3.io",
+        "sha256": "97fbd8409d389b92676924c85bac82974ac11fd34d9bbdb40b6b4ffd4a6b7931"
+      }
+    ],
+    "publicGithubBlobs": [
+      {
+        "repository": "CloudCorpRecords/domainavail",
+        "path": "README.md",
+        "blob": "3074af880c0bd45e001d52aa1cb8cd57407bc508"
+      },
+      {
+        "repository": "CloudCorpRecords/domaincheck",
+        "path": "README.md",
+        "blob": "81cf9b3d12fc2121c7e845cf377ba9521fdfc889"
+      },
+      {
+        "repository": "CloudCorpRecords/domainguide",
+        "path": "README.md",
+        "blob": "49bde1dac300047857eb348c691a47b7c5903e31"
+      },
+      {
+        "repository": "CloudCorpRecords/domainledger",
+        "path": "README.md",
+        "blob": "a833a87e7f9e8a74ef97fe2dc04b3fab0c2e7184"
+      },
+      {
+        "repository": "PublicFreeSuffix/PublicFreeSuffix",
+        "path": "README.md",
+        "blob": "ddeba76e2aaf71e91aa17de7fc5fff72b91ff94b"
+      },
+      {
+        "repository": "Sra1Phani/domain-finder",
+        "path": "README.md",
+        "blob": "1693e1637d4f2bfa04dbf1cd09d788877b19aa51"
+      },
+      {
+        "repository": "Sra1Phani/domain-finder",
+        "path": "lib/mcp/register.ts",
+        "blob": "45c2b29b59d248e74fd1a75b833fe51cbbf87eb9"
+      },
+      {
+        "repository": "Sra1Phani/domain-finder",
+        "path": "lib/mcp/handlers.ts",
+        "blob": "bd5f10ee9f11e8c928fa58716a17de070b0a39bf"
+      },
+      {
+        "repository": "Sra1Phani/domain-finder",
+        "path": "packages/core/src/brand.ts",
+        "blob": "cda88c0934082167adb986dbf27ab0a605e9b991"
+      },
+      {
+        "repository": "Sra1Phani/domain-finder",
+        "path": "packages/core/src/rdap-status.ts",
+        "blob": "c7fe16d41d0549043e128e8fe0121e4962ce4487"
+      },
+      {
+        "repository": "WeAreBraveLabs/domain-checker-mcp",
+        "path": "README.md",
+        "blob": "ad2dbaf21d5715d35f7a17bdeac7f33f7b1532d7"
+      },
+      {
+        "repository": "cputop/tldmint-mcp",
+        "path": "README.md",
+        "blob": "e0ce1e2de1574d3daf938eb2af5868f2dde575bb"
+      },
+      {
+        "repository": "cputop/tldmint-mcp",
+        "path": "dist/tldmint-widget.min.js",
+        "blob": "67a964f9e2a2fb1461d9a9b32cafad79fe4016e5"
+      },
+      {
+        "repository": "dorukardahan/domain-search-mcp",
+        "path": "README.md",
+        "blob": "7739a0e0995ef212fbacb25c774c5058f477235c"
+      },
+      {
+        "repository": "halfaipg/domain-finder-mcp",
+        "path": "README.md",
+        "blob": "b3bad97cded01dfb9d21aed9198e45cf799b60cc"
+      },
+      {
+        "repository": "johnsmalls22-rgb/domain-search-king-mcp",
+        "path": "README.md",
+        "blob": "8695643d466ae12cfa3ee4dc62abe727073bbcd4"
+      },
+      {
+        "repository": "onlsol/domain-discovery.remotify.run",
+        "path": "README.md",
+        "blob": "eedcbfb364fdd9977ffcf2983c042b805a04918f"
+      },
+      {
+        "repository": "pipeworx-io/mcp-domains",
+        "path": "README.md",
+        "blob": "0a3b758b3a990b4df3713c2d8448571abbbafa5b"
+      },
+      {
+        "repository": "pipeworx-io/mcp-domains",
+        "path": "tools.json",
+        "blob": "b6385b7d4f6d25177ac8ec063ea5fa41c79d1ab2"
+      },
+      {
+        "repository": "saidutt46/domain-check",
+        "path": "README.md",
+        "blob": "052ba3ae621a7e2b26d8aa27b86421cc22c02a49"
+      },
+      {
+        "repository": "seomarlboro/digmyname",
+        "path": "README.md",
+        "blob": "694d1692f2c944ee3ad44e37f584a404870e02ea"
+      },
+      {
+        "repository": "seomarlboro/digmyname",
+        "path": "supabase/functions/public-api/index.ts",
+        "blob": "af38cf1504b171a286c5ac2a3f4de22978e5342e"
+      },
+      {
+        "repository": "seomarlboro/digmyname",
+        "path": "supabase/functions/public-api/rules.ts",
+        "blob": "df5e785f17d688cd9bdeeeecbcb1483ee3026c86"
+      },
+      {
+        "repository": "sinianchu9/aiyucha-mcp-server",
+        "path": "README.md",
+        "blob": "a9cd28f5ee98524f654ed061f83e93e09c3c7bc8"
+      },
+      {
+        "repository": "sonwr/mcp-domain-radar",
+        "path": "README.md",
+        "blob": "133505ae5500b8ebdd5390a02bf58003f8fc4dee"
+      },
+      {
+        "repository": "sonwr/mcp-domain-radar",
+        "path": "src/index.ts",
+        "blob": "cca3514d50b65d2fc8443a170a51336f85c84080"
+      },
+      {
+        "repository": "stucchi/domain-check-mcp",
+        "path": "README.md",
+        "blob": "207136ceb31a1fb0fd866e6725a4cfa0f6d708b0"
+      },
+      {
+        "repository": "ziggythebot/namecheap-mcp",
+        "path": "README.md",
+        "blob": "b466c9be65e6e63e570717d658a9691427b36213"
+      },
+      {
+        "repository": "sinianchu9/domainroc-mcp-server",
+        "path": "README.md",
+        "blob": "e2268eedcb926fd07c8c50e08495ba6bdceef31b"
+      },
+      {
+        "repository": "sinianchu9/domainroc-mcp-server",
+        "path": "src/domainroc_mcp/server.py",
+        "blob": "be886dfc6c852c7dd8b18623c0270137a306c10e"
+      },
+      {
+        "repository": "sinianchu9/domainroc-mcp-server",
+        "path": "src/domainroc_mcp/account.py",
+        "blob": "0c8952de6002163afb60272d639b3c27c40ebd83"
+      },
+      {
+        "repository": "sinianchu9/domainroc-mcp-server",
+        "path": "docs/DEMO.md",
+        "blob": "5154b402674483b6b3b0bff90f7df2d99450e21d"
+      },
+      {
+        "repository": "CloudCorpRecords/sweepdot",
+        "path": "README.md",
+        "blob": "309f540776aa4c2a5e54a6c9828fea4e3a627ca1"
+      },
+      {
+        "repository": "CloudCorpRecords/hostrates",
+        "path": "README.md",
+        "blob": "582281ff3f5fd04a4b708d813c7d5cfc9c4eabf2"
+      },
+      {
+        "repository": "Rakesh1002/namemyapp-mcp",
+        "path": "README.md",
+        "blob": "9194f85a427f0ae220ca9ef23aa6b0d112f88eb0"
+      },
+      {
+        "repository": "alltuner/vacant",
+        "path": "README.md",
+        "blob": "0ca0feae632222f4b185606f52d3f3cd8932c746"
+      },
+      {
+        "repository": "dotslug/dotslug",
+        "path": "README.md",
+        "blob": "cc4e464025f1e602e192773a5a60cb9d9703ec04"
+      },
+      {
+        "repository": "dotslug/dotslug",
+        "path": "bin/dotslug.mjs",
+        "blob": "a1bfdf38bd8ca6db90674500085b8f370b3e183a"
+      },
+      {
+        "repository": "einiba/canyougrab-api",
+        "path": "README.md",
+        "blob": "4ed62d60eee0fc95d12d4c5f64781a4a635f3a7c"
+      },
+      {
+        "repository": "einiba/canyougrab-api",
+        "path": "portal/config/routes.oas.json",
+        "blob": "c2e994ae20d76b969ba1b0c6cbeb11b5284d3825"
+      },
+      {
+        "repository": "maximilianfeix/shortfree",
+        "path": "README.md",
+        "blob": "1ad98076e59508fb1b24e9aa3e1b79f5e68cf1d3"
+      },
+      {
+        "repository": "maximilianfeix/shortfree",
+        "path": "docs/api.md",
+        "blob": "1775a2255ab903ffa74a95f322c2d37a4d4713ff"
+      },
+      {
+        "repository": "maximilianfeix/shortfree",
+        "path": "docs/openapi.yaml",
+        "blob": "5837eeca80a74e6be45c232fc9527293a1298d4f"
+      },
+      {
+        "repository": "minanyang/nameable",
+        "path": "README.md",
+        "blob": "8d9fb7be4e3e9be7aea5b47763f1954f0379b01d"
+      },
+      {
+        "repository": "Misar-AI/misardev-mcp",
+        "path": "README.md",
+        "blob": "c86529d48d565dee6f7d39c74631ec4c39f8764a"
+      },
+      {
+        "repository": "BartWaardenburg/spaceship-mcp",
+        "path": "README.md",
+        "blob": "19070307b1f5c0bb8694f8eb4e6a264298e35ce8"
+      },
+      {
+        "repository": "lanternrow/namecheap-api-mcp",
+        "path": "README.md",
+        "blob": "975757ef526cb260498bf3aea5fbd4a0c3d2f555"
+      },
+      {
+        "repository": "lzx3in/mcp-aliyun-domain",
+        "path": "README.md",
+        "blob": "7b574140779814e49adcbbdf24ce520a93745ed4"
+      },
+      {
+        "repository": "mikusnuz/dynadot-mcp",
+        "path": "README.md",
+        "blob": "968f82a28fec0628cb30676db6bdf19c61ce99ff"
+      },
+      {
+        "repository": "korobkov-v/porkbun-mcp",
+        "path": "README.md",
+        "blob": "2bbf22beb314de1c160fb8993757d04e0c5e8ef9"
+      },
+      {
+        "repository": "major/porkbun-mcp",
+        "path": "README.md",
+        "blob": "e589d652943ea9cba9a2570809b78c490c6af069"
+      },
+      {
+        "repository": "KincaidYang/whois",
+        "path": "README.md",
+        "blob": "75c389792b450a779bf6cffb68991dd6c6c40167"
+      },
+      {
+        "repository": "cyanheads/whois-mcp-server",
+        "path": "README.md",
+        "blob": "293fce3054107ce4f03c4aa9c2ea378ec6bf0210"
+      },
+      {
+        "repository": "CloudCorpRecords/freelookup",
+        "path": "README.md",
+        "blob": "d341de9eb496124551f18601afabe7b571f7c937"
+      },
+      {
+        "repository": "OlsOls4/webkit-api",
+        "path": "README.md",
+        "blob": "e016d27a33224918ceb66e3ddb46bd594a961b83"
+      },
+      {
+        "repository": "Bishop81/domainintel-mcp",
+        "path": "README.md",
+        "blob": "d73f9bc76d3bb78bd5616580c8e6f203d87590df"
+      },
+      {
+        "repository": "Br0ski777/domain-intelligence-x402",
+        "path": "README.md",
+        "blob": "fb0b0cac2329dbc9c07d93c00702abf8490c9f2a"
+      },
+      {
+        "repository": "tidyware-app/henrycrawl-domain-contacts-mcp",
+        "path": "README.md",
+        "blob": "f810f3b390bd4d798bab0f7f54078bf9361199e7"
+      },
+      {
+        "repository": "Tazzaka27/domain-intelligence-lab",
+        "path": "README.md",
+        "blob": "881efbff30a4341b9f2ce17b09c3c14ffd15d5e2"
+      },
+      {
+        "repository": "DataLeadsPRO/domain-intelligence",
+        "path": "README.md",
+        "blob": "85009d32153e3d1df2849c494d85297d23851af8"
+      },
+      {
+        "repository": "DataLink-APIs/mcp-server",
+        "path": "README.md",
+        "blob": "5b172f84017d031cbe09d413ea7eb0025e89f1b6"
+      },
+      {
+        "repository": "Dyln01/ChronoKey",
+        "path": "README.md",
+        "blob": "70a18612d5f17a3bbc8d9f35f81e384a554322bd"
+      },
+      {
+        "repository": "duskbadger5173/tokyo-data-labs-web-data-apis",
+        "path": "README.md",
+        "blob": "9208d83e09455adde6be5663a9554cfae85ad305"
+      },
+      {
+        "repository": "zColdWater/mcp-launch-audit",
+        "path": "README.md",
+        "blob": "aabbd144e4c27a0a488c182b54cd7b092bb6a2b4"
+      },
+      {
+        "repository": "pablopunk/website-audit-tools",
+        "path": "README.md",
+        "blob": "39f6bbeda3e020c0ed75ab7496b96fc25d2f3a08"
+      },
+      {
+        "repository": "minvaro-hq/minvaro-examples",
+        "path": "README.md",
+        "blob": "ef7109888364ad9be288e1b6d54f30f4e98116c6"
+      },
+      {
+        "repository": "mariasebarespersona/web-data-tools",
+        "path": "README.md",
+        "blob": "059fa0d4077705e455e31dcf42ac6381cc2aed66"
+      },
+      {
+        "repository": "web-resurrect/mcp",
+        "path": "README.md",
+        "blob": "7c27e6b9d5299d8a58580fd48a9809633f21de6e"
+      },
+      {
+        "repository": "gregm711/agent-domain-service-mcp",
+        "path": "README.md",
+        "blob": "56b337374754bf611eff4941701eb718d5f56bed"
+      },
+      {
+        "repository": "gregm711/agent-domain-service-mcp",
+        "path": "src/index.ts",
+        "blob": "201a75aa5ae03ed84f8cce6e20c2edbe19ed2942"
+      },
+      {
+        "repository": "solozerolabs/Namera",
+        "path": "README.md",
+        "blob": "3d06b44dcc069de52bc42299b4569f0399e6851b"
+      },
+      {
+        "repository": "nymrel/nymrel-plugin",
+        "path": "README.md",
+        "blob": "cb1c209a97ac7b24aecd0f428a5ab4bfea6faa7d"
+      },
+      {
+        "repository": "nymrel/nymrel-plugin",
+        "path": "hosted-mcp/api/index.py",
+        "blob": "33484397a53398208e02c029b25d6c2f3cdedae9"
+      },
+      {
+        "repository": "nymrel/nymrel-plugin",
+        "path": "hosted-mcp/api/public_results.py",
+        "blob": "e6b154fea8ad897947cab371284331fbc2ba96fe"
+      },
+      {
+        "repository": "Vee3io/vee3",
+        "path": "README.md",
+        "blob": "29a1b8c2b8606ea098e06b70de6c102dbb3fd852"
+      }
+    ]
+  },
+  "verification": "Synthetic tool-level fixtures in tests/mcp-oss.test.ts. Each mapped to an operator contract via the catalog. No sandbox, production or account traffic.",
+  "gaps": [
+    "The Registry and indexes are dynamic. Search does not cover unlisted servers or unpublished operations.",
+    "AgentDomainService documentation paused with HTTP 503. The SSE WHOIS listing lacks a published tool schema. Minvaro requires persistent jobs.",
+    "NamingWorks and Pipeworx document the fields of interest but lack a fixed outer envelope. Confirm with authorized samples. TLDMint check response schema remains open.",
+    "The Phani checker also queries npm. Human-facing Domain Search King registration links are parsed locally and never followed."
+  ],
+  "resume": [
+    {
+      "id": "tldmint",
+      "task": "Obtain a publisher response schema for /api/check before adding DNS-only batch evidence."
+    },
+    {
+      "id": "agent-domain-service",
+      "task": "Wait for the owner to restore the API and confirm the published SDK contract."
+    },
+    {
+      "id": "namingworks",
+      "task": "Validate the outer result envelope against a publisher sample before claiming live compatibility."
+    },
+    {
+      "id": "pipeworx-domains",
+      "task": "Validate the outer result envelope against a publisher sample before claiming live compatibility."
+    },
+    {
+      "id": "oss-therealmrfunguy-whois-lookup",
+      "task": "Request the read-only tool specification and status example from the operator, including access conditions."
+    },
+    {
+      "id": "oss-minvaro-hq-minvaro-web-data",
+      "task": "Obtain a stateless naming interface or authorize a separate bounded Actor workflow with explicit data retention controls."
+    }
+  ]
+}

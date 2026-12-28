@@ -1,0 +1,309 @@
+{
+  "checked": "2026-12-27",
+  "scope": "ICANN directory slice D, followed by related product and wrapper references. A decision applies to the published service or operation cited, not all services an operator might offer.",
+  "source": "docs/sources/directory-queue.jsonl",
+  "filter": "source == icann and lowercase host begins with d. Join ianaIds to the registrar CSV from docs/sources/directories.json, verified against its recorded SHA-256. Group repeated RDAP hosts only to suggest follow-up, never to infer the same product. DreamIT (4554) lacks a matching IANA row.",
+  "counts": {
+    "hostRows": 129,
+    "registrarIds": 132,
+    "reviewedHere": 19,
+    "linkedForCrossReview": 35,
+    "pendingPrimaryContracts": 75,
+    "catalogRows": 21,
+    "implemented": 2,
+    "blocked": 5,
+    "excluded": 13,
+    "duplicate": 1
+  },
+  "reviewedHere": {
+    "dinahosting.com": [
+      "dinahosting"
+    ],
+    "domainsbot.com": [
+      "domainsbot",
+      "domainsbot-intelligence",
+      "fossbilling-domainsbot"
+    ],
+    "domaincontext.com": [
+      "domaincontext"
+    ],
+    "dotearth.com": [
+      "dotearth"
+    ],
+    "dotalliance.com": [
+      "dotalliance"
+    ],
+    "domains.upperlink.ng": [
+      "upperlink"
+    ],
+    "dreamhost.com": [
+      "dreamhost"
+    ],
+    "domainnameshop.com": [
+      "domeneshop"
+    ],
+    "dynu.com": [
+      "dynu"
+    ],
+    "donweb.com": [
+      "donweb"
+    ],
+    "dotroll.com": [
+      "dotroll"
+    ],
+    "dnsexit.com": [
+      "dnsexit"
+    ],
+    "directnic.com": [
+      "directnic"
+    ],
+    "drop.com.au": [
+      "drop-au"
+    ],
+    "dnx.com": [
+      "dnx"
+    ],
+    "domain.com": [
+      "domaincom"
+    ],
+    "domainspot.com": [
+      "domainspot"
+    ],
+    "domainguardians.com": [
+      "domainguardians"
+    ],
+    "domaincostclub.com": [
+      "domaincostclub"
+    ]
+  },
+  "linkedForCrossReview": {
+    "dnsimpleregistrar.com": [
+      "dnsimple",
+      "dnsimple-research"
+    ],
+    "dnspod.cn": [
+      "tencent-cloud"
+    ],
+    "dnspod.com": [
+      "tencent-cloud"
+    ],
+    "domainr.com": [
+      "domainr-v2",
+      "fastly"
+    ],
+    "domainprofi.com": [
+      "nicsell"
+    ],
+    "domains.amazon": [
+      "route53"
+    ],
+    "domains.co.za": [
+      "domains-za"
+    ],
+    "domains2.squarespace.com": [
+      "squarespace"
+    ],
+    "dondominio.com": [
+      "dondominio"
+    ],
+    "dotname.co.kr": [
+      "dotname-korea"
+    ],
+    "dreamithost.com.au": [
+      "dreamit"
+    ],
+    "dynadot.com": [
+      "dynadot"
+    ],
+    "dynadot0.com": [
+      "dynadot"
+    ],
+    "dynadot1.com": [
+      "dynadot"
+    ],
+    "dynadot10.com": [
+      "dynadot"
+    ],
+    "dynadot11.com": [
+      "dynadot"
+    ],
+    "dynadot12.com": [
+      "dynadot"
+    ],
+    "dynadot13.com": [
+      "dynadot"
+    ],
+    "dynadot14.com": [
+      "dynadot"
+    ],
+    "dynadot15.com": [
+      "dynadot"
+    ],
+    "dynadot16.com": [
+      "dynadot"
+    ],
+    "dynadot17.com": [
+      "dynadot"
+    ],
+    "dynadot1700.com": [
+      "dynadot"
+    ],
+    "dynadot2.com": [
+      "dynadot"
+    ],
+    "dynadot3.com": [
+      "dynadot"
+    ],
+    "dynadot3184.com": [
+      "dynadot"
+    ],
+    "dynadot3804.com": [
+      "dynadot"
+    ],
+    "dynadot4.com": [
+      "dynadot"
+    ],
+    "dynadot5.com": [
+      "dynadot"
+    ],
+    "dynadot5706.com": [
+      "dynadot"
+    ],
+    "dynadot6.com": [
+      "dynadot"
+    ],
+    "dynadot7.com": [
+      "dynadot"
+    ],
+    "dynadot8.com": [
+      "dynadot"
+    ],
+    "dynadot9.com": [
+      "dynadot"
+    ],
+    "dynadot9266.com": [
+      "dynadot"
+    ]
+  },
+  "linksNote": "For primary sources and fixture provenance use docs/providers/icann-d.json linked by ID. Linked rows in other catalog files indicate possible overlap. Numbered Dynadot web hosts share rdap.dynadot.com, DNSPod may also have a distinct service, and domainprofi.com points to nicsell.com for auctions.",
+  "pendingPrimaryContracts": [
+    "danesconames.com",
+    "dcas.cn",
+    "ddd.com",
+    "ddns.com.au",
+    "decentdomains.net",
+    "department-of-domains.com",
+    "desertdevil.com",
+    "deutchdomains.de",
+    "dfordomains.com",
+    "dianmei.com",
+    "diggitydot.com",
+    "digit-all.mx",
+    "digitalcandy.com",
+    "direct.co.kr",
+    "discountdomainservices.com",
+    "diskon.com",
+    "diymysite.com",
+    "dnsale.com",
+    "dnsgulf.com",
+    "dntrade.com.au",
+    "do-reg.jp",
+    "docky.ly",
+    "domain-a-go-go.com",
+    "domain.cam",
+    "domain.hinet.net",
+    "domainadministration.com",
+    "domainallies.com",
+    "domainband.com",
+    "domainbulkregistration.com",
+    "domainbusinessnames.com",
+    "domaincamping.com",
+    "domaincentral.com.au",
+    "domainclip.com",
+    "domainclub.com",
+    "domaine.fr",
+    "domainhostingweb.us",
+    "domaininternetname.com",
+    "domainipr.net",
+    "domainit.com",
+    "domainjamboreellc.com",
+    "domainmantra.com",
+    "domainnamebidder.com",
+    "domainnameblvd.com",
+    "domainnamebridge.com",
+    "domainnamecom.xyz",
+    "domainnamedriveway.com",
+    "domainnamefwy.com",
+    "domainnamelookup.us",
+    "domainnameparkway.com",
+    "domainnamepath.com",
+    "domainoo.com",
+    "domainoriental.com",
+    "domainpeople.com",
+    "domainpro.com",
+    "domainregistry.com",
+    "domainregistry.de",
+    "domains.coop",
+    "domains.lt",
+    "domains.netclues.com",
+    "domains.ru",
+    "domainshype.com",
+    "domaintegrity.com",
+    "domainthenet.com",
+    "domdrill.com",
+    "dominion.domains",
+    "domtake.com",
+    "doruk.net.tr",
+    "dotarai.com",
+    "dotmedia.com",
+    "dotology.com",
+    "dotto.com",
+    "dotwee.com",
+    "dotwingo.com",
+    "doumaitech.cn",
+    "dropping.co"
+  ],
+  "queries": [
+    "DomainsBot domain suggestions API documentation JSON authentication",
+    "site:domainsbot.com \"AI\" domain suggestion API endpoint developer docs query",
+    "Domainsbot Meridian Intelligence API registered domains API reference MCP docs",
+    "site:api.domeneshop.no availability domains API",
+    "site:dreamhost.com API availability domain registration domain-info command",
+    "site:dynu.com/support/api domain registration register new domain availability check",
+    "site:domaincontext.com domainsCheck response example HTTP JSON true status",
+    "site:dinahosting.com API dominio disponible Domain_CheckAvailability",
+    "Dinahosting API github PHP Python ApiClient open source dinahosting API",
+    "site:domains.co.za API domain availability JSON API check",
+    "site:domains.upperlink.ng api documentation domain search reseller",
+    "site:donweb.com api dominios consultar disponibilidad JSON",
+    "site:dotname.co.kr API 도메인 등록 가능 여부 리셀러",
+    "site:domain.hinet.net API 網域名稱 查詢 API 註冊",
+    "site:do-reg.jp ドメイン 卸売 API 登録 確認",
+    "site:dotroll.com API domain checker elérhetőség viszonteladói",
+    "site:doruk.net.tr alan adları API bayi sorgulama",
+    "site:domains.ru API проверка свободных доменов регистратор reseller API",
+    "site:domaine.fr API disponibilité domaine revendeur documentation",
+    "site:domainregistry.de API Domains prüfen API reseller",
+    "site:domains.lt API domeno tikrinimas",
+    "site:dotarai.com API เช็ค โดเมน domain API",
+    "site:dcas.cn API 域名 注册 批量 查询",
+    "site:drop.com.au downloadable auction list API domain search uploaded files .au",
+    "site:directnic.com sale API seller listing export domains CSV",
+    "site:dotalliance.com reseller API check support software bulk",
+    "site:dotearth.com API domain reseller domain availability",
+    "site:dnsexit.com DNS API registration command API available domains",
+    "site:dnx.com API MCP availability domain search developers",
+    "site:nicsell.com API domain liste API Auktionsliste CSV Download expired auction",
+    "site:domain.com API check domain availability reseller",
+    "site:domainspot.com developer docs API domains buy",
+    "site:domaincostclub.com api reseller domain registration",
+    "site:domainguardians.com API domain brokerage availability",
+    "site:{host} API domain search reseller incl language variants and grouped quoted hostnames with OR for repeated RDAP-host clusters"
+  ],
+  "pagination": "Complete local directory slice. Search queries are representative first-result-page screens only. Opened primary references, linked non-paginated OpenAPI files and the relevant Dinahosting PDF command pages. No operational requests, credentialed results, or website automation.",
+  "gaps": [
+    "Pending hosts had no verified search contract in this pass. Continue through developer portals and reseller agreements, prioritizing alternative domains and local-language documents.",
+    "No operator licenses, private reference manuals, or sandbox API traffic. Retail browser workflows excluded in this pass might have distinct private reseller interfaces.",
+    "Additional lead com.netapi/mcp handed to the directory group."
+  ]
+}

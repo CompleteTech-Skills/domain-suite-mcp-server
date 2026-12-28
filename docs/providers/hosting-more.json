@@ -1,0 +1,1153 @@
+[
+  {
+    "id": "alldomains-uz",
+    "operator": "AllDomains.uz",
+    "aliases": [
+      "Alldomains Uzbekistan"
+    ],
+    "idn": "unknown",
+    "tlds": "Registrar catalog including .com",
+    "checked": "2026-12-27",
+    "auth": "Customer token. HTTP Basic with fixed client username.",
+    "env": [
+      "ALLDOMAINS_UZ_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "restrictions": "One label and dotted extension per request.",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "upstream": "alldomains-uz",
+    "batchSize": 1,
+    "capabilities": [
+      "check"
+    ],
+    "decision": "implemented",
+    "verification": "fixture",
+    "tests": [
+      "tests/hosting-more.test.ts"
+    ],
+    "paths": [
+      "src/providers/hosting-more.ts",
+      "src/providers/hosting-more/central-asia.ts"
+    ],
+    "links": [
+      "https://alldomains.uz/ru/api"
+    ],
+    "operation": "POST /api/client/servicedomain/check, unversioned",
+    "transport": "HTTPS JSON",
+    "evidence": "Exact registrar result, registry freshness unknown.",
+    "reason": "Documented boolean check. Only the documented unavailable error is negative."
+  },
+  {
+    "id": "pscloud-kz",
+    "operator": "PS Cloud KZ",
+    "aliases": [
+      "PS.kz",
+      "PS Cloud Services Kazakhstan"
+    ],
+    "idn": "Latin and Cyrillic subject to zone rules. The service rejects mixed alphabets. A-label handling unverified.",
+    "tlds": "Enabled zones including .kz, .com.kz and .com",
+    "checked": "2026-12-27",
+    "auth": "Region-specific application access token via X-User-Token.",
+    "env": [
+      "PSCLOUD_KZ_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "restrictions": "Local native batch cap matches published example length. Vendor maximum unknown.",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "upstream": "pscloud",
+    "batchSize": 5,
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "decision": "implemented",
+    "verification": "fixture",
+    "tests": [
+      "tests/hosting-more.test.ts"
+    ],
+    "paths": [
+      "src/providers/hosting-more.ts",
+      "src/providers/hosting-more/central-asia.ts"
+    ],
+    "links": [
+      "https://docs.ps.kz/ru/domains/api/domains-api-guide",
+      "https://docs.ps.kz/ru/cloud/tools/graphql/graphql-api",
+      "https://static-docs.archive.pscloud.io/domain-registrationdomain-availability-check-kz.txt",
+      "https://static-docs.archive.pscloud.io/domain-registrationdomain-availability-response-kz.txt"
+    ],
+    "operation": "domains.domain.checkDomains, unversioned",
+    "transport": "GraphQL over HTTPS POST",
+    "evidence": "Real-time registry check. REGISTRY_CHECK_ERROR and sales-only premium outcomes cannot affirm.",
+    "reason": "Distinct regional endpoints and authorizations. Shared PS Cloud upstream."
+  },
+  {
+    "id": "pscloud-uz",
+    "operator": "PS Cloud UZ",
+    "aliases": [
+      "PS Cloud Services Uzbekistan"
+    ],
+    "idn": "Latin and Cyrillic subject to zone rules. The service rejects mixed alphabets. A-label handling unverified.",
+    "tlds": "Enabled zones including .uz and .com",
+    "checked": "2026-12-27",
+    "auth": "Region-specific application access token via X-User-Token.",
+    "env": [
+      "PSCLOUD_UZ_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "restrictions": "Local native batch cap matches published example length. Vendor maximum unknown.",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "upstream": "pscloud",
+    "batchSize": 3,
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "decision": "implemented",
+    "verification": "fixture",
+    "tests": [
+      "tests/hosting-more.test.ts"
+    ],
+    "paths": [
+      "src/providers/hosting-more.ts",
+      "src/providers/hosting-more/central-asia.ts"
+    ],
+    "links": [
+      "https://docs.pscloud.uz/ru/domains-new/api/domains-api-guide",
+      "https://docs.ps.kz/ru/cloud/tools/graphql/graphql-api",
+      "https://static-docs.archive.pscloud.io/dodomain-availability-check.txt",
+      "https://static-docs.archive.pscloud.io/dodomain-availability-response.txt"
+    ],
+    "operation": "domains.domain.checkDomains, unversioned",
+    "transport": "GraphQL over HTTPS POST",
+    "evidence": "Real-time registry check. REGISTRY_CHECK_ERROR and sales-only premium outcomes cannot affirm.",
+    "reason": "Distinct regional endpoints and authorizations. Shared PS Cloud upstream."
+  },
+  {
+    "id": "pscloud-kz-rpc",
+    "operator": "PS.kz reseller API",
+    "aliases": [
+      "PS.kz kzdomain"
+    ],
+    "idn": "unknown",
+    "tlds": ".kz, .com.kz, .org.kz",
+    "checked": "2026-12-27",
+    "auth": "Separate API login for existing holders. Credentials in HTTPS query parameters. Never use console credentials.",
+    "env": [
+      "PSCLOUD_KZ_API_USER",
+      "PSCLOUD_KZ_API_PASSWORD"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "restrictions": "Keep URLs out of logs and proxies. New API account issuance unknown. Local cap five names per batch.",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "upstream": "pscloud",
+    "batchSize": 5,
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "decision": "implemented",
+    "verification": "fixture",
+    "tests": [
+      "tests/hosting-more.test.ts"
+    ],
+    "paths": [
+      "src/providers/hosting-more.ts",
+      "src/providers/hosting-more/central-asia.ts"
+    ],
+    "links": [
+      "https://api.ps.kz/",
+      "https://api.ps.kz/kzdomain/domain-check?format=help",
+      "https://api.ps.kz/kzdomain/get-prices?format=help"
+    ],
+    "operation": "kzdomain/domain-check, kzdomain/get-prices, unversioned",
+    "transport": "HTTPS RPC with JSON input and JSON output",
+    "evidence": "Registrar check and KZT per-year catalog, freshness unknown.",
+    "reason": "Separate access path offers the KZT catalog as well as checks. Count PS.kz only once as an operator."
+  },
+  {
+    "id": "orax",
+    "operator": "ORAX",
+    "aliases": [
+      "ORAX Uzbekistan"
+    ],
+    "idn": "unknown",
+    "tlds": "ORAX retail catalog including .uz",
+    "checked": "2026-12-27",
+    "auth": "Public, no sign-in",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Public API up to 90 requests/minute, Retry-After on HTTP 429.",
+    "restrictions": "Local catalog traversal cap of five pages of 50. WHOIS has no guaranteed freshness.",
+    "sandbox": "OAuth sandbox, public endpoints do not require OAuth.",
+    "unblock": "n/a",
+    "upstream": "orax",
+    "batchSize": 1,
+    "capabilities": [
+      "check",
+      "estimate"
+    ],
+    "decision": "implemented",
+    "verification": "fixture",
+    "tests": [
+      "tests/hosting-more.test.ts"
+    ],
+    "paths": [
+      "src/providers/hosting-more.ts",
+      "src/providers/hosting-more/central-asia.ts"
+    ],
+    "links": [
+      "https://orax.uz/ru/developers",
+      "https://orax.uz/api/openapi.json",
+      "https://orax.uz/api/docs"
+    ],
+    "operation": "v1 GET /api/v1/domains/check?domain= and /api/v1/domains/tlds",
+    "transport": "HTTPS REST JSON",
+    "evidence": "Indirect WHOIS at lookup time, age unknown. Retail USD cents for TLDs.",
+    "reason": "OpenAPI documents tri-state WHOIS and a paginated price book. Only boolean or null data and keyed available fields are consumed."
+  },
+  {
+    "id": "gethosted",
+    "operator": "GetHosted",
+    "aliases": [
+      "no.gethosted/gethosted",
+      "GetHosted Norway"
+    ],
+    "idn": "Domain and unicodeName are separate. Includes Norwegian letters.",
+    "tlds": ".no and enabled extensions in products",
+    "checked": "2026-12-27",
+    "auth": "Public, no sign-in",
+    "env": [],
+    "fees": "Prices in øre including Norwegian VAT. Buyer country can change tax.",
+    "quotas": "unknown",
+    "restrictions": "Up to ten names and forty endings. No premium registrations. Decline unanswered registry queries.",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "upstream": "gethosted",
+    "batchSize": 10,
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "suggest"
+    ],
+    "decision": "implemented",
+    "verification": "fixture",
+    "tests": [
+      "tests/hosting-more.test.ts"
+    ],
+    "paths": [
+      "src/providers/hosting-more.ts",
+      "src/providers/hosting-more/retailers.ts"
+    ],
+    "links": [
+      "https://gethosted.no/openapi.json",
+      "https://gethosted.no/en/docs/mcp",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/no.gethosted%2Fgethosted/versions/latest"
+    ],
+    "operation": "v1 searchDomains POST /api/v1/domains/search and getPricing GET /api/v1/products",
+    "transport": "HTTPS REST JSON, same reads exposed by MCP",
+    "evidence": "On-demand registry state, annual name price and catalog in NOK. Alternatives rechecked as names.",
+    "reason": "Public REST and public MCP are equivalent. The REST response is fully typed in OpenAPI."
+  },
+  {
+    "id": "globalhostia",
+    "operator": "GlobalHostia",
+    "aliases": [
+      "com.globalhostia/account",
+      "com.globalhostia/store"
+    ],
+    "idn": "unknown",
+    "tlds": "GlobalHostia catalog including .ae and .com",
+    "checked": "2026-12-27",
+    "auth": "Public, no sign-in",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "10 checked names per minute, including bulk checks.",
+    "restrictions": "Pin public reads on /mcp. Use up to three words and the first requested extension for suggestions.",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "upstream": "globalhostia",
+    "batchSize": 10,
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "suggest",
+      "resale"
+    ],
+    "decision": "implemented",
+    "verification": "fixture",
+    "tests": [
+      "tests/hosting-more.test.ts"
+    ],
+    "paths": [
+      "src/providers/hosting-more.ts",
+      "src/providers/hosting-more/storefronts.ts"
+    ],
+    "transport": "MCP Streamable HTTP, public read-only tool pins",
+    "evidence": "On-demand live registry check. Name generator unverified. Own and registrar-marketplace listings are separate.",
+    "links": [
+      "https://globalhostia.com/docs/mcp",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.globalhostia%2Fstore/versions/latest",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.globalhostia%2Faccount/versions/latest",
+      "https://boternity.com/mcp-index/server.json?name=com.globalhostia%2Faccount"
+    ],
+    "operation": "v1.0.0 check_domain_availability, bulk_check_availability, suggest_domain_names, search_premium_domains",
+    "reason": "The public tools on /mcp cover more functions than the store MCP. Ignore checkout links and free text.",
+    "limitations": "Tool semantics and inputs are documented. Accepts the typed JSON subset exercised by fixtures. No production output envelope was sampled."
+  },
+  {
+    "id": "hostamir",
+    "operator": "Hostamir",
+    "aliases": [
+      "com.hostamir/hosting"
+    ],
+    "idn": "unknown",
+    "tlds": "Retail extensions including .com and .bd",
+    "checked": "2026-12-27",
+    "auth": "Public, no sign-in",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "restrictions": "Five extensions per label. Catalog supports 40 extensions. Cross-label inventory scans disabled.",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "upstream": "hostamir",
+    "batchSize": 5,
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate"
+    ],
+    "decision": "implemented",
+    "verification": "fixture",
+    "tests": [
+      "tests/hosting-more.test.ts"
+    ],
+    "paths": [
+      "src/providers/hosting-more.ts",
+      "src/providers/hosting-more/storefronts.ts"
+    ],
+    "transport": "MCP Streamable HTTP, public read-only tool pins",
+    "evidence": "On-demand retailer lookup. Registry freshness unknown.",
+    "links": [
+      "https://hostamir.com/ai",
+      "https://hostamir.com/privacy",
+      "https://glama.ai/mcp/connectors/com.hostamir/hosting/tools/check_domain",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.hostamir%2Fhosting/versions/latest",
+      "https://boternity.com/mcp-index/server.json?name=com.hostamir%2Fhosting"
+    ],
+    "operation": "v2.1.1 check_domain and domain_prices",
+    "reason": "Public storefront tools supply BDT availability and TLD pricing for Bangladesh.",
+    "limitations": "Tool semantics and inputs are documented. Accepts the typed JSON subset exercised by fixtures. No production output envelope was sampled."
+  },
+  {
+    "id": "izhost",
+    "operator": "izHost",
+    "aliases": [
+      "com.izhost/mcp"
+    ],
+    "idn": "unknown",
+    "tlds": "izHost supported extensions",
+    "checked": "2026-12-27",
+    "auth": "Public, no sign-in",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "restrictions": "No WHOIS personal data. Price units and terms must be explicit to rank.",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "upstream": "izhost",
+    "batchSize": 1,
+    "capabilities": [
+      "check",
+      "quote",
+      "estimate"
+    ],
+    "decision": "implemented",
+    "verification": "fixture",
+    "tests": [
+      "tests/hosting-more.test.ts"
+    ],
+    "paths": [
+      "src/providers/hosting-more.ts",
+      "src/providers/hosting-more/storefronts.ts"
+    ],
+    "transport": "MCP Streamable HTTP, public read-only tool pins",
+    "evidence": "On-demand retailer lookup. Registry freshness unknown.",
+    "links": [
+      "https://www.izhost.com/en/tools/ai-connect",
+      "https://izhost.com/index.php/tr/araclar/ai-baglanti",
+      "https://github.com/CloudCorpRecords/hostrates",
+      "https://glama.ai/mcp/connectors/com.izhost/mcp/tools/check_domain_availability",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.izhost%2Fmcp/versions/latest",
+      "https://boternity.com/mcp-index/server.json?name=com.izhost%2Fmcp"
+    ],
+    "operation": "v1.0.0 check_domain_availability and get_domain_pricing",
+    "reason": "Use first-party Turkish MCP. Exact amount retained separately when no term is documented.",
+    "limitations": "Tool semantics and inputs are documented. Accepts the typed JSON subset exercised by fixtures. No production output envelope was sampled."
+  },
+  {
+    "id": "evrohost",
+    "operator": "EvroHost",
+    "aliases": [
+      "ua.com.evrohost/hosting"
+    ],
+    "idn": "unknown",
+    "tlds": "Storefront zones including .com.ua",
+    "checked": "2026-12-27",
+    "auth": "Public, no sign-in",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "restrictions": "Single-name lookup. Restricted or unknown are distinct from available.",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "upstream": "evrohost",
+    "batchSize": 1,
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "decision": "implemented",
+    "verification": "fixture",
+    "tests": [
+      "tests/hosting-more.test.ts"
+    ],
+    "paths": [
+      "src/providers/hosting-more.ts",
+      "src/providers/hosting-more/storefronts.ts"
+    ],
+    "transport": "MCP Streamable HTTP, public read-only tool pins",
+    "evidence": "Live retailer response, registry upstream unknown. Prices per year in UAH.",
+    "links": [
+      "https://evrohost.com.ua/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/ua.com.evrohost%2Fhosting/versions/latest",
+      "https://boternity.com/mcp-index/server.json?name=ua.com.evrohost%2Fhosting"
+    ],
+    "operation": "v1.0.0 check_domain_availability",
+    "reason": "EvroHost publishes a separate Ukrainian storefront and MCP endpoint. Identical tool signatures do not establish independent evidence.",
+    "limitations": "Tool semantics and inputs are documented. Accepts the typed JSON subset exercised by fixtures. No production output envelope was sampled."
+  },
+  {
+    "id": "tviyhost",
+    "operator": "TviyHost",
+    "aliases": [
+      "ua.com.tviyhost/hosting"
+    ],
+    "idn": "unknown",
+    "tlds": "Storefront zones including .com.ua",
+    "checked": "2026-12-27",
+    "auth": "Public, no sign-in",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "restrictions": "Single-name lookup. Restricted or unknown are distinct from available.",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "upstream": "tviyhost",
+    "batchSize": 1,
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "decision": "implemented",
+    "verification": "fixture",
+    "tests": [
+      "tests/hosting-more.test.ts"
+    ],
+    "paths": [
+      "src/providers/hosting-more.ts",
+      "src/providers/hosting-more/storefronts.ts"
+    ],
+    "transport": "MCP Streamable HTTP, public read-only tool pins",
+    "evidence": "Live retailer response, registry upstream unknown. Prices per year in UAH.",
+    "links": [
+      "https://tviyhost.com.ua/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/ua.com.tviyhost%2Fhosting/versions/latest",
+      "https://boternity.com/mcp-index/server.json?name=ua.com.tviyhost%2Fhosting"
+    ],
+    "operation": "v1.0.0 check_domain_availability",
+    "reason": "TviyHost publishes a separate Ukrainian storefront and MCP endpoint. Identical tool signatures do not establish independent evidence.",
+    "limitations": "Tool semantics and inputs are documented. Accepts the typed JSON subset exercised by fixtures. No production output envelope was sampled."
+  },
+  {
+    "id": "umbhost",
+    "operator": "UmbHost",
+    "aliases": [
+      "net.umbhost/umbhost-mcp"
+    ],
+    "idn": "unknown",
+    "tlds": "unknown",
+    "checked": "2026-12-27",
+    "auth": "Public, no sign-in",
+    "env": [],
+    "fees": "GBP price before VAT.",
+    "quotas": "unknown",
+    "restrictions": "Public storefront only. No cart calls.",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "upstream": "umbhost",
+    "batchSize": 1,
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "decision": "implemented",
+    "verification": "fixture",
+    "tests": [
+      "tests/hosting-more.test.ts"
+    ],
+    "paths": [
+      "src/providers/hosting-more.ts",
+      "src/providers/hosting-more/storefronts.ts"
+    ],
+    "transport": "MCP Streamable HTTP, public read-only tool pins",
+    "evidence": "On-demand retailer lookup. Registry freshness unknown.",
+    "links": [
+      "https://github.com/UmbHost/claude-plugins/blob/main/umbhost-mcp/skills/using-umbhost-mcp/SKILL.md",
+      "https://glama.ai/mcp/connectors/net.umbhost/umbhost-mcp",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/net.umbhost%2Fumbhost-mcp/versions/latest",
+      "https://boternity.com/mcp-index/server.json?name=net.umbhost%2Fumbhost-mcp"
+    ],
+    "operation": "v0.3.1 check_domain",
+    "reason": "Public registrar lookup with a separate annual price. No assumption about minimum commitment.",
+    "limitations": "Tool semantics and inputs are documented. Accepts the typed JSON subset exercised by fixtures. No production output envelope was sampled."
+  },
+  {
+    "id": "tkwebhosts",
+    "operator": "TK WebHosts",
+    "aliases": [
+      "com.tkwebhosts/tkwebhosts"
+    ],
+    "idn": "unknown",
+    "tlds": "unknown",
+    "checked": "2026-12-27",
+    "auth": "Public, no sign-in",
+    "env": [],
+    "fees": "Free",
+    "quotas": "unknown",
+    "restrictions": "Single explicit name only. Retain no personal data.",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "upstream": "tkwebhosts",
+    "batchSize": 1,
+    "capabilities": [
+      "check"
+    ],
+    "decision": "implemented",
+    "verification": "fixture",
+    "tests": [
+      "tests/hosting-more.test.ts"
+    ],
+    "paths": [
+      "src/providers/hosting-more.ts",
+      "src/providers/hosting-more/storefronts.ts"
+    ],
+    "transport": "MCP Streamable HTTP, public read-only tool pins",
+    "evidence": "WHOIS registration evidence at lookup time, freshness unknown.",
+    "links": [
+      "https://www.tkwebhosts.com/mcp/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.tkwebhosts%2Ftkwebhosts/versions/latest",
+      "https://boternity.com/mcp-index/server.json?name=com.tkwebhosts%2Ftkwebhosts"
+    ],
+    "operation": "v1.0.0 lookup_domain",
+    "reason": "A matching registrar and expiry corroborate registration. Missing data never confirms availability.",
+    "limitations": "Tool semantics and inputs are documented. Accepts the typed JSON subset exercised by fixtures. No production output envelope was sampled."
+  },
+  {
+    "id": "badsky",
+    "operator": "Badsky",
+    "aliases": [
+      "net.badsky/hosting-prices"
+    ],
+    "idn": "unknown",
+    "tlds": "unknown",
+    "checked": "2026-12-27",
+    "auth": "Public, no sign-in",
+    "env": [],
+    "fees": "Free, some outbound links are affiliate links and are discarded.",
+    "quotas": "A few checks per minute per description. Locally limited to 40 domains, two check calls and 16 HTTP requests per minute. CLI reserves eight HTTP requests per MCP batch.",
+    "restrictions": "20 names per batch. Price tool up to 5 zones and 25 sellers per zone. Standard public suffixes only.",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "upstream": "badsky",
+    "batchSize": 20,
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "decision": "implemented",
+    "verification": "fixture",
+    "tests": [
+      "tests/hosting-more.test.ts"
+    ],
+    "paths": [
+      "src/providers/hosting-more.ts",
+      "src/providers/hosting-more/storefronts.ts"
+    ],
+    "transport": "MCP Streamable HTTP, public read-only tool pins",
+    "evidence": "Live DNS followed by registry check on misses. Taken may mean DNS only. TLD pricing age unknown.",
+    "links": [
+      "https://badsky.net/mcp",
+      "https://glama.ai/mcp/connectors/net.badsky/hosting-prices/tools/check_domains",
+      "https://glama.ai/mcp/connectors/net.badsky/hosting-prices/tools/domain_prices",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/net.badsky%2Fhosting-prices/versions/latest",
+      "https://boternity.com/mcp-index/server.json?name=net.badsky%2Fhosting-prices"
+    ],
+    "operation": "v1.0.0 check_domains and domain_prices",
+    "reason": "DNS presence and catalog amounts stay outside exact availability and price rankings.",
+    "limitations": "Tool semantics and inputs are documented. Accepts the typed JSON subset exercised by fixtures. No production output envelope was sampled."
+  },
+  {
+    "id": "hostrates",
+    "operator": "CloudCorpRecords",
+    "aliases": [
+      "io.github.CloudCorpRecords/hostrates"
+    ],
+    "idn": "unknown",
+    "tlds": "unknown",
+    "checked": "2026-12-27",
+    "auth": "Public upstream",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "upstream": "izhost",
+    "transport": "Local MCP forwarding to izHost",
+    "capabilities": [],
+    "evidence": "unknown",
+    "batchSize": 1,
+    "decision": "duplicate",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "operation": "v0.1.0 check_domain_availability and get_domain_pricing",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.CloudCorpRecords%2Fhostrates/versions/latest",
+      "https://github.com/CloudCorpRecords/hostrates",
+      "https://github.com/CloudCorpRecords/hostrates/blob/main/test/forward.test.ts"
+    ],
+    "reason": "Community forwarding client returns izHost replies unchanged. Use the first-party remote server directly."
+  },
+  {
+    "id": "nicenic-mcp",
+    "operator": "NiceNIC",
+    "aliases": [
+      "io.github.nicenic-official/nicenic-mcp"
+    ],
+    "idn": "unknown",
+    "tlds": "unknown",
+    "checked": "2026-12-27",
+    "auth": "Authorized NiceNIC account",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "upstream": "nicenic",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "evidence": "unknown",
+    "batchSize": "unknown",
+    "decision": "duplicate",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "operation": "v1.0.0 domain availability and account pricing",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.nicenic-official%2Fnicenic-mcp/versions/latest",
+      "https://github.com/nicenic-official/nicenic-mcp",
+      "https://nicenic.com/reseller/apiv2.php"
+    ],
+    "reason": "Same reseller offer covered by NiceNIC API v2. MCP documentation does not expose a separate search contract."
+  },
+  {
+    "id": "freename",
+    "operator": "Freename",
+    "aliases": [
+      "com.freename/mcp"
+    ],
+    "idn": "unknown",
+    "tlds": "Traditional and blockchain names",
+    "checked": "2026-12-27",
+    "auth": "MCP sign-in required",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "unblock": "Obtain the authorized Web2 tools/list definition and a sanitized search response from Freename.",
+    "upstream": "freename",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "evidence": "unknown",
+    "batchSize": "unknown",
+    "decision": "blocked",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "operation": "v1.0.0 Web2 and Web3 domain search",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.freename%2Fmcp/versions/latest",
+      "https://freename.com/apis",
+      "https://freename.com/mcp/",
+      "https://freename-1.gitbook.io/freename-apis",
+      "https://boternity.com/mcp-index/server.json?name=com.freename%2Fmcp"
+    ],
+    "reason": "Traditional-name search is advertised but the signed-in MCP tool name, arguments and result contract are absent from public docs. Public reseller docs cover blockchain names."
+  },
+  {
+    "id": "logo-com",
+    "operator": "LOGO.com",
+    "aliases": [
+      "com.logo/mcp"
+    ],
+    "idn": "unknown",
+    "tlds": "unknown",
+    "checked": "2026-12-27",
+    "auth": "Connected LOGO.com account. Plan-specific limits.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "unblock": "Obtain an authorized search_domains schema and sanitized multi-ending response.",
+    "upstream": "logo-com",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "evidence": "unknown",
+    "batchSize": 11,
+    "decision": "blocked",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "operation": "v1.0.0 search_domains",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.logo%2Fmcp/versions/latest",
+      "https://logo.com/docs/mcp/tools",
+      "https://logo.com/docs/mcp/limits",
+      "https://github.com/logocode/logo-plugins/blob/main/plugins/logo-com/README.md",
+      "https://boternity.com/mcp-index/server.json?name=com.logo%2Fmcp"
+    ],
+    "reason": "Signed-in search across up to eleven endings is advertised. The public reference omits input keys, the result schema and examples of machine-readable output."
+  },
+  {
+    "id": "hoaster",
+    "operator": "Hoaster",
+    "aliases": [
+      "app.hoaster/hoaster"
+    ],
+    "idn": "unknown",
+    "tlds": "unknown",
+    "checked": "2026-12-27",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "upstream": "hoaster",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "evidence": "unknown",
+    "batchSize": "unknown",
+    "decision": "excluded",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "operation": "v0.1.0 web content hosting",
+    "reason": "Registry description provides custom domain attachment to hosted content. No discovery or registration lookup is advertised.",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/app.hoaster%2Fhoaster/versions/latest"
+    ]
+  },
+  {
+    "id": "olacheap",
+    "operator": "OlaCheap",
+    "aliases": [
+      "io.github.dang13021993/olacheap"
+    ],
+    "idn": "unknown",
+    "tlds": "unknown",
+    "checked": "2026-12-27",
+    "auth": "OAuth",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "upstream": "olacheap",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "evidence": "unknown",
+    "batchSize": "unknown",
+    "decision": "excluded",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "operation": "v1.0.1 website and email administration",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.dang13021993%2Folacheap/versions/latest",
+      "https://olacheap.com/mcp",
+      "https://olacheap.com/"
+    ],
+    "reason": "Published MCP manages authorized websites and email. The public domain shop exposes interactive search with no documented search operation found."
+  },
+  {
+    "id": "ssanvps",
+    "operator": "SSANVPS",
+    "aliases": [
+      "com.ssanvps/vps-prices"
+    ],
+    "idn": "unknown",
+    "tlds": ".com .net .org .io .ai .kr .co.kr",
+    "checked": "2026-12-27",
+    "auth": "Public",
+    "env": [],
+    "fees": "Free",
+    "quotas": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "upstream": "ssanvps",
+    "transport": "HTTPS JSON feed and MCP",
+    "capabilities": [],
+    "evidence": "Daily catalog prices",
+    "batchSize": "unknown",
+    "decision": "excluded",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "operation": "v1 getDomainPrices and domain_prices",
+    "links": [
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.ssanvps%2Fvps-prices/versions/latest",
+      "https://ssanvps.com/api/",
+      "https://ssanvps.com/api/v1/openapi.json",
+      "https://boternity.com/mcp-index/server.json?name=com.ssanvps%2Fvps-prices"
+    ],
+    "reason": "Catalog compares TLD costs over one to five years. No name discovery, availability or resale lookup."
+  },
+  {
+    "id": "megahost-kz",
+    "operator": "Megahost Kazakhstan",
+    "aliases": [
+      "Мегахост Казахстан"
+    ],
+    "upstream": "megahost-kz",
+    "checked": "2026-12-27",
+    "transport": "HTTPS form POST and JSON response",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Operator catalog. API uses .com as example.",
+    "idn": "Russian names documented in UTF-8, A-label handling unverified.",
+    "evidence": "On-demand registrar check. Registry freshness unknown.",
+    "auth": "API-enabled billing account, login and API key.",
+    "env": [
+      "MEGAHOST_KZ_LOGIN",
+      "MEGAHOST_KZ_API_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Single exact name per request.",
+    "sandbox": "Dedicated test account on the same endpoint. No sandbox calls performed.",
+    "paths": [
+      "src/providers/hosting-more.ts",
+      "src/providers/hosting-more/retailers.ts"
+    ],
+    "tests": [
+      "tests/hosting-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "operation": "Unversioned checkDomain",
+    "links": [
+      "https://www.megahost.kz/upload/documents/API_domains.pdf#page=3",
+      "https://www.megahost.kz/upload/documents/API_domains.pdf#page=4",
+      "https://www.megahost.kz/upload/documents/API_domains.pdf#page=5",
+      "https://www.megahost.kz/upload/documents/API_domains.pdf#page=8",
+      "https://www.megahost.kz/upload/documents/API_domains.pdf#page=22"
+    ],
+    "reason": "Pages 3–8 and 22 document gateway, authentication and availability. Same protocol as RootPanel with a distinct Kazakhstan endpoint and credentials."
+  },
+  {
+    "id": "rootpanel",
+    "operator": "RootPanel",
+    "aliases": [
+      "RootPanel.net"
+    ],
+    "upstream": "rootpanel",
+    "checked": "2026-12-27",
+    "transport": "HTTPS form POST and JSON response",
+    "capabilities": [
+      "check",
+      "estimate"
+    ],
+    "tlds": "Operator catalog. API uses .com as example.",
+    "idn": "Russian names documented in UTF-8, A-label handling unverified.",
+    "evidence": "On-demand registrar check. Registry freshness unknown.",
+    "auth": "API-enabled billing account, login and API key.",
+    "env": [
+      "ROOTPANEL_LOGIN",
+      "ROOTPANEL_API_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Single exact name per request.",
+    "sandbox": "Dedicated test account on the same endpoint. No sandbox calls performed.",
+    "paths": [
+      "src/providers/hosting-more.ts",
+      "src/providers/hosting-more/retailers.ts"
+    ],
+    "tests": [
+      "tests/hosting-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "operation": "Unversioned checkDomain and getAvailZones",
+    "links": [
+      "https://billing.rootpanel.net/apidoc.php"
+    ],
+    "reason": "Availability and per-zone catalog. Does not execute or deserialize PHP objects. Unknown price periods stay unranked."
+  },
+  {
+    "id": "piv-day",
+    "operator": "piv.day",
+    "aliases": [],
+    "upstream": "piv-day",
+    "checked": "2026-12-27",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "tlds": "Advertised 2,000+ extensions.",
+    "idn": "unknown",
+    "evidence": "On-demand registrar check. Registry freshness unknown.",
+    "auth": "Scoped bearer API key.",
+    "env": [
+      "PIV_DAY_API_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "100 requests per minute per key shared with all other endpoints.",
+    "batchSize": 1,
+    "restrictions": "Single exact name per request.",
+    "sandbox": "No separate staging host.",
+    "paths": [
+      "src/providers/hosting-more.ts",
+      "src/providers/hosting-more/retailers.ts"
+    ],
+    "tests": [
+      "tests/hosting-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "links": [
+      "https://piv.day/uk/api/docs",
+      "https://piv.day/de/api/docs",
+      "https://piv.day/en/domains"
+    ],
+    "operation": "v1 GET /api/v1/domains/search",
+    "reason": "Search endpoint returns a registration amount and renewal in the stated currency. Minimum term not specified per result."
+  },
+  {
+    "id": "hyperteo",
+    "operator": "HyperTeo",
+    "aliases": [],
+    "upstream": "rdap",
+    "checked": "2026-12-27",
+    "transport": "HTTPS JSON",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP mirror, freshness unknown.",
+    "auth": "Public",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Public example sends one name at a time.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "unblock": "n/a",
+    "links": [
+      "https://api.hyperteo.uz/domain.php"
+    ],
+    "operation": "Unversioned RDAP relay GET /d/",
+    "reason": "This community gateway passes RDAP fields through under a different path. No separate search or pricing operation."
+  },
+  {
+    "id": "whois-kz",
+    "operator": "WHOIS.kz",
+    "aliases": [],
+    "upstream": "whois-kz",
+    "checked": "2026-12-27",
+    "transport": "Web UI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Website documentation only.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No supported programmatic search found.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "links": [
+      "https://whois.kz/"
+    ],
+    "operation": "Interactive domain lookup, unversioned",
+    "reason": "Search, generation and bulk tools are interactive forms with no documented public API on the site."
+  },
+  {
+    "id": "oneclick-pro",
+    "operator": "OneClick Pro",
+    "aliases": [],
+    "upstream": "oneclick-pro",
+    "checked": "2026-12-27",
+    "transport": "Web UI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "DNS only.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No supported programmatic search found.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "links": [
+      "https://oneclick.pro/uk/tool/domain-availability-checker/"
+    ],
+    "operation": "Interactive domain lookup, unversioned",
+    "reason": "Online checker interprets DNS absence as available and documents a browser-only workflow."
+  },
+  {
+    "id": "alink-tools",
+    "operator": "ALink Tools",
+    "aliases": [],
+    "upstream": "alink-tools",
+    "checked": "2026-12-27",
+    "transport": "Web UI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP only.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No supported programmatic search found.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "links": [
+      "https://tools.alinkgram.com/uk/domain-availability/"
+    ],
+    "operation": "Interactive domain lookup, unversioned",
+    "reason": "The tool documents an interactive RDAP lookup with no public client contract."
+  },
+  {
+    "id": "prohost-kg",
+    "operator": "ProHost Kyrgyzstan",
+    "aliases": [],
+    "upstream": "prohost-kg",
+    "checked": "2026-12-27",
+    "transport": "Web UI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Website documentation only.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No supported programmatic search found.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "links": [
+      "https://prohost.kg/services.html"
+    ],
+    "operation": "Interactive domain lookup, unversioned",
+    "reason": "Registration and other hosting services are offered on the site. No domain-search API is listed."
+  },
+  {
+    "id": "ns6-pro",
+    "operator": "ns6",
+    "aliases": [
+      "ns6 Pro"
+    ],
+    "upstream": "ns6",
+    "links": [
+      "https://www.ns6.com/pro/",
+      "https://www.ns6.com/drops/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Filtered drop feed, version unknown",
+    "transport": "API, wire format unknown",
+    "capabilities": [],
+    "tlds": "Feed coverage unknown",
+    "idn": "unknown",
+    "evidence": "Expiring-domain inventory. Snapshot recency unknown.",
+    "auth": "Personal API key for Pro membership",
+    "env": [],
+    "fees": "Yearly membership",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Pro feed access, redistribution rights unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Pro membership advertises programmatic drop-feed access. Public pages document the browser filters but omit endpoint, API-key placement and response schema.",
+    "unblock": "Request the API reference and sanitized drop-feed example from ns6 Pro support."
+  }
+]

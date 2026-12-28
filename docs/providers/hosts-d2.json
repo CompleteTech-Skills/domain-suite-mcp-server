@@ -1,0 +1,275 @@
+[
+  {
+    "id": "domainit-suggestion",
+    "operator": "DomainIt",
+    "aliases": [
+      "IANA 412"
+    ],
+    "upstream": "domainit",
+    "links": [
+      "https://www.domainit.com/domain-suggest-tool.mhtml",
+      "https://www.domainit.com/about/partner.mhtml",
+      "https://www.domainit.com/terms.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Keyword domain suggestion form. Version unknown.",
+    "transport": "Browser form",
+    "capabilities": [
+      "suggest"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Keyword suggestion only. No freshness guarantee.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "WHOIS terms prohibit high-volume automated processing.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The documented suggestion tool is a browser form. The partner page describes affiliates. WHOIS terms restrict high-volume automation.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domainoriental-rdap",
+    "operator": "Domain Oriental Limited",
+    "aliases": [
+      "IANA 3252"
+    ],
+    "upstream": "domainoriental",
+    "links": [
+      "https://www.domainoriental.com/rdap"
+    ],
+    "checked": "2026-12-27",
+    "operation": "RDAP domain lookup and legacy WHOIS. Version unknown.",
+    "transport": "HTTPS RDAP JSON and WHOIS",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Registrar replica and additional cache. Unknown age.",
+    "auth": "Public lookup subject to ownership-only terms.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Ownership only. No persistence, reproduction or high-volume automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The service terms restrict use to determining ownership and prohibit storing or reproducing the data. They do not permit this general availability workflow.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domainpeople-retail",
+    "operator": "DomainPeople",
+    "aliases": [
+      "IANA 65"
+    ],
+    "upstream": "domainpeople",
+    "links": [
+      "https://domainpeople.com/about-domainpeople/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Retail and reseller registration. Version unknown.",
+    "transport": "unknown",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The operator states it no longer offers direct registration services to customers or resellers. Existing registration research is separate under registrar-rdap, IANA 65.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domains-lt-web",
+    "operator": "Kaunas University of Technology IPC",
+    "aliases": [
+      "IANA 1318"
+    ],
+    "upstream": "domains-lt",
+    "links": [
+      "https://domains.lt/en/services/domain-name-verification-and-registration/",
+      "https://domains.lt/en/faq/for-persons-who-want-to-have-domain/how-to-submit-an-order-for-domain-creation/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Retail domain verification and registration. Version unknown.",
+    "transport": "Browser form",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".lt and other supported extensions. Full list unknown.",
+    "idn": "unknown",
+    "evidence": "Retail website, freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The cited instructions describe ordering through the user account. The .lt registry has its own separate domreg-lt adapter.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domainthenet-partner",
+    "operator": "Domain The Net Technologies Ltd.",
+    "aliases": [
+      "IANA 10007"
+    ],
+    "upstream": "domainthenet",
+    "links": [
+      "https://www.domainthenet.com/en/default.aspx",
+      "https://www.domainthenet.com/en/en/",
+      "https://www.domainthenet.com/he/buy_domain"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Partner integration for domain registration. Version unknown.",
+    "transport": "unknown",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Partner account. API authentication unknown.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Partner API integration is advertised, but the partner pages and Hebrew and English searches yielded no check operation, auth contract or response model.",
+    "unblock": "Request the current partner domain availability reference, authentication instructions and sample success and failure responses."
+  },
+  {
+    "id": "dominion-domains-web",
+    "operator": "Dominion Domains",
+    "aliases": [
+      "IANA 2913"
+    ],
+    "upstream": "dominion-domains",
+    "links": [
+      "https://dominion.domains/knowledgebase/10/How-to-Check-if-a-Domain-Name-is-Available.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Check domain availability guide. Version unknown.",
+    "transport": "Browser form",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Web search and generic WHOIS. Unknown freshness.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The official guide describes web search and a generic WHOIS utility. It does not document a Dominion programmatic check or grant automated access to its own service.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domtake",
+    "operator": "Neo Strive LLC d/b/a Domtake",
+    "aliases": [
+      "IANA 4146"
+    ],
+    "upstream": "domtake",
+    "links": [
+      "https://domtake.com/domain-resellers",
+      "https://domtake.com/knowledgebase",
+      "https://domtake.com/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller API for domain registration. Version unknown.",
+    "transport": "API transport unknown",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Includes .com and .net. Full list unknown.",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller account. API authentication unknown.",
+    "env": [],
+    "fees": "USD 100 annual deposit. Lookup fee unknown.",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Reseller access only. Bulk permission unknown.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Domtake advertises an API, WHMCS and Blesta. Neither the public reseller page nor the knowledge base documents a check method, authentication or result fields.",
+    "unblock": "Obtain the authorized reseller API reference or supported module source including the query and result contract."
+  },
+  {
+    "id": "dotto-market",
+    "operator": "Dotto Pty Ltd",
+    "aliases": [
+      "IANA 4903"
+    ],
+    "upstream": "dotto",
+    "links": [
+      "https://www.dotto.com/domains",
+      "https://www.dotto.com/help",
+      "https://www.dotto.com/sell"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Aftermarket listings search. Version unknown.",
+    "transport": "Browser listings",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Includes .com.au. Full list unknown.",
+    "idn": "unknown",
+    "evidence": "Verified domain listings with prices in AUD. Listing freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The marketplace documents a human-facing browse and offer flow. No supported search feed or programmatic interface is identified in these references.",
+    "unblock": "n/a"
+  }
+]

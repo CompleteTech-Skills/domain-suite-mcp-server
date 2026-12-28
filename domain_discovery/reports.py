@@ -33,7 +33,8 @@ def validate(work, summary):
     expected = {"all_candidates": summary["unique_candidates"], "registered_domains": statuses["REGISTERED"],
                 "potentially_available": statuses["POTENTIALLY_AVAILABLE"], "confirmed_available": summary["confirmed_including_premium"],
                 "dual_extension_available": summary["dual_extension_names"], "premium_domains": statuses["PREMIUM_AVAILABLE"]}
-    required = {*expected, "single_word_domains", "ranked_company_names", "top_10000", "top_1000", "top_100", "top_25", "verification_failures"}
+    required = {*expected, "single_word_domains", "ranked_company_names", "top_10000", "top_1000", "top_100",
+                "top_25", "verification_failures", "registrar_quotes", "verification_results"}
     for name in required:
         report = ledger.get(name)
         file = output / f"{name}.csv"
@@ -68,10 +69,9 @@ def metrics(db, work, sources, summary):
     largest_process = max((row.get("peak_process_bytes", 0) for runs in runtime.values() for row in runs), default=0)
     measurements = read_json(work / "execution_measurements.json", {})
     largest_process = max(largest_process, measurements.get("sampled_peak_process_bytes", 0))
-    count_verified_both_registrars, = db.execute("""SELECT count(*) FROM (
-         SELECT domain FROM latest_provider_results WHERE provider IN ('cloudflare','porkbun')
-           AND status IN ('CONFIRMED_AVAILABLE','PREMIUM_AVAILABLE') GROUP BY domain HAVING count(DISTINCT provider)=2)""").fetchone()
-    return coverage, bench, runtime, attempts, wall, largest_process, count_verified_both_registrars
+    multiple_upstreams, = db.execute("""SELECT count(*) FROM (
+         SELECT domain FROM registrar_quotes GROUP BY domain HAVING count(DISTINCT upstream)>=2)""").fetchone()
+    return coverage, bench, runtime, attempts, wall, largest_process, multiple_upstreams
 
 
 def performance(work, summary, coverage, bench, runtime, wall, peak, ledger):
@@ -156,7 +156,7 @@ def research(db, work, summary, coverage, attempts, independent, pairs, ledger):
     control_rows = db.execute("SELECT label||'.'||extension,availability_status,live_providers FROM domain_facts WHERE label||'.'||extension IN (SELECT unnest(?)) ORDER BY 1", [list(controls)]).fetchall()
     trademark = read_json(work / "trademarks.json", {})
     throttle_hits, = db.execute("SELECT count(*) FROM verification_requests WHERE http_status=429").fetchone()
-    throttle_note = (f" The checkpoint recorded {throttle_hits} HTTP 429 response{'s' if throttle_hits != 1 else ''}. Cloudflare verification resumed after the recorded wait at a slower request interval." if throttle_hits else "")
+    throttle_note = (f" The checkpoint recorded {throttle_hits} HTTP 429 responses." if throttle_hits else "")
     output = work / "output"
     single_dual = sum(row["prefix"] == row["suffix"] == "" and row["lexical_single_word"].lower() == "true" for row in pairs)
     industries = Counter()
@@ -183,11 +183,11 @@ def research(db, work, summary, coverage, attempts, independent, pairs, ledger):
                        for label, application in specialist_examples.items() if label in verified_pairs]
     text = f"""# Dictionary domain discovery and company-name research
 
-Evidence snapshot **{summary['snapshot_at']}**. The complete inventory contains **{summary['unique_candidates']:,}** unique `.com` and `.ai` domain candidates, including invalid derivations retained for audit. Live registry-backed checks confirmed **{summary['confirmed_including_premium']:,}** domains and **{summary['dual_extension_names']:,}** matching labels on both extensions. **{single_dual:,}** confirmed pairs are unsuffixed single-word entries.
+Evidence snapshot **{summary['snapshot_at']}**. The inventory contains **{summary['unique_candidates']:,}** unique domain candidates across **{summary['extension_count']}** configured extensions, including invalid derivations retained for audit. Registry checks confirmed **{summary['confirmed_including_premium']:,}** domains and **{summary['dual_extension_names']:,}** matching `.com` and `.ai` pairs. **{single_dual:,}** confirmed pairs are unsuffixed single-word entries.
 
 ## Company-name opportunities
 
-Open [top_25.csv](top_25.csv) for the 25 highest-ranked unique labels, [dual_extension_available.csv](dual_extension_available.csv) for all confirmed pairs with both quotes, or [single_word_domains.csv](single_word_domains.csv) for viable unsuffixed terms. The selection below gives distinct base-word examples from the confirmed pairs and omits the examples with current snapshot exact-mark or listed-company flags. The prices shown are first-year USD quotes. Most quoted `.ai` names require a two-year initial term. The CSV includes the minimum term and computed initial charge for each registrar quote. [Cloudflare minimum terms](https://developers.cloudflare.com/api/resources/registrar/subresources/registrations/methods/create/), [Cloudflare annual extension prices](https://pricing.registrar.cloudflare.com/).
+Open [top_25.csv](top_25.csv) for the highest-ranked unique labels, [dual_extension_available.csv](dual_extension_available.csv) for confirmed pairs or [single_word_domains.csv](single_word_domains.csv) for viable unsuffixed terms. The examples below omit current exact-mark and listed-company flags. Prices shown are first-year USD amounts where one comparable offer could be selected. [registrar_quotes.csv](registrar_quotes.csv) retains all fresh affirmative registry responses, including offers in other currencies and checks without prices. Review the minimum term and total initial cost before comparing offers.
 
 {table(('Label', 'Score', 'Potential applications', '.com first year', '.ai first year', 'Preliminary exact-name signal'), score_rows)}
 
@@ -214,7 +214,7 @@ The score combines 21 retained components on a 0–100 scale. It uses across-sou
     ('Invalid before deduplication', f"{summary['invalid_before_deduplication']:,}"),
     ('Valid domains screened', f"{summary['screened_valid_domains']:,}"),
     ('Candidates with an authoritative response', f'{verified:,}'),
-    ('Candidates with a definitive live status', f"{summary['authoritatively_resolved_candidates']:,}"),
+    ('Candidates whose status an authoritative response resolved', f"{summary['authoritatively_resolved_candidates']:,}"),
     ('Observed candidates with at least one bulk match', f"{summary['bulk_observed_unique_candidates']:,}"),
     ('Confirmed dual-extension labels including premium', f"{summary['dual_extension_names']:,}"),
     ('Confirmed dual-extension standard labels', f"{summary['dual_standard_names']:,}"),
@@ -222,33 +222,33 @@ The score combines 21 retained components on a 0–100 scale. It uses across-sou
 
 {table(('Status', 'Unique domains'), [(status, f'{count:,}') for status,count in counts.items()])}
 
-Generation expands each eligible normalized entry into eleven label variants and two extensions. Accents and case are folded. Non-label punctuation and spaces are removed while internal hyphens are retained. Terms need at least two Latin letters to enter the lexical corpus. Dictionary-attested compounds, technical terms and archaic entries are retained. Corpus-only tokens can include transcription artifacts and receive a lower score. Candidate labels retain every valid, invalid and overlapping derivation through the DuckDB `candidate_derivations` view. The 63-byte DNS label limit is applied after affix expansion.
+Generation applies the configured affixes and extensions. The lexical corpus folds accents and case, removes spaces and non-label punctuation, and retains internal hyphens. The DuckDB `candidate_derivations` view preserves valid, invalid and overlapping derivations. Labels must fit the 63-byte DNS limit after affix expansion.
 
 ## Domain data and availability evidence
 
-The complete November Common Crawl paid-level domain vertex file, full published composite domain list, current Tranco Top 1M and Majestic Million were screened locally. Dataset dates, hashes, source terms and acquisition failures are in [dataset_sources.csv](dataset_sources.csv). Composite rows overlap recent sources and can include historical domains. AllDomains advertises daily updates, and the downloaded artifact reported a March 2026 last modification. Counts below represent scanned rows by dataset and extension. The matrix has no comprehensive registration denominator.
+[dataset_sources.csv](dataset_sources.csv) lists dataset dates, hashes, source terms and acquisition results. Sources may overlap and may contain historical observations. The following counts represent scans by dataset and extension.
 
 {table(('Dataset', 'Extension', 'Input rows', 'Candidate-match rows'), source_rows)}
 
-ICANN CZDS requires approved access from Verisign for the official `.com` zone. No approved `.com` snapshot was available in this run. The `.ai` registry is administered for Anguilla by Identity Digital. No publicly downloadable complete `.ai` registry snapshot was available. ActiveDNS published both TLDs in its November catalog and requires its browser download flow. Computer Use ended when the Windows browser URL could not be verified, so those snapshots were absent from the local comparison. Commercial offerings from AllZonefiles, Domains Monitor, Domains Index, ViewDNS and NetAPI were reviewed for coverage and access cost. [ICANN CZDS help](https://czds.icann.org/help), [IANA .ai delegation](https://www.iana.org/domains/root/db/ai.html), [ActiveDNS catalog](https://activedns.net/domain-lists/), [AllZonefiles coverage](https://allzonefiles.io/datasets/all-domain-lists), [Common Crawl release](https://commoncrawl.org/blog/host--and-domain-level-web-graphs-september-october-and-november-2026).
+An omission in a dataset, a negative DNS result or a [registry RDAP](https://www.iana.org/assignments/rdap-dns/rdap-dns.xhtml) 404 leaves registration availability unconfirmed. Only fresh affirmative registry checks can confirm availability. Conflicting checks yield an unknown status.
 
-Bulk matches reduce the number of names needing live checks. A bulk omission carries low confidence and an exact RDAP 404 carries stronger nonregistration evidence. Registrar confirmation takes precedence over historical observations. Cloudflare unavailability can indicate registration, reservation or another restriction. Its exact availability responses report registry results and annual pricing. Porkbun independently checked a budgeted subset, and **{independent:,}** domains received affirmative quotes from both registrars. The IANA-selected RDAP endpoints and DNS NS checks were used on selected candidates. [Cloudflare domain check](https://developers.cloudflare.com/api/resources/registrar/methods/check/), [Porkbun API](https://porkbun.com/api/json/v3/documentation/interactive), [IANA RDAP bootstrap](https://www.iana.org/assignments/rdap-dns/rdap-dns.xhtml).
+**{independent:,}** names in the current inventory received fresh affirmative checks from at least two distinct reported upstreams. Providers sharing one upstream count once in this measure. [verification_results.csv](verification_results.csv) includes provider attribution, timestamps, evidence types and reasons.
 
 {table(('Verification provider', 'Requests started', 'Domain slots including retries', 'Requests completed'), evidence_table)}
 
-The verification checkpoint recorded {queried:,} requests and the acquisition receipts recorded {attempts:,} transfer attempts.{throttle_note} Research browsing, HTTP redirects and early source probes are outside the operation ledger. External API spend was **$0**. No domains were registered. The {summary['valid_candidates']-verified:,} valid domains without an authoritative response remain available for targeted rechecking. [verification_failures.csv](verification_failures.csv) records unresolved attempts. The database retains the underlying response statuses and dates.
+The checkpoint recorded {queried:,} verification requests and the acquisition receipts recorded {attempts:,} transfer attempts.{throttle_note} These counts include retries. This read-only verifier does not measure API fees. The {summary['valid_candidates']-verified:,} valid domains without a fresh authoritative response remain candidates for targeted rechecking. [verification_failures.csv](verification_failures.csv) records unresolved attempts.
 
 ## Validation and trademark scope
 
 {table(('Control domain', 'Pipeline status', 'Live sources'), control_rows)}
 
-The four available controls received affirmative live quotes from two independent registrars. `google.com` and `openai.ai` returned exact registration evidence. `example.com` is reserved for documentation under RFC 6761. The fixture suite also checks deduplication, invalid labels, provider disagreement, quote terms, retries and subset reconciliation. [RFC 6761](https://www.rfc-editor.org/rfc/rfc6761.html).
+Control rows reflect recorded evidence. `example.com` is reserved for documentation under [RFC 6761](https://www.rfc-editor.org/rfc/rfc6761.html).
 
 The US case-file comparison examined **{trademark.get('case_files',0):,}** source records from the newest snapshot dated {trademark.get('snapshot','UNKNOWN')}. Repeated serial numbers across the older publisher files and the newest file led to selecting the full newest snapshot. The mirror normalizes USPTO bulk XML. It was combined with SEC and exchange-listed company-name evidence. Exact normalized label matches are useful first-pass flags. Applications and closed cases are distinguished within the snapshot. Similar sound, typography, meaning, goods and services, unregistered use and non-US rights require separate review. [USPTO-derived case-file data](https://huggingface.co/datasets/illeatmyhat/uspto-trademarks), [USPTO clearance guidance](https://www.uspto.gov/trademarks/search/comprehensive-clearance-search-similar-trademarks).
 
 ## Source and tooling choices
 
-[MassDNS](https://github.com/blechschmidt/massdns) and [ZDNS](https://github.com/zmap/zdns) support high-throughput DNS lookups. Supplemental DNS used paced NS queries because the bulk screen already covers the full generated inventory. [Domain Hunter](https://github.com/vkdprojects/domain-hunter) provides registrar and discovery workflows. The dedicated CLI preserves dictionary provenance and replayable evidence at inventory scale. [Rapid7 Project Sonar](https://www.rapid7.com/research/project-sonar/) offers passive and active Internet data with its own access terms. [Namecheap domains.check](https://www.namecheap.com/support/api/methods/domains/check/) requires an enabled API account and allowlisted IP. [Dynadot API](https://www.dynadot.com/domain/api3.html) requires account access. The existing Cloudflare and Porkbun credentials supported read-only verification for both extensions.
+Use `python -m domain_discovery providers` to review supported check providers and their configuration. Only use datasets and services for which you have approval.
 
 For the next verification pass, prioritize confirmed dual names with fresh comparison quotes and strong category fit. Expand checks on unsuffixed terms and pairs that score highly with low-confidence bulk evidence. Import approved daily zone snapshots when available and rerun `screen`. Before choosing a company name, rerun the exact registrar check and review the exact and confusingly similar marks for the intended markets and services.
 

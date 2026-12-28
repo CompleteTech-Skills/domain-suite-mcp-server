@@ -1,0 +1,459 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Second pass, ICANN D hosts from danesconames.com through domaininternetname.com in docs/sources/icann-d.json pendingPrimaryContracts. IANA aliases cross-checked in the registrar IDs CSV recorded in directories.json.",
+  "counts": {
+    "hosts": 37,
+    "registrarIds": 38,
+    "hostDecisions": 10,
+    "otherHostEvidence": 8,
+    "hostsWithoutPrimaryDeveloperResult": 19,
+    "additionalLeadsImplemented": 1,
+    "decisions": 11,
+    "implemented": 1,
+    "blocked": 4,
+    "excluded": 6,
+    "duplicate": 0
+  },
+  "pagination": "First result set per query or batch. Individual site searches. When web search returned HTTP 429, deferred and retried the last eleven sites in groups of two to four. Followed vendor API and WSDL links through the relevant method definitions. No provider transactions.",
+  "deduplication": "Map IANA IDs to advertised hosts. Preserve both IDs on Domain Central. Shared RDAP services alone establish neither reseller account compatibility nor common availability coverage. Only specifically reviewed operations have contract decisions. Additional Australian API result counted separately.",
+  "hosts": [
+    {
+      "host": "danesconames.com",
+      "ianaIds": [
+        1418
+      ],
+      "query": "site:danesconames.com domain availability API reseller partner registrar проверка доменов API",
+      "catalog": "danesconames-form"
+    },
+    {
+      "host": "dcas.cn",
+      "ianaIds": [
+        3852
+      ],
+      "query": "site:dcas.cn 域名查询 域名注册代理 接口文档 API",
+      "finding": "WHOIS web form and DNS API marketing, no supported registration search found.",
+      "links": [
+        "https://domain.dcas.cn/whois",
+        "https://www.dcas.cn/"
+      ]
+    },
+    {
+      "host": "ddd.com",
+      "ianaIds": [
+        3247
+      ],
+      "query": "site:ddd.com 域名查询 API 域名交易 接口 availability registrar",
+      "catalog": "ddd-tools"
+    },
+    {
+      "host": "ddns.com.au",
+      "ianaIds": [
+        3885
+      ],
+      "query": "site:ddns.com.au domain registration availability API reseller documentation registrar",
+      "finding": "Support and registrant terms surfaced without a domain availability API.",
+      "links": [
+        "https://www.ddns.com.au/about",
+        "https://www.ddns.com.au/"
+      ]
+    },
+    {
+      "host": "decentdomains.net",
+      "ianaIds": [
+        877
+      ],
+      "query": "site:decentdomains.net domain registration availability API reseller documentation registrar",
+      "finding": "No indexed primary developer reference surfaced. Revisit with operator or reseller evidence.",
+      "links": []
+    },
+    {
+      "host": "department-of-domains.com",
+      "ianaIds": [
+        876
+      ],
+      "query": "site:department-of-domains.com domain registration availability API reseller documentation registrar",
+      "finding": "No indexed primary developer reference surfaced. Revisit with operator or reseller evidence.",
+      "links": []
+    },
+    {
+      "host": "desertdevil.com",
+      "ianaIds": [
+        939
+      ],
+      "query": "site:desertdevil.com domain registration availability API reseller documentation registrar",
+      "finding": "No indexed primary developer reference surfaced. Revisit with operator or reseller evidence.",
+      "links": []
+    },
+    {
+      "host": "deutchdomains.de",
+      "ianaIds": [
+        863
+      ],
+      "query": "site:deutchdomains.de Domainprüfung Registrierungs-API Provider Verfügbarkeit Wiederverkäufer",
+      "finding": "No indexed primary developer reference surfaced. Revisit with operator or reseller evidence.",
+      "links": []
+    },
+    {
+      "host": "dfordomains.com",
+      "ianaIds": [
+        1337
+      ],
+      "query": "site:dfordomains.com domain registration availability API reseller documentation registrar",
+      "finding": "Storefront and pricing. No supported reseller protocol identified.",
+      "links": [
+        "https://dfordomains.com/index.php",
+        "https://dfordomains.com/pricing.php"
+      ]
+    },
+    {
+      "host": "dianmei.com",
+      "ianaIds": [
+        1904
+      ],
+      "query": "site:dianmei.com 域名注册查询 分销接口 API",
+      "finding": "No indexed primary developer reference surfaced. Revisit with operator or reseller evidence.",
+      "links": []
+    },
+    {
+      "host": "diggitydot.com",
+      "ianaIds": [
+        884
+      ],
+      "query": "site:diggitydot.com domain registration availability API reseller documentation registrar",
+      "finding": "No indexed primary developer reference surfaced. Revisit with operator or reseller evidence.",
+      "links": []
+    },
+    {
+      "host": "digit-all.mx",
+      "ianaIds": [
+        4320
+      ],
+      "query": "site:digit-all.mx API verificar dominios disponibilidad desarrolladores distribuidor",
+      "catalog": "digit-all"
+    },
+    {
+      "host": "digitalcandy.com",
+      "ianaIds": [
+        3253
+      ],
+      "query": "site:digitalcandy.com domain registration availability API reseller documentation registrar",
+      "catalog": "digitalcandy"
+    },
+    {
+      "host": "direct.co.kr",
+      "ianaIds": [
+        1333
+      ],
+      "query": "site:direct.co.kr 도메인 등록 가능 조회 API 리셀러",
+      "catalog": "direct-kr"
+    },
+    {
+      "host": "discountdomainservices.com",
+      "ianaIds": [
+        883
+      ],
+      "query": "site:discountdomainservices.com domain registration availability API reseller documentation registrar",
+      "finding": "No indexed primary developer reference surfaced. Revisit with operator or reseller evidence.",
+      "links": []
+    },
+    {
+      "host": "diskon.com",
+      "ianaIds": [
+        4564
+      ],
+      "query": "site:diskon.com domain registration availability API reseller documentation registrar",
+      "finding": "Reseller contract with no domain search operation or developer documentation in the results.",
+      "links": [
+        "https://diskon.com/reseller-agreement",
+        "https://diskon.com/contact"
+      ]
+    },
+    {
+      "host": "diymysite.com",
+      "ianaIds": [
+        3824
+      ],
+      "query": "site:diymysite.com 域名注册 查询 API 分销代理",
+      "finding": "Service and website builder materials. API references concerned other features.",
+      "links": [
+        "https://diymysite.com/customercenter/zhongzhang.asp",
+        "https://diymysite.com/services/sites/sitesconfig.asp"
+      ]
+    },
+    {
+      "host": "dnsale.com",
+      "ianaIds": [
+        4030
+      ],
+      "query": "site:dnsale.com 域名交易 API 批量查询 domains API",
+      "finding": "Abuse reporting only in these results. The separate it.com private suffix lead is covered in the EPP catalog.",
+      "links": [
+        "https://www.dnsale.com/"
+      ]
+    },
+    {
+      "host": "dnsgulf.com",
+      "ianaIds": [
+        4149
+      ],
+      "query": "site:dnsgulf.com واجهة برمجة تطبيقات موزع حجز النطاقات API",
+      "catalog": "dnsgulf"
+    },
+    {
+      "host": "dntrade.com.au",
+      "ianaIds": [
+        4556
+      ],
+      "query": "site:dntrade.com.au domain registration availability API reseller documentation registrar",
+      "finding": "Discussion forum about other registrars, no first-party check operation identified.",
+      "links": [
+        "https://www.dntrade.com.au/threads/technical-process-of-drop-com-au.12725/"
+      ]
+    },
+    {
+      "host": "do-reg.jp",
+      "ianaIds": [
+        474
+      ],
+      "query": "site:do-reg.jp ドメイン 卸売 API 取得 可否 検索 マニュアル",
+      "catalog": "do-reg-form"
+    },
+    {
+      "host": "docky.ly",
+      "ianaIds": [
+        3886
+      ],
+      "query": "site:docky.ly domain availability reseller API documentation واجهة برمجة النطاقات",
+      "finding": "No indexed primary developer reference surfaced. Revisit with operator or reseller evidence.",
+      "links": []
+    },
+    {
+      "host": "domain-a-go-go.com",
+      "ianaIds": [
+        882
+      ],
+      "query": "site:domain-a-go-go.com domain registration availability API reseller documentation registrar",
+      "finding": "No indexed primary developer reference surfaced. Revisit with operator or reseller evidence.",
+      "links": []
+    },
+    {
+      "host": "domain.cam",
+      "ianaIds": [
+        3785
+      ],
+      "query": "site:domain.cam API disponibilidad dominio domain registrar API 查询 域名",
+      "finding": "Registrar terms restrict automated queries and database creation. Referred ID 3785 to hosts-d2 for the single-name registrar-rdap profile.",
+      "links": [
+        "https://domain.cam/terms-of-usage.php",
+        "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv"
+      ]
+    },
+    {
+      "host": "domain.hinet.net",
+      "ianaIds": [
+        3830
+      ],
+      "query": "site:domain.hinet.net 網域申請 經銷商 查詢 介接 API 註冊",
+      "catalog": "hinet-form"
+    },
+    {
+      "host": "domainadministration.com",
+      "ianaIds": [
+        996
+      ],
+      "query": "site:domainadministration.com domain registration availability API reseller documentation registrar",
+      "finding": "No indexed primary developer reference surfaced. Revisit with operator or reseller evidence.",
+      "links": []
+    },
+    {
+      "host": "domainallies.com",
+      "ianaIds": [
+        709
+      ],
+      "query": "site:domainallies.com domain registration availability API reseller documentation registrar",
+      "finding": "No indexed primary developer reference surfaced. Revisit with operator or reseller evidence.",
+      "links": []
+    },
+    {
+      "host": "domainband.com",
+      "ianaIds": [
+        1099
+      ],
+      "query": "site:domainband.com domain registration availability API reseller documentation registrar",
+      "finding": "No indexed primary developer reference surfaced. Revisit with operator or reseller evidence.",
+      "links": []
+    },
+    {
+      "host": "domainbulkregistration.com",
+      "ianaIds": [
+        881
+      ],
+      "query": "site:domainbulkregistration.com domain registration availability API reseller documentation registrar",
+      "finding": "No indexed primary developer reference surfaced. Revisit with operator or reseller evidence.",
+      "links": []
+    },
+    {
+      "host": "domainbusinessnames.com",
+      "ianaIds": [
+        879
+      ],
+      "query": "site:domainbusinessnames.com domain registration availability API reseller documentation registrar",
+      "finding": "No indexed primary developer reference surfaced. Revisit with operator or reseller evidence.",
+      "links": []
+    },
+    {
+      "host": "domaincamping.com",
+      "ianaIds": [
+        864
+      ],
+      "query": "site:domaincamping.com domain registration availability API reseller documentation registrar",
+      "finding": "No indexed primary developer reference surfaced. Revisit with operator or reseller evidence.",
+      "links": []
+    },
+    {
+      "host": "domaincentral.com.au",
+      "ianaIds": [
+        836,
+        965
+      ],
+      "query": "site:domaincentral.com.au domain registration availability API reseller documentation registrar",
+      "catalog": "domaincentral-au-form"
+    },
+    {
+      "host": "domainclip.com",
+      "ianaIds": [
+        889
+      ],
+      "query": "site:domainclip.com domain registration availability API reseller documentation registrar",
+      "finding": "No indexed primary developer reference surfaced. Revisit with operator or reseller evidence.",
+      "links": []
+    },
+    {
+      "host": "domainclub.com",
+      "ianaIds": [
+        880
+      ],
+      "query": "site:domainclub.com domain registration availability API reseller documentation registrar",
+      "finding": "No indexed primary developer reference surfaced. Revisit with operator or reseller evidence.",
+      "links": []
+    },
+    {
+      "host": "domaine.fr",
+      "ianaIds": [
+        601
+      ],
+      "query": "site:domaine.fr revendeur API vérifier disponibilité nom de domaine documentation technique",
+      "catalog": "domaine-fr-guide"
+    },
+    {
+      "host": "domainhostingweb.us",
+      "ianaIds": [
+        866
+      ],
+      "query": "site:domainhostingweb.us domain registration availability API reseller documentation registrar",
+      "finding": "No indexed primary developer reference surfaced. Revisit with operator or reseller evidence.",
+      "links": []
+    },
+    {
+      "host": "domaininternetname.com",
+      "ianaIds": [
+        867
+      ],
+      "query": "site:domaininternetname.com domain registration availability API reseller documentation registrar",
+      "finding": "No indexed primary developer reference surfaced. Revisit with operator or reseller evidence.",
+      "links": []
+    }
+  ],
+  "followupSearches": [
+    [
+      "site:domaine.fr revendeur API vérifier disponibilité nom de domaine documentation technique",
+      "\"Domaine.fr\" ou \"French Connexion\" \"API\" Revendeurs SOAP XML service domaine registrars \"alliancenic\"",
+      "site:alliancenic.com API disponibilité nom de domaine reseller wholesale SOAP"
+    ],
+    [
+      "site:domainclip.com domain registration availability API reseller documentation registrar",
+      "site:domainclub.com domain registration availability API reseller documentation registrar",
+      "\"domainclub.com\" \"API\" reseller search API credentials github registrar"
+    ],
+    [
+      "site:dnsgulf.com \"API\" reseller document API documentation authentication 域名 API接口",
+      "site:dnsgulf.com \"API\" WHMCS reseller control panel domain availability integration",
+      "\"dnsgulf\" \"API\" reseller domain API github API 批量接口 域名注册"
+    ],
+    [
+      "\"도메인API\" \"삼정데이타서비스\" 도메인 등록 API 조회 가이드 directdomain.co.kr 사용 방법",
+      "site:directdomain.co.kr 도메인 API 연동 매뉴얼 등록 가능 여부 조회 고객",
+      "site:direct.co.kr \"도메인 API\" 사용방법 도메인 검색 신청 API키"
+    ],
+    [
+      "site:digitalcandy.com \"API\" domain registration API documentation authentication search availability",
+      "\"digitalcandy\" Registrar API docs search Domain API SDK develop WHMCS developer WorldWorks",
+      "site:digit-all.mx \"API\" dominios documentación desarrolladores disponibilidad dominios \"integración\""
+    ],
+    [
+      "\"danesconames\" \"api\" данеско проверка доменов API реселлер сайт доменные имена",
+      "site:diskon.com dokumentasi API domain reseller cek ketersediaan mengintegrasikan domain WHMCS",
+      "site:ddns.com.au \"API\" reseller availability API domains Australia",
+      "site:dfordomains.com \"API\" WHMCS reseller domain registration HTTP"
+    ],
+    [
+      "厦门 点媒 dianmei.com 域名注册 域名查询 API 文档 接口 WHOIS",
+      "site:ddd.com \"API\" 域名注册 开发接口 查询 域名批量",
+      "site:dcas.cn \"API\" 域名 API 注册域名 代理商 开发文档",
+      "\"cloud yuqu\" \"diymysite.com\" reseller api registrar 域名 开发文档 查询 域名注册 接口"
+    ],
+    [
+      "\"GrepApps\" \"Docky\" domain name registrar domains api lookup reseller 域名 API 域名查询",
+      "\"Intis Telecom\" dnsale.com domains reseller API availability domain search WHMCS",
+      "\"domain.hinet.net\" \"API\" 中華電信 網域經銷介接 規格 申請 查詢",
+      "site:do-reg.jp \"API\" ドメイン検索 取得 API 卸売り IDCF"
+    ],
+    [
+      "\"Fluccs\" \"API\" reseller availability domains registrars ",
+      "\"The Namespace Group\" domain wholesale reseller API availability Australia .com.au",
+      "site:domaincentral.com.au \"reseller\" \"api\" domain wholesale signup WHMCS"
+    ],
+    [
+      "site:crazydomains.com.au \"Dreamscape\" \"reseller\" \"API\" WHMCS secureapi.com.au",
+      "site:reseller.ds.network \"Crazy Domains\" reseller \"API\"",
+      "site:reseller.ds.network domain search limits reseller excessive API volume availability check"
+    ],
+    [
+      "\"directdomain.co.kr\" \"도메인 API\" 개발 가이드 도메인 검색 연동",
+      "\"DigitalCandy\" registrar \"domain availability\" SOAP endpoint \"WorldWorks\"",
+      "\"Digit-all\" dominios \"API\" verificación disponibilidad .mx integración API REST",
+      "\"Dreamscape Reseller\" \"Crazy Domains\" \"reseller.ds.network\" SOAP API"
+    ]
+  ],
+  "sourceSnapshots": [
+    {
+      "url": "https://reseller.ds.network/docs/api.php",
+      "sections": [
+        "Message Format",
+        "List of Namespaces",
+        "DomainCheck",
+        "GetDomainPriceList",
+        "AvailabilityItem"
+      ],
+      "version": "2.1",
+      "retrieval": "Web index. Direct download denied."
+    },
+    {
+      "url": "https://reseller.ds.network/help/article/where-to-find-my-api-key",
+      "retrieval": "Web index. Direct download denied."
+    },
+    {
+      "url": "https://soap.secureapi.com.au/wsdl/API-2.1.wsdl",
+      "bytes": 91676,
+      "sha256": "587c5f42b86c32406e35fa774850da7103c3d06bb29bc81a482f995a208fc417",
+      "retrieval": "Published production WSDL only"
+    }
+  ],
+  "followup": "The Domain Central and Australian reseller search surfaced the Dreamscape SOAP guide. No connection between Domain Central and Dreamscape accounts was inferred. A final grouped query on Korean, Mexican and English-language API leads returned no additional eligible service.",
+  "gaps": [
+    "No guarantee of exhaustive web indexing. Follow up using vendor-issued contracts, particularly the four blocked partner APIs. Re-run each site query after changes.",
+    "The Crazy Domains reseller page was unavailable in this pass. The relationship of its API credentials to Dreamscape remains unverified.",
+    "Dreamscape provider batch and fee caps are unknown. Validate an authorized read-only sample of the production SOAP binding before relying on its behavior."
+  ],
+  "tests": "ct-ci run -- node --import tsx --test tests/hosts-d1.test.ts passed 3/3. Strict adapter and fixture typecheck passed. Synthetic responses only. No production or sandbox queries."
+}

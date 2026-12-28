@@ -1,127 +1,109 @@
+import { isIPv4 } from 'node:net';
 import { XMLParser } from 'fast-xml-parser';
-import { config } from '../config.js';
-import type { PriceQuote, ProviderStatus } from '../types.js';
-import type { RegistrarProvider } from './base.js';
+import { text } from '../http.js';
+import { defineProvider, money, result, type CheckResult } from './base.js';
 
 const parser = new XMLParser({
   ignoreAttributes: false,
-  attributeNamePrefix: '',
+  parseTagValue: false,
+  processEntities: false,
+  maxNestedTags: 16,
 });
 
-function asArray<T>(value: T | T[] | undefined): T[] {
-  if (value === undefined) {
-    return [];
-  }
-
-  return Array.isArray(value) ? value : [value];
+function list<T>(value?: T | T[]): T[] {
+  return value == null ? [] : Array.isArray(value) ? value : [value];
 }
 
-export class NamecheapProvider implements RegistrarProvider {
-  readonly status: ProviderStatus = {
-    id: 'namecheap',
-    name: 'Namecheap',
-    configured: Boolean(
-      config.namecheap.apiUser && config.namecheap.apiKey && config.namecheap.clientIp
-    ),
-    supportsEstimatedPricing: Boolean(
-      config.namecheap.apiUser && config.namecheap.apiKey && config.namecheap.clientIp
-    ),
-    supportsExactLookup: Boolean(
-      config.namecheap.apiUser && config.namecheap.apiKey && config.namecheap.clientIp
-    ),
-    supportsLivePurchase: false,
-    notes: ['Requires Namecheap API access and a whitelisted IPv4 address.'],
-  };
-
-  private buildBaseParams(command: string): URLSearchParams {
-    return new URLSearchParams({
-      ApiUser: config.namecheap.apiUser,
-      ApiKey: config.namecheap.apiKey,
-      UserName: config.namecheap.apiUser,
-      ClientIp: config.namecheap.clientIp,
-      Command: command,
-    });
+async function command(name: string, parameters: Record<string, string>) {
+  const clientIp = process.env.NAMECHEAP_CLIENT_IP!.trim();
+  if (!isIPv4(clientIp)) throw new Error('Namecheap requires an allowlisted IPv4 address.');
+  const user = process.env.NAMECHEAP_API_USER!.trim();
+  const params = new URLSearchParams({
+    ApiUser: user, UserName: user, ApiKey: process.env.NAMECHEAP_API_KEY!.trim(), ClientIp: clientIp,
+    Command: name, ...parameters,
+  });
+  const xml = await text(`https://api.namecheap.com/xml.response?${params}`);
+  // Never include the URL, XML parse errors or upstream descriptions in diagnostics.
+  if (!/<!DOCTYPE/i.test(xml)) {
+    try {
+      const payload = parser.parse(xml, true)?.ApiResponse;
+      if (payload?.['@_Status'] === 'OK' && payload.CommandResponse?.['@_Type'] === name &&
+          !payload.Errors?.Error) return payload.CommandResponse;
+    } catch { /* treat malformed XML like any other invalid response */ }
   }
+  throw new Error('Namecheap returned an error or invalid XML.');
+}
 
-  async getEstimatedPricing(tld: string): Promise<PriceQuote | null> {
-    if (!this.status.configured) {
-      return null;
-    }
-
-    const params = this.buildBaseParams('namecheap.users.getPricing');
-    params.set('ProductType', 'DOMAIN');
-    params.set('ProductCategory', 'DOMAINS');
-    params.set('ActionName', 'REGISTER');
-    params.set('ProductName', tld.toUpperCase());
-
-    const response = await fetch(`https://api.namecheap.com/xml.response?${params.toString()}`);
-    if (!response.ok) {
-      return null;
-    }
-
-    const xml = await response.text();
-    const parsed = parser.parse(xml) as any;
-    const products = asArray(
-      parsed?.ApiResponse?.CommandResponse?.UserGetPricingResult?.ProductType?.ProductCategory?.Product
-    );
-    const product = products.find((item: any) => String(item?.Name).toLowerCase() === tld.toLowerCase());
-    const firstPrice = asArray(product?.Price)[0];
-
-    if (!firstPrice?.Price) {
-      return null;
-    }
-
-    return {
-      registrar: 'namecheap',
-      registrarName: 'Namecheap',
-      currency: firstPrice.Currency ?? 'USD',
-      registrationCost: Number(firstPrice.Price),
-      renewalCost: Number(firstPrice.Price),
-      exact: false,
-      note: 'Namecheap TLD pricing estimate.',
-      checkedAt: new Date().toISOString(),
-    };
+function parseCheck(row: Record<string, string>): CheckResult {
+  const domain = row['@_Domain'];
+  const available = row['@_Available'];
+  if (row['@_ErrorNo'] !== '0' || !['true', 'false'].includes(available)) {
+    return result(domain, 'failed', 'registrar', 'Namecheap returned a per-domain error or invalid availability.');
   }
-
-  async getExactQuote(domain: string): Promise<PriceQuote | null> {
-    if (!this.status.configured) {
-      return null;
-    }
-
-    const params = this.buildBaseParams('namecheap.domains.check');
-    params.set('DomainList', domain);
-
-    const response = await fetch(`https://api.namecheap.com/xml.response?${params.toString()}`);
-    if (!response.ok) {
-      return null;
-    }
-
-    const xml = await response.text();
-    const parsed = parser.parse(xml) as any;
-    const result = parsed?.ApiResponse?.CommandResponse?.DomainCheckResult;
-    if (!result) {
-      return null;
-    }
-
-    const available = String(result.Available) === 'true';
-    const isPremium = String(result.IsPremiumName) === 'true';
-    const premiumPrice = Number(result.PremiumRegistrationPrice ?? 0);
-
-    return {
-      registrar: 'namecheap',
-      registrarName: 'Namecheap',
+  if (available === 'false') return result(domain, 'unavailable', 'registrar', 'Unavailable at Namecheap.');
+  if (row['@_IsPremiumName'] !== 'true') {
+    return result(domain, 'available', 'registrar', 'Namecheap reports availability without a per-domain price.');
+  }
+  const eap = money(row['@_EapFee']);
+  const icann = money(row['@_IcannFee']);
+  const registration = money(row['@_PremiumRegistrationPrice']);
+  const restricted = eap != null && eap > 0;
+  // The XML method does not specify the priced term for premium names.
+  return result(domain, restricted ? 'restricted' : 'premium', 'registrar',
+    restricted ? 'Namecheap API excludes premium EAP registration.' : 'Namecheap premium name.',
+    registration ? {
       currency: 'USD',
-      registrationCost: isPremium && premiumPrice > 0 ? premiumPrice : undefined,
-      renewalCost:
-        result.PremiumRenewalPrice && Number(result.PremiumRenewalPrice) > 0
-          ? Number(result.PremiumRenewalPrice)
-          : undefined,
-      available,
-      exact: true,
-      note: isPremium
-        ? 'Exact domain check from Namecheap with premium pricing.'
-        : 'Exact domain check from Namecheap. Standard pricing may require a separate pricing lookup.',
-      checkedAt: new Date().toISOString(),
-    };
-  }
+      reportedAmount: registration,
+      premium: true,
+      renewalCost: money(row['@_PremiumRenewalPrice']) || undefined,
+      transferCost: money(row['@_PremiumTransferPrice']) || undefined,
+      mandatoryFees: icann != null && eap != null ? icann + eap : undefined,
+      note: 'Premium registration amount. Term and fee inclusion are unspecified.',
+    } : undefined);
 }
+
+export const namecheap = defineProvider({
+  id: 'namecheap',
+  name: 'Namecheap',
+  upstream: 'namecheap',
+  credentials: ['NAMECHEAP_API_USER', 'NAMECHEAP_API_KEY', 'NAMECHEAP_CLIENT_IP'],
+  batchSize: 50,
+  quotes: true,
+  rateLimits: [
+    { units: 'requests', limit: 50, windowMs: 60_000 },
+    { units: 'requests', limit: 700, windowMs: 3_600_000 },
+    { units: 'requests', limit: 8000, windowMs: 86_400_000 },
+  ],
+  estimateCacheMs: 3_600_000,
+  notes: ['Requires API access and an allowlisted IPv4 address. Drop catching is prohibited.',
+    'The XML check does not specify a registry freshness guarantee.'],
+  async check(domains) {
+    const response = await command('namecheap.domains.check', { DomainList: domains.join(',') });
+    return list(response.DomainCheckResult).filter(row => typeof row?.['@_Domain'] === 'string').map(parseCheck);
+  },
+  async estimate(tld) {
+    if (tld.length > 20) return null; // ProductName limit
+    const response = await command('namecheap.users.getPricing', {
+      ProductType: 'DOMAIN', ProductCategory: 'DOMAINS', ProductName: tld.toUpperCase(),
+    });
+    const products = list(response.UserGetPricingResult?.ProductType)
+      .find(group => group?.['@_Name'] === 'DOMAIN');
+    const annual = (action: string): Record<string, string> | undefined => {
+      const category = list(products?.ProductCategory).find(group => group?.['@_Name'] === action);
+      const product = list(category?.Product).find(item => item?.['@_Name']?.toLowerCase() === tld);
+      return list(product?.Price).find(row => row?.['@_DurationType'] === 'YEAR' && row['@_Duration'] === '1');
+    };
+    const price = annual('REGISTER');
+    const registrationCost = money(price?.['@_Price']);
+    if (!price || registrationCost == null) return null;
+    const currency = price['@_Currency'] || 'UNKNOWN';
+    const amount = (row?: Record<string, string>) => row?.['@_Currency'] === currency ? money(row['@_Price']) : undefined;
+    const regular = money(price['@_RegularPrice']);
+    return {
+      registrationCost, currency, minimumRegistrationYears: 1,
+      renewalCost: amount(annual('RENEW')), transferCost: amount(annual('TRANSFER')),
+      promotion: regular != null && registrationCost < regular ? 'Below the regular catalog price' : undefined,
+      note: 'Namecheap one-year catalog estimate.',
+    };
+  },
+});

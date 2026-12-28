@@ -7,6 +7,7 @@ from domain_discovery.inputs import file_hash, write_json
 from domain_discovery.lexicon import normalize
 from domain_discovery.model import INVENTORY_VERSION, build_inventory, connect, domain_sources, fingerprint, get_config
 from domain_discovery.publish import copy_query, current_counts, export_files, export_staged_ranking, queue_domains, stage_for_exports
+from domain_discovery.reports import metrics, validate, write_reports
 from domain_discovery.verification import Check, Reply, open_cache, save_reply, now
 
 
@@ -96,6 +97,9 @@ def test_inventory_exports_dedupes_and_classifies(tmp_path):
         assert exports["dual_extension_available"]["rows"] == 1
         assert exports["premium_domains"]["rows"] == 1
         assert exports["verification_failures"]["rows"] == 2
+        write_reports(db, tmp_path, sources, summary)
+        report = (tmp_path / "output" / "research_report.md").read_text(encoding="utf-8")
+        assert "verification_results.csv" in report and "External API spend was" not in report
         with (tmp_path / "output" / "ranked_company_names.csv").open(encoding="utf-8", newline="") as stream:
             scores = [float(row["overall_score"]) for row in csv.DictReader(stream)]
         assert scores == sorted(scores, reverse=True)
@@ -137,3 +141,104 @@ def test_configured_affixes_extensions_and_incremental_word_limits(tmp_path):
         _, counts = build_inventory(db, tmp_path, sources, config)
         assert counts["generated_candidates"] == 16
         assert len(list((tmp_path / "lexicon").glob("*.parquet"))) == 1
+
+
+def test_multiple_upstreams_and_incomparable_offers(tmp_path):
+    config = get_config()
+    config.update(extensions=["com", "ai", "co.uk"], suffixes=[""])
+    inputs = tmp_path / "inputs"
+    inputs.mkdir()
+    (inputs / "words.txt").write_text("vector\ncomputing\nconflicting\nquantum\nneutral\nretired\ndisputed\n", encoding="utf-8")
+    sources = [{"id": "dict", "kind": "dictionary", "format": "lines", "file": "words.txt", "trust": 3}]
+
+    def quote(amount, unit="USD", term=1, **kwargs):
+        return Check("CONFIRMED_AVAILABLE", "normalized fixture", amount, 20, unit, term,
+                     upstream="shared", evidence="registry", units="major", exact=True,
+                     total_initial_cost=amount * term, **kwargs)
+
+    store_checks(tmp_path, "alpha", {
+        "vector.com": quote(8),
+        "computing.ai": quote(22, term=2),
+        "conflicting.com": quote(9),
+        "disputed.com": quote(9, premium=False),
+        "quantum.co.uk": quote(12, "GBP"),
+        "neutral.com": Check("CONFIRMED_AVAILABLE", "available without quote", evidence="registry"),
+        "retired.com": quote(12, checked_at="2000-01-01T00:00:00Z"),
+    })
+    store_checks(tmp_path, "beta", {
+        "vector.com": quote(7, "EUR"),
+        "computing.ai": quote(17),
+        "conflicting.com": Check("REGISTERED", "matching RDAP response", evidence="rdap"),
+        "disputed.com": Check("PREMIUM_AVAILABLE", "premium registry result", premium=True, evidence="registry"),
+        "quantum.co.uk": quote(10, "GBP"),
+        "neutral.com": Check("CONFIRMED_AVAILABLE", "catalog estimate", 1, 5, "USD", 1,
+                             evidence="registry", exact=False),
+    })
+    with connect(tmp_path / "output" / "domains.duckdb", config) as db:
+        build_inventory(db, tmp_path, sources, config)
+        domain_sources(db, tmp_path, sources, config, engine="python")
+        rank(db, tmp_path, config, sources)
+        results = {row[0]: row[1:] for row in db.execute("""
+          SELECT domain, availability_status, registrar, registration_price, quote_currency,
+                 registration_price_usd, registration_cost_score, live_upstreams
+          FROM all_candidates""").fetchall()}
+        for domain in ("vector.com", "computing.ai", "neutral.com"):
+            assert results[domain][:6] == ("CONFIRMED_AVAILABLE", None, None, None, None, None)
+        assert results["conflicting.com"][:3] == ("UNKNOWN", None, None)
+        assert results["disputed.com"][:3] == ("UNKNOWN", None, None)
+        assert results["retired.com"][0] == "UNKNOWN"
+        assert results["quantum.co.uk"] == ("CONFIRMED_AVAILABLE", "beta", 10, "GBP", None, None, "shared")
+        exported = export_files(db, tmp_path, ["registrar_quotes", "verification_results"])
+        assert exported["registrar_quotes"]["rows"] == 11
+        assert exported["verification_results"]["rows"] == 12
+        assert current_counts(db, tmp_path)["external_api_cost_usd"] is None
+
+
+def test_reused_checkpoint_scopes_pair_facts_metrics_and_exports(tmp_path):
+    config = get_config()
+    config.update(extensions=["com", "ai"], suffixes=[""], prefixes=[""])
+    inputs = tmp_path / "inputs"
+    inputs.mkdir()
+    (inputs / "words.txt").write_text("vector\ncomputing\n", encoding="utf-8")
+    sources = [{"id": "dict", "kind": "dictionary", "format": "lines", "file": "words.txt", "trust": 3}]
+    for upstream in ("alpha", "beta"):
+        store_checks(tmp_path, upstream, {
+            domain: Check("CONFIRMED_AVAILABLE", "fixture", upstream=upstream, evidence="registry")
+            for domain in ("vector.com", "vector.ai", "absent.co.uk")
+        })
+    store_checks(tmp_path, "indirect", {"computing.co.uk": Check("REGISTERED", "fixture", evidence="whois")})
+    with connect(tmp_path / "output" / "domains.duckdb", config) as db:
+        build_inventory(db, tmp_path, sources, config)
+        domain_sources(db, tmp_path, sources, config, engine="python")
+        rank(db, tmp_path, config, sources)
+        summary = current_counts(db, tmp_path)
+        assert summary["dual_extension_names"] == 1
+        assert summary["authoritatively_resolved_candidates"] == summary["authoritatively_queried_candidates"] == 2
+        assert metrics(db, tmp_path, sources, summary)[-1] == 2
+
+        config["extensions"] = ["co.uk"]
+        build_inventory(db, tmp_path, sources, config)
+        domain_sources(db, tmp_path, sources, config, engine="python")
+        rank(db, tmp_path, config, sources)
+        summary = current_counts(db, tmp_path)
+        assert summary["dual_extension_names"] == summary["dual_standard_names"] == 0
+        assert summary["authoritatively_resolved_candidates"] == summary["authoritatively_queried_candidates"] == 0
+        assert metrics(db, tmp_path, sources, summary)[-1] == 0
+        assert db.execute("""SELECT domain,both_extensions_available,availability_status,verification_confidence
+                             FROM all_candidates ORDER BY domain""").fetchall() == [
+            ("computing.co.uk", False, "REGISTERED", "MEDIUM"), ("vector.co.uk", False, "UNKNOWN", None)]
+        # Explicit comparisons retain out-of-inventory checks in the local snapshot.
+        assert db.execute("SELECT count(*) FROM verification_results").fetchone() == (7,)
+        ledger = export_files(db, tmp_path)
+        assert ledger["registrar_quotes"]["rows"] == 0
+        assert ledger["verification_results"]["rows"] == 1
+        validate(tmp_path, summary)
+
+        store_checks(tmp_path, "rdap", {
+            "computing.co.uk": Check("RDAP_NOT_FOUND", "fixture", evidence="rdap"),
+            "vector.co.uk": Check("REGISTERED", "fixture", evidence="rdap"),
+        })
+        rank(db, tmp_path, config, sources)
+        summary = current_counts(db, tmp_path)
+        assert summary["authoritatively_queried_candidates"] == 2
+        assert summary["authoritatively_resolved_candidates"] == 1

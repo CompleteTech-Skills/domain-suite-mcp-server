@@ -1,0 +1,28 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Australian reseller TPP Wholesale, independent follow-up",
+  "catalog": "docs/providers/tpp.json",
+  "counts": {"operators": 1, "screened": 2, "implemented": 2, "blocked": 0, "excluded": 0, "duplicate": 0, "fixture": 2, "sandbox": 0, "production": 0},
+  "queries": [
+    "site:tppwholesale.com.au API registrar TPP Wholesale HTTP domain specs latest HTTP API support",
+    "site:tppwholesale.com.au api checkDomain availability API reference tpp domain search api 2026",
+    "site:support.tppwholesale.com.au legacy reseller API access existing users discontinued 2026 new platform"
+  ],
+  "pagination": "First search result set, then vendor pages and linked static references. No API or account access.",
+  "snapshots": [
+    {
+      "url": "https://api.tppwholesale.com.au/docs/swagger.yaml",
+      "sha256": "ca6dcb5ee04a2455a8d084dc9828d87c557075c3764c72f6d0bd6b8e265d9de6",
+      "version": "1.0.8",
+      "review": "Follow the API landing page to Swagger UI and its swagger-initializer.js. Compare availability, multisearch, authentication and ResellerPrice definitions with the quick-start example. Discard deprecated products operations."
+    },
+    {
+      "url": "https://www.tppwholesale.com.au/wp-content/uploads/2023/10/2.7.4_TPPW_HTTP_API_Domain_Specs.pdf",
+      "sha256": "e691f060226520c577dbf30edae7ffe0bb03fb17459f93c48bf091f7de1138b1",
+      "version": "2.7.4",
+      "review": "Pages 6–8 and 30–31 of 61. Check the support centre legacy error article for applicability to existing integrations."
+    }
+  ],
+  "deduplication": "Only one supplier. Separate opt-ins for two protocols with different authentication and batch capabilities. WHMCS is an integration of the same gateway.",
+  "gaps": "Live wire format and legacy account access untested. Ask support before enabling legacy service. No paid or authenticated traffic."
+}

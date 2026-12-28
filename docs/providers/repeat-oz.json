@@ -1,0 +1,300 @@
+[
+  {
+    "id": "vebonix",
+    "operator": "Vebonix",
+    "aliases": [],
+    "upstream": "logicboxes",
+    "links": [
+      "https://cp.vebonix.com/kb/answer/744",
+      "https://cp.vebonix.com/kb/answer/751",
+      "https://cp.vebonix.com/kb/answer/753",
+      "https://cp.vebonix.com/kb/answer/764",
+      "https://cp.vebonix.com/kb/answer/1427",
+      "https://cp.vebonix.com/kb/answer/1085",
+      "https://cp.vebonix.com/kb/node/1948",
+      "https://manage.resellerclub.com/kb/answer/1029",
+      "https://manage.resellerclub.com/kb/node/1918"
+    ],
+    "checked": "2026-12-27",
+    "operation": "HTTP API domains/available, domains/idn-available, domains/v5/suggest-names, domains/premium/available and products/reseller-cost-price. Other versions unknown.",
+    "transport": "HTTPS GET JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Account products. Only product codes mapped in logicboxes.ts for estimates. Some ccTLDs excluded from suggestions.",
+    "idn": "Punycode with per-registry language code",
+    "evidence": "Registry lookup via LogicBoxes. Cache age unknown. Premium costHash has no term. Catalog prices cached one hour.",
+    "auth": "Vebonix reseller user ID, API key and IP allowlist",
+    "env": [
+      "VEBONIX_USER_ID",
+      "VEBONIX_API_KEY",
+      "VEBONIX_IDN_LANGUAGE"
+    ],
+    "fees": "API documented free. Product pricing depends on account.",
+    "quotas": "Five names per Donuts group, 15 for CA, single UK rights checks. Other rates unknown.",
+    "batchSize": 5,
+    "restrictions": "Separate suffixes and IDNs. Keep authenticated query URLs out of logs. Secondary market prices have unknown currency.",
+    "sandbox": "test.httpapi.com requires test credentials",
+    "paths": [
+      "src/providers/repeat-oz.ts",
+      "src/providers/resellers/logicboxes.ts"
+    ],
+    "tests": [
+      "tests/repeat-oz.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Branded reseller account and prices with shared LogicBoxes endpoints. The upstream cost-price schema supplements the operator guide.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "pointer-gr",
+    "operator": "Pointer.gr",
+    "aliases": [
+      "Pointer"
+    ],
+    "upstream": "pointer-gr",
+    "links": [
+      "https://www.pointer.gr/en/reseller-api",
+      "https://github.com/pointergr/api-example",
+      "https://github.com/pointergr/api-example/blob/master/API.md#check-domain-availability",
+      "https://github.com/pointergr/api-example/blob/master/pointer_api.php",
+      "https://github.com/pointergr/api-example/blob/master/check.php"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Legacy XML v1 login, domain-check, logout",
+    "transport": "HTTPS POST XML",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Reseller-enabled extensions. Official examples .gr, .eu, .com, .net.",
+    "idn": "unknown",
+    "evidence": "Production registry mode with availability flag. Cache age unknown. A negative response does not identify the reason.",
+    "auth": "Dedicated reseller API credentials from Pointer, separate from retail login",
+    "env": [
+      "POINTER_GR_USERNAME",
+      "POINTER_GR_PASSWORD"
+    ],
+    "fees": "unknown",
+    "quotas": "Per-account concurrent session limit unknown. Serial here, 10 names per batch locally.",
+    "batchSize": 10,
+    "restrictions": "One check per suffix to avoid checking unrequested combinations. Legacy MD5 authentication only over TLS.",
+    "sandbox": "testserver header 1 selects test registry. Adapter uses production mode 0.",
+    "paths": [
+      "src/providers/repeat-oz.ts",
+      "src/providers/repeat-oz/pointer.ts"
+    ],
+    "tests": [
+      "tests/repeat-oz.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The first-party PHP client specifies login hashing, fields, session checksum and result flags. The generic login illustration in API.md differs. Followed the linked PHP implementation. Validate the account protocol in test mode before production use.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "who-vn",
+    "operator": "HVN GROUP",
+    "aliases": [
+      "who.com.vn"
+    ],
+    "upstream": "who-vn",
+    "links": [
+      "https://who.com.vn/en/api-docs",
+      "https://who.com.vn/api/v1/openapi.json",
+      "https://who.com.vn/en/terms",
+      "https://who.com.vn/en/privacy"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 (OpenAPI 1.0.0) GET whois single and bare-label expand, POST whois/bulk",
+    "transport": "HTTPS JSON and NDJSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "tlds": "Vietnamese and international names. Six popular endings for bare-label expansion. Exact list unknown.",
+    "idn": "API returns ASCII A-label and Unicode",
+    "evidence": "Per-name WHOIS or RDAP lookup with fetched_at, source, cached, stale, unconfirmed. Stale results and negative registration searches cannot confirm availability.",
+    "auth": "Public API. Optional business key in Authorization header with whois and bulk scopes for regular automation.",
+    "env": [
+      "WHO_VN_API_KEY"
+    ],
+    "fees": "Free according to API guide",
+    "quotas": "Public per IP 30 lookups/minute, bare label counts six. Five bulk runs/hour with 25 names/run. Key limits negotiated. Adapter conservatively applies five requests/hour overall.",
+    "batchSize": 25,
+    "restrictions": "No automated scraping. Use documented API within limits. Server-side key only. Keyed requests can be logged. Discard raw records and registrant details.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/repeat-oz.ts",
+      "src/providers/repeat-oz/who-vn.ts"
+    ],
+    "tests": [
+      "tests/repeat-oz.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "First-party public business API including native batch. Only the registration status, observation time and upstream are used. Bare labels return candidates filtered to requested extensions.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "paknic",
+    "operator": "Paknic Private Limited",
+    "aliases": [],
+    "upstream": "paknic",
+    "links": [
+      "https://paknic.com/",
+      "https://www.paknic.com/about",
+      "https://support.paknic.com/Main/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller domain integration API, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller account. Credential format unknown.",
+    "env": [],
+    "fees": "Hosted reseller solution advertised free. API fees unknown.",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The registrar describes private-label and API integrations but the public support and program pages do not specify the availability command or response.",
+    "unblock": "Request supported reseller check documentation and authentication requirements from Paknic."
+  },
+  {
+    "id": "pa-vietnam",
+    "operator": "P.A Việt Nam",
+    "aliases": [
+      "P.A Vietnam"
+    ],
+    "upstream": "pa-vietnam",
+    "links": [
+      "https://www.pavietnam.vn/vn/bang-gia-doi-tac.html",
+      "https://www.pavietnam.vn/vn/vn/bang-gia-doi-tac.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Partner registration API, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Approved partner account and deposit. Credential format unknown.",
+    "env": [],
+    "fees": "Deposit required. Per-call cost unknown.",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The dealer onboarding page distributes technical documents after deposit and activation. No public availability request or response was found.",
+    "unblock": "Obtain the approved partner documentation for read-only availability checks and verify the account terms."
+  },
+  {
+    "id": "papaki",
+    "operator": "Papaki",
+    "aliases": [],
+    "upstream": "papaki",
+    "links": [
+      "https://status.papaki.com/?start_date=2017-02-09",
+      "https://www.papaki.com/legal/reseller-hosting/?lang=en",
+      "https://lemon.domains/domain-registrars/papaki"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Resellers API, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller approval. Gold tier and API key reported by third-party directory, current terms unknown.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The official status history mentions the Resellers API and WHMCS. No current primary availability endpoint or result fields were found.",
+    "unblock": "Ask Papaki for the current reseller search contract including authentication and availability response examples."
+  },
+  {
+    "id": "profilebuilder",
+    "operator": "ProfileBuilder.com",
+    "aliases": [],
+    "upstream": "profilebuilder",
+    "links": [
+      "https://profilebuilder.com/legal/registration_agreement",
+      "https://profilebuilder.com/whois"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Management API, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Approved API application and additional terms",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The agreement describes API access to registered names, profiles and ancillary account services. The public WHOIS page documents a web form only.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "inet-vn-reseller",
+    "operator": "iNET Vietnam",
+    "aliases": [],
+    "upstream": "iNET Vietnam",
+    "links": [
+      "https://helpdesk.inet.vn/knowledgebase/huong-dan-cai-dat-mobdule-dang-ky-ten-mien-inet-cho-whmcs",
+      "https://github.com/thesunbg/iNET.vn/blob/master/reseller_domain.md"
+    ],
+    "checked": "2026-12-27",
+    "operation": "iNET WHMCS 2024-08-29, DMS RMS v1 POST domain/checkavailable, feeselling/getbysuffixid and WHOIS directly",
+    "transport": "HTTPS JSON DMS and HTTP WHOIS",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "Punycode in third-party documentation",
+    "evidence": "unknown",
+    "auth": "DMS reseller token header",
+    "env": [],
+    "fees": "VND catalog queried per suffix by module, term unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Separate from inet-vn-web. The official WHMCS module requires an HTTP-only WHOIS step, and its checkavailable() returns false for errors as well as other statuses. The caller combines false with a WHOIS miss to say unregistered. The fee function stores objects but the caller reads arrays, with zero fallbacks. No reliable success condition or quote schema.",
+    "unblock": "Obtain a documented HTTPS WHOIS alternative and unambiguous check success, error and price samples from iNET."
+  }
+]

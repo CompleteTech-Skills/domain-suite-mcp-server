@@ -9,7 +9,7 @@ COMPONENTS = (
     "international", "hyphen", "negative", "trademark", "availability", "dual_extension", "registration_cost", "renewal_cost",
 )
 OPEN = "('CONFIRMED_AVAILABLE','PREMIUM_AVAILABLE')"
-VIABLE = "('CONFIRMED_AVAILABLE','PREMIUM_AVAILABLE','POTENTIALLY_AVAILABLE','UNKNOWN','VERIFICATION_FAILED')"
+VIABLE = "('CONFIRMED_AVAILABLE','PREMIUM_AVAILABLE','POTENTIALLY_AVAILABLE','UNKNOWN','VERIFICATION_FAILED','UNSUPPORTED')"
 AVAILABLE_OR_POTENTIAL = "('CONFIRMED_AVAILABLE','PREMIUM_AVAILABLE','POTENTIALLY_AVAILABLE')"
 TRADEMARK_INDEX_VERSION = 2
 
@@ -155,11 +155,14 @@ def build_scoring(db, config):
         SELECT q.*, e.extension, q.label || '.' || e.extension AS domain,
                d.local_sources, d.zone_hit, d.recent_observation, d.historical_observation,
                d.verification_issue, d.failed, d.inconclusive, d.unavailable, d.evidence_notes, d.live_providers,
+               d.conflict, d.live_upstreams, d.evidence_types, d.currency AS quote_currency, d.units AS quote_units,
+               d.registration_price, d.renewal_price, d.transfer_price, d.mandatory_fees, d.fees_included,
+               d.promotion, d.initial_term_price,
                d.quote_timestamp, d.registrar, d.minimum_years AS minimum_registration_years,
                d.premium AS premium_domain,
-               CASE WHEN d.currency='USD' THEN d.registration_price END AS registration_price_usd,
-               CASE WHEN d.currency='USD' THEN d.renewal_price END AS renewal_price_usd,
-               CASE WHEN d.currency='USD' THEN d.initial_term_price END AS initial_term_price_usd,
+               CASE WHEN d.currency='USD' AND d.units='major' THEN d.registration_price END AS registration_price_usd,
+               CASE WHEN d.currency='USD' AND d.units='major' THEN d.renewal_price END AS renewal_price_usd,
+               CASE WHEN d.currency='USD' AND d.units='major' THEN d.initial_term_price END AS initial_term_price_usd,
                CASE WHEN NOT q.is_valid THEN 'INVALID' WHEN d.availability_status IS NOT NULL THEN d.availability_status
                     WHEN e.datasets>0 THEN 'POTENTIALLY_AVAILABLE' ELSE 'UNKNOWN' END AS availability_status,
                CASE WHEN NOT q.is_valid THEN 'label validation' WHEN d.verification_method IS NOT NULL THEN d.verification_method
@@ -174,9 +177,9 @@ def build_scoring(db, config):
       SELECT *, CASE availability_status WHEN 'CONFIRMED_AVAILABLE' THEN 100 WHEN 'PREMIUM_AVAILABLE' THEN 74
                     WHEN 'POTENTIALLY_AVAILABLE' THEN CASE WHEN verification_confidence='MEDIUM' THEN 60 ELSE 48 END
                     WHEN 'UNKNOWN' THEN CASE WHEN coalesce(unavailable,false) THEN 1 WHEN coalesce(recent_observation,false) OR coalesce(historical_observation,false) THEN 12 ELSE 29 END
-                    WHEN 'VERIFICATION_FAILED' THEN 22 ELSE 0 END AS availability_score,
+                    WHEN 'UNSUPPORTED' THEN 29 WHEN 'VERIFICATION_FAILED' THEN 22 ELSE 0 END AS availability_score,
            CASE WHEN both_extensions_available THEN 100
-                WHEN com_availability IN ('REGISTERED','RESERVED','INVALID') OR ai_availability IN ('REGISTERED','RESERVED','INVALID') THEN 0
+                WHEN com_availability IN ('REGISTERED','RESERVED','RESTRICTED','INVALID') OR ai_availability IN ('REGISTERED','RESERVED','RESTRICTED','INVALID') THEN 0
                 WHEN com_availability IN {OPEN} OR ai_availability IN {OPEN} THEN 62
                 WHEN com_availability='POTENTIALLY_AVAILABLE' AND ai_availability='POTENTIALLY_AVAILABLE' THEN 45 ELSE 24 END AS dual_extension_score,
            CASE WHEN registration_price_usd IS NOT NULL THEN clamp_score(110 - 18*log10(registration_price_usd+1)) END AS registration_cost_score,
@@ -194,7 +197,9 @@ def build_scoring(db, config):
           s.lexical_single_word, s.lexical_trust, s.derivation_count, s.availability_status, s.verification_method,
           s.verification_timestamp, s.verification_confidence, s.com_availability, s.ai_availability, s.both_extensions_available,
           s.registrar, s.quote_timestamp, s.registration_price_usd, s.renewal_price_usd, s.minimum_registration_years,
-          s.initial_term_price_usd, s.premium_domain, {score_columns},
+          s.initial_term_price_usd, s.premium_domain, s.quote_currency, s.quote_units, s.registration_price,
+          s.renewal_price, s.transfer_price, s.initial_term_price, s.mandatory_fees, s.fees_included,
+          s.promotion, s.live_upstreams, s.evidence_types, s.conflict, {score_columns},
           s.potential_industries, s.trademark_risk, s.exact_us_mark_hits, s.nonclosed_us_mark_hits, s.example_us_serial,
           s.negative_connotations, s.local_sources, s.live_providers, s.verification_issue, s.unavailable AS explicit_unavailable,
           nullif(concat_ws('; ', CASE WHEN NOT s.is_valid THEN 'Invalid DNS label length or syntax' END,

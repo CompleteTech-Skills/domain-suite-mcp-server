@@ -1,0 +1,305 @@
+{
+  "checked": "2026-12-27",
+  "timezone": "America/New_York",
+  "scope": "Independent focused ccTLD repeat. Public documentation and source indices only. No domain requests, live credentials, API or WHOIS sessions.",
+  "queue": {
+    "path": "docs/sources/directory-queue.jsonl",
+    "filter": "source === 'root' && type === 'country-code' && rdap !== 'https'",
+    "rows": 170,
+    "tlds": 229,
+    "method": "Read every filtered host and tlds tuple, including the null-host bucket. Select a multilingual sample after comparison with docs/providers/*.json by operator, suffix and endpoint. A host is not a contract decision.",
+    "prioritized": [
+      "ru",
+      "xn--p1ai",
+      "su",
+      "ro",
+      "bn",
+      "vn",
+      "hk",
+      "tr",
+      "hr",
+      "ee",
+      "uy",
+      "do",
+      "pe",
+      "vu",
+      "nc",
+      "ug",
+      "ci",
+      "gh"
+    ],
+    "untreated": "Retain the full source queue for unscreened operators and unverified access paths. Untouched items are not exclusions."
+  },
+  "snapshots": [
+    {
+      "url": "https://aptld.org/about/members/",
+      "pagination": "One page, ordinary and associate lists",
+      "review": "Matched Hong Kong, Vietnam, Vanuatu, Russia and .su, including associate entries."
+    },
+    {
+      "url": "https://centr.org/about/members.html",
+      "pagination": "One page",
+      "review": "ICI Romania and CARNET Croatia."
+    },
+    {
+      "url": "https://buscador.lactld.org/index.html",
+      "pagination": "Single service and terms page",
+      "review": "Spanish public search front end already covered by lactld-bud."
+    },
+    {
+      "url": "https://tcinet.ru/documents/",
+      "pagination": "One document index and linked PDFs",
+      "review": "Followed public .ru/.рф v1.0 and distinct registrar .su v2.0 service manuals. TCI-EPP schema access requires a TCI certificate."
+    },
+    {
+      "url": "https://partner.i3c.co.ug/docs/ug-domain-reseller/",
+      "pagination": "One landing page and API and WHMCS links",
+      "review": "Partner page points to https://registry.co.ug/docs/v2/, version 2.0.0. Use the operation-specific authentication instruction."
+    }
+  ],
+  "dedup": "Merged translated references, .ru and .рф public lookup and named aliases. Fold both TCI WHOIS adapters into one operator. TCI-EPP remains a separate blocked integration. i3C WHMCS and the Vanuatu backend point to existing products. Rechecks of epp-vnnic, epp-hkirc, eis-whois, lactld-bud and anrt-ma add no separate decisions.",
+  "screening": {
+    "rows": 13,
+    "implemented": 3,
+    "blocked": 5,
+    "duplicate": 2,
+    "excluded": 3,
+    "verification": {
+      "fixture": 3,
+      "documentation": 10,
+      "sandbox": 0,
+      "production": 0
+    },
+    "receipt": "docs/providers/repeat-roots.json",
+    "test": "ct-ci run -- node --import tsx --test tests/repeat-roots.test.ts",
+    "outcome": "12 passed. Synthetic RFC 3912 frames and GET JSON fixtures. No direct observation of upstream response behavior."
+  },
+  "passes": [
+    {
+      "pass": 1,
+      "queries": "01–12",
+      "added": [
+        "tcinet",
+        "tcinet-su"
+      ],
+      "result": "Public and registrar WHOIS access have different contracts. RoTLD DAS and BNNIC partner documentation lack check profiles."
+    },
+    {
+      "pass": 2,
+      "queries": "13–18",
+      "added": [
+        "registry-ug"
+      ],
+      "result": "Uganda Online exposes a paired check in the current reseller documentation. The JSON object goes on GET as published, unverified against production."
+    },
+    {
+      "pass": 3,
+      "queries": "19–23",
+      "added": [],
+      "result": "Repeated in Croatian, French, English, Turkish and Spanish. No additional supported contract identified among these searches."
+    }
+  ],
+  "pagination": "Each group is a web search batch. Record the first long result set only, counting returned citations before deduplication across groups. Follow selected primary links recorded in the provider shard. No inference about omitted or unindexed results. Group 23 initially returned HTTP 429, then succeeded on retry.",
+  "queries": [
+    {
+      "group": 1,
+      "terms": [
+        "site:vnnic.vn \"API\" kiểm tra tên miền Whois.vn API tra cứu mã trạng thái",
+        "site:rotld.ro disponibilitate domenii partener API epp whois protocol",
+        "site:trabis.gov.tr alan adı müsaitlik sorgulama web servis SOAP API"
+      ],
+      "surfaceResults": 15
+    },
+    {
+      "group": 2,
+      "terms": [
+        "site:cctld.ru API доступность домена проверка занятости whois",
+        "site:tcinet.ru проверка доступности доменного имени WHOIS API регистратора DAS"
+      ],
+      "surfaceResults": 18
+    },
+    {
+      "group": 3,
+      "terms": [
+        "site:hkirc.hk \"domain availability\" WHOIS RDAP API registrars",
+        "site:bnnic.bn EPP registrar API availability .bn WHOIS",
+        "site:domainname.hk RDAP whois protocol API"
+      ],
+      "surfaceResults": 17
+    },
+    {
+      "group": 4,
+      "terms": [
+        "site:nic.pe whois API disponibilidad dominios .pe",
+        "site:nic.org.uy consulta de dominios servicio whois API",
+        "site:nic.do disponibilidad dominio api whois rdap"
+      ],
+      "surfaceResults": 13
+    },
+    {
+      "group": 5,
+      "terms": [
+        "site:dns.hr pretraga domena API whois carNet registrari",
+        "site:registre.ma API de disponibilité noms de domaine .ma whois",
+        "site:internet.ee WHOIS REST API v1 domain check"
+      ],
+      "surfaceResults": 18
+    },
+    {
+      "group": 6,
+      "terms": [
+        "site:tcinet.ru \"RDAP\" .RU документация запросу домен",
+        "site:tcinet.ru Пользовательское соглашение ктоис whois автоматизированных запросов программ"
+      ],
+      "surfaceResults": 15
+    },
+    {
+      "group": 7,
+      "terms": [
+        "site:tcinet.ru \".su\" WHOIS 43 описание условия использования WHOIS Пользователь .SU .рф",
+        "site:tcinet.ru whois .su rdap предоставление программный интерфейс"
+      ],
+      "surfaceResults": 18
+    },
+    {
+      "group": 8,
+      "terms": [
+        "site:rotld.ro DAS \"check\" protocol domenu registrars IP whois acces REST API",
+        "site:rotld.ro \"DAS\" domenii disponibilitatea REST documentație API partener syntax"
+      ],
+      "surfaceResults": 2
+    },
+    {
+      "group": 9,
+      "terms": [
+        "site:tcinet.ru TCI-EPP \"domain:check\" проверки доступности доменов операция check XML",
+        "site:tcinet.ru rdap.tcinet.ru WHOIS .SU rdap Сервис регистраторов адрес RDAP .su"
+      ],
+      "surfaceResults": 18
+    },
+    {
+      "group": 10,
+      "terms": [
+        "site:internet.ee \"whois\" JSON  API v1 WHOIS domain REST",
+        "site:dns.hr whois \"API\" domene provjera .hr domain registration"
+      ],
+      "surfaceResults": 12
+    },
+    {
+      "group": 11,
+      "terms": [
+        "site:lactld.org asociados .do .uy .pe miembros registro dominios ccTLD",
+        "site:aptld.org members .bn .vn .hk",
+        "site:centr.org .ro .hr .ru members ccTLD directory list"
+      ],
+      "surfaceResults": 15
+    },
+    {
+      "group": 12,
+      "terms": [
+        "site:nic.uy \"API\" disponibilidad dominios EPP registrador",
+        "site:nic.org.uy \"whois\" automatizado consulta puerto 43 registradores de dominios Uruguay"
+      ],
+      "surfaceResults": 2
+    },
+    {
+      "group": 13,
+      "terms": [
+        "site:carnet.hr domena \"EPP\" API WHOIS dostupnost provjera .hr",
+        "site:domene.hr dostupnost domene API .hr registrari utiliti EPP"
+      ],
+      "surfaceResults": 18
+    },
+    {
+      "group": 14,
+      "terms": [
+        "site:trbr.vu \"EPP\" registry API .vu whois availability check",
+        "site:hello.vu API domain registrar REST availability check"
+      ],
+      "surfaceResults": 12
+    },
+    {
+      "group": 15,
+      "terms": [
+        "site:registry.co.ug domain registrar API EPP domain availability Uganda",
+        "site:nic.ci \"disponibilité\" whois API automatisée nom domaine registre .ci"
+      ],
+      "surfaceResults": 11
+    },
+    {
+      "group": 16,
+      "terms": [
+        "site:domaine.nc \"disponibilité\" domaines API WHOIS .NC requêtes automatisées",
+        "site:nic.gh whois api EPP domain availability ghana registration query"
+      ],
+      "surfaceResults": 18
+    },
+    {
+      "group": 17,
+      "terms": [
+        "\"domains/check-availability\" \"registry.co.ug\" \"domains\" json GET client HTTP query",
+        "site:registry.co.ug \"domains/check-availability\" docs API V3 GET POST endpoint Uganda",
+        "site:i3c.co.ug \"domains/check-availability\" API documentation domain"
+      ],
+      "surfaceResults": 1
+    },
+    {
+      "group": 18,
+      "terms": [
+        "site:new.registry.co.ug/docs \"API\" \"domains\" Uganda",
+        "\"registry.co.ug\" API Domain Availability check ug WHMCS github Uganda \"api/v2/\"",
+        "site:registry.co.ug \"API\" \"domain check\" version Uganda Json documentation domains registrar",
+        "site:i3c.co.ug domain reseller API authentication .ug GET documented cctld registration API"
+      ],
+      "surfaceResults": 11
+    },
+    {
+      "group": 19,
+      "terms": [
+        "site:domene.hr .hr \"domain:check\" EPP protokol sustav registrar",
+        "site:domene.hr EPP server registrara \"API\" XML .hr specifikacija EPP dokumentacija"
+      ],
+      "surfaceResults": 3
+    },
+    {
+      "group": 20,
+      "terms": [
+        "site:hello.vu \"EPP\" \"availability\" API login registrar Vanuatu .vu .vu registrars",
+        "site:hello.vu \"whois\" automated bulk API lookup check name pricing Vanuatu ccTLD technical EPP"
+      ],
+      "surfaceResults": 2
+    },
+    {
+      "group": 21,
+      "terms": [
+        "site:registry.nic.ci whois API liste domaines libres .ci automatisés requête web REST",
+        "site:nic.ci enregistrement \"EPP\" protocole API accès bureaux registre .ci"
+      ],
+      "surfaceResults": 1
+    },
+    {
+      "group": 22,
+      "terms": [
+        "site:bnnic.bn domain:check registrar technical specification API EPP \"check\"",
+        "site:nic.gh automated bulk check whois .gh policy permission port 43",
+        "site:nic.do consulta Whois automatizadas disponibilidad API puerto .do"
+      ],
+      "surfaceResults": 17
+    },
+    {
+      "group": 23,
+      "terms": [
+        "site:domaine.nc whois \"disponibilité\" vérifier nom domaine \"API\" requête",
+        "site:nic.uy disponibilidad del dominio buscador dominios Registro uy API \"Whois\"",
+        "site:trabis.gov.tr sorgulama API bilgi WHOIS alan adı müsaitlik EPP protokolü"
+      ],
+      "surfaceResults": 9
+    }
+  ],
+  "gaps": [
+    "The Uruguay page at https://www.nic.org.uy/Registrar/jsp/inicio.jsp did not open. https://www.nic.uy/Registrar/glosario.htm only defines WHOIS. Peru and New Caledonia searches were inconclusive. Review these first on resume.",
+    "NIC.CI documentation was visible via an indexed excerpt only. Full-page fetch failed. Seek official registrar manuals for the five blocked services listed in the provider shard.",
+    "The i3C public terms page was intermittently inaccessible. Operators must verify accreditation, permitted volumes and costs. Technical validation needs an authorized environment supporting GET requests with a JSON body.",
+    "No blanket authority to use registry port 43 or a website search box is inferred from IANA or public forms. Recheck any newly released policy and API documentation before extending coverage."
+  ]
+}

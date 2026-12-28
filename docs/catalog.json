@@ -1,0 +1,1164 @@
+{
+  "schema": 1,
+  "checked": [
+    "2026-12-27"
+  ],
+  "scope": "Contract decisions in shards, excluding raw directory hints. Paths are relative to docs/.",
+  "counts": {
+    "screened": 1239,
+    "adapters": 468,
+    "blocked": 269,
+    "excluded": 325,
+    "duplicate": 177,
+    "folded": 62,
+    "implemented": 406,
+    "distinct": 1000,
+    "bulkAdapters": 207,
+    "capabilities": 1230,
+    "byCapability": {
+      "check": 412,
+      "batch": 227,
+      "quote": 176,
+      "estimate": 146,
+      "resale": 110,
+      "suggest": 159
+    }
+  },
+  "verification": {
+    "fixture": 468,
+    "documentation": 771,
+    "sandbox": 0,
+    "production": 0
+  },
+  "alternatives": {
+    "namecheap": [
+      "namecheap-mcp",
+      "namecheap-auctions"
+    ],
+    "godaddy": [
+      "godaddy-mcp",
+      "godaddy-auctions",
+      "godaddy-inventory"
+    ],
+    "spaceship": [
+      "spaceship-mcp"
+    ],
+    "gandi": [
+      "gandi-rpc"
+    ],
+    "rocketprovide": [
+      "rocketprovide-mcp"
+    ],
+    "dnsimple": [
+      "dnsimple-research"
+    ],
+    "nymwell": [
+      "nymwell-lookup"
+    ],
+    "checknewbrands": [
+      "checknewbrands-business"
+    ],
+    "dns-belgium": [
+      "epp-dns-belgium"
+    ],
+    "internetnz": [
+      "internetnz-whois",
+      "epp-internetnz"
+    ],
+    "norid-das": [
+      "epp-norid"
+    ],
+    "punktum-das": [
+      "epp-punktum"
+    ],
+    "internetstiftelsen": [
+      "epp-internetstiftelsen"
+    ],
+    "epp-afnic": [
+      "afnic-open-data"
+    ],
+    "epp-cznic": [
+      "cznic-rdap"
+    ],
+    "epp-zarc": [
+      "zarc"
+    ],
+    "epp-nic-chile": [
+      "nic-chile"
+    ],
+    "registro-br": [
+      "epp-registro-br"
+    ],
+    "registro-it": [
+      "epp-registro-it"
+    ],
+    "epp-nask": [
+      "nask-deleted",
+      "nask-rdap"
+    ],
+    "epp-jprs": [
+      "jprs"
+    ],
+    "switch": [
+      "switch-rdap"
+    ],
+    "dns-lu": [
+      "epp-dns-lu",
+      "dns-lu-whois"
+    ],
+    "epp-nominet": [
+      "epp-nominet-dragon"
+    ],
+    "tcinet": [
+      "tcinet-su"
+    ],
+    "tencent-cloud": [
+      "tencent-intl"
+    ],
+    "tpp": [
+      "tpp-legacy"
+    ],
+    "dbrij": [
+      "dbrij-partner"
+    ],
+    "vnwho": [
+      "who-vn"
+    ],
+    "xxapi": [
+      "xxapi-realtime"
+    ],
+    "west-cn": [
+      "west-cn-v4"
+    ],
+    "domai": [
+      "domai-basic"
+    ],
+    "pscloud-kz": [
+      "pscloud-kz-rpc"
+    ],
+    "scaleway": [
+      "scaleway-public"
+    ],
+    "ascio": [
+      "ascio-batch"
+    ],
+    "eurodns": [
+      "eurodns-agent"
+    ],
+    "bulksearch": [
+      "bulksearch-dropping"
+    ],
+    "impakt": [
+      "impakt-rapidapi"
+    ],
+    "joker": [
+      "joker-das"
+    ],
+    "ex2": [
+      "ex2-account"
+    ],
+    "unique-domains": [
+      "unique-domains-investor"
+    ],
+    "dynadot": [
+      "dynadot-auctions"
+    ],
+    "atom": [
+      "atom-market",
+      "atom-auctions",
+      "atom-mcp",
+      "atom-generator"
+    ],
+    "catchdoms": [
+      "catchdoms-pro"
+    ],
+    "atakdomain": [
+      "atakdomain-mcp"
+    ],
+    "domainnameapi": [
+      "domainnameapi-public"
+    ],
+    "arabyhost-mcp": [
+      "arabyhost-reseller"
+    ],
+    "unstoppable": [
+      "unstoppable-reseller"
+    ],
+    "namefi": [
+      "namefi-search"
+    ],
+    "sedo": [
+      "sedo-partner"
+    ],
+    "dropcatch": [
+      "dropcatch-drops"
+    ],
+    "metaregistrar": [
+      "epp-metaregistrar"
+    ],
+    "realtime-register": [
+      "realtime-adac"
+    ]
+  },
+  "sharedUpstreams": {
+    "rdap": [
+      "rdap",
+      "nymwell-lookup",
+      "scout-my-name",
+      "domhaul",
+      "getnamedot",
+      "scopeweb",
+      "botoi",
+      "searchwire",
+      "scrappa",
+      "domaintools",
+      "rdapapi",
+      "tlders",
+      "domain-sentinel",
+      "airaptr",
+      "domain-hunt",
+      "forgekit",
+      "quantagentshop",
+      "phani-domain-finder",
+      "remotify",
+      "domain-search-king",
+      "shortfree",
+      "pipeworx-domains",
+      "domaincheckr",
+      "domainsense"
+    ],
+    "namecheap": [
+      "namecheap",
+      "namecheap-mcp",
+      "vee3",
+      "namecheap-auctions"
+    ],
+    "cloudflare": [
+      "cloudflare",
+      "cheapest-domains"
+    ],
+    "cloudflare-dns": [
+      "dns-for-sale",
+      "tldmint"
+    ],
+    "godaddy": [
+      "godaddy-mcp",
+      "azure",
+      "brandsight",
+      "godaddy",
+      "godaddy-auctions",
+      "godaddy-inventory"
+    ],
+    "spaceship": [
+      "spaceship-mcp",
+      "spaceship"
+    ],
+    "rocketprovide": [
+      "rocketprovide",
+      "rocketprovide-mcp"
+    ],
+    "vercel": [
+      "vercel",
+      "mooninc"
+    ],
+    "gandi": [
+      "gandi",
+      "gandi-rpc"
+    ],
+    "squarespace": [
+      "google-cloud",
+      "squarespace"
+    ],
+    "dnsimple": [
+      "dnsimple",
+      "dnsimple-research"
+    ],
+    "namecom": [
+      "nymwell",
+      "namecom"
+    ],
+    "tencent-cloud": [
+      "tencent-cloud",
+      "tencent-intl"
+    ],
+    "West.cn": [
+      "west-cn",
+      "cnobin",
+      "bizcn",
+      "dns-com-cn",
+      "west-xyz",
+      "west-cn-v4",
+      "35-com",
+      "365-hk"
+    ],
+    "Truehost": [
+      "truehost",
+      "truehost-ke"
+    ],
+    "checknewbrands": [
+      "checknewbrands",
+      "checknewbrands-business"
+    ],
+    "dns-belgium": [
+      "epp-dns-belgium",
+      "dns-belgium"
+    ],
+    "nominet": [
+      "epp-nominet",
+      "epp-nominet-dragon",
+      "epp-nominet-nrs"
+    ],
+    "internetnz": [
+      "epp-internetnz",
+      "internetnz",
+      "internetnz-whois",
+      "dotkiwi"
+    ],
+    "norid": [
+      "epp-norid",
+      "norid-das"
+    ],
+    "punktum": [
+      "epp-punktum",
+      "punktum-das"
+    ],
+    "internetstiftelsen": [
+      "epp-internetstiftelsen",
+      "internetstiftelsen"
+    ],
+    "afnic": [
+      "epp-afnic",
+      "afnic-open-data"
+    ],
+    "cznic": [
+      "epp-cznic",
+      "cznic-rdap"
+    ],
+    "verisign": [
+      "epp-verisign",
+      "namebio"
+    ],
+    "centralnic-registry": [
+      "epp-centralnic",
+      "epp-registry-co"
+    ],
+    "zarc": [
+      "epp-zarc",
+      "zarc"
+    ],
+    "nic-chile": [
+      "epp-nic-chile",
+      "nic-chile"
+    ],
+    "registro-br": [
+      "epp-registro-br",
+      "registro-br"
+    ],
+    "jprs": [
+      "epp-jprs",
+      "jprs"
+    ],
+    "nask": [
+      "epp-nask",
+      "nask-deleted",
+      "adcelero",
+      "nask-rdap",
+      "netium"
+    ],
+    "registro-it": [
+      "registro-it",
+      "epp-registro-it",
+      "openapi-it"
+    ],
+    "dns-lu": [
+      "dns-lu",
+      "dns-lu-whois",
+      "epp-dns-lu"
+    ],
+    "switch": [
+      "switch",
+      "switch-rdap"
+    ],
+    "domai": [
+      "domai",
+      "domai-basic"
+    ],
+    "pscloud": [
+      "pscloud-kz",
+      "pscloud-uz",
+      "pscloud-kz-rpc"
+    ],
+    "scaleway": [
+      "scaleway",
+      "scaleway-public"
+    ],
+    "afriregister": [
+      "afriregister",
+      "afriregister-bf",
+      "afriregister-tz",
+      "afriregister-ug"
+    ],
+    "logicboxes": [
+      "signdomains",
+      "resellbiz",
+      "startreseller",
+      "heberjahiz",
+      "regway",
+      "vebonix",
+      "logicboxes",
+      "resellerclub",
+      "resellerclub-india",
+      "netearthone",
+      "whois-com"
+    ],
+    "xxapi": [
+      "xxapi",
+      "xxapi-realtime"
+    ],
+    "ascio": [
+      "ascio",
+      "ascio-batch"
+    ],
+    "eurodns": [
+      "eurodns",
+      "eurodns-agent"
+    ],
+    "synergy-wholesale": [
+      "synergy-wholesale",
+      "chilldomains"
+    ],
+    "bulksearch": [
+      "bulksearch",
+      "bulksearch-dropping"
+    ],
+    "impakt": [
+      "impakt",
+      "impakt-rapidapi"
+    ],
+    "joker": [
+      "joker",
+      "joker-das"
+    ],
+    "ex2": [
+      "ex2",
+      "ex2-account"
+    ],
+    "unique-domains": [
+      "unique-domains",
+      "unique-domains-investor"
+    ],
+    "dynadot": [
+      "domainkicks",
+      "namemyapp",
+      "dynadot",
+      "dynadot-auctions"
+    ],
+    "dbrij": [
+      "dbrij",
+      "dbrij-partner"
+    ],
+    "atom": [
+      "atom",
+      "atom-market",
+      "atom-auctions",
+      "atom-mcp",
+      "atom-generator"
+    ],
+    "catchdoms": [
+      "catchdoms",
+      "catchdoms-pro"
+    ],
+    "domainroc": [
+      "domainroc",
+      "namepopo"
+    ],
+    "atakdomain": [
+      "atakdomain-mcp",
+      "atakdomain"
+    ],
+    "arabyhost": [
+      "arabyhost-mcp",
+      "arabyhost-reseller"
+    ],
+    "opensrs": [
+      "mcpdomain",
+      "instadomain",
+      "opensrs"
+    ],
+    "openprovider": [
+      "fairverra",
+      "openprovider"
+    ],
+    "domainnameapi": [
+      "domainnameapi-public",
+      "domainnameapi"
+    ],
+    "unstoppable": [
+      "unstoppable",
+      "unstoppable-reseller"
+    ],
+    "namefi": [
+      "namefi",
+      "namefi-search"
+    ],
+    "tcinet": [
+      "tcinet",
+      "tcinet-su"
+    ],
+    "sedo": [
+      "sedo",
+      "sedo-partner"
+    ],
+    "dropcatch": [
+      "dropcatch",
+      "dropcatch-drops"
+    ],
+    "metaregistrar": [
+      "metaregistrar",
+      "epp-metaregistrar"
+    ],
+    "realtime-register": [
+      "realtime-adac",
+      "realtime-register"
+    ],
+    "tpp": [
+      "tpp",
+      "tpp-legacy"
+    ]
+  },
+  "queue": "sources/directory-queue.jsonl",
+  "sources": [
+    "sources/additional.json",
+    "sources/afghanistan.json",
+    "sources/asia.json",
+    "sources/axelname.json",
+    "sources/baidu.json",
+    "sources/branding.json",
+    "sources/cloud.json",
+    "sources/directories.json",
+    "sources/epp.json",
+    "sources/eu-registry.json",
+    "sources/flazio.json",
+    "sources/followup.json",
+    "sources/hosting-more.json",
+    "sources/hosting.json",
+    "sources/hosts-abc1.json",
+    "sources/hosts-abc2.json",
+    "sources/hosts-abc3.json",
+    "sources/hosts-d1.json",
+    "sources/hosts-d2.json",
+    "sources/hosts-ei1.json",
+    "sources/hosts-ei2.json",
+    "sources/hosts-jn1.json",
+    "sources/hosts-jn2.json",
+    "sources/hosts-jn3.json",
+    "sources/hosts-or1.json",
+    "sources/hosts-or2.json",
+    "sources/hosts-sz1.json",
+    "sources/hosts-sz2.json",
+    "sources/hosts-sz3.json",
+    "sources/icann-abc.json",
+    "sources/icann-d.json",
+    "sources/icann-ei.json",
+    "sources/icann-jn.json",
+    "sources/icann-or.json",
+    "sources/icann-sz.json",
+    "sources/independent.json",
+    "sources/indirect.json",
+    "sources/legacy.json",
+    "sources/locales.json",
+    "sources/market-more.json",
+    "sources/mcp-data.json",
+    "sources/mcp-gap1.json",
+    "sources/mcp-gap2.json",
+    "sources/mcp-gap3.json",
+    "sources/mcp-market.json",
+    "sources/mcp-more.json",
+    "sources/mcp-oss.json",
+    "sources/mcp-reg.json",
+    "sources/mcp.json",
+    "sources/oss-retail.json",
+    "sources/poland.json",
+    "sources/regional.json",
+    "sources/registrars.json",
+    "sources/registry-tail.json",
+    "sources/repeat-ae.json",
+    "sources/repeat-fn.json",
+    "sources/repeat-oz.json",
+    "sources/repeat-roots.json",
+    "sources/resale.json",
+    "sources/resellers.json",
+    "sources/sdk.json",
+    "sources/tpp.json",
+    "sources/uruguay.json"
+  ],
+  "shards": [
+    {
+      "path": "providers/additional.json",
+      "source": "sources/additional.json",
+      "screened": 14,
+      "adapters": 11,
+      "blocked": 1,
+      "excluded": 2,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/afghanistan.json",
+      "source": "sources/afghanistan.json",
+      "screened": 1,
+      "adapters": 1,
+      "blocked": 0,
+      "excluded": 0,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/asia.json",
+      "source": "sources/asia.json",
+      "screened": 26,
+      "adapters": 17,
+      "blocked": 9,
+      "excluded": 0,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/axelname.json",
+      "source": "sources/axelname.json",
+      "screened": 1,
+      "adapters": 1,
+      "blocked": 0,
+      "excluded": 0,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/baidu.json",
+      "source": "sources/baidu.json",
+      "screened": 1,
+      "adapters": 1,
+      "blocked": 0,
+      "excluded": 0,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/branding.json",
+      "source": "sources/branding.json",
+      "screened": 12,
+      "adapters": 5,
+      "blocked": 5,
+      "excluded": 1,
+      "duplicate": 1
+    },
+    {
+      "path": "providers/cloud.json",
+      "source": "sources/cloud.json",
+      "screened": 16,
+      "adapters": 6,
+      "blocked": 0,
+      "excluded": 9,
+      "duplicate": 1
+    },
+    {
+      "path": "providers/directories.json",
+      "source": "sources/directories.json",
+      "screened": 18,
+      "adapters": 10,
+      "blocked": 5,
+      "excluded": 2,
+      "duplicate": 1
+    },
+    {
+      "path": "providers/epp.json",
+      "source": "sources/epp.json",
+      "screened": 49,
+      "adapters": 36,
+      "blocked": 6,
+      "excluded": 7,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/eu-registry.json",
+      "source": "sources/eu-registry.json",
+      "screened": 40,
+      "adapters": 18,
+      "blocked": 14,
+      "excluded": 7,
+      "duplicate": 1
+    },
+    {
+      "path": "providers/flazio.json",
+      "source": "sources/flazio.json",
+      "screened": 1,
+      "adapters": 0,
+      "blocked": 1,
+      "excluded": 0,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/followup.json",
+      "source": "sources/followup.json",
+      "screened": 6,
+      "adapters": 5,
+      "blocked": 1,
+      "excluded": 0,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/hosting-more.json",
+      "source": "sources/hosting-more.json",
+      "screened": 30,
+      "adapters": 17,
+      "blocked": 3,
+      "excluded": 7,
+      "duplicate": 3
+    },
+    {
+      "path": "providers/hosting.json",
+      "source": "sources/hosting.json",
+      "screened": 18,
+      "adapters": 12,
+      "blocked": 1,
+      "excluded": 4,
+      "duplicate": 1
+    },
+    {
+      "path": "providers/hosts-abc1.json",
+      "source": "sources/hosts-abc1.json",
+      "screened": 8,
+      "adapters": 4,
+      "blocked": 3,
+      "excluded": 1,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/hosts-abc2.json",
+      "source": "sources/hosts-abc2.json",
+      "screened": 7,
+      "adapters": 0,
+      "blocked": 1,
+      "excluded": 5,
+      "duplicate": 1
+    },
+    {
+      "path": "providers/hosts-abc3.json",
+      "source": "sources/hosts-abc3.json",
+      "screened": 14,
+      "adapters": 1,
+      "blocked": 3,
+      "excluded": 9,
+      "duplicate": 1
+    },
+    {
+      "path": "providers/hosts-d1.json",
+      "source": "sources/hosts-d1.json",
+      "screened": 11,
+      "adapters": 1,
+      "blocked": 4,
+      "excluded": 6,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/hosts-d2.json",
+      "source": "sources/hosts-d2.json",
+      "screened": 8,
+      "adapters": 0,
+      "blocked": 2,
+      "excluded": 6,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/hosts-ei1.json",
+      "source": "sources/hosts-ei1.json",
+      "screened": 10,
+      "adapters": 1,
+      "blocked": 2,
+      "excluded": 7,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/hosts-ei2.json",
+      "source": "sources/hosts-ei2.json",
+      "screened": 15,
+      "adapters": 0,
+      "blocked": 6,
+      "excluded": 9,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/hosts-jn1.json",
+      "source": "sources/hosts-jn1.json",
+      "screened": 14,
+      "adapters": 3,
+      "blocked": 4,
+      "excluded": 7,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/hosts-jn2.json",
+      "source": "sources/hosts-jn2.json",
+      "screened": 7,
+      "adapters": 1,
+      "blocked": 2,
+      "excluded": 3,
+      "duplicate": 1
+    },
+    {
+      "path": "providers/hosts-jn3.json",
+      "source": "sources/hosts-jn3.json",
+      "screened": 16,
+      "adapters": 2,
+      "blocked": 2,
+      "excluded": 11,
+      "duplicate": 1
+    },
+    {
+      "path": "providers/hosts-or1.json",
+      "source": "sources/hosts-or1.json",
+      "screened": 14,
+      "adapters": 7,
+      "blocked": 3,
+      "excluded": 4,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/hosts-or2.json",
+      "source": "sources/hosts-or2.json",
+      "screened": 7,
+      "adapters": 2,
+      "blocked": 3,
+      "excluded": 2,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/hosts-sz1.json",
+      "source": "sources/hosts-sz1.json",
+      "screened": 7,
+      "adapters": 2,
+      "blocked": 0,
+      "excluded": 5,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/hosts-sz2.json",
+      "source": "sources/hosts-sz2.json",
+      "screened": 8,
+      "adapters": 2,
+      "blocked": 0,
+      "excluded": 5,
+      "duplicate": 1
+    },
+    {
+      "path": "providers/hosts-sz3.json",
+      "source": "sources/hosts-sz3.json",
+      "screened": 16,
+      "adapters": 3,
+      "blocked": 1,
+      "excluded": 11,
+      "duplicate": 1
+    },
+    {
+      "path": "providers/icann-abc.json",
+      "source": "sources/icann-abc.json",
+      "screened": 22,
+      "adapters": 8,
+      "blocked": 8,
+      "excluded": 5,
+      "duplicate": 1
+    },
+    {
+      "path": "providers/icann-d.json",
+      "source": "sources/icann-d.json",
+      "screened": 21,
+      "adapters": 2,
+      "blocked": 5,
+      "excluded": 13,
+      "duplicate": 1
+    },
+    {
+      "path": "providers/icann-ei.json",
+      "source": "sources/icann-ei.json",
+      "screened": 26,
+      "adapters": 5,
+      "blocked": 9,
+      "excluded": 10,
+      "duplicate": 2
+    },
+    {
+      "path": "providers/icann-jn.json",
+      "source": "sources/icann-jn.json",
+      "screened": 15,
+      "adapters": 8,
+      "blocked": 4,
+      "excluded": 3,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/icann-or.json",
+      "source": "sources/icann-or.json",
+      "screened": 14,
+      "adapters": 8,
+      "blocked": 6,
+      "excluded": 0,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/icann-sz.json",
+      "source": "sources/icann-sz.json",
+      "screened": 28,
+      "adapters": 9,
+      "blocked": 14,
+      "excluded": 4,
+      "duplicate": 1
+    },
+    {
+      "path": "providers/independent.json",
+      "source": "sources/independent.json",
+      "screened": 3,
+      "adapters": 2,
+      "blocked": 1,
+      "excluded": 0,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/indirect.json",
+      "source": "sources/indirect.json",
+      "screened": 42,
+      "adapters": 21,
+      "blocked": 17,
+      "excluded": 2,
+      "duplicate": 2
+    },
+    {
+      "path": "providers/legacy.json",
+      "source": "sources/legacy.json",
+      "screened": 14,
+      "adapters": 6,
+      "blocked": 1,
+      "excluded": 3,
+      "duplicate": 4
+    },
+    {
+      "path": "providers/locales.json",
+      "source": "sources/locales.json",
+      "screened": 30,
+      "adapters": 15,
+      "blocked": 2,
+      "excluded": 12,
+      "duplicate": 1
+    },
+    {
+      "path": "providers/market-more.json",
+      "source": "sources/market-more.json",
+      "screened": 36,
+      "adapters": 11,
+      "blocked": 11,
+      "excluded": 12,
+      "duplicate": 2
+    },
+    {
+      "path": "providers/mcp-data.json",
+      "source": "sources/mcp-data.json",
+      "screened": 58,
+      "adapters": 23,
+      "blocked": 9,
+      "excluded": 9,
+      "duplicate": 17
+    },
+    {
+      "path": "providers/mcp-gap1.json",
+      "source": "sources/mcp-gap1.json",
+      "screened": 31,
+      "adapters": 2,
+      "blocked": 13,
+      "excluded": 8,
+      "duplicate": 8
+    },
+    {
+      "path": "providers/mcp-gap2.json",
+      "source": "sources/mcp-gap2.json",
+      "screened": 62,
+      "adapters": 1,
+      "blocked": 4,
+      "excluded": 29,
+      "duplicate": 28
+    },
+    {
+      "path": "providers/mcp-gap3.json",
+      "source": "sources/mcp-gap3.json",
+      "screened": 19,
+      "adapters": 4,
+      "blocked": 4,
+      "excluded": 11,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/mcp-market.json",
+      "source": "sources/mcp-market.json",
+      "screened": 26,
+      "adapters": 18,
+      "blocked": 4,
+      "excluded": 2,
+      "duplicate": 2
+    },
+    {
+      "path": "providers/mcp-more.json",
+      "source": "sources/mcp-more.json",
+      "screened": 37,
+      "adapters": 9,
+      "blocked": 8,
+      "excluded": 10,
+      "duplicate": 10
+    },
+    {
+      "path": "providers/mcp-oss.json",
+      "source": "sources/mcp-oss.json",
+      "screened": 92,
+      "adapters": 14,
+      "blocked": 3,
+      "excluded": 27,
+      "duplicate": 48
+    },
+    {
+      "path": "providers/mcp-reg.json",
+      "source": "sources/mcp-reg.json",
+      "screened": 39,
+      "adapters": 22,
+      "blocked": 10,
+      "excluded": 2,
+      "duplicate": 5
+    },
+    {
+      "path": "providers/mcp.json",
+      "source": "sources/mcp.json",
+      "screened": 31,
+      "adapters": 19,
+      "blocked": 4,
+      "excluded": 3,
+      "duplicate": 5
+    },
+    {
+      "path": "providers/oss-retail.json",
+      "source": "sources/oss-retail.json",
+      "screened": 20,
+      "adapters": 8,
+      "blocked": 4,
+      "excluded": 2,
+      "duplicate": 6
+    },
+    {
+      "path": "providers/poland.json",
+      "source": "sources/poland.json",
+      "screened": 1,
+      "adapters": 1,
+      "blocked": 0,
+      "excluded": 0,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/regional.json",
+      "source": "sources/regional.json",
+      "screened": 29,
+      "adapters": 13,
+      "blocked": 7,
+      "excluded": 4,
+      "duplicate": 5
+    },
+    {
+      "path": "providers/registrars.json",
+      "source": "sources/registrars.json",
+      "screened": 16,
+      "adapters": 11,
+      "blocked": 2,
+      "excluded": 1,
+      "duplicate": 2
+    },
+    {
+      "path": "providers/registry-tail.json",
+      "source": "sources/registry-tail.json",
+      "screened": 11,
+      "adapters": 4,
+      "blocked": 0,
+      "excluded": 3,
+      "duplicate": 4
+    },
+    {
+      "path": "providers/repeat-ae.json",
+      "source": "sources/repeat-ae.json",
+      "screened": 7,
+      "adapters": 2,
+      "blocked": 3,
+      "excluded": 0,
+      "duplicate": 2
+    },
+    {
+      "path": "providers/repeat-fn.json",
+      "source": "sources/repeat-fn.json",
+      "screened": 8,
+      "adapters": 5,
+      "blocked": 3,
+      "excluded": 0,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/repeat-oz.json",
+      "source": "sources/repeat-oz.json",
+      "screened": 8,
+      "adapters": 3,
+      "blocked": 4,
+      "excluded": 1,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/repeat-roots.json",
+      "source": "sources/repeat-roots.json",
+      "screened": 13,
+      "adapters": 3,
+      "blocked": 5,
+      "excluded": 3,
+      "duplicate": 2
+    },
+    {
+      "path": "providers/resale.json",
+      "source": "sources/resale.json",
+      "screened": 36,
+      "adapters": 16,
+      "blocked": 4,
+      "excluded": 14,
+      "duplicate": 2
+    },
+    {
+      "path": "providers/resellers.json",
+      "source": "sources/resellers.json",
+      "screened": 14,
+      "adapters": 13,
+      "blocked": 0,
+      "excluded": 0,
+      "duplicate": 1
+    },
+    {
+      "path": "providers/sdk.json",
+      "source": "sources/sdk.json",
+      "screened": 31,
+      "adapters": 11,
+      "blocked": 17,
+      "excluded": 1,
+      "duplicate": 2
+    },
+    {
+      "path": "providers/tpp.json",
+      "source": "sources/tpp.json",
+      "screened": 2,
+      "adapters": 2,
+      "blocked": 0,
+      "excluded": 0,
+      "duplicate": 0
+    },
+    {
+      "path": "providers/uruguay.json",
+      "source": "sources/uruguay.json",
+      "screened": 2,
+      "adapters": 0,
+      "blocked": 1,
+      "excluded": 1,
+      "duplicate": 0
+    }
+  ]
+}

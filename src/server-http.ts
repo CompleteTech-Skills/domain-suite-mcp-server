@@ -12,6 +12,10 @@ const port = Number(process.env.MCP_PORT || 3015);
 const app = express();
 app.use(cors({ origin: '*', exposedHeaders: ['Mcp-Session-Id'] }));
 app.use(express.json());
+// Malformed private requests must not reach the default error logger.
+app.use((error: { status?: number }, _req: Request, res: Response, _next: express.NextFunction) => {
+  res.status(error.status === 413 ? 413 : 400).json({ error: 'Invalid JSON request' });
+});
 
 const transports = new Map<string, StreamableHTTPServerTransport>();
 
@@ -78,7 +82,7 @@ async function handleMcpPost(req: Request, res: Response): Promise<void> {
         jsonrpc: '2.0',
         error: {
           code: -32603,
-          message: error instanceof Error ? error.message : 'Internal server error',
+          message: 'Internal server error',
         },
         id: null,
       });
@@ -131,7 +135,8 @@ app.delete('/mcp', (req, res) => {
 });
 
 const listener = app.listen(port, host, () => {
-  console.log(`Complete Tech Domain Suite HTTP MCP listening on http://${host}:${port}/mcp`);
+  const address = listener.address();
+  console.log(`Complete Tech Domain Suite HTTP MCP listening on http://${host}:${address && typeof address === 'object' ? address.port : port}/mcp`);
 });
 
 process.on('SIGINT', async () => {

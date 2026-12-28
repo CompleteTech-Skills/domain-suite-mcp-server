@@ -1,0 +1,263 @@
+[
+  {
+    "checked": "2026-12-27",
+    "transport": "HTTPS JSON",
+    "paths": [
+      "src/providers/hosts-sz1.ts",
+      "src/providers/resellers/logicboxes.ts"
+    ],
+    "tests": [
+      "tests/hosts-sz1.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "id": "signdomains",
+    "operator": "SignDomains",
+    "aliases": [
+      "IANA 249",
+      "SignDomains Intelligent Web Solutions Automation"
+    ],
+    "upstream": "logicboxes",
+    "links": [
+      "https://www.signdomains.com/reseller-master-agreement.html",
+      "https://signdomains.myorderbox.com/kb/answer/744",
+      "https://signdomains.myorderbox.com/kb/answer/753",
+      "https://signdomains.myorderbox.com/kb/answer/764",
+      "https://signdomains.myorderbox.com/kb/answer/1427",
+      "https://signdomains.myorderbox.com/kb/answer/1085",
+      "https://signdomains.myorderbox.com/kb/answer/1948",
+      "https://signdomains.myorderbox.com/kb/answer/1029",
+      "https://signdomains.myorderbox.com/kb/answer/1918",
+      "https://signdomains.myorderbox.com/kb/servlet/KBServlet/faq682.html"
+    ],
+    "operation": "OrderBox HTTP API GET domains/available, domains/idn-available, domains/v5/suggest-names, domains/premium/available, products/reseller-cost-price. Other versions unknown.",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Account extensions. Estimates use a subset of documented product codes. Availability requests grouped by suffix.",
+    "idn": "A-labels with registry language code",
+    "evidence": "Registry check via LogicBoxes. Server freshness unknown. Suggestions and secondary market offers do not establish availability. One-hour catalog cache.",
+    "auth": "SignDomains reseller account with API key and authorized source IP",
+    "env": [
+      "SIGNDOMAINS_USER_ID",
+      "SIGNDOMAINS_API_KEY",
+      "SIGNDOMAINS_IDN_LANGUAGE"
+    ],
+    "fees": "Free HTTP API for normal volumes. Product prices vary by reseller.",
+    "quotas": "Five names per Donuts group, fifteen .ca, one UK rights inquiry. Exact traffic ceiling unknown. Local twelve requests per minute.",
+    "batchSize": 5,
+    "restrictions": "No bulk harvesting. Unreasonable volumes can trigger a 24-hour IP block. Keep authenticated request URLs private. CLI disabled.",
+    "sandbox": "test.httpapi.com with separate test access",
+    "reason": "Independent reseller account and rates on shared LogicBoxes infrastructure. Premium costs lack a term. Aftermarket prices lack explicit currency.",
+    "unblock": "n/a"
+  },
+  {
+    "checked": "2026-12-27",
+    "transport": "HTTPS JSON",
+    "paths": [
+      "src/providers/hosts-sz1.ts"
+    ],
+    "tests": [
+      "tests/hosts-sz1.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "id": "swhosting",
+    "operator": "SW Hosting",
+    "aliases": [
+      "IANA 1407",
+      "Serveisweb",
+      "SW Hosting & Communications Technologies SL"
+    ],
+    "upstream": "swhosting",
+    "links": [
+      "https://www.dominios.es/es/agentes-registradores/nuestros-agentes-registradores?page=11",
+      "https://api.swhosting.com/docs",
+      "https://api.swhosting.com/openapi.json",
+      "https://www.swhosting.com/es/blog/ya-disponible-la-nueva-api-de-dominios",
+      "https://www.swhosting.com/es/api",
+      "https://api.swpanel.com/v2026/redoc"
+    ],
+    "operation": "Domain API v1, OpenAPI 0.2.13. GET domains/{domain}/available, domains/available, domains/prices/{tld}",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "tlds": "SW Hosting supported extensions, including com, cat and es examples. Full set unknown.",
+    "idn": "unknown",
+    "evidence": "Registrar indication. No registry provenance or response timestamp. TLD rates have unspecified term and cannot rank as exact prices.",
+    "auth": "SW Hosting client, enabled SW Panel bearer token",
+    "env": [
+      "SWHOSTING_TOKEN"
+    ],
+    "fees": "Request fees unknown. TLD price schema describes standard, VIP and promotion fields in EUR or USD.",
+    "quotas": "Vendor requires consultation for higher volumes. Numeric limit unknown. Local cap twelve requests per minute.",
+    "batchSize": 4,
+    "restrictions": "One label per batch, four extensions locally. Request permission before sustained use. Production token only for api.swhosting.com.",
+    "sandbox": "https://sandbox-api.swhosting.com",
+    "reason": "Official v1 OpenAPI provides request and result schemas. Captures standard prices and conditional promotional information. WHOIS returns unspecified text. The separate SWPanel v2026 reference timed out.",
+    "unblock": "Recheck the SWPanel v2026 OpenAPI document for different access requirements or additional operations. Never reuse a v1 token on a different host."
+  },
+  {
+    "id": "safebrands-dns",
+    "operator": "SafeBrands",
+    "aliases": [
+      "IANA 1290"
+    ],
+    "upstream": "SafeBrands",
+    "links": [
+      "https://safebrands.zendesk.com/hc/fr-fr/articles/17294807947549-API-DNS",
+      "https://whois.safebrands.com/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "GraphQL DNS API, version unknown",
+    "transport": "GraphQL over HTTPS",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No supported registration evidence in this interface. Freshness unknown.",
+    "auth": "JWT for DNS client accounts",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No unsupported website automation",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The BrandShelter GraphQL guide covers DNS administration only. The public WHOIS site restricts automated workloads.",
+    "unblock": "Reassess if the operator publishes a supported domain lookup interface."
+  },
+  {
+    "id": "securebackorder-panel",
+    "operator": "Securebackorder",
+    "aliases": [
+      "IANA 3958"
+    ],
+    "upstream": "Securebackorder",
+    "links": [
+      "https://securebackorder.com/information-for-registrants/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "New Domain portal, version unknown",
+    "transport": "HTTPS interactive website",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No supported registration evidence in this interface. Freshness unknown.",
+    "auth": "Payment portal account",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No unsupported website automation",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The documented availability flow requires selecting New Domain after browser login to the payment portal.",
+    "unblock": "Reassess if the operator publishes a supported domain lookup interface."
+  },
+  {
+    "id": "serverplan-form",
+    "operator": "Serverplan",
+    "aliases": [
+      "IANA 1460"
+    ],
+    "upstream": "Serverplan",
+    "links": [
+      "https://help.serverplan.com/it/kb/articles/come-posso-controllare-se-un-dominio-libero-per-la-registrazione"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WHOIS and registration web forms, version unknown",
+    "transport": "HTTPS interactive website",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No supported registration evidence in this interface. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No unsupported website automation",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The official help article directs users to two interactive search forms. It supplies no supported programmatic request or response contract.",
+    "unblock": "Reassess if the operator publishes a supported domain lookup interface."
+  },
+  {
+    "id": "sh-online-form",
+    "operator": "SH Online",
+    "aliases": [
+      "IANA 4324"
+    ],
+    "upstream": "SH Online",
+    "links": [
+      "https://destek.sh.com.tr/rehber/domain-sorgulamasi-nasil-yaparim-ve-nasil-satin-alabilirim/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain search form, version unknown",
+    "transport": "HTTPS interactive website",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No supported registration evidence in this interface. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No unsupported website automation",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The support instructions require manual entry and clicking the query button on the storefront. No API operation is described for this flow.",
+    "unblock": "Reassess if the operator publishes a supported domain lookup interface."
+  },
+  {
+    "id": "taku-bulk-form",
+    "operator": "Taku byGMO",
+    "aliases": [
+      "IANA 4893"
+    ],
+    "upstream": "Taku byGMO",
+    "links": [
+      "https://taku.com/domains/bulk-search?bulk=open"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Bulk Domain Search website, version unknown",
+    "transport": "HTTPS interactive website",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No supported registration evidence in this interface. Freshness unknown.",
+    "auth": "Anonymous browser search",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 5001,
+    "restrictions": "No unsupported website automation",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The 5,001-name facility supports pasting or importing a file to an interactive page. It supplies no supported client contract.",
+    "unblock": "Reassess if the operator publishes a supported domain lookup interface."
+  }
+]

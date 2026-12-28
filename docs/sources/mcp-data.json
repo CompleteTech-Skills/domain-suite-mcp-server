@@ -1,0 +1,126 @@
+{
+  "checked": "2026-12-27",
+  "catalog": "docs/providers/mcp-data.json",
+  "group": "Independent MCP Registry search leads, first-party REST counterparts and directory follow-ups",
+  "counts": {
+    "screened": 58,
+    "distinct": 41,
+    "implemented": 23,
+    "blocked": 9,
+    "duplicate": 17,
+    "excluded": 9
+  },
+  "scope": "Counts are catalog rows. Distinct excludes explicit duplicates and includes exclusions. The two Unique Domains access profiles share an operator and evidence. Shared directory rows are not additional leads.",
+  "snapshot": {
+    "registry": "https://registry.modelcontextprotocol.io/v0.1/servers?search=domain&version=latest&limit=100",
+    "hashes": "docs/sources/directories.json#/mcp/queries/domain",
+    "rows": 328,
+    "pagination": "Follow metadata.nextCursor with unchanged filters until absent. Shared four pages, 100 + 100 + 100 + 28. Search and indirect hints from pages 1 and 2, selected later rows and second-pass names from the shared directory queue.",
+    "secondary": "docs/sources/directory-queue.jsonl",
+    "lookup": "https://registry.modelcontextprotocol.io/v0.1/servers/{percent-encoded-qualified-name}/versions/latest",
+    "documentation": "Follow repository, website and linked llms.txt, OpenAPI, skill and SDK references. Use versions and links in the catalog. A mutable HEAD reference needs a fresh review.",
+    "versions": {
+      "ai.agentapigate/domain-whois": "1.0.0",
+      "ai.gomain/domains": "1.0.0",
+      "ai.justdomain/just-domain": "0.8.4",
+      "ai.mooninc.domainintelligence/domain-intelligence": "1.1.0",
+      "app.apick/domain-ip": "1.2.0",
+      "app.apick/whois": "1.0.0",
+      "app.domainlab/domain-lab": "1.1.1",
+      "ar.argcli/domains": "0.1.0",
+      "au.com.policyworks/domain-intel-api": "1.0.0",
+      "best.domaincheck/domains": "1.0.0",
+      "chat.07/lingqi-domain": "1.0.0",
+      "co.youraitools/domaincheck": "0.1.2",
+      "com.airaptr/raptr-domains": "1.0.0",
+      "com.airaptr/raptr-names": "1.0.0",
+      "com.apikeg/whois-rdap": "1.2.0",
+      "com.bonadeed/domains": "1.3.0",
+      "com.certadomain/mcp": "0.1.1",
+      "com.dakaio/domainscout": "2.0.3",
+      "com.datakoot/domain-dns-whois": "2.1.1",
+      "com.domain-sentinel/domain-sentinel": "1.2.0",
+      "com.domaincanary/mcp": "1.0.0",
+      "com.domaindetails/domaindetails": "2.1.0",
+      "com.domainiom/domainiom": "1.0.0",
+      "com.domainkicks/domainkicks": "1.0.2",
+      "com.domaintrips/domaintrips": "1.0.1",
+      "com.dominionobservatory/observatory": "1.2.0",
+      "com.elvesora/domain-lookup": "2.0.0",
+      "com.namebrewery/domain-checker": "1.0.0",
+      "com.namereef/domain-generator": "1.0.0",
+      "com.orbitfour/domains": "1.6.0",
+      "com.oti-labs/domain-intelligence": "1.5.4",
+      "com.sasateguh.tabir/domain-check": "0.2.0",
+      "com.sharpdomainsearch/mcp": "1.0.0",
+      "com.theknowledgeformula.domainstatus/domain-status": "1.0.1",
+      "com.tlders/domain-prices": "1.0.2",
+      "com.tradeuniquecapital.guild/domain-check": "1.0.0",
+      "com.uidomains/domains": "1.0.0",
+      "com.zrazu/domain-passport": "1.0.1",
+      "dev.domainhound/domain-hound": "0.2.1",
+      "dev.domainref/domainref": "1.0.0",
+      "dev.modelmarket/domains": "1.0.2",
+      "dev.pages.scrapemole/domains": "1.1.0",
+      "dev.toolvend/dns-whois-domain-tools": "0.1.8",
+      "dev.workers.qdtns53.mcp-domain-intel/domain-intel": "1.4.0",
+      "dev.workers.scoutapi.domainscout/web-checks": "1.8.0",
+      "domains.cheapest/cheapest-domains": "1.14.0",
+      "domains.unique/mcp-server": "0.1.10",
+      "io.domaindrift/domaindrift": "1.200.0",
+      "io.domainexpert/domain-expert": "1.0.0",
+      "io.domainium.search/domainium-search": "1.0.0",
+      "io.domainium/domainium-search": "1.1.0",
+      "io.github.kody-w/rapp-domains": "1.0.0",
+      "io.github.kody-w/rapp-name-finder": "1.0.0",
+      "io.github.kody-w/raptr-domains": "1.0.0",
+      "io.github.kody-w/raptr-names": "1.0.0",
+      "io.rdapapi/rdap": "1.3.1",
+      "is.how/domain-intel": "1.1.0"
+    }
+  },
+  "queries": [
+    "site:domain-hunt.com/domain-availability-api \"generate_domain_names\"",
+    "site:07.chat \"domain_recommend\" tools MCP API arguments",
+    "\"frecuencia\" \"registro de dominios\" \"argcli.ar\" api disponibilidad NIC.ar verificar",
+    "\"cek domain\" MCP github API registrar availability name generator indonesia .id",
+    "site:domainkicks.com \"check_domains\" \"registration_url\" JSON examples TCO",
+    "site:domainium.io \"MCP\" domains API check domain availability endpoint tools",
+    "site:domainiom.com API docs developer \"check_availability\" example",
+    "site:domainintelligence.mooninc.ai \"confidence\"",
+    "site:domainhound.dev check_batch mcp",
+    "site:sharpdomainsearch.com check_availability generate_domains"
+  ],
+  "deduplication": [
+    "Keep the first-party offer as canonical regardless of SDK, CLI, remote MCP and REST distribution. Preserve independent offers, intermediary estimates and materially different access tiers.",
+    "Map pure registry-data wrappers to the shared observation rather than independent votes. Raptr namespace migrations and the Moon Inc. predecessor refer to canonical services.",
+    "Directory assignment sends registrar and marketplace MCPs, io.github community wrappers and later alphabetic pages to sibling catalogs. Dotly.id and DewaBiz are recorded in asia.json."
+  ],
+  "batches": [
+    {
+      "range": "orbitfour to unique-domains-investor",
+      "implementations": 15
+    },
+    {
+      "range": "mooninc to domainium plus DomainDetails suggestions",
+      "implementations": 5
+    },
+    {
+      "range": "rdapapi, how-is and domaintrips",
+      "implementations": 3
+    }
+  ],
+  "verification": {
+    "command": "ct-ci run -- node --import tsx --test tests/mcp-data.test.ts",
+    "method": "Offline synthetic responses derived from the primary references in the catalog. MCP uses the SDK and simulated pinned tools. No customer data or recordings.",
+    "sandbox": 0,
+    "production": 0,
+    "passed": 26,
+    "focusedTypecheck": "Passed NodeNext strict check on src/providers/mcp-data.ts"
+  },
+  "gaps": [
+    "Replay public docs before enabling paid plans. No live lookups, account actions or paid sessions were performed. x402 payment signing remains outside read-only provider access.",
+    "Some services publish row semantics without an outer result key. The discovery.ts parser accepts a single unambiguous typed list or row and fails closed on unknown structures. Fixture success cannot confirm deployment shape.",
+    "The blocked rows and capability-specific unblock fields in the catalog are the remaining queue. Directory membership alone does not establish access or support. Anonymous rate limits may be shared across clients."
+  ]
+}

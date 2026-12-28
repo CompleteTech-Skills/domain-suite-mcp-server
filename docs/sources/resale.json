@@ -1,0 +1,102 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Aftermarket, expiry, drop-list and auction searches, plus the documented registration operations at the same providers. All links and decisions are keyed by ID in ../providers/resale.json.",
+  "methods": [
+    "Search the public web by capability in English and by local terms. Review the first result page for each query, follow developer documentation, linked OpenAPI specifications and relevant function pages. Do not claim coverage of unvisited result pages.",
+    "Use metadata and documented examples only. No requests to live domain search, auction or payment endpoints. No extraction of private user data or third-party website APIs.",
+    "For Swagger UI, follow the API specification link published in the document, without submitting its interactive forms. Reproduce specification digests with curl -fsSL URL | sha256sum. For Aftermarket.pl inspect the complete function index and GET documentation pages for each supported read operation.",
+    "Review secondary listings in the npm search for dynadot (from=0, size=8) as leads only. Prefer Dynadot REST v2 over community wrappers or the API3 command in query strings. The underlying registrar is covered separately.",
+    "Final resale pass queried npm /-/v1/search?text=TERM&size=20 for expired-domain-api, domain-auction, domain-aftermarket and dropcatch, then checked product metadata and repository ownership. The matching wrapper, first-party retired examples, already covered CatchDoms and DomainKits and the separately screened domain-search-mcp added no new eligible independent upstream."
+  ],
+  "snapshots": [
+    {
+      "url": "https://api.elitedomains.de/docs.openapi",
+      "sha256": "cb06a7d29747fab13493e88b06c4605593f3071d7c9f4c2cf76de1ae9ff2f093",
+      "operation": "OpenAPI 3.0.3, version 1.0.0. Retrieve the deployment named in servers."
+    },
+    {
+      "url": "https://api.dropcatch.com/documentation/v2/doc.json",
+      "sha256": "68cc28fca68c27fe5be49280c856d37fa4e5ed60f6f8dafad3fc8871fe50d326",
+      "operation": "DropCatch v2, document 1.0.32.0. Review /v2/auctions and /v2/downloads/dropping/{type}."
+    },
+    {
+      "url": "https://aftermarketapi.namecheap.com/client/swagger.json",
+      "sha256": "9e7554bceb1a5f2dc22740afe74841c39d02b02d4b2db81d4a8c3759355ab4b7",
+      "operation": "Namecheap Market 1.0.0 listSales and Sale definitions."
+    },
+    {
+      "url": "https://json.aftermarket.pl/__docs/?show=apilist",
+      "operation": "Full operation index, unpaginated. Search for /domain/check, /domain/pricelist, /listing/list, /buyer/expiring/domain/list."
+    },
+    {
+      "url": "https://domaintoolbelt.com/apis/reference",
+      "operation": "Dated 2026-11-01 contract and 2026-12-22 endpoint revisions. Use /apis/limits for effective plan limits when example tables differ."
+    },
+    {
+      "url": "https://apidoc.gname.club/zh-cn/2105892m0",
+      "operation": "Dropcatch List, Chinese example dated 2026-09-02. Cross-check against English request docs at https://apidoc.gname.club/doc-2132680."
+    }
+  ],
+  "queries": [
+    "site:sedo.com DomainSearch API",
+    "site:godaddy.com auctions api bulk downloads expiring domains feed supported",
+    "site:afternic.com API domain search listings reseller fast transfer",
+    "site:namejet.com download daily lists API automated",
+    "site:snapnames.com lists API downloading links",
+    "site:dropcatch.com API domains list auction",
+    "site:dynadot.com inurl:api-document GET_OPEN_AUCTIONS time_left",
+    "site:dynadot.com inurl:api-document listing_item_list Filter listings",
+    "site:namecheap.com auction API marketplace Namecheap market access developer auctions",
+    "site:Namebio.com API search expired listings data feed",
+    "site:flippa.com developer search listings API GET domains for sale",
+    "site:brandbucket.com how buy names terms website scraping API",
+    "site:expireddomains.net API bulk downloads terms",
+    "site:domcop.com API data export csv",
+    "site:catched.com REST API auction expiring backorder list",
+    "site:park.io API domains download txt csv link",
+    "site:spamzilla.io API expired domains list data",
+    "site:ukbackorder.uk domain auction api domain list",
+    "site:aftermarket.pl api wyszukiwanie domen na sprzedaż aukcji API",
+    "api domaine expiré enchères procédure domaines expirés Youdot kifdom api domaine",
+    "subastas dominios expirados API xml empresas API compraventa Dominios caducados",
+    "site:gname.com api 竞价列表 获取 拍卖 接口",
+    "site:juming.com api 竞价列表 接口 域名列表",
+    "site:ename.com 平台 接口 域名 拍卖 API",
+    "site:apidoc.gname.club '/api/dropcatch/list' 删除列表 域名 例子",
+    "api 検索 ドメイン オークション API 一覧 中古ドメイン 検索 api 取得 日本",
+    "аукцион доменов API освобождающиеся домены документация список аукционов RU",
+    "domeinnamen veiling api verlopen domeinen .nl domain auctions api domein veilen",
+    "api auktion domains ablauffrist gelöschte Domains Domainauktionen Deutschland API gelöschte domains",
+    "domain brokers expired auctions API search list openapi dropcatcher other -dynadot -godaddy -namecheap -dropcatch -catchdoms -karma",
+    "domain lists api api registercompass expireddomain API namepros domains for sale keyword feed",
+    "site:elitedomains.de api /domains/check api /backorder/droplist response example openapi json Domain",
+    "site:freeddomains.com api/check JSON domain status registered examples developer documentation feed csv",
+    "site:domaintoolbelt.com availability registry check live data api registrar -mcp",
+    "site:park.io 'auctions.json' OR 'rss' 'API' domain list",
+    "api açık artırma alan adı listesi düşecek domain API doküman türkçe sorgulama domain düşen liste",
+    "API domini scaduti aste scadenza dominio backorder domini cancellati elenco italiano API",
+    "API لشراء النطاقات المميزة مزاد الدومينات المنتهية REST دومينات",
+    "API 도메인 낙장 경매 도메인 목록 신청 도메인 판매 API 가비아",
+    "domínios expirados API leilão lista domínios venda integração registro.br leilao",
+    "API leilão domínios expirados Portugal venda api lista .pt",
+    "site:github.com/develanet/dropcatch api auctions wrapper node",
+    "site:github.com/dorukardahan/domain-search-mcp registrar auction suggestions search",
+    "site:github.com expired domain auction api search SDK marketplace -godaddy -namecheap -dynadot -dropcatch -sedo"
+  ],
+  "counts": {
+    "screened": 36,
+    "implemented": 16,
+    "blocked": 4,
+    "excluded": 14,
+    "duplicate": 2
+  },
+  "deduplication": "One candidate per separately accessible interface when auth, capability or access differs. Collapse same-function REST/MCP aliases and platform brands with identical inventory. Do not count repeated listings, shared upstreams or affiliates as independent registration evidence.",
+  "gaps": [
+    "Ranking and pagination of web results vary. Recheck partner-only Afternic, Catched and Juming technical documentation once permitted.",
+    "Scripted searches may be refused. No retries to evade a challenge. FreedDomains single-name RDAP schema needs licensed samples. DomainToolBelt variable-price name-suggest lacks a documented trial-count ceiling.",
+    "Auction prices change. Copied feeds require recent authorized local snapshots, no live validation. The local reader projects a name column rather than inferring prices, drop times or registry status. Never use feed mtime as a registry timestamp."
+  ],
+  "handoffs": "Separate workstreams cover Namecheap and GoDaddy registration, Porkbun resale, REG.RU expiration, Tencent prerelease auctions, registries and dedicated marketplace MCP providers. No duplicate rows here.",
+  "tests": "ct-ci run -- node --import tsx --test tests/resale.test.ts",
+  "verification": "22 isolated synthetic public-tool tests passed, no sandbox or production calls."
+}

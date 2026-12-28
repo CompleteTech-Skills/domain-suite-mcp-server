@@ -1,0 +1,574 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Second review of the first 34 hosts in the pending S-Z slice, beginning safebrands.com and ending techtyrants.com.",
+  "input": "docs/sources/icann-sz.json#/pendingPrimaryContracts and docs/sources/directory-queue.jsonl for ICANN IDs",
+  "counts": {
+    "hosts": 34,
+    "individualContractDecisions": 7,
+    "implemented": 2,
+    "excluded": 5,
+    "queryLeads": 27,
+    "queryGroups": 17,
+    "queries": 71,
+    "finalGroups": [
+      "final1",
+      "final2"
+    ],
+    "additionalEligibleFinal": 0
+  },
+  "method": "Grouped site filters per host, followed by targeted English, Spanish, Chinese, Turkish, Slovenian, Korean, Italian and French searches for operations and aliases. First returned result set per group. Counts refer to heading lines captured from those results. Follow linked official references, help pages, and Swagger schemas. No live tool or lookup requests.",
+  "deduplication": "Use registrar ID and operator references. Keep SignDomains as a distinct account on LogicBoxes. Map Serveisweb to SW Hosting via Dominios.es. Do not count the same product under a different schema version. DNS and web-only exclusions cover only the named interfaces.",
+  "decisions": [
+    {
+      "id": "signdomains",
+      "iana": "IANA 249",
+      "decision": "implemented"
+    },
+    {
+      "id": "swhosting",
+      "iana": "IANA 1407",
+      "decision": "implemented"
+    },
+    {
+      "id": "safebrands-dns",
+      "iana": "IANA 1290",
+      "decision": "excluded"
+    },
+    {
+      "id": "securebackorder-panel",
+      "iana": "IANA 3958",
+      "decision": "excluded"
+    },
+    {
+      "id": "serverplan-form",
+      "iana": "IANA 1460",
+      "decision": "excluded"
+    },
+    {
+      "id": "sh-online-form",
+      "iana": "IANA 4324",
+      "decision": "excluded"
+    },
+    {
+      "id": "taku-bulk-form",
+      "iana": "IANA 4893",
+      "decision": "excluded"
+    }
+  ],
+  "queries": [
+    {
+      "group": "first",
+      "searches": [
+        "site:spiritdomains.com reseller API \"check\" domain availability httpapi",
+        "site:signdomains.com \"API\" availability domain httpapi reseller documentation",
+        "site:secureregistrar.com \"API\" domain registration availability check",
+        "site:superregistry.co \"API\" domain registration reseller availability SDK"
+      ],
+      "headings": 4
+    },
+    {
+      "group": "second",
+      "searches": [
+        "site:serverplan.com documentazione API domini verifica disponibilita dominio rivenditore",
+        "site:serveisweb.com disponibilidad dominios API revendedor documentación xml",
+        "site:suempresa.com API revendedores dominios disponibilidad registro",
+        "site:sh.com.tr alan adı kayıt sorgulama bayi api dokümantasyon"
+      ],
+      "headings": 16
+    },
+    {
+      "group": "third",
+      "searches": [
+        "site:safebrands.com API gestion de noms de domaines recherche disponibilité documentation API",
+        "site:safenames.net API domain name availability check reseller API documentation XML",
+        "site:shockhosting.com API domain reseller availability api docs",
+        "site:serverpoint.com domain api check availability reseller domains api"
+      ],
+      "headings": 15
+    },
+    {
+      "group": "fourth",
+      "searches": [
+        "site:saiyutech.cn 域名 注册 查询 API 接口",
+        "site:seaarea.com 域名 注册 查询 API 开放接口",
+        "site:shangyuglobal.com 域名注册代理 批量查询 API 文档",
+        "site:sundns.com 域名代理 API 注册 检测 域名开放接口",
+        "site:taku.com 域名 注册 查询接口 开发文档 API"
+      ],
+      "headings": 11
+    },
+    {
+      "group": "fifth",
+      "searches": [
+        "site:storkr.si api registracija domen preverjanje prosta domena api",
+        "site:ssandomain.com 도메인 등록 가능 조회 API 리셀러",
+        "site:sitename.com reseller domain name availability check API",
+        "site:tailorbrands.com domain name search API developer",
+        "site:sgaddress.com domain search API documentation"
+      ],
+      "headings": 12
+    },
+    {
+      "group": "sixth",
+      "searches": [
+        "site:salestrar.com API registrar domain availability documentation",
+        "site:samoandomains.com domain registrar API domain availability reseller",
+        "site:secondgenistrar.com domain API registrar reseller",
+        "site:securebackorder.com domain name backorder auction API search",
+        "site:securename.com registrar domain availability API",
+        "site:seodomainsnow.com auction domain API listing expired availability"
+      ],
+      "headings": 11
+    },
+    {
+      "group": "seventh",
+      "searches": [
+        "site:smallworldregistrar.com domain check registrar reseller API",
+        "site:strangedomains.com domain available check API registrar",
+        "site:supernameworld.com domain availability reseller API documentation",
+        "site:tagidomains.com API domain availability registrar domains check",
+        "site:takaenterprise.com domain name registrar API 域名 ドメイン API",
+        "site:techtyrants.com domain registrar reseller availability API documentation"
+      ],
+      "headings": 14
+    },
+    {
+      "group": "deep1",
+      "searches": [
+        "\"SpiritDomains\" reseller domain \"httpapi\" api domain availability endpoint",
+        "\"Signdomains\" \"API\" HTTP API orderbox API reseller httpapi.com knowledgebase",
+        "\"Safenames\" domain registration \"API\" \"domain\" developer API availability registrar SOAP",
+        "\"safebrands\" \"API\" registrar disponibilité nom domaine documentation INAPI"
+      ],
+      "headings": 13
+    },
+    {
+      "group": "deep2",
+      "searches": [
+        "site:signdomains.myorderbox.com \"Check Availability\" \"domain-name\" check.json API",
+        "site:signdomains.myorderbox.com \"domain\" \"httpapi\" search suggestion checking availability",
+        "site:spiritdomains.myorderbox.com \"availability\" domain lookup API",
+        "\"Spirit Domains\" reseller domain \"API\" \"KB\" check availability HTTP"
+      ],
+      "headings": 12
+    },
+    {
+      "group": "sgd",
+      "searches": [
+        "site:signdomains.myorderbox.com \"suggest-names\" domain suggestions v5 available",
+        "site:signdomains.myorderbox.com \"idn-available\" domains",
+        "site:signdomains.myorderbox.com \"reseller-cost-price\" httpapi.com",
+        "site:signdomains.myorderbox.com \"API Abuse\" per second limits"
+      ],
+      "headings": 8
+    },
+    {
+      "group": "deep3",
+      "searches": [
+        "\"spiritdomains.com\" \"myorderbox\" api documentation domain check spiritdomains reseller program",
+        "\"superregistry\" \"httpapi\" API domain Check availability \"reseller\" domain names",
+        "\"tagidomains\" \"Domain API\" TAG Domains API reseller tools",
+        "\"secureregistrar\" registrar reseller \"API\" domain available check"
+      ],
+      "headings": 4
+    },
+    {
+      "group": "deep4",
+      "searches": [
+        "\"SecureRegistrar\" registrar API REST “api” account endpoints site:secureregistrar.com OR site:securehosting.com",
+        "\"Taku\" site:taku.com domain availability API developer tools docs",
+        "\"SpiritDomains\" reseller check \"API\" domain registration reseller docs old retired",
+        "\"servEiSWEB\" reseller dominios API consulta dominios documentación dominio API SWHosting"
+      ],
+      "headings": 15
+    },
+    {
+      "group": "es1",
+      "searches": [
+        "site:swhosting.com API \"dominios\" disponibilidad dominio REST SWPanel API WHMCS",
+        "site:swpanel.com API \"dominios\" disponibilidad de un dominio consulta dominios SWPanel documentación api REST",
+        "SWHosting dominios comprobar disponibilidad whmcs github API SWPanel domains available"
+      ],
+      "headings": 12
+    },
+    {
+      "group": "es2",
+      "searches": [
+        "\"api.swhosting.com\" \"v1\" \"dominios\" obsoleta migración servicio API versión 2026 dominios disponible",
+        "site:swpanel.com migración v1 API anterior v2026 obsoleta servicio v2026 dominios",
+        "\"api.swpanel.com\" \"available\" domains \"v2026\" disponible resultado dominio API"
+      ],
+      "headings": 12
+    },
+    {
+      "group": "sgfinal",
+      "searches": [
+        "site:signdomains.myorderbox.com \"API key\" API IP addresses allowed reseller API free test HTTP .json",
+        "site:signdomains.myorderbox.com \"Check Availability - IDN\" HTTP API code language",
+        "site:signdomains.myorderbox.com \"HTTP API\" \"free\" integration JSON live"
+      ],
+      "headings": 12
+    },
+    {
+      "group": "final1",
+      "searches": [
+        "\"api\" reseller domains availability \"serverplan\" \"documentazione\" dominio rivenditori API registrazione",
+        "\"Sadece Hosting\" \"bayi\" domain kayıt sorgulama API domain api dökümanı sh.com.tr",
+        "\"SGAddress\" registrar api availability bulk API XML domains backorder",
+        "site:brandshelter.com API GraphQL domain availability registrability check domains SafeBrands"
+      ],
+      "headings": 15
+    },
+    {
+      "group": "final2",
+      "searches": [
+        "\"domains\" \"domain availability\" API partner \"safenames\" SOAP API registrar integrations site:safenames.net",
+        "site:sundns.com 域名搜索 管理 域名注册 代理商 系统 API 接口文档",
+        "site:storkr.si registrar api domena EPP test registracije api",
+        "site:ssandomain.com \"API\" 도메인 연동 검색"
+      ],
+      "headings": 11
+    }
+  ],
+  "receipts": [
+    {
+      "url": "https://api.swhosting.com/openapi.json",
+      "sha256": "5e3c17967390780704f0e0a3e82826221d2eefdae67a6010c93ae8a6b44400e5",
+      "bytes": 41356,
+      "version": "0.2.13",
+      "source": "Swagger URL from https://api.swhosting.com/docs"
+    },
+    {
+      "url": "https://api.swpanel.com/v2026/doc",
+      "source": "Schema referenced by https://api.swpanel.com/v2026/redoc",
+      "outcome": "Web reader unavailable, HTTPS request timed out twice. No inference of retirement or cross-host token permission."
+    }
+  ],
+  "reviewedLinks": [
+    "https://signdomains.myorderbox.com/kb/answer/764",
+    "https://signdomains.myorderbox.com/kb/answer/1085",
+    "https://signdomains.myorderbox.com/kb/answer/1948",
+    "https://signdomains.myorderbox.com/kb/answer/1029",
+    "https://signdomains.myorderbox.com/kb/servlet/KBServlet/faq682.html",
+    "https://www.swhosting.com/es/api",
+    "https://api.swhosting.com/docs",
+    "https://www.swpanel.com/es/blog/gua-tcnica-de-la-api-de-swpanel-para-integradores-y-desarrolladores",
+    "https://api.swpanel.com/v2026/redoc",
+    "https://signdomains.myorderbox.com/kb/answer/750",
+    "https://api.swpanel.com/v2026/doc",
+    "https://signdomains.myorderbox.com/kb/answer/751",
+    "https://www.swhosting.com/es/blog/tus-dominios-de-sw-hosting-integrados-en-tu-herramienta-de-gestion-whmcs",
+    "https://www.swhosting.com/es/blog/ya-disponible-la-nueva-api-de-dominios",
+    "https://www.signdomains.com/reseller-master-agreement.html",
+    "https://signdomains.myorderbox.com/kb/answer/744",
+    "https://signdomains.myorderbox.com/kb/answer/1918",
+    "https://safebrands.zendesk.com/hc/fr-fr/articles/17294807947549-API-DNS",
+    "https://taku.com/domains/bulk-search?bulk=open",
+    "https://securebackorder.com/information-for-registrants/",
+    "https://help.serverplan.com/it/kb/articles/come-posso-controllare-se-un-dominio-libero-per-la-registrazione",
+    "https://destek.sh.com.tr/rehber/domain-sorgulamasi-nasil-yaparim-ve-nasil-satin-alabilirim/",
+    "https://whois.safebrands.com/",
+    "https://www.internic.net/registrars/registrar-1407.html",
+    "https://signdomains.myorderbox.com/kb/answer/1427",
+    "https://signdomains.myorderbox.com/kb/answer/753",
+    "https://www.dominios.es/es/agentes-registradores/nuestros-agentes-registradores?page=11",
+    "https://api.swhosting.com/openapi.json"
+  ],
+  "hostOutcomes": {
+    "safebrands.com": {
+      "groups": [
+        "third"
+      ],
+      "finding": "See safebrands-dns",
+      "references": [
+        "https://whois.safebrands.com/"
+      ]
+    },
+    "safenames.net": {
+      "groups": [
+        "third",
+        "final2"
+      ],
+      "finding": "Search lead only. No unambiguous machine operation identified in returned references.",
+      "references": [
+        "https://www.safenames.net/domain-names/domain-management",
+        "https://www.safenames.net/resources/faq"
+      ]
+    },
+    "saiyutech.cn": {
+      "groups": [
+        "fourth"
+      ],
+      "finding": "Compare separate epp-saiyu registry offer. No distinct registrar API identified."
+    },
+    "salestrar.com": {
+      "groups": [
+        "sixth"
+      ],
+      "finding": "Search lead only. No unambiguous machine operation identified in returned references.",
+      "references": [
+        "https://salestrar.com/registrants.html",
+        "https://salestrar.com/"
+      ]
+    },
+    "samoandomains.com": {
+      "groups": [
+        "sixth"
+      ],
+      "finding": "No relevant first-party contract returned in the grouped search. Further review needed."
+    },
+    "seaarea.com": {
+      "groups": [
+        "fourth"
+      ],
+      "finding": "Search lead only. No unambiguous machine operation identified in returned references.",
+      "references": [
+        "https://www.seaarea.com/domain/whois/",
+        "https://www.seaarea.com/help/"
+      ]
+    },
+    "secondgenistrar.com": {
+      "groups": [
+        "sixth"
+      ],
+      "finding": "Search lead only. No unambiguous machine operation identified in returned references.",
+      "references": [
+        "https://secondgenistrar.com/",
+        "https://secondgenistrar.com/about.php"
+      ]
+    },
+    "securebackorder.com": {
+      "groups": [
+        "sixth"
+      ],
+      "finding": "See securebackorder-panel",
+      "references": [
+        "https://securebackorder.com/",
+        "https://securebackorder.com/terms-and-conditions/"
+      ]
+    },
+    "securename.com": {
+      "groups": [
+        "sixth"
+      ],
+      "finding": "No relevant first-party contract returned in the grouped search. Further review needed."
+    },
+    "secureregistrar.com": {
+      "groups": [
+        "first",
+        "deep4"
+      ],
+      "finding": "Search lead only. No unambiguous machine operation identified in returned references.",
+      "references": [
+        "https://www.secureregistrar.com/domains/tlds/af"
+      ]
+    },
+    "seodomainsnow.com": {
+      "groups": [
+        "sixth"
+      ],
+      "finding": "Search lead only. No unambiguous machine operation identified in returned references.",
+      "references": [
+        "https://seodomainsnow.com/",
+        "https://seodomainsnow.com/registrants"
+      ]
+    },
+    "serveisweb.com": {
+      "groups": [
+        "second"
+      ],
+      "finding": "See swhosting"
+    },
+    "serverplan.com": {
+      "groups": [
+        "second"
+      ],
+      "finding": "See serverplan-form",
+      "references": [
+        "https://www.serverplan.com/whois/",
+        "https://help.serverplan.com/it/kb/articles/come-posso-controllare-se-un-dominio-libero-per-la-registrazione"
+      ]
+    },
+    "serverpoint.com": {
+      "groups": [
+        "third"
+      ],
+      "finding": "Search lead only. No unambiguous machine operation identified in returned references.",
+      "references": [
+        "https://www.serverpoint.com/en/legal/terms-of-service.pdf#page=21",
+        "https://www.serverpoint.com/en/legal/terms-of-service.pdf#page=23"
+      ]
+    },
+    "sgaddress.com": {
+      "groups": [
+        "fifth"
+      ],
+      "finding": "Search lead only. No unambiguous machine operation identified in returned references.",
+      "references": [
+        "https://www.sgaddress.com/",
+        "https://www.sgaddress.com/"
+      ]
+    },
+    "sh.com.tr": {
+      "groups": [
+        "second",
+        "final1"
+      ],
+      "finding": "See sh-online-form",
+      "references": [
+        "https://destek.sh.com.tr/rehber/domain-sorgulamasi-nasil-yaparim-ve-nasil-satin-alabilirim/",
+        "https://sh.com.tr/en/domain-name-service-agreement"
+      ]
+    },
+    "shangyuglobal.com": {
+      "groups": [
+        "fourth"
+      ],
+      "finding": "No relevant first-party contract returned in the grouped search. Further review needed."
+    },
+    "shockhosting.com": {
+      "groups": [
+        "third"
+      ],
+      "finding": "Search lead only. No unambiguous machine operation identified in returned references.",
+      "references": [
+        "https://shockhosting.com/portal/knowledgebase/16/What-are-the-nameservers.html",
+        "https://shockhosting.com/reseller"
+      ]
+    },
+    "signdomains.com": {
+      "groups": [
+        "first"
+      ],
+      "finding": "See signdomains",
+      "references": [
+        "https://www.signdomains.com/services.html",
+        "https://www.signdomains.com/service-and-use-agreement"
+      ]
+    },
+    "sitename.com": {
+      "groups": [
+        "fifth"
+      ],
+      "finding": "No relevant first-party contract returned in the grouped search. Further review needed."
+    },
+    "smallworldregistrar.com": {
+      "groups": [
+        "seventh"
+      ],
+      "finding": "No relevant first-party contract returned in the grouped search. Further review needed."
+    },
+    "spiritdomains.com": {
+      "groups": [
+        "first",
+        "deep3"
+      ],
+      "finding": "No relevant first-party contract returned in the grouped search. Further review needed."
+    },
+    "ssandomain.com": {
+      "groups": [
+        "fifth",
+        "final2"
+      ],
+      "finding": "Search lead only. No unambiguous machine operation identified in returned references.",
+      "references": [
+        "https://www.ssandomain.com/main/faq.html?code=000001&p_code=0&type=r",
+        "https://www.ssandomain.com/main/service_whois.html"
+      ]
+    },
+    "storkr.si": {
+      "groups": [
+        "fifth",
+        "final2"
+      ],
+      "finding": "No relevant first-party contract returned in the grouped search. Further review needed."
+    },
+    "strangedomains.com": {
+      "groups": [
+        "seventh"
+      ],
+      "finding": "Search lead only. No unambiguous machine operation identified in returned references.",
+      "references": [
+        "https://strangedomains.com/policies/terms-and-conditions",
+        "https://strangedomains.com/cart"
+      ]
+    },
+    "suempresa.com": {
+      "groups": [
+        "second"
+      ],
+      "finding": "Search lead only. No unambiguous machine operation identified in returned references.",
+      "references": [
+        "https://suempresa.com/dominios",
+        "https://suempresa.com/sobre-la-empresa"
+      ]
+    },
+    "sundns.com": {
+      "groups": [
+        "fourth",
+        "final2"
+      ],
+      "finding": "Search lead only. No unambiguous machine operation identified in returned references.",
+      "references": [
+        "https://www.sundns.com/amain_md_html_ac_domain_chgreg.html",
+        "https://www.sundns.com/amain_md_news_ac_newsdetail1_id_493.html"
+      ]
+    },
+    "supernameworld.com": {
+      "groups": [
+        "seventh"
+      ],
+      "finding": "No relevant first-party contract returned in the grouped search. Further review needed."
+    },
+    "superregistry.co": {
+      "groups": [
+        "first"
+      ],
+      "finding": "No relevant first-party contract returned in the grouped search. Further review needed."
+    },
+    "tagidomains.com": {
+      "groups": [
+        "seventh"
+      ],
+      "finding": "Search lead only. No unambiguous machine operation identified in returned references.",
+      "references": [
+        "https://www.tagidomains.com/tagidomains/index.jsp?param=70",
+        "https://www.tagidomains.com/tagidomains/index.jsp?param=75"
+      ]
+    },
+    "tailorbrands.com": {
+      "groups": [
+        "fifth"
+      ],
+      "finding": "Search lead only. No unambiguous machine operation identified in returned references.",
+      "references": [
+        "https://www.tailorbrands.com/products/domains"
+      ]
+    },
+    "takaenterprise.com": {
+      "groups": [
+        "seventh"
+      ],
+      "finding": "No relevant first-party contract returned in the grouped search. Further review needed."
+    },
+    "taku.com": {
+      "groups": [
+        "fourth",
+        "deep4"
+      ],
+      "finding": "See taku-bulk-form",
+      "references": [
+        "https://taku.com/domains",
+        "https://taku.com/terms-and-conditions"
+      ]
+    },
+    "techtyrants.com": {
+      "groups": [
+        "seventh"
+      ],
+      "finding": "No relevant first-party contract returned in the grouped search. Further review needed."
+    }
+  },
+  "remaining": "Consult public operator or partner material for hosts with incomplete contracts and inspect the current SWPanel schema when accessible. No inference of unsupported functionality from a missed search result.",
+  "checks": "Three fixture tests via ct-ci run -- node --import tsx --test tests/hosts-sz1.test.ts and strict TypeScript check. No sandbox or production traffic."
+}
