@@ -1,12 +1,12 @@
 {
- "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "config_sha256": "dca57c4873dc21649581bb5ce9ac039a6aae328365865c731fff56845c23cd94",
  "evidence": {
-  "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+  "config_sha256": "dca57c4873dc21649581bb5ce9ac039a6aae328365865c731fff56845c23cd94",
   "inputs": {
    "description": "Serve domain discovery, registrar price comparison, shortlist scoring and guarded registration over MCP.",
    "icon_sha256": "b9905cf473514573579f84a396bfbd0dc3eac8f3eaf101cb7e90587b561ef46d",
    "language": "TypeScript",
-   "license": null,
+   "license": "MIT",
    "override_sha256": "9f42f294a26c50bc6167c874fa703b47d34f42a64ead86fbde19f528dafe3f27",
    "owner": "CompleteTech-Skills",
    "repo": "domain-suite-mcp-server",
@@ -24,10 +24,10 @@
   "missing": [],
   "outputs": {
    "README.md": {
-    "sha256": "e07988b7a1a1367d34a970ab32d07adad463d9251a6cf46c545c224bb65b864b"
+    "sha256": "46c3fe9f7c5b0180bc88a9d0e8fceaf2b5f4d7d80ba2ce2df90f64b16ffb4b31"
    },
    "docs/images/banner.png": {
-    "sha256": "fa8a2667ba92cd1b7550aec49d48f5d1993fd3fd4b2a3818be649a25c077d95b"
+    "sha256": "3ea631fbdaeb560bb7c452c694126c83f5982948ac74725ef5755b1a6d39b2dc"
    },
    "docs/images/card.svg": {
     "sha256": "5d4b85dd2214c99440212618d8d98626a9e8eab91eeebf710a37f136f4d7ea27"
@@ -37,12 +37,12 @@
   "scope": "recorded-outputs",
   "version": 1
  },
- "fingerprint": "ae4c03f047ae5550cea7346a335235c39a2da0d0665c62c8884505958eaa7d78",
+ "fingerprint": "1e3d88825d01c6d2e9d5ad034a08d9f325d898003bda6eaa93f09a0b95027649",
  "inputs": {
   "description": "Serve domain discovery, registrar price comparison, shortlist scoring and guarded registration over MCP.",
   "icon_sha256": "b9905cf473514573579f84a396bfbd0dc3eac8f3eaf101cb7e90587b561ef46d",
   "language": "TypeScript",
-  "license": null,
+  "license": "MIT",
   "override_sha256": "9f42f294a26c50bc6167c874fa703b47d34f42a64ead86fbde19f528dafe3f27",
   "owner": "CompleteTech-Skills",
   "repo": "domain-suite-mcp-server",
@@ -59,7 +59,7 @@
  },
  "outputs": {
   "banner.png": {
-   "bytes": 148171,
+   "bytes": 149816,
    "chips": [
     {
      "box": [
@@ -93,9 +93,20 @@
      "kind": "attr",
      "source": "readme",
      "text": "Offline"
+    },
+    {
+     "box": [
+      1017.9,
+      238.7,
+      63.6,
+      38
+     ],
+     "kind": "attr",
+     "source": "license",
+     "text": "MIT"
     }
    ],
-   "fingerprint": "ae4c03f047ae5550cea7346a335235c39a2da0d0665c62c8884505958eaa7d78",
+   "fingerprint": "1e3d88825d01c6d2e9d5ad034a08d9f325d898003bda6eaa93f09a0b95027649",
    "icon_source": "repo",
    "px": [
     2560,
@@ -103,22 +114,22 @@
    ],
    "repository_id": 1409964680,
    "scale": 2,
-   "sha256": "fa8a2667ba92cd1b7550aec49d48f5d1993fd3fd4b2a3818be649a25c077d95b"
+   "sha256": "3ea631fbdaeb560bb7c452c694126c83f5982948ac74725ef5755b1a6d39b2dc"
   },
   "card.svg": {
    "bytes": 29742,
-   "fingerprint": "ae4c03f047ae5550cea7346a335235c39a2da0d0665c62c8884505958eaa7d78",
+   "fingerprint": "1e3d88825d01c6d2e9d5ad034a08d9f325d898003bda6eaa93f09a0b95027649",
    "repository_id": 1409964680,
    "sha256": "5d4b85dd2214c99440212618d8d98626a9e8eab91eeebf710a37f136f4d7ea27"
   }
  },
  "provenance": {
-  "fingerprint": "ae4c03f047ae5550cea7346a335235c39a2da0d0665c62c8884505958eaa7d78",
+  "fingerprint": "1e3d88825d01c6d2e9d5ad034a08d9f325d898003bda6eaa93f09a0b95027649",
   "first_run_at": "2026-12-28T23:04:32Z",
-  "last_changed_at": "2026-12-28T23:04:32Z",
-  "last_run_at": "2026-12-28T23:04:32Z",
+  "last_changed_at": "2026-12-28T23:48:48Z",
+  "last_run_at": "2026-12-28T23:48:48Z",
   "publisher": "CompleteTech LLC",
-  "run_count": 1,
+  "run_count": 2,
   "skill": "github-showcase-skill",
   "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
   "skill_version": "1.0.0",

@@ -2,6 +2,7 @@
   "name": "complete-tech-domain-suite-mcp",
   "version": "0.1.0",
   "description": "MCP server for domain discovery, registrar comparison, heuristic scoring, and guarded domain registration.",
+  "license": "MIT",
   "type": "module",
   "main": "build/index.js",
   "bin": {

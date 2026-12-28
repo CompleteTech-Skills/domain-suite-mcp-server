@@ -15,6 +15,7 @@
 <!-- showcase:badges:start -->
 ![Node 22+](https://img.shields.io/badge/node-22%2B-1E3A8A?logo=nodedotjs&logoColor=white)
 ![Type MCP server](https://img.shields.io/badge/type-MCP%20server-005ADD)
+![License MIT](https://img.shields.io/badge/license-MIT-64748B)
 <!-- showcase:badges:end -->
 
 <!-- showcase:tagline:start -->
@@ -129,6 +130,11 @@ npm pack --dry-run
 On Lighthouse run each check under `ct-ci run --`. See [Python setup and offline verification](domain_discovery/README.md#linux-setup-and-offline-checks) and the [catalog update procedure](docs/provider-coverage.md#reproduce-and-resume). The test command uses synthetic responses and local test transports. Live smoke tests require separate authorization, a free read operation and non-sensitive test names.
 
 The npm file allowlist includes compiled code, provider setup, catalog decisions and the [domain-buyer workflow](skills/domain-buyer/SKILL.md). Directory receipts, Python sources and tests live in the repository. Keep credentials, research outputs and private client configuration outside release archives. Review package contents, tracked files and history for secrets before publishing.
+
+## License
+
+Code and documentation are licensed under the MIT License; see [`LICENSE`](LICENSE).
+CompleteTech LLC names and logos are reserved.
 
 <!-- showcase:credit:start -->
 <!-- generated-by: github-showcase-skill v=1.0.0 std=ct-std-v1 -->
