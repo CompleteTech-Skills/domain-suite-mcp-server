@@ -1,0 +1,761 @@
+[
+  {
+    "id": "cpanel",
+    "operator": "WebPros International, LLC",
+    "aliases": [
+      "cPanel UAPI"
+    ],
+    "upstream": "Configured cPanel domain store (may be WHMCS)",
+    "links": [
+      "https://api.docs.cpanel.net/specifications/cpanel.openapi/domainrecommendations/domainrecommendations-domain_availability.md",
+      "https://api.docs.cpanel.net/specifications/cpanel.openapi/domainrecommendations/domainrecommendations-domain_suggestions.md",
+      "https://api.docs.cpanel.net/cpanel/tokens.md"
+    ],
+    "checked": "2026-12-27",
+    "operation": "UAPI 3, cPanel 11.140 GET DomainRecommendations/domain_availability and domain_suggestions",
+    "transport": "REST JSON over HTTPS",
+    "capabilities": [
+      "check",
+      "quote",
+      "suggest"
+    ],
+    "tlds": "Enabled store catalog",
+    "idn": "IDN fields available. Registration support depends on store.",
+    "evidence": "Store check with use_cache=0. Registry freshness unknown. Suggestions may be cached two minutes.",
+    "auth": "Authorized server hostname on HTTPS 2083 and UAPI token with domain_recommendation feature.",
+    "env": [
+      "CPANEL_HOST",
+      "CPANEL_USERNAME",
+      "CPANEL_API_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Operator-pinned hostname only. First page of suggestions. No checkout link operation.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosting.ts",
+      "src/providers/hosting/platforms.ts",
+      "src/providers/hosting/common.ts"
+    ],
+    "tests": [
+      "tests/hosting.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Reads availability and the shortest standard term. No schema for store-specific premium_cost_pricing.",
+    "unblock": "Obtain a versioned premium pricing schema for the selected store before parsing premium amounts."
+  },
+  {
+    "id": "hostinger",
+    "operator": "Hostinger",
+    "aliases": [
+      "Hostinger International Limited",
+      "Hostinger API"
+    ],
+    "upstream": "hostinger",
+    "links": [
+      "https://github.com/hostinger/api/blob/main/openapi.json",
+      "https://github.com/hostinger/api-python-sdk/blob/main/docs/DomainsAvailabilityApi.md",
+      "https://github.com/hostinger/api-python-sdk/blob/main/docs/BillingCatalogApi.md"
+    ],
+    "checked": "2026-12-27",
+    "operation": "OpenAPI 11.2.0, POST domains/v1/availability, alternatives-from-description, alternatives-from-domain and GET billing/v1/catalog",
+    "transport": "REST JSON over HTTPS",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate",
+      "suggest"
+    ],
+    "tlds": "One base label across multiple account-supported TLDs. Vendor maximum unknown.",
+    "idn": "unknown",
+    "evidence": "Exact registrar flags with no published registry freshness. Suggestions may be AI generated. Annual catalog in cents.",
+    "auth": "Hostinger account API bearer token.",
+    "env": [
+      "HOSTINGER_API_TOKEN"
+    ],
+    "fees": "Lookup fee unknown. Catalog prices exclude VAT.",
+    "quotas": "90 requests/min for availability endpoints. Local check bound of 90 names/min including CLI.",
+    "batchSize": 10,
+    "restrictions": "Adapter cap 10 names, separate requests per base label. AI receives only opted-in discovery prompts.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosting.ts",
+      "src/providers/hosting/platforms.ts",
+      "src/providers/hosting/common.ts"
+    ],
+    "tests": [
+      "tests/hosting.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Native multi-extension verification, two suggestion inputs and first-period vs renewal catalog pricing. No premium price inferred.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "hostinger-mcp",
+    "operator": "Hostinger",
+    "aliases": [
+      "io.github.hostinger/hostinger-api-mcp"
+    ],
+    "upstream": "hostinger",
+    "links": [
+      "https://github.com/hostinger/mcp",
+      "https://github.com/hostinger/api/blob/main/openapi.mcp.json"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Hostinger MCP 13.2.0 domain availability and billing catalog via dispatcher",
+    "transport": "MCP stdio or Streamable HTTP",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate",
+      "suggest"
+    ],
+    "tlds": "Hostinger catalog",
+    "idn": "unknown",
+    "evidence": "Same REST operations as hostinger. No independent registry evidence.",
+    "auth": "Local API bearer token or hosted interactive OAuth login.",
+    "env": [
+      "HOSTINGER_API_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "Same upstream. Hosted MCP limits unknown.",
+    "batchSize": 10,
+    "restrictions": "Hosted service requires interactive authorization. Local client wraps REST operation IDs.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Official MCP operation directory delegates to the same Hostinger APIs. The REST adapter uses dedicated reads without a general execution tool.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "squarespace",
+    "operator": "Squarespace, Inc.",
+    "aliases": [
+      "Squarespace Domains",
+      "Squarespace Reseller"
+    ],
+    "upstream": "squarespace",
+    "links": [
+      "https://developers.squarespace.com/reseller/domains-search",
+      "https://developers.squarespace.com/reseller/pricing",
+      "https://developers.squarespace.com/reseller/api-fundamentals",
+      "https://developers.squarespace.com/reseller/domain-search-and-selection-guidelines",
+      "https://developers.squarespace.com/reseller/international-domain-names"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller v1 GET domains/availability, domains/suggestions and pricing",
+    "transport": "REST JSON over HTTPS",
+    "capabilities": [
+      "check",
+      "estimate",
+      "suggest"
+    ],
+    "tlds": "Reseller integration catalog. Premium names unavailable.",
+    "idn": "Unicode suggestions, ACE availability.",
+    "evidence": "Reseller status with unknown registry freshness. Zone-derived suggestions may lag. Annual wholesale estimate.",
+    "auth": "Approved reseller. Supply a 30-minute bearer token with domains search and pricing access.",
+    "env": [
+      "SQUARESPACE_RESELLER_TOKEN"
+    ],
+    "fees": "Reseller terms. Lookup fee unknown.",
+    "quotas": "200 requests/s default, 60 second 429 cooldown. Up to 20 suggestions.",
+    "batchSize": 1,
+    "restrictions": "Operator refreshes access token. Only explicitly shortlisted names may be checked. Do not automatically check generated suggestions.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosting.ts",
+      "src/providers/hosting/platforms.ts",
+      "src/providers/hosting/common.ts"
+    ],
+    "tests": [
+      "tests/hosting.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Separate search and shortlisting steps respect the reseller selection guidelines.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "squarespace-mcp",
+    "operator": "Squarespace, Inc.",
+    "aliases": [],
+    "upstream": "squarespace",
+    "links": [
+      "https://developers.squarespace.com/mcp/tools/domains",
+      "https://developers.squarespace.com/mcp/overview",
+      "https://apis.io/servers/squarespace/squarespace-mcp-server/",
+      "https://apis.io/api/v1/mcp/squarespace-mcp-server"
+    ],
+    "checked": "2026-12-27",
+    "operation": "domains_search, server version unknown",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [
+      "check",
+      "quote",
+      "suggest"
+    ],
+    "tlds": "Squarespace retail TLDs",
+    "idn": "unknown",
+    "evidence": "Retail suggestions and first-year/renewal pricing. Freshness unknown.",
+    "auth": "Public domain search. No sign-in required.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Developer terms apply. Do not follow checkout links.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Public retail MCP guide names the read tool and gives natural language examples but omits wire input and response schemas. Reseller credentials do not unlock this separate public channel.",
+    "unblock": "Obtain official tool schemas and sample structured result, or arrange an authorized metadata-only tools/list and documented test response."
+  },
+  {
+    "id": "whmcs",
+    "operator": "WHMCS",
+    "aliases": [
+      "WHMCS External API"
+    ],
+    "upstream": "Operator-configured WHMCS WHOIS and catalog",
+    "links": [
+      "https://developers.whmcs.com/api-reference/domainwhois",
+      "https://developers.whmcs.com/api-reference/gettldpricing",
+      "https://developers.whmcs.com/api/authentication",
+      "https://developers.whmcs.com/domain-registrars/availability-checks"
+    ],
+    "checked": "2026-12-27",
+    "operation": "External API v1.0 DomainWhois and GetTLDPricing",
+    "transport": "HTTPS form POST, JSON response",
+    "capabilities": [
+      "check",
+      "estimate"
+    ],
+    "tlds": "Configured WHOIS sources and TLD price table",
+    "idn": "unknown",
+    "evidence": "Indirect WHOIS. Absence never confirms availability. One-year configured rates. Freshness unknown.",
+    "auth": "Operator-controlled installation URL ending /includes/api.php and restricted API identifier/secret with read permissions.",
+    "env": [
+      "WHMCS_API_URL",
+      "WHMCS_IDENTIFIER",
+      "WHMCS_SECRET"
+    ],
+    "fees": "Installation and reseller terms. Lookup charges unknown.",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Only explicit individual lookups with permitted WHOIS sources. Raw WHOIS and external messages discarded.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosting.ts",
+      "src/providers/hosting/platforms.ts",
+      "src/providers/hosting/common.ts"
+    ],
+    "tests": [
+      "tests/hosting.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Official remote methods support WHOIS and catalog rates. The registrar module suggestion hook is an internal PHP extension point.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "wix",
+    "operator": "Wix.com Ltd.",
+    "aliases": [
+      "Wix Studio"
+    ],
+    "upstream": "wix",
+    "links": [
+      "https://dev.wix.com/docs/api-reference/account-level/domains/domain-search/availability-v2/check-domain-availability.md",
+      "https://dev.wix.com/docs/api-reference/account-level/domains/domain-search/suggestion-v2/suggest-domains.md",
+      "https://dev.wix.com/docs/develop-websites-sdk/code-your-site/authorization/make-rest-api-calls-with-an-api-key.md"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain Search v2 GET check-domain-availability and suggest-domains",
+    "transport": "REST JSON over HTTPS",
+    "capabilities": [
+      "check",
+      "suggest"
+    ],
+    "tlds": "Wix-supported TLDs including com, net and org. At most 10 extensions per suggestions call.",
+    "idn": "ASCII check input only, A-label support unknown.",
+    "evidence": "Registrar purchase availability and premium flag. Registry freshness unknown.",
+    "auth": "Wix account-level API key and account ID, Manage Domains scope.",
+    "env": [
+      "WIX_API_KEY",
+      "WIX_ACCOUNT_ID"
+    ],
+    "fees": "unknown",
+    "quotas": "Rate unknown. Suggestions page limit 50.",
+    "batchSize": 1,
+    "restrictions": "Exact domain at most 63 characters including extension. Search query at most 100 characters. First 10 requested extensions.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosting.ts",
+      "src/providers/hosting/platforms.ts",
+      "src/providers/hosting/common.ts"
+    ],
+    "tests": [
+      "tests/hosting.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "V2 documents exact availability and a separate suggestion operation.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "wordpress",
+    "operator": "Automattic Inc.",
+    "aliases": [
+      "WordPress.com",
+      "wpcom",
+      "Automattic"
+    ],
+    "upstream": "wordpress",
+    "links": [
+      "https://www.npmjs.com/package/wpcom",
+      "https://github.com/Automattic/wp-calypso/tree/trunk/packages/wpcom.js/src/lib",
+      "https://github.com/Automattic/wp-calypso/tree/trunk/packages/api-core/src/domain-availability",
+      "https://github.com/Automattic/wp-calypso/tree/trunk/packages/api-core/src/domain-suggestions",
+      "https://github.com/Automattic/wp-calypso/blob/trunk/packages/wpcom-xhr-request/src/index.js",
+      "https://developer.wordpress.com/docs/api/getting-started/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Official wpcom 7.1.1 SDK methods isAvailable and suggestions via REST v1.3 and v1.1",
+    "transport": "REST JSON over HTTPS",
+    "capabilities": [
+      "check",
+      "estimate",
+      "suggest"
+    ],
+    "tlds": "WordPress.com custom registrable domains. Hosted subdomains excluded.",
+    "idn": "unknown",
+    "evidence": "Registrar status, no registry freshness guarantee. Numeric sale amount kept without assuming a billing term.",
+    "auth": "WordPress.com OAuth bearer token authorized for domain reads. Anonymous support unknown.",
+    "env": [
+      "WPCOM_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "No cart precheck, no site changes. Display prices and localized strings are ignored.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosting.ts",
+      "src/providers/hosting/platforms.ts",
+      "src/providers/hosting/common.ts"
+    ],
+    "tests": [
+      "tests/hosting.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Official published JS SDK and typed API-core methods document both domain searches and status enums.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "infomaniak",
+    "operator": "Infomaniak Network SA",
+    "aliases": [
+      "Infomaniak"
+    ],
+    "upstream": "infomaniak",
+    "links": [
+      "https://developer.infomaniak.com/docs/api/post/2/domains/accounts/%7Baccount%7D/check",
+      "https://developer.infomaniak.com/getting-started"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v2 POST /2/domains/accounts/{account}/check",
+    "transport": "REST JSON over HTTPS",
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "tlds": "Infomaniak account catalog",
+    "idn": "unknown",
+    "evidence": "Registrar availability, transfer and premium flags. Registry freshness unknown. Exact amount excludes taxes.",
+    "auth": "Account ID and bearer token with domain:read.",
+    "env": [
+      "INFOMANIAK_ACCOUNT_ID",
+      "INFOMANIAK_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "No transfer operation. Only a unique registration amount is displayed. The API describes period as an index.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosting.ts",
+      "src/providers/hosting/europe.ts",
+      "src/providers/hosting/common.ts"
+    ],
+    "tests": [
+      "tests/hosting.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The schema identifies transfer and registration offers. Unknown term prevents price comparison.",
+    "unblock": "Obtain documentation mapping registration_period_prices.period indexes to registration years for term comparisons."
+  },
+  {
+    "id": "ovh",
+    "operator": "OVH SAS",
+    "aliases": [
+      "OVHcloud",
+      "OVHcloud EU"
+    ],
+    "upstream": "ovh",
+    "links": [
+      "https://docs.ovhcloud.com/en/guides/web-cloud/domains/api-domain-order",
+      "https://api.eu.ovhcloud.com/1.0/order.json",
+      "https://docs.ovhcloud.com/en/guides/manage-and-operate/iam/configure-personal-access-token-pat",
+      "https://docs.ovhcloud.com/en/guides/web-cloud/domains/mcp-domain-getting-started"
+    ],
+    "checked": "2026-12-27",
+    "operation": "OVHcloud EU v1 GET /order/cart/{cartId}/domain, getOrderCartDomainOffers",
+    "transport": "REST JSON over HTTPS",
+    "capabilities": [
+      "check",
+      "quote",
+      "resale"
+    ],
+    "tlds": "EU subsidiary and cart catalog",
+    "idn": "unknown",
+    "evidence": "Cart-scoped registration offer, transfer mode or exact aftermarket listing. Registry freshness unknown.",
+    "auth": "Operator supplies valid pre-existing EU cart ID and a PAT scoped to offer reads.",
+    "env": [
+      "OVH_CART_ID",
+      "OVH_PAT"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Exact domain required for resale. No cart creation, mutation, checkout, order simulation or MCP order tool.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosting.ts",
+      "src/providers/hosting/europe.ts",
+      "src/providers/hosting/common.ts"
+    ],
+    "tests": [
+      "tests/hosting.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Pure GET returns registration and aftermarket modes separately. Uses annual TOTAL and RENEW where documented.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "scaleway",
+    "operator": "Scaleway SAS",
+    "aliases": [
+      "Scaleway Registrar API"
+    ],
+    "upstream": "scaleway",
+    "links": [
+      "https://github.com/scaleway/scaleway-sdk-go/blob/main/api/domain/v2beta1/domain_sdk.go",
+      "https://github.com/scaleway/scaleway-sdk-go/blob/main/parameter/query.go",
+      "https://github.com/scaleway/scaleway-sdk-go/blob/main/scw/custom_types.go",
+      "https://github.com/scaleway/scaleway-sdk-go/blob/main/internal/auth/token.go"
+    ],
+    "checked": "2026-12-27",
+    "operation": "domain v2beta1 SearchAvailableDomains and ListTlds",
+    "transport": "REST JSON over HTTPS",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate",
+      "suggest"
+    ],
+    "tlds": "ListTlds catalog, up to 10 searched domains",
+    "idn": "TLD-specific idn_support flag.",
+    "evidence": "Exact registrar flags and related TLD recommendations. Registry freshness unknown. Offer amounts in currency units plus nanos.",
+    "auth": "Scaleway API secret key with Registrar read access.",
+    "env": [
+      "SCW_SECRET_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 10,
+    "restrictions": "Repeated query fields per official SDK. Omitted domains are failures, never inferred unavailable.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosting.ts",
+      "src/providers/hosting/europe.ts",
+      "src/providers/hosting/common.ts"
+    ],
+    "tests": [
+      "tests/hosting.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Authenticated first-party Go SDK exposes native batch, alternatives and a TLD offer grid.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "scaleway-public",
+    "operator": "Scaleway SAS",
+    "aliases": [
+      "Scaleway UnauthenticatedRegistrarAPI"
+    ],
+    "upstream": "scaleway",
+    "links": [
+      "https://github.com/scaleway/scaleway-sdk-go/blob/main/api/domain/v2beta1/domain_sdk.go",
+      "https://github.com/scaleway/scaleway-sdk-go/blob/main/parameter/query.go"
+    ],
+    "checked": "2026-12-27",
+    "operation": "domain v2beta1 UnauthenticatedRegistrarAPI.SearchAvailableDomainsConsole",
+    "transport": "REST JSON over HTTPS",
+    "capabilities": [
+      "check",
+      "suggest"
+    ],
+    "tlds": "Popular or requested TLDs",
+    "idn": "TLD-specific idn_support flag.",
+    "evidence": "Same registrar as Scaleway authenticated service. Registry freshness unknown.",
+    "auth": "No credentials. Explicit enablement required.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Single base label or exact name. No automated bulk CLI.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosting.ts",
+      "src/providers/hosting/europe.ts",
+      "src/providers/hosting/common.ts"
+    ],
+    "tests": [
+      "tests/hosting.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Official SDK explicitly supports unauthenticated single-name access. Kept separate from the keyed batch operation.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "entri",
+    "operator": "Entri",
+    "aliases": [
+      "Entri Sell"
+    ],
+    "upstream": "Entri partner (IONOS, Squarespace or GoDaddy)",
+    "links": [
+      "https://developers.entri.com/entri-mcp",
+      "https://developers.entri.com/entri-mcp-tools",
+      "https://developers.entri.com/sell/overview"
+    ],
+    "checked": "2026-12-27",
+    "operation": "search-domain-availability and generate-domain-suggestions, MCP version negotiated",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [
+      "check",
+      "quote",
+      "suggest"
+    ],
+    "tlds": "Partner-dependent",
+    "idn": "unknown",
+    "evidence": "Partner availability and annual quote with unspecified currency code. AI suggestions. Registry freshness unknown.",
+    "auth": "Configured Entri integration with short-lived OAuth bearer access token.",
+    "env": [
+      "ENTRI_MCP_TOKEN"
+    ],
+    "fees": "Partner agreement. Lookup charges unknown.",
+    "quotas": "AI generator returns at least five names. Rate unknown.",
+    "batchSize": 1,
+    "restrictions": "Mint and refresh tokens externally. No order, connection or checkout operation. Dollar symbols remain currency UNKNOWN.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosting.ts",
+      "src/providers/hosting/mcp.ts",
+      "src/providers/hosting/common.ts",
+      "src/providers/mcp/client.ts"
+    ],
+    "tests": [
+      "tests/hosting.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Official tool reference documents structured examples. Direct partner checks can share upstream evidence.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "ionos",
+    "operator": "IONOS SE",
+    "aliases": [
+      "1&1",
+      "IONOS Hosting MCP"
+    ],
+    "upstream": "ionos",
+    "links": [
+      "https://developer.hosting.ionos.com/mcp/documentation/domains",
+      "https://developer.hosting.ionos.com/mcp/getting-started"
+    ],
+    "checked": "2026-12-27",
+    "operation": "domains_check_domain_availability, MCP version negotiated",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "IONOS supported TLDs. Unsupported names are also returned as unavailable.",
+    "idn": "Availability IDN support unknown.",
+    "evidence": "Exact store flags. Negative flags are ambiguous. Registry freshness unknown.",
+    "auth": "IONOS account PAT with domain/read scope.",
+    "env": [
+      "IONOS_PAT"
+    ],
+    "fees": "unknown",
+    "quotas": "20 requests per customer per minute. Server batch maximum unknown. Local cap 10.",
+    "batchSize": 10,
+    "restrictions": "Only check names supplied literally by the user. No generated names, no bulk CLI.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosting.ts",
+      "src/providers/hosting/mcp.ts",
+      "src/providers/hosting/common.ts",
+      "src/providers/mcp/client.ts"
+    ],
+    "tests": [
+      "tests/hosting.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Exact check supported. The recommendation tool requires a standalone unmerged list with provider links and no follow-up verification, incompatible with this discovery flow.",
+    "unblock": "For recommendations, obtain permission to merge and verify names or design a standalone link-preserving tool."
+  },
+  {
+    "id": "ovh-mcp-order",
+    "operator": "OVH SAS",
+    "aliases": [
+      "OVHcloud v1_domain"
+    ],
+    "upstream": "ovh",
+    "links": [
+      "https://docs.ovhcloud.com/en/guides/web-cloud/domains/mcp-domain-getting-started"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1_domain order-new-domain-name",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No eligible search contract confirmed in these sources. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The documented order simulation shares a billable ordering tool. No dedicated read-only price operation in this guide. Pure REST offer reads are covered by ovh.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "digitalocean",
+    "operator": "DigitalOcean",
+    "aliases": [
+      "DigitalOcean Domains API"
+    ],
+    "upstream": "digitalocean",
+    "links": [
+      "https://docs.digitalocean.com/reference/api/reference/domains/",
+      "https://docs.digitalocean.com/products/networking/dns/details/limits/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v2 domains",
+    "transport": "REST JSON over HTTPS",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No eligible search contract confirmed in these sources. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "DigitalOcean documents management of DNS for domains purchased through other registrars.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "hetzner",
+    "operator": "Hetzner Online GmbH",
+    "aliases": [
+      "Domain Registration Robot",
+      "Hetzner Robot"
+    ],
+    "upstream": "hetzner",
+    "links": [
+      "https://robot.hetzner.com/doc/webservice/en.html#preface",
+      "https://docs.hetzner.com/robot/domain-registration-robot/email-interface/",
+      "https://docs.hetzner.com/robot/domain-registration-robot/faq/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Robot Webservice and email command set, version unknown",
+    "transport": "HTTPS and email",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No eligible search contract confirmed in these sources. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The Webservice excludes domain registration. The documented email commands cover handle and domain administration including orders, without a read-only availability operation.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "netlify",
+    "operator": "Netlify",
+    "aliases": [
+      "Netlify DNS"
+    ],
+    "upstream": "netlify",
+    "links": [
+      "https://github.com/netlify/open-api/blob/master/swagger.yml",
+      "https://docs.netlify.com/manage/domains/configure-domains/register-and-buy-a-domain/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Netlify REST OpenAPI v1 and dashboard registration",
+    "transport": "REST JSON over HTTPS",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No eligible search contract confirmed in these sources. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Reviewed public OpenAPI exposes DNS and site domain configuration. The published registration guide directs customers to the dashboard.",
+    "unblock": "n/a"
+  }
+]

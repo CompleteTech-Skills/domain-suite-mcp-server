@@ -1,0 +1,418 @@
+[
+  {
+    "id": "namefi",
+    "operator": "Namefi",
+    "aliases": [
+      "io.namefi/mcp",
+      "Namefi API Client"
+    ],
+    "upstream": "namefi",
+    "links": [
+      "https://namefi.io/r/en/blog/namefi-api-guide",
+      "https://api.namefi.io/v-next/openapi/doc.json",
+      "https://docs.namefi.io/docs/openapi/search/checkAvailability",
+      "https://docs.namefi.io/docs/openapi/search/checkBulkAvailability",
+      "https://namefi.io/llms.txt",
+      "https://namefi.io/mcp",
+      "https://namefi.io/tos"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v-next GET search/availability, search/bulk-availability. MCP 3.0.0 duplicates registrar operations with authentication.",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "Per-name supported field and duration constraints. Static list unknown.",
+    "idn": "A-label syntax in the OpenAPI schema. Registrar IDN eligibility unknown.",
+    "evidence": "Name-specific registrar status and pricing. Registry freshness unspecified. Responses alone never establish confirmed availability.",
+    "auth": "Vendor guide and llms.txt document public REST checks despite global OpenAPI auth. MCP requires OAuth or an API key.",
+    "env": [],
+    "fees": "Public availability checks. Registration is separate.",
+    "quotas": "60 requests per minute per account across v-next. Anonymous IP quota unknown.",
+    "batchSize": 20,
+    "restrictions": "Local 20-name cap on repeated domains[] parameters. Upstream maximum unknown. Respect shared account rate limits.",
+    "sandbox": "Separate development API documented. Fixture tests only.",
+    "paths": [
+      "src/providers/registry-tail.ts",
+      "src/cli-check.ts",
+      "domain_discovery/bulk.py"
+    ],
+    "tests": [
+      "tests/registry-tail.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Public contract covers individual and batch searches. PER_YEAR and MULTI_YEAR return different term semantics. No account or payment API used.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "namefi-search",
+    "operator": "Namefi",
+    "aliases": [
+      "Namefi AI search"
+    ],
+    "upstream": "namefi",
+    "links": [
+      "https://namefi.io/r/en/blog/namefi-api-guide",
+      "https://api.namefi.io/v-next/openapi/doc.json",
+      "https://docs.namefi.io/docs/openapi/search/getSuggestions",
+      "https://docs.namefi.io/docs/openapi/search/streamAiDomainSearch"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v-next GET search/suggestions, POST search/ai with data-feed and data-group events",
+    "transport": "HTTPS JSON and server-sent events",
+    "capabilities": [
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Selected TLD filter up to 1,000, constrained by the tool input limit.",
+    "idn": "A-label results only. Upstream IDN eligibility unknown.",
+    "evidence": "Generated candidates and marketplace indicators. No registration or sale quote inferred. Fetch timestamp only.",
+    "auth": "Namefi API key for authenticated search. Also requires local metered opt-in.",
+    "env": [
+      "NAMEFI_API_KEY"
+    ],
+    "fees": "AI search charge unknown. Local cap one request per invocation.",
+    "quotas": "60 requests per minute per account across v-next. Suggestion pages have at most 100 names.",
+    "batchSize": 1,
+    "restrictions": "Only the first requested page. Naming briefs require explicit operator sharing permission. Marketplace keywords go to Namefi AI. No links followed.",
+    "sandbox": "Separate development API documented. Fixture tests only.",
+    "paths": [
+      "src/providers/registry-tail.ts"
+    ],
+    "tests": [
+      "tests/registry-tail.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Separate access mode for the same Namefi service. The authenticated streaming endpoint adds marketplace for-sale indicators omitted by the public check.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domainsense",
+    "operator": "Starter Studio, Inc.",
+    "aliases": [
+      "DomainSense",
+      "org.domainsense/domainsense"
+    ],
+    "upstream": "iana-rdap",
+    "links": [
+      "https://domainsense.org/openapi.json",
+      "https://domainsense.org/.well-known/mcp/server-card.json",
+      "https://github.com/FlicLabs/domainsense-mcp",
+      "https://domainsense.org/privacy",
+      "https://domainsense.org/terms"
+    ],
+    "checked": "2026-12-27",
+    "operation": "2.0.0 GET /api/domain/{name}. MCP domainsense_compare_domains takes 1–4 domains but lacks a published output schema.",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "1,435+ IANA extensions in the atlas. Registration coverage depends on registry RDAP.",
+    "idn": "Atlas lists internationalized suffixes. Lookup IDN support unknown.",
+    "evidence": "Live or cached report with fetchedAt timestamp. Uses the RDAP state only. A missing record is inconclusive.",
+    "auth": "Public, no key",
+    "env": [],
+    "fees": "Free public report. Order and acquisition services excluded.",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Single explicitly requested public name only. Reports may be retained and shared. No harvesting, abuse or bypassing registry limits.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/registry-tail.ts"
+    ],
+    "tests": [
+      "tests/registry-tail.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The documented REST report provides exact, timestamped RDAP evidence. The ancillary DNS and website observations are discarded.",
+    "unblock": "For the MCP batch alternative, obtain a published response schema and confirm retention terms for larger workloads."
+  },
+  {
+    "id": "dnssuper",
+    "operator": "DNS Super",
+    "aliases": [
+      "com.dnssuper/mcp",
+      "DNS Super API"
+    ],
+    "upstream": "dnssuper",
+    "links": [
+      "https://dnssuper.com/docs/tools/domain-availability.md",
+      "https://dnssuper.com/docs/api",
+      "https://dnssuper.com/docs/openapi.json",
+      "https://dnssuper.com/docs/rate-limits.md",
+      "https://dnssuper.com/docs/bulk-and-jobs",
+      "https://dnssuper.com/docs/tld-coverage.md",
+      "https://dnssuper.com/docs/authentication.md"
+    ],
+    "checked": "2026-12-27",
+    "operation": "0.1.0 GET /v1/availability with fresh=true. MCP check_availability equivalent.",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Coverage tiers A through D from full RDAP to DNS only, including documented restrictions for 40 ccTLDs.",
+    "idn": "Domain response includes Unicode and ASCII names. Specific eligibility unknown.",
+    "evidence": "Requested fresh. fetched_at retained when present. Even a confirmed registry_not_found or DNS signal alone is inconclusive. Default server cache is 10 minutes.",
+    "auth": "Bearer API key and local metered opt-in",
+    "env": [
+      "DNSSUPER_API_KEY"
+    ],
+    "fees": "One credit per lookup, including cached answers. Upstream HTTP 502 failures uncharged.",
+    "quotas": "10 per second per key with bursts up to 50. Fresh calls limited to 30 per minute with bursts up to 10. Registry-specific limits also apply.",
+    "batchSize": 1,
+    "restrictions": "One explicitly supplied name per invocation. No gateway retry. Bulk requires a plan or prior purchase and creates a job that reserves credits.",
+    "sandbox": "Non-production test keys documented. No live verification.",
+    "paths": [
+      "src/providers/registry-tail.ts"
+    ],
+    "tests": [
+      "tests/registry-tail.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Typed single-name availability result distinguishes indirect RDAP, WHOIS and DNS sources. The bulk interface creates account jobs and credit holds outside this read-only integration.",
+    "unblock": "For bulk, require a vendor-supported synchronous read endpoint without reservation of funds or persistent job creation."
+  },
+  {
+    "id": "tldhawk",
+    "operator": "TLDHawk",
+    "aliases": [
+      "com.tldhawk/tldhawk-mcp"
+    ],
+    "upstream": "porkbun",
+    "links": [
+      "https://tldhawk.com/llms.txt",
+      "https://tldhawk.com/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "1.0.0 lookup_tld_pricing and calculate_domain_portfolio_savings",
+    "transport": "MCP Streamable HTTP and static JSON/CSV",
+    "capabilities": [],
+    "tlds": "911 TLDs on the 2026-12-27 snapshot.",
+    "idn": "unknown",
+    "evidence": "Porkbun TLD prices polled every six hours and registrar benchmarks.",
+    "auth": "Public snapshot",
+    "env": [],
+    "fees": "Free snapshot",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "CC BY 4.0 attribution for feeds.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "These tools compare TLD costs and portfolio savings only. No candidate names, exact registration checks or sale listings.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "intesta",
+    "operator": "Intesta",
+    "aliases": [
+      "io.intesta/intesta-mcp",
+      "intesta-mcp"
+    ],
+    "upstream": "intesta",
+    "links": [
+      "https://github.com/agentlabbusiness/intesta-mcp",
+      "https://intesta.io/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "0.2.0 check_trust, get_passport, search_entities",
+    "transport": "MCP over stdio or remote HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Attested entity facts, unrelated to domain registration.",
+    "auth": "Public trust registry. Optional key for private or metered operations.",
+    "env": [
+      "INTESTA_API_KEY"
+    ],
+    "fees": "Free public trust checks",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The registry contains trust and entity records. An unlisted entity has no registration status, and search returns existing entities only.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "messagedomains",
+    "operator": "Osher Mevin, Inc.",
+    "aliases": [
+      "us.messagedomains/messagedomains",
+      "Message Domains"
+    ],
+    "upstream": "messagedomains",
+    "links": [
+      "https://messagedomains.us/terms",
+      "https://messagedomains.us/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/us.messagedomains%2Fmessagedomains/versions/latest"
+    ],
+    "checked": "2026-12-27",
+    "operation": "1.0.0 hosted sentence address selection",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "Subdomains of operator-managed verb.us domains.",
+    "idn": "unknown",
+    "evidence": "Lease availability only.",
+    "auth": "Sign-in for leases, with invitation required during private beta.",
+    "env": [],
+    "fees": "Paid leases. Search fees unknown.",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Terms sections 1.1 and 3.1 cover hostname licenses and prohibit transfer or sale of a lease.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Finds leased hostnames under existing domains. No registrable name or transferable domain sale.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "usefulapi-dnsimple",
+    "operator": "usefulapi",
+    "aliases": [
+      "io.usefulapi/dnsimple"
+    ],
+    "upstream": "dnsimple",
+    "links": [
+      "https://github.com/m190/usefulapi-mcp/tree/main/servers/dnsimple",
+      "https://usefulapi.io/dnsimple/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "1.44.0 dnsimple_check_domain",
+    "transport": "Hosted community MCP over Streamable HTTP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Depends on DNSimple account support.",
+    "idn": "unknown",
+    "evidence": "DNSimple account result relayed by a community server. No independent evidence or known cache policy.",
+    "auth": "Hosted OAuth with DNSimple account API token.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Hosted relay requires storage of registrar credentials by the intermediary. No credentials forwarded here.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Wraps the same DNSimple account availability check. Prefer the first-party adapter.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "usefulapi-inwx",
+    "operator": "usefulapi",
+    "aliases": [
+      "io.usefulapi/inwx"
+    ],
+    "upstream": "inwx",
+    "links": [
+      "https://github.com/m190/usefulapi-mcp/tree/main/servers/inwx",
+      "https://usefulapi.io/inwx/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "1.7.0 inwx_domain_check",
+    "transport": "Hosted community MCP over Streamable HTTP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Depends on INWX account support.",
+    "idn": "unknown",
+    "evidence": "INWX account result relayed by a community server. No independent evidence or known cache policy.",
+    "auth": "Hosted OAuth with INWX account credentials and 2FA enrollment data where enabled.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Hosted relay requires storage of registrar credentials by the intermediary. No credentials forwarded here.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Wraps the same INWX account availability check. Prefer the first-party adapter.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "usefulapi-openprovider",
+    "operator": "usefulapi",
+    "aliases": [
+      "io.usefulapi/openprovider"
+    ],
+    "upstream": "openprovider",
+    "links": [
+      "https://github.com/m190/usefulapi-mcp/tree/main/servers/openprovider",
+      "https://usefulapi.io/openprovider/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "1.3.0 openprovider_check_domain_availability",
+    "transport": "Hosted community MCP over Streamable HTTP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Depends on Openprovider account support.",
+    "idn": "unknown",
+    "evidence": "Openprovider account result relayed by a community server. No independent evidence or known cache policy.",
+    "auth": "Hosted OAuth with Openprovider active reseller API user.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Hosted relay requires storage of registrar credentials by the intermediary. No credentials forwarded here.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Wraps the same Openprovider account availability check. Prefer the first-party adapter.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "usefulapi-realtime-register",
+    "operator": "usefulapi",
+    "aliases": [
+      "io.usefulapi/realtime-register"
+    ],
+    "upstream": "realtime-register",
+    "links": [
+      "https://github.com/m190/usefulapi-mcp/tree/main/servers/realtime-register",
+      "https://usefulapi.io/realtime-register/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "1.7.0 realtimeregister_check_domain",
+    "transport": "Hosted community MCP over Streamable HTTP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Depends on Realtime Register account support.",
+    "idn": "unknown",
+    "evidence": "Realtime Register account result relayed by a community server. No independent evidence or known cache policy.",
+    "auth": "Hosted OAuth with Realtime Register customer handle and API key.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Hosted relay requires storage of registrar credentials by the intermediary. No credentials forwarded here.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Wraps the same Realtime Register account availability check. Prefer the first-party adapter.",
+    "unblock": "n/a"
+  }
+]

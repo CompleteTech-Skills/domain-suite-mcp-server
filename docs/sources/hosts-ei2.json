@@ -1,0 +1,478 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Second ICANN host screen from icann-ei.json pending list. Take the listed 32 hosts from directory-queue.jsonl, source icann. Join via ianaIds to the IANA export in directories.json. Direct and unconfirmed results below form the full host list.",
+  "counts": {
+    "hosts": 32,
+    "ianaIds": 33,
+    "hostDecisionsHere": 15,
+    "blocked": 6,
+    "excluded": 9,
+    "additionalProfileReferredToExistingAdapter": 1,
+    "noVerifiedContract": 17,
+    "searchBatches": 31,
+    "searchQueries": 100,
+    "relatedProfiles": 2
+  },
+  "hostDecisions": {
+    "gonbei.jp": "gonbei-whois",
+    "gooddomainregistry.com": "good-domain-registry",
+    "greenmark-it.de": "resellerinterface",
+    "guokeyun.com": "guokeyun",
+    "hello.co": "mi-com-co",
+    "help.com.au": "help-au",
+    "hkdns.hk": "hkdns-hk",
+    "hoster.by": "hoster-by",
+    "hostpro.ua": "hostpro-rdap",
+    "huyi.cn": "huyi",
+    "ihs.com.tr": "ihs-tr",
+    "imena.ua": "imena-openepp",
+    "immateriali.sm": "immaterialism",
+    "in2net.com": "in2net",
+    "inames.co.kr": "inames"
+  },
+  "related": [
+    {
+      "host": "greenmark-it.de",
+      "ianaId": 4551,
+      "service": "Registrar RDAP exact read for its own gTLD registrations only",
+      "adapter": "registrar-rdap",
+      "catalog": "docs/providers/icann-or.json",
+      "links": [
+        "https://www.greenmark-it.de/en/whois/help",
+        "https://resellerinterface.com/en/blog-en/icann-accreditation-for-resellerinterface-what-this-means-for-customers-and-partners/",
+        "https://www.iana.org/assignments/registrar-ids/registrar-ids.xhtml"
+      ],
+      "handling": "Profile referred to the owner of registrar-rdap. Separate reseller REST binding tracked here."
+    },
+    {
+      "host": "in2net.com",
+      "ianaId": 604,
+      "service": "Registrar RDAP exact read via Tucows",
+      "adapter": "registrar-rdap",
+      "catalog": "docs/providers/icann-or.json",
+      "links": [
+        "https://www.iana.org/assignments/registrar-ids/registrar-ids.xhtml",
+        "https://tucowsdomains.com/rdap/tos/"
+      ],
+      "handling": "Shared profile. In2net reseller registration authorization is a separate access path."
+    }
+  ],
+  "snapshots": [
+    {
+      "url": "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv",
+      "sha256": "f0dc167a07d9d850eb6b4c199d3913474d161ed542e1cdd49d3a77ea84faeb97",
+      "rows": 4515,
+      "fields": [
+        "ID",
+        "Registrar Name",
+        "Status",
+        "RDAP Base URL"
+      ]
+    },
+    {
+      "url": "https://serviceapi.hoster.by/docs/swagger/json",
+      "sha256": "23bd65c4337c79a435fe9ef22857ddca9eff4afb4bd21a357e832a0adbbe1b9d",
+      "version": "1.0.0",
+      "paths": 38,
+      "review": "All path names, schemas containing domain, API key and token schemes",
+      "lead": "https://context7.com/openapi/serviceapi_hoster_by_swagger_json"
+    }
+  ],
+  "deduplication": "Group by ICANN website, retain all numeric IDs. Count one scoped contract decision per documented service here. A shared RDAP host is insufficient evidence of an identical registration API. Keep West263 regional authentication unresolved and Greenmark registrar RDAP separate from reseller REST.",
+  "pagination": "One ranked web response per query batch, then primary documentation and follow-up queries. Each host has a dedicated site query. Results may vary by language and time. Matched titles count result headings with a URL in that response, including unrelated hits, with no deduplication. Two throttled attempts before one successful retry of the hello.co group are omitted. No live check, account or sandbox operations.",
+  "limits": [
+    "Unconfirmed hosts are search leads. They are excluded from provider decision counts. Review partner docs at the next refresh before classifying.",
+    "Inames partnership introduction only partially readable. RDMS requires login. No authenticated portals used.",
+    "The ICANN export request returned HTTP 403 during this pass. Host names and IDs came from the stored directory queue, with a separate current IANA CSV join."
+  ],
+  "pending": [
+    {
+      "host": "groundregistry.com",
+      "finding": "No vendor search documentation surfaced under Ekados or Groundregistry."
+    },
+    {
+      "host": "guangzhoudomains.com",
+      "finding": "Also checked xz.com, the domain in IANA’s RDAP link. No published availability method located."
+    },
+    {
+      "host": "hellofig.io",
+      "finding": "Fig software and privacy pages surfaced. No domain availability integration verified.",
+      "links": [
+        "https://hellofig.io/showcase/request",
+        "https://hellofig.io/legal/privacy-policy"
+      ]
+    },
+    {
+      "host": "hostingireland.ie",
+      "finding": "Reseller branding help and cart pages surfaced. No supported partner search binding located.",
+      "links": [
+        "https://clients.hostingireland.ie/index.php/knowledgebase/2282/Reseller-Branding.html",
+        "https://clients.hostingireland.ie/index.php?rp=%2Fknowledgebase%2F2284%2FDomains-Users-and-Permissions.html"
+      ]
+    },
+    {
+      "host": "hostlane.com",
+      "finding": "No vendor check documentation located. A SnapNames RDAP base alone does not identify an authorized API partner."
+    },
+    {
+      "host": "hotdomaintrade.com",
+      "finding": "No current integration binding located. Third-party BigRock references alone do not establish API identity."
+    },
+    {
+      "host": "huaruidns.com",
+      "finding": "HuaRui product pages via rntd.cn, no current registrar availability method verified.",
+      "links": [
+        "https://zhuceju.rntd.cn/notice/2016/3361.html",
+        "https://www.rntd.cn/"
+      ]
+    },
+    {
+      "host": "hydraregistrar.com",
+      "finding": "No reseller check documentation located. IANA export also has no RDAP base for ID 4041."
+    },
+    {
+      "host": "ibi.net",
+      "finding": "Partner terms describe an on-site registration system for Korean addresses, without a supported search call in that document.",
+      "links": [
+        "https://www.ibi.net/partner/part_join.html"
+      ]
+    },
+    {
+      "host": "ilovewww.com",
+      "finding": "Shinjiru partner and reseller pages describe discounted sales. No public check operation found.",
+      "links": [
+        "https://www.shinjiru.com.my/reseller/",
+        "https://www.shinjiru.com.my/domain/"
+      ]
+    },
+    {
+      "host": "imperialregistrations.com",
+      "finding": "Directory mentions only in this search set. No current registrar developer binding located."
+    },
+    {
+      "host": "inherent.fr",
+      "finding": "Adista support and registrant terms on data publication. No documented programmatic registrar check seen.",
+      "links": [
+        "https://inherent.fr/support-ndd/",
+        "https://inherent.fr/cgv-ndd/"
+      ]
+    },
+    {
+      "host": "inic.ch",
+      "finding": "INIC RDAP greeting in search results. No service-specific query or use terms located in this pass.",
+      "links": [
+        "https://rdap.inic.ch/rdap/",
+        "https://www.inic.ch/policy.html"
+      ]
+    },
+    {
+      "host": "instinctsolutions.com",
+      "finding": "Directory mentions only. No vendor search reference located."
+    },
+    {
+      "host": "interstellar.xyz",
+      "finding": "IANA and third-party directory references, no supplier availability method located."
+    },
+    {
+      "host": "isimtescil.net",
+      "finding": "IANA IDs 1110 and 3826 share the website and RDAP base. No public check binding verified under either name."
+    },
+    {
+      "host": "itconnect.se",
+      "finding": "ITConnect registration and service descriptions, no supported domain search API located.",
+      "links": [
+        "https://itconnect.se/domantjanster/",
+        "https://itconnect.se/domanregistrering/"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "queries": [
+        "site:gonbei.jp ドメイン 取得 可否 チェック API リセラー 仕様書",
+        "site:gooddomainregistry.com API integration reseller domain check availability",
+        "site:greenmark-it.de Domain Verfügbarkeit prüfen API Reseller Schnittstelle dokumentation"
+      ],
+      "matchedTitles": 12,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "site:groundregistry.com API domain reseller availability registrar integration",
+        "site:guangzhoudomains.com API 域名 代理 接口 查询 注册 可用",
+        "site:guokeyun.com API 接口 文档 域名 可注册 查询 注册"
+      ],
+      "matchedTitles": 11,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "resellerinterface.com greenmark it domain api xml domain availability checkdomain site:resellerinterface.com",
+        "site:do.de API Domain Verfügbarkeitsprüfung Domain prüfen reseller API Beispiel",
+        "\"gooddomainregistry\" API api documentation httpapi Availability domain reseller reseller panel"
+      ],
+      "matchedTitles": 12,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "\"resellerinterface\" \"API\" Domain check swagger availability github wiki \"api.resellerinterface.com\"",
+        "\"resellerinterface\" GitHub domain availability Do.de API checkdomain \"verfügbarkeit\" API Endpoint",
+        "\"resellerinterface.com\" Domain API WHMCS RegCheck DomainCheck swagger"
+      ],
+      "matchedTitles": 12,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "site:hello.co domain name registrar API availability reseller domain check registrar",
+        "site:hellofig.io domain availability API check registrar reseller",
+        "site:help.com.au domain registration API reseller check availability documentation"
+      ],
+      "matchedTitles": 11,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "site:hkdns.hk 域名 注册 API 代理商 查询接口 domain reseller api",
+        "site:hoster.by API реселлер проверка домена свободен доменных имен документация партнерам",
+        "site:hostingireland.ie reseller API registration domain name availability integration WHMCS"
+      ],
+      "matchedTitles": 9,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "site:hostlane.com registrar reseller domain API integrations",
+        "site:hostpro.ua партнерська програма API автоматична реєстрація перевірка доменів документація реселлер WHMCS",
+        "site:hotdomaintrade.com domain availability API registration reseller modules"
+      ],
+      "matchedTitles": 12,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "site:huaruidns.com 域名 API 文档 可注册 注册查询 代理商",
+        "site:huyi.cn API 接口 开放平台 注册域名 可注册 批量查询 代理商",
+        "site:hydraregistrar.com domain registration API reseller program domain availability"
+      ],
+      "matchedTitles": 11,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "site:ibi.net 도메인 파트너 조회 가능 API 네임 조회 모듈",
+        "site:ihs.com.tr domain API domain sorgula bayi XML Modül Alan adı Dokümantasyon",
+        "site:ilovewww.com Domain API reseller availability partner documentation Shinjiru whmcs"
+      ],
+      "matchedTitles": 10,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "site:imena.ua автоматична реєстрація доменів API інтерфейс реселерів крок перевірка XML RPC",
+        "site:immateriali.sm domain registration API reseller availability WHOIS registrazione API domini registrars",
+        "site:imperialregistrations.com API domain availability reseller"
+      ],
+      "matchedTitles": 12,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "site:in2net.com domain API reseller registration checks availability Doteasy Iregister",
+        "site:inames.co.kr 도메인 검색 가능 API 연동 리셀러 등록 메뉴얼",
+        "site:inherent.fr nom de domaine disponibilité API revendeur Adista"
+      ],
+      "matchedTitles": 12,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "site:inic.ch API Domain Reseller Verfügbarkeit check Domain Name reseller SOAP",
+        "site:instinctsolutions.com registrar domain registration API reseller availability",
+        "site:interstellar.xyz domain check domain availability registrar API docs EPP"
+      ],
+      "matchedTitles": 4,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "site:isimtescil.net API bayi domain sorgulama alan adı servis dokümantasyon entegrasyonu XML",
+        "site:itconnect.se domänregistrering API återförsäljare domännamn ledig registrar domänsökning",
+        "\"immateriali.sm\" API HTTP \"domains\" domain name lookup registration API github"
+      ],
+      "matchedTitles": 11,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "\"İsimtescil\" \"domain\" API v2 domain sorgula .net API servisi bayilik WHMCS modül İsimtescil API FBS",
+        "\"ihs\" domain bayilik satış \"domain\" API IHS Telekom WHMCS module alan adı API entegrasyon",
+        "\"Interstellar Registrar\" domain API integration reseller docs \"interstellar.xyz\""
+      ],
+      "matchedTitles": 16,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "\"Shinjiru\" domain reseller API Domain Availability HTTPAPI WHMCS reseller site:shinjiru.com.my",
+        "\"ilovewww\" reseller domain API WHMCS host Shinjiru orderbox site:ilovewww.com",
+        "\"Hello Internet\" registrar API domain availability site:hello.co OR site:hellodotco.com registration reseller"
+      ],
+      "matchedTitles": 12,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "\"In2net\" API domain check availability reseller SDK registration site:in2net.com OR site:github.com OR site:doteasy.com",
+        "\"아이네임즈\" \"API\" 도메인 검색 RDMS 리셀러 등록 API 매뉴얼",
+        "\"immateriali.sm\" domains registration API domain search github registrar integration endpoint SDK API docs JSON"
+      ],
+      "matchedTitles": 18,
+      "responseLength": "long"
+    },
+    {
+      "queries": [
+        "\"广州\" site:xz.com 域名查询 API 代理商 甬道 广州域名 开放平台 注册",
+        "\"华瑞\" site:rntd.cn 域名查询 API 代理商 文档 接口 域名注册",
+        "site:hkdns.hk 域名查询接口 apiV2 文档 西部数码 香港 365.hk",
+        "site:365.hk 域名注册 API 2.0 文档 批量域名注册查询"
+      ],
+      "matchedTitles": 12,
+      "responseLength": "long"
+    },
+    {
+      "queries": [
+        "\"Groundregistry\" \"Ekados\" registrar third party API resellers domain register",
+        "\"Hydra Registrar\" API reseller domains \"hydraregistrar\"",
+        "\"hoster.by\" \"API\" проверка свободен домен партнер реселлер API регистрация домена Беларусь ПО SDK Github",
+        "\"imena.ua\" \"API\" партнерам перевірка доменів API реєстрація WHMCS модуль PHP інтеграція"
+      ],
+      "matchedTitles": 12,
+      "responseLength": "long"
+    },
+    {
+      "queries": [
+        "\"serviceapi.hoster.by\" domains availability swagger API документация домены",
+        "\"hoster.by\" \"API\" домены проверка регистрации домена сервисы доменные имена документация site:hoster.by",
+        "\"hoster.by\" site:github.com domain API checking domains регистрация домена домены проверка availability"
+      ],
+      "matchedTitles": 11,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "site:resellerinterface.com API Doku technische Dokumentation Handbuch Support Verfügbarkeit login Helpdesk",
+        "site:do.de \"API\" Registrierung Dokumentation Domainbestellung Domain abfragen user freigeschaltet",
+        "\"gooddomainregistry.com\" \"domains/available\" \"httpapi\" reseller KnowledgeBase API module",
+        "\"hostingireland\" API reseller domain check availability team.blue API registrar site:team.blue"
+      ],
+      "matchedTitles": 11,
+      "responseLength": "long"
+    },
+    {
+      "queries": [
+        "site:gonbei.jp RDAP ドメイン 検索 利用規約 WHOIS 43 port API",
+        "site:greenmark-it.de RDAP Whois query Terms use domain availability bulk",
+        "site:inames.co.kr RDAP 도메인 조회 WHOIS 43 API",
+        "site:in2net.com RDAP published query terms lookup whois port 43"
+      ],
+      "matchedTitles": 11,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "site:greenmark-it.de RDAP \"COM\" \"NET\" ICANN gtld domain registration terms owned DNS",
+        "site:do.de .com .net .org .info domains registrieren Greenmark IT AGB",
+        "site:resellerinterface.com TLD registrations .com .net .org .info ICANN direct accreditation registration authority Greenmark IT"
+      ],
+      "matchedTitles": 15,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "site:in2net.com OR site:imena.ua OR site:hostingireland.ie \"RDAP\" domain lookup service registrar RDAP status registering",
+        "site:immateriali.sm OR site:itconnect.se OR site:ihs.com.tr OR site:isimtescil.net \"RDAP\" service RDAP domain lookup registrar",
+        "site:inherent.fr OR site:gooddomainregistry.com OR site:shinjiru.com.my OR site:hostpro.ua \"RDAP\" own query service domain registrar"
+      ],
+      "matchedTitles": 11,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "\"RDAP\" site:hkdns.hk OR site:huyi.cn OR site:guokeyun.com OR site:rntd.cn API 接口 查詢 服務 使用規定",
+        "\"RDAP\" site:hello.co OR site:hellofig.io OR site:inames.co.kr OR site:ibi.net OR site:help.com.au domain lookup service API use terms registrar",
+        "\"RDAP\" site:immateriali.sm OR site:interstellar.xyz OR site:hoster.by OR site:inic.ch Abfrage Domaine registrar domain query Nutzungsbedingungen"
+      ],
+      "matchedTitles": 2,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "\"Hello Internet\" \"hello.co\" registro de dominios API consulta dominios disponibilidad reseller Colombia API developers",
+        "\"Fig Technology\" \"hellofig.io\" domain API domains reseller API registration technology DNS names register check",
+        "site:itconnect.se \"API\" domänkontroll partner domän registrera EPP API dokumentation återförsäljare"
+      ],
+      "matchedTitles": 15,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "site:mi.com.co \"API\" dominios reseller revendedor consultar disponibilidad documentación API",
+        "site:mi.com.co \"Hello Internet\" registrar revender dominios módulo api WHMCS",
+        "\"mi.com.co\" API registro de dominios consulta de dominios github disponibilidad integración documentación servicio web"
+      ],
+      "matchedTitles": 17,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "\"Hydra Registrar, LLC\" reseller API domain backorder auction site:hydraregistrar.com OR site:github.com",
+        "\"Instinct Solutions, LLC\" \"domain\" registration reseller API \"instinctsolutions.com\" programmatic",
+        "\"Hotdomaintrade\" registrar API domain search reseller documentation",
+        "\"Imperial Registrations\" registrar partner domain API availability modules"
+      ],
+      "matchedTitles": 12,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "site:inames.co.kr \"API\" \"리셀러\" 도메인 파트너 모듈 제공 검색",
+        "\"아이네임즈\" \"도메인\" API 연동 시스템 파트너사 자동등록 모듈 API 신청",
+        "site:lemon.domains/domain-registrars/inames \"partner\" module reference API"
+      ],
+      "matchedTitles": 14,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "site:cloud.huyi.cn \"API\" 域名 申请 查询 代理商接口",
+        "site:huyi.cn \"API接口\" 域名 可注册 开放平台",
+        "site:api.west.cn west263.com 停用接口 API 查询v1 老版 1.3 api 改版"
+      ],
+      "matchedTitles": 5,
+      "responseLength": "short"
+    },
+    {
+      "queries": [
+        "\"ilovewww\" \"API\" reseller domain reseller portal WHMCS shinjiru domains resellerclub Logicboxes documentation",
+        "\"Shinjiru\" API \"Domain Reseller\" integration Orderbox HTTPAPI knowledgebase",
+        "\"Hosting Ireland\" \"Domain Reseller\" HTTP API knowledgebase \"httpapi\"",
+        "\"Good Domain Registry\" reseller API \"logicboxes\" system help knowledgebase"
+      ],
+      "matchedTitles": 12,
+      "responseLength": "medium"
+    },
+    {
+      "queries": [
+        "site:github.com Go SDK domain registration check API domains registrar \"greenmark\" \"resellerinterface\" OR \"in2net\" OR \"immateriali.sm\" OR \"gooddomainregistry\"",
+        "site:github.com API domain check OR availability registrar reseller registry \"imena.ua\" OR \"hoster.by\" OR \"hostpro.ua\" OR \"inames.co.kr\" OR \"isimtescil.net\"",
+        "site:github.com registrar provider check availability domain API \"ilovewww\" OR \"gonbei.jp\" OR \"itconnect.se\" OR \"mi.com.co\" OR \"inherent.fr\" OR \"guokeyun.com\"",
+        "site:packagist.org OR site:npmjs.com OR site:pypi.org \"resellerinterface.com\" OR \"inames.co.kr\" OR \"shinjiru\" OR \"hkdns.hk\" OR \"hostingireland.ie\" API registrar domain check reseller SDK"
+      ],
+      "matchedTitles": 7,
+      "responseLength": "medium",
+      "outcome": "Final SDK and package search found suffix lists and unrelated projects. No new documented provider in this result set."
+    }
+  ]
+}

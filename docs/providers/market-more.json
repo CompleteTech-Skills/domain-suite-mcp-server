@@ -1,0 +1,1297 @@
+[
+  {
+    "id": "ex2",
+    "operator": "Ex2",
+    "aliases": [
+      "com.ex2/catalogue"
+    ],
+    "upstream": "ex2",
+    "links": [
+      "https://www.ex2.com/api/v1/openapi.json",
+      "https://www.ex2.com/en/developers",
+      "https://www.ex2.com/en/api-terms",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.ex2%2Fcatalogue/versions/latest"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS REST JSON",
+    "operation": "v1 GET /domains/availability and /domains/pricing",
+    "capabilities": [
+      "check",
+      "estimate"
+    ],
+    "tlds": "Ex2 catalogue",
+    "idn": "Unicode and A-label support, ASCII response",
+    "evidence": "WHOIS cached for up to 5 minutes. First-year, renewal and transfer prices are one-year catalogue estimates in CAD before taxes.",
+    "auth": "Public",
+    "env": [],
+    "fees": "Free",
+    "quotas": "30 availability calls per IP per ten minutes. All calls counted locally.",
+    "batchSize": 1,
+    "restrictions": "Only for the user’s Ex2 services. No speculation or mass reservations. Explicit single-name checks only. TLD estimates can be queried separately.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/market-more.ts"
+    ],
+    "tests": [
+      "tests/market-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The public MCP and REST operations share the same catalogue and contract. WHOIS cannot confirm availability.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "ex2-account",
+    "operator": "Ex2",
+    "aliases": [
+      "Ex2 account MCP"
+    ],
+    "upstream": "ex2",
+    "links": [
+      "https://api.ex2.com/api/v1/account/openapi.json",
+      "https://www.ex2.com/en/developers",
+      "https://www.ex2.com/en/api-terms"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS REST JSON",
+    "operation": "v1 GET /account/orders/domain with type=register and years=1",
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "tlds": "Account-eligible extensions",
+    "idn": "unknown",
+    "evidence": "Read-only account-specific quote at request time. Registry freshness unspecified. Pre-tax account currency only.",
+    "auth": "Customer-issued token with account:read",
+    "env": [
+      "EX2_API_TOKEN"
+    ],
+    "fees": "No order or payment, read charges unknown",
+    "quotas": "120/min/connection. Domain searches limited per IP. Local cap 30/10 minutes.",
+    "batchSize": 1,
+    "restrictions": "Explicit single-name check for the user’s own Ex2 service. No speculation or mass reservation. Never use POST.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/market-more.ts"
+    ],
+    "tests": [
+      "tests/market-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Separate account access exposes eligibility and customer-specific pricing. This shares the Ex2 public upstream.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "onymu",
+    "operator": "Onymu",
+    "aliases": [
+      "com.onymu/onymu"
+    ],
+    "upstream": "onymu",
+    "links": [
+      "https://onymu.com/mcp/docs",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.onymu%2Fonymu/versions/latest"
+    ],
+    "checked": "2026-12-27",
+    "transport": "MCP Streamable HTTP",
+    "operation": "MCP 1.1.0 search_domains, generate_domains",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "tlds": "Over 1,400 extensions reported by vendor",
+    "idn": "unknown",
+    "evidence": "Daily index. Both presence and absence are indirect. Keyword generation is deterministic.",
+    "auth": "Onymu account and bearer key",
+    "env": [
+      "ONYMU_API_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "60 calls/minute and 600/hour per account. ≤25 input labels and ≤5,000 combinations. ≤25 generated labels.",
+    "batchSize": 25,
+    "restrictions": "Account required. Query transformed to alphanumeric keyword. Cross-products are discarded unless requested.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/market-more.ts",
+      "src/providers/mcp/client.ts"
+    ],
+    "tests": [
+      "tests/market-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Read-only MCP methods use the published input and result examples. The adapter does not contact the affiliate registrar.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "primonym",
+    "operator": "Primonym",
+    "aliases": [
+      "com.primonym/primonym"
+    ],
+    "upstream": "primonym",
+    "links": [
+      "https://primonym.com/for-agents",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.primonym%2Fprimonym/versions/latest"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS REST JSON",
+    "operation": "GET /api/check and close alternatives, corresponding MCP 0.5.0 check_domains",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "tlds": "com, net, io, ai, co, app, dev, co.uk, uk, de",
+    "idn": "unknown",
+    "evidence": "Registry snapshot with checked_at, up to 12 hours old. Index hint only.",
+    "auth": "Public",
+    "env": [],
+    "fees": "Free",
+    "quotas": "30 requests per 10 minutes, 300/day and 200 name/extension combinations per minute per IP. 20 labels, 4 suffixes per request.",
+    "batchSize": 20,
+    "restrictions": "Check one requested suffix per batch. For a requested seed, retain only free close alternatives within the first four supported extensions. Affiliate registration URLs discarded.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/market-more.ts"
+    ],
+    "tests": [
+      "tests/market-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Official structured HTTP interface is equivalent to MCP. Input label rewrites are reported as omitted names.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "namester",
+    "operator": "Namester.ai",
+    "aliases": [],
+    "upstream": "namester",
+    "links": [
+      "https://namester.ai/api-docs",
+      "https://namester.ai/api/v1/openapi.json",
+      "https://namester.ai/mcp"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS REST JSON",
+    "operation": "v1 GET /domains?view=all or view=deleted",
+    "capabilities": [
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Public suffix filters including co.uk",
+    "idn": "ACE in results",
+    "evidence": "Indexed active listings and deletion events. May lag supplier. No availability confirmation.",
+    "auth": "Pro or Max account API key via bearer header",
+    "env": [
+      "NAMESTER_API_KEY"
+    ],
+    "fees": "Paid subscription. Requires explicit metered opt-in.",
+    "quotas": "25,000/h Pro or 100,000/h Max shared across keys, 2,000/minute per key. One page, 25 or 50 results.",
+    "batchSize": 1,
+    "restrictions": "Keyword max 100 characters. Returns one best active offer per matching name or unverified recent deletion suggestions.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/market-more.ts",
+      "src/providers/market-more/inventory.ts"
+    ],
+    "tests": [
+      "tests/market-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The documented REST interface supports inventory and deletion search. MCP check_availability and suggest_names describe behavior without static input and output schemas.",
+    "unblock": "Obtain published MCP schemas or authorized examples for the additional live check and AI finder tools."
+  },
+  {
+    "id": "pendingdelete",
+    "operator": "Pending Delete LLC",
+    "aliases": [
+      "net.pendingdelete/mcp"
+    ],
+    "upstream": "pendingdelete",
+    "links": [
+      "https://pendingdelete.net/mcp-server",
+      "https://github.com/tampa3/pendingdelete-mcp",
+      "https://pendingdelete.net/llms.txt",
+      "https://pendingdelete.net/datasets",
+      "https://pendingdelete.net/terms",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/net.pendingdelete%2Fmcp/versions/latest"
+    ],
+    "checked": "2026-12-27",
+    "transport": "MCP Streamable HTTP or local TXT feed",
+    "operation": "MCP 1.0.0 search_domains and daily domain lists",
+    "capabilities": [
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Registry-dependent, daily extracts cover 15 extensions",
+    "idn": "IDN filter and A-label support",
+    "evidence": "Registry RDAP and zone transitions. Pending delete and recently released listings, up to 90 days of history. Local file timestamp is its mtime.",
+    "auth": "Public. Optional absolute path to a licensed recent file switches both operations to local only.",
+    "env": [
+      "PENDINGDELETE_FILE"
+    ],
+    "fees": "Free",
+    "quotas": "MCP per-minute limits unknown. Adapter requests one page ≤50. Fetch query-free daily files at most once per day.",
+    "batchSize": 1,
+    "restrictions": "Remote calls are logged. Only domain links on the documented host and path are extracted. Local one-domain-per-line TXT up to 64 MiB and 24 hours old.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/market-more.ts",
+      "src/providers/market-more/inventory.ts",
+      "src/providers/mcp/client.ts",
+      "src/providers/resale/feeds.ts"
+    ],
+    "tests": [
+      "tests/market-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Official MCP documents page links for each name. Only those links are accepted, with no further navigation. Local inventory enables offline filtering.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "drop-radar",
+    "operator": "Open Agents DropRadar",
+    "aliases": [
+      "org.consensus-protocol-v4/drop-radar"
+    ],
+    "upstream": "drop-radar",
+    "links": [
+      "https://consensus-protocol-v4.org/openapi.json",
+      "https://consensus-protocol-v4.org/.well-known/mcp-manifest.json",
+      "https://github.com/Open-Agent-Utilities/domaindrop-radar/blob/9f22fd8df088a4ec6423f20a587c7394d6bf68b8/gateway/main.py",
+      "https://github.com/Open-Agent-Utilities/domaindrop-radar/blob/9f22fd8df088a4ec6423f20a587c7394d6bf68b8/gateway/_shared_mirror/registration_evidence.py",
+      "https://github.com/Open-Agent-Utilities/domaindrop-radar/blob/9f22fd8df088a4ec6423f20a587c7394d6bf68b8/gateway/_shared_mirror/zone_feed.py",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/org.consensus-protocol-v4%2Fdrop-radar/versions/latest"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS REST JSON",
+    "operation": "v1 POST /drops/candidate-review and GET /drops/search",
+    "capabilities": [
+      "check",
+      "batch",
+      "resale"
+    ],
+    "tlds": "com, net, org, info, nl, fr for registry RDAP. ee for deletion samples.",
+    "idn": "Canonical domain conversion with IDNA",
+    "evidence": "Registry RDAP may be 15 minutes old. Indexed .ee DNS removal feed is derived from Ando Roots (ee-domains) with 24-hour freshness. No positive confirmation.",
+    "auth": "Operator-supplied DropRadar bearer key",
+    "env": [
+      "DROP_RADAR_MCP_API_KEY"
+    ],
+    "fees": "Metered. Free monthly allowance and paid tiers.",
+    "quotas": "20 free calls/month. Paid tiers from 1,000/month. Up to 10 checks per request. At most 2 HTTP calls per tool.",
+    "batchSize": 10,
+    "restrictions": "Supply an indexed niche such as coffee, health or energy. CC BY 4.0 attribution for the .ee sample. No website WHOIS fallback or monitoring.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/market-more.ts",
+      "src/providers/market-more/inventory.ts"
+    ],
+    "tests": [
+      "tests/market-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Vendor OpenAPI and first-party contract tests cover these two reads. The .cl exact lookup uses web WHOIS without a verified automation allowance and is disabled. Direct Chilean and French feeds have separate adapters.",
+    "unblock": "Require an authorized machine protocol for the additional .cl exact lookup."
+  },
+  {
+    "id": "ee-domains",
+    "operator": "Ando Roots",
+    "aliases": [],
+    "upstream": "ee-domains",
+    "links": [
+      "https://github.com/anroots/ee-domains",
+      "https://github.com/anroots/ee-domains/blob/8bc7130d7d17d0287642975a24991315e40ce710/pages/index.vue",
+      "https://ee-domains.sqroot.eu/",
+      "https://www.internet.ee/domains/ee-zone-file",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS JSON data feed",
+    "operation": "Unversioned lists/deleted.json and lists/last-update.json",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "ee",
+    "idn": "unknown",
+    "evidence": "Daily DNS delegations removed from the Estonian Internet Foundation zone. Only inventories dated within 24 hours are returned. No assertion of sale or registrability.",
+    "auth": "Public",
+    "env": [],
+    "fees": "Free",
+    "quotas": "unknown. Adapter caches inventory for one hour.",
+    "batchSize": 1,
+    "restrictions": "CC BY 4.0. Credit Ando Roots and the Estonian Internet Foundation .ee zone. Data filtered and normalized locally.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/market-more.ts",
+      "src/providers/market-more/inventory.ts"
+    ],
+    "tests": [
+      "tests/market-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Full public deletion list, also sampled upstream by DropRadar. This direct feed allows local keyword matching with no API account.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "afnic-open-data",
+    "operator": "Afnic",
+    "aliases": [
+      "Afnic File A"
+    ],
+    "upstream": "afnic",
+    "links": [
+      "https://www.afnic.fr/en/products-and-services/fr-and-associated-services/shared-data-reuse-fr-data/",
+      "https://www.afnic.fr/wp-media/uploads/2021/03/Open-Data-fr-afnic-Guide-Utilisateurs.pdf",
+      "https://www.afnic.fr/observatoire-ressources/papier-expert/un-petit-exemple-dutilisation-des-donnees-ouvertes-de-lafnic/",
+      "https://github.com/Open-Agent-Utilities/domaindrop-radar/blob/9f22fd8df088a4ec6423f20a587c7394d6bf68b8/gateway/_shared_mirror/fr_deletion_history.py"
+    ],
+    "checked": "2026-12-27",
+    "transport": "Local semicolon CSV",
+    "operation": "Monthly A-NomsDeDomaineEnPointFr File A, withdrawal event rows",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "fr and eligible .fr subzones",
+    "idn": "Normalize UTF-8 Unicode labels to A-labels",
+    "evidence": "Historical WHOIS withdrawal dates from a monthly file. No assertion of sale or registrability.",
+    "auth": "Public download. Set the absolute path to one extracted UTF-8 CSV.",
+    "env": [
+      "AFNIC_FILE_A"
+    ],
+    "fees": "Free",
+    "quotas": "Offline, max 1.5 GB and 12 seconds per scan",
+    "batchSize": 1,
+    "restrictions": "Open licence. Keep Afnic source and file month attribution. Only names and withdrawal dates leave the local parser.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/market-more.ts",
+      "src/providers/market-more/afnic.ts"
+    ],
+    "tests": [
+      "tests/market-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Direct official feed for historical deletion inventory. Query locally with an extracted monthly CSV.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "nameshift",
+    "operator": "Nameshift",
+    "aliases": [
+      "com.nameshift/marketplace"
+    ],
+    "upstream": "nameshift",
+    "links": [
+      "https://nameshift.com/en-gb",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.nameshift%2Fmarketplace/versions/latest"
+    ],
+    "checked": "2026-12-27",
+    "transport": "MCP Streamable HTTP",
+    "operation": "Marketplace 1.0.0 domain sale search and pricing",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "ccTLD and generic marketplace inventory",
+    "idn": "unknown",
+    "evidence": "Sale listings. Update cadence unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The publisher lists the MCP endpoint and marketplace operation, but the reviewed pages do not identify the read-only tool name or result shape.",
+    "unblock": "Obtain the publisher’s search tool schema and a sanitized listing example. Keep checkout tools unpinned."
+  },
+  {
+    "id": "namelyft",
+    "operator": "NameLyft",
+    "aliases": [
+      "com.namelyft/shop"
+    ],
+    "upstream": "namelyft",
+    "links": [
+      "https://namelyft.com/developers",
+      "https://namelyft.com/llms.txt",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.namelyft%2Fshop/versions/latest"
+    ],
+    "checked": "2026-12-27",
+    "transport": "MCP Streamable HTTP and HTTPS REST",
+    "operation": "MCP 1.0.0 public domain search and GET /api/lookup/whois/{domain}",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "WHOIS route described as any domain",
+    "idn": "unknown",
+    "evidence": "Public lookup uses RDAP, freshness unknown.",
+    "auth": "Public search and RDAP-backed lookup without sign-in",
+    "env": [],
+    "fees": "Lookup is free",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Published guide describes MCP functionality and a lookup route. No static MCP tool contract or response schema to distinguish a failed lookup from a missing registration was found.",
+    "unblock": "Obtain the read-only public search schema and documented success, miss and error envelopes. Do not call the account endpoint."
+  },
+  {
+    "id": "doodlesale",
+    "operator": "DoodleSale",
+    "aliases": [
+      "com.doodlesale/marketplace"
+    ],
+    "upstream": "doodlesale",
+    "links": [
+      "https://doodlesale.com/developers",
+      "https://doodlesale.com/guides/rent-lease-to-own-or-buy-a-domain",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.doodlesale%2Fmarketplace/versions/latest"
+    ],
+    "checked": "2026-12-27",
+    "transport": "MCP Streamable HTTP",
+    "operation": "MCP 1.0.0 read-only search_auctions",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Own lease auction inventory",
+    "idn": "unknown",
+    "evidence": "Current lease auctions. Refresh interval unknown.",
+    "auth": "Signed-in read-only key or OAuth 2.1",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Leases do not transfer ownership. Only some listings have buyout options.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The published search_auctions description provides no static argument or response schema, including how to separate buyout rights from lease-only prices.",
+    "unblock": "Obtain a vendor-authored contract for the auction search and buyout indicator before presenting listings as resale."
+  },
+  {
+    "id": "markhaven",
+    "operator": "Sojourn Holdings LLC",
+    "aliases": [
+      "com.markhavenbrands/markhaven",
+      "Markhaven Brands"
+    ],
+    "upstream": "markhaven",
+    "links": [
+      "https://markhavenbrands.com/ai/",
+      "https://markhavenbrands.com/agents.md",
+      "https://markhavenbrands.com/.well-known/agent-card.json",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.markhavenbrands%2Fmarkhaven/versions/latest"
+    ],
+    "checked": "2026-12-27",
+    "transport": "MCP Streamable HTTP and A2A JSON-RPC",
+    "operation": "MCP 1.0.1 check_names, suggest_names",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "tlds": "com and co",
+    "idn": "unknown",
+    "evidence": "Registration facts with a trademark screen. Domain freshness unknown.",
+    "auth": "Public",
+    "env": [],
+    "fees": "Free",
+    "quotas": "Up to six input names, ten suggestions. Rate unknown.",
+    "batchSize": 6,
+    "restrictions": "Facts only. No legal clearance or registration assurances.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The A2A skill card supplies example inputs but no machine-readable mapping between output names, extensions and registration statuses. The published MCP guide names tools only.",
+    "unblock": "Obtain a documented domain-status result schema and a supported way to omit unrelated trademark data."
+  },
+  {
+    "id": "nameholder",
+    "operator": "Nameholder",
+    "aliases": [
+      "de.nameholder/mcp"
+    ],
+    "upstream": "nameholder",
+    "links": [
+      "https://nameholder.de/en/developers",
+      "https://nameholder.de/de/developers",
+      "https://nameholder.de/api/v1/openapi.json",
+      "https://nameholder.de/.well-known/mcp/server-card.json",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/de.nameholder%2Fmcp/versions/latest"
+    ],
+    "checked": "2026-12-27",
+    "transport": "MCP Streamable HTTP and HTTPS REST",
+    "operation": "MCP 1.0.0, v1 POST /reports/search",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Expired and auction inventories. Freshness unknown.",
+    "auth": "Optional bearer key for higher limits per registry",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The English developer page, OpenAPI description and published MCP server card returned HTTP 402 DEPLOYMENT_DISABLED. Search excerpts alone do not establish a current schema.",
+    "unblock": "Recheck after the publisher restores the deployment and inspect the published OpenAPI response contract."
+  },
+  {
+    "id": "namepraise",
+    "operator": "Namepraise",
+    "aliases": [
+      "com.namepraise/namepraise"
+    ],
+    "upstream": "namepraise",
+    "links": [
+      "https://namepraise.com/auth.md",
+      "https://namepraise.com/openapi.json",
+      "https://namepraise.com/.well-known/mcp/server-card.json",
+      "https://namepraise.com/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.namepraise%2Fnamepraise/versions/latest"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS REST JSON and MCP Streamable HTTP",
+    "operation": "Public card 8.0 check_availability and v1 POST /suggest. Registry entry 7.8.0.",
+    "capabilities": [
+      "check",
+      "suggest"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "RDAP hint only. Scores may be cached for 30 minutes.",
+    "auth": "No key for MCP availability according to version 8.0. Multi-domain tools require bearer key.",
+    "env": [],
+    "fees": "Free limited quota",
+    "quotas": "Up to eight suggestions, one unit per score. Keyed allowance 1,000 evaluations/month.",
+    "batchSize": 1,
+    "restrictions": "Each scored domain gets a public report. Avoid personal details and private names.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The suggestion route scores survivors and exposes persistent public reports. It is unsuitable for read-only private use. No static check_availability request and response schema was available.",
+    "unblock": "Require a nonpublishing suggestion mode and a published read-only availability schema with reconciled auth versions."
+  },
+  {
+    "id": "namient",
+    "operator": "Namient",
+    "aliases": [
+      "com.namient/namient"
+    ],
+    "upstream": "namient",
+    "links": [
+      "https://namient.com/mcp",
+      "https://namient.com/llms.txt",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.namient%2Fnamient/versions/latest"
+    ],
+    "checked": "2026-12-27",
+    "transport": "MCP Streamable HTTP",
+    "operation": "MCP 1.0.0 check_name and check_names",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Domain and cross-platform audit, freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The official text guide names the tools but neither it nor the public integration guide documents domain-specific inputs, result fields, or whether unrelated handle queries can be omitted.",
+    "unblock": "Obtain a domain-only schema and a per-extension success and error sample."
+  },
+  {
+    "id": "wellknownhq",
+    "operator": "WellKnown",
+    "aliases": [
+      "com.wellknownhq/wellknown"
+    ],
+    "upstream": "wellknownhq",
+    "links": [
+      "https://wellknownhq.com/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.wellknownhq%2Fwellknown/versions/latest"
+    ],
+    "checked": "2026-12-27",
+    "transport": "MCP Streamable HTTP",
+    "operation": "0.1.0 agent service discoverability audit",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The official site and registry entry describe testing service discoverability on an existing site. They provide no names for registration or sale.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "sellular",
+    "operator": "Sellular",
+    "aliases": [
+      "online.sellular/sellular"
+    ],
+    "upstream": "sellular",
+    "links": [
+      "https://sellular.online/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/online.sellular%2Fsellular/versions/latest"
+    ],
+    "checked": "2026-12-27",
+    "transport": "MCP Streamable HTTP",
+    "operation": "1.0.0 listing visibility and SEO audit",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Product listing visibility and existing-domain SEO checks do not discover names to register or buy.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "issued-live",
+    "operator": "Tuxxin LLC",
+    "aliases": [
+      "issued.live"
+    ],
+    "upstream": "issued-live",
+    "links": [
+      "https://issued.live/",
+      "https://issued.live/developers/pro",
+      "https://issued.live/llms.txt"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS REST JSON",
+    "operation": "v1 observed-domain pattern search",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Certificate and zone observations. No registration-availability proof.",
+    "auth": "Paid keyed pattern search, public exact observation endpoint",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "This index searches observed infrastructure and certificate history. It offers no name recommendation, registration check or sale inventory contract in the reviewed reference.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "maxdom",
+    "operator": "Maxdom",
+    "aliases": [],
+    "upstream": "maxdom",
+    "links": [
+      "https://www.maxdom.fr/",
+      "https://www.maxdom.fr/apropos.php"
+    ],
+    "checked": "2026-12-27",
+    "transport": "Local CSV export",
+    "operation": "Unversioned Export CSV et bulk, domain column only",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "French-language inventory including .fr, .com, .org, .net and .eu",
+    "idn": "unknown",
+    "evidence": "Operator-exported inventory. File mtime returned as asOf. Vendor data can be older and final state must be rechecked.",
+    "auth": "Operator-supplied domain column from an authorized Maxdom export",
+    "env": [
+      "MAXDOM_FILE"
+    ],
+    "fees": "Full access paid. No network calls by this adapter.",
+    "quotas": "Offline. File no older than 24 hours, maximum 64 MiB.",
+    "batchSize": 1,
+    "restrictions": "Use a licensed export. Extract only the domain column as UTF-8, one name per line. No account, price, bid or cart fields are imported.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/market-more.ts",
+      "src/providers/market-more/inventory.ts",
+      "src/providers/resale/feeds.ts"
+    ],
+    "tests": [
+      "tests/market-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Daily aggregated inventory spanning 15 platforms including Nicsell, WebExpire, Kifdom, GoDaddy and Dynadot. No duplicate evidence of registration.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "nicsell",
+    "operator": "Nicsell",
+    "aliases": [],
+    "upstream": "nicsell",
+    "links": [
+      "https://nicsell.com/en/faq",
+      "https://nicsell.com/de/faq",
+      "https://nicsell.com/en/tos/nicsell_trading"
+    ],
+    "checked": "2026-12-27",
+    "transport": "Local auction list export",
+    "operation": "Unversioned Download list, domain column only",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "RGP and sale auctions including .de, .at and .eu",
+    "idn": "Local adapter accepts IDN and ACE spellings",
+    "evidence": "Operator-exported inventory. File mtime returned as asOf. Vendor data can be older and final state must be rechecked.",
+    "auth": "Operator-supplied authorized download of the complete or filtered auction list",
+    "env": [
+      "NICSELL_FILE"
+    ],
+    "fees": "Offline access only, service charges unknown.",
+    "quotas": "Offline. File no older than 24 hours, maximum 64 MiB.",
+    "batchSize": 1,
+    "restrictions": "Use a licensed export. Extract only the domain column as UTF-8, one name per line. No account, price, bid or cart fields are imported.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/market-more.ts",
+      "src/providers/market-more/inventory.ts",
+      "src/providers/resale/feeds.ts"
+    ],
+    "tests": [
+      "tests/market-more.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Official FAQ supports full and filtered list exports. A catch auction is conditional on successful registration.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domaination",
+    "operator": "Domaination",
+    "aliases": [],
+    "upstream": "domaination",
+    "links": [
+      "https://www.domaination.io/"
+    ],
+    "checked": "2026-12-27",
+    "transport": "unknown",
+    "operation": "Unversioned availability API announcement",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The site advertises a domain availability API but the public portal provided no published endpoint, authentication instructions, result schema or indication of current service availability.",
+    "unblock": "Obtain a current vendor reference and a documented positive and negative check response."
+  },
+  {
+    "id": "webexpire",
+    "operator": "WebExpire",
+    "aliases": [
+      "DomExpire"
+    ],
+    "upstream": "webexpire",
+    "links": [
+      "https://www.webexpire.fr/",
+      "https://www.webexpire.fr/questions-reponses",
+      "https://www.domstocks.fr/namecatchers/domexpire.html"
+    ],
+    "checked": "2026-12-27",
+    "transport": "Website",
+    "operation": "Unversioned .fr backorder and marketplace",
+    "capabilities": [],
+    "tlds": "fr",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The marketplace and FAQ document interactive reservation and auctions. No supported query contract or list download was located in this pass.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domexpire",
+    "operator": "DomExpire",
+    "aliases": [],
+    "upstream": "webexpire",
+    "links": [
+      "https://www.domstocks.fr/namecatchers/domexpire.html",
+      "https://www.webexpire.fr/"
+    ],
+    "checked": "2026-12-27",
+    "transport": "Website",
+    "operation": "Former WebExpire brand",
+    "capabilities": [],
+    "tlds": "fr",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "The French industry directory identifies the earlier name of WebExpire. No independent offer identified.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domstocks",
+    "operator": "Domstocks",
+    "aliases": [],
+    "upstream": "domstocks",
+    "links": [
+      "https://www.domstocks.fr/",
+      "https://www.domstocks.fr/namecatchers/domexpire.html",
+      "https://www.maxdom.fr/"
+    ],
+    "checked": "2026-12-27",
+    "transport": "Website",
+    "operation": "French expiration listings and directory",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Maxdom names this source, but access to its homepage stopped at a browser check. Its indexed directory pages did not document a supported programmatic query.",
+    "unblock": "Obtain a public or contracted machine-readable inventory specification from the operator."
+  },
+  {
+    "id": "milodomain",
+    "operator": "Milodomain",
+    "aliases": [],
+    "upstream": "milodomain",
+    "links": [
+      "https://milodomain.com/fr/"
+    ],
+    "checked": "2026-12-27",
+    "transport": "Website",
+    "operation": "Public .fr auction browser",
+    "capabilities": [],
+    "tlds": "fr",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The reviewed public auction page documents browser bidding. No supported programming interface or auction export was documented in the pages located.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domainorder",
+    "operator": "DomainOrder",
+    "aliases": [
+      "DomainOrder.nl"
+    ],
+    "upstream": "domainorder",
+    "links": [
+      "https://www.domainorder.com/",
+      "https://www.domainorder.nl/benefits/domainers.php"
+    ],
+    "checked": "2026-12-27",
+    "transport": "Website",
+    "operation": "Backorder auction browser",
+    "capabilities": [],
+    "tlds": "fr, eu, it, nl, be, ch, at",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The operator presents browser auctions and registration benefits. No documented inventory feed or supported domain-search API was identified in the reviewed pages.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "match-it",
+    "operator": "Match.it",
+    "aliases": [],
+    "upstream": "match-it",
+    "links": [
+      "https://www.match.it/?lang=it-IT",
+      "https://match.it/pricing/"
+    ],
+    "checked": "2026-12-27",
+    "transport": "Website",
+    "operation": "Expiring domain backorders",
+    "capabilities": [],
+    "tlds": "it, es",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Published marketing and pricing describe interactive backorders. The reviewed material contains no API or machine-readable list contract.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "bloomup",
+    "operator": "BloomUp",
+    "aliases": [],
+    "upstream": "bloomup",
+    "links": [
+      "https://www.bloomup.net/",
+      "https://www.bloomup.net/infos/comment-tirer-profit-dun-nom-de-domaine-expire/"
+    ],
+    "checked": "2026-12-27",
+    "transport": "Website",
+    "operation": "Expired domain storefront",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The storefront and guide present interactive acquisition. No supported programmatic search or export operation was found on the reviewed pages.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "getexpi",
+    "operator": "Getexpi",
+    "aliases": [],
+    "upstream": "getexpi",
+    "links": [
+      "https://fr.getexpi.com/",
+      "https://www.toolinks.fr/",
+      "https://www.maxdom.fr/"
+    ],
+    "checked": "2026-12-27",
+    "transport": "Website",
+    "operation": "Historical expired domain search",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Maxdom lists the historical brand. Its French site redirected to TooLinks, whose landing page offers link marketing without a documented expired-domain contract.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "rakko-domain",
+    "operator": "Rakko, Inc.",
+    "aliases": [
+      "Rakkodomain",
+      "ラッコドメイン",
+      "rakkodomain"
+    ],
+    "upstream": "rakko-domain",
+    "links": [
+      "https://rakkodomain.com/document/api/v1/",
+      "https://rakkodomain.com/knowledge/662/",
+      "https://rakkodomain.com/knowledge/265/",
+      "https://rakkodomain.com/knowledge/1085/",
+      "https://catchdoms.com/api"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS REST JSON",
+    "operation": "v1 POST domain/check, domainCheck",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "One label and 1–25 extensions from the current TLD list.",
+    "idn": "Returns idn and domainName",
+    "evidence": "Registrar result per extension, 1 or 0. Registry freshness unknown.",
+    "auth": "Verified customer with API access enabled, Rakko ID and key. Optional IP allowlist.",
+    "env": [],
+    "fees": "Free API key",
+    "quotas": "Under 1,000 requests and under 100 failures per rolling ten minutes.",
+    "batchSize": 25,
+    "restrictions": "The API prohibition notice explicitly cites registration checks without registrations as grounds for suspension.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Standalone availability checks conflict with the operator’s stated use restriction. The marketplace operations reviewed cover seller-managed listings.",
+    "unblock": "Obtain permission from Rakko to conduct search-only checks independently of registration, or a sanctioned marketplace data feed."
+  },
+  {
+    "id": "domainlore",
+    "operator": "DomainLore",
+    "aliases": [],
+    "upstream": "domainlore",
+    "links": [
+      "https://domainlore.uk/",
+      "https://blog.domainlore.uk/new_auction_features/",
+      "https://catchdoms.com/api"
+    ],
+    "checked": "2026-12-27",
+    "transport": "unknown",
+    "operation": "UK auction listings",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "UK auctions",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The main site disallows crawler access. The accessible publisher blog documents seller auction submission but supplies no supported listing feed contract.",
+    "unblock": "Request a licensed read-only auction feed and the current record format directly from DomainLore."
+  },
+  {
+    "id": "seo-domains",
+    "operator": "SEO.Domains",
+    "aliases": [
+      "seodomains"
+    ],
+    "upstream": "seo-domains",
+    "links": [
+      "https://seo.domains/contact/",
+      "https://catchdoms.com/api"
+    ],
+    "checked": "2026-12-27",
+    "transport": "Web marketplace",
+    "operation": "Aged-domain catalogue",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Registered user",
+    "env": [],
+    "fees": "Free browsing for registered users",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The publisher documents browsing after signup. Its public resources did not establish a supported programmatic export or search route.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "gnews-domains",
+    "operator": "Gnews Domains",
+    "aliases": [],
+    "upstream": "gnews-domains",
+    "links": [
+      "https://gnews.domains/",
+      "https://catchdoms.com/api"
+    ],
+    "checked": "2026-12-27",
+    "transport": "Website and email",
+    "operation": "Google News domain inventory",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The direct sales site offers a monthly newsletter and an inquiry channel. No public API or documented machine-readable inventory was identified.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "backorders-domains",
+    "operator": "Backorders Domains",
+    "aliases": [],
+    "upstream": "backorders-domains",
+    "links": [
+      "https://backorders.domains/",
+      "https://catchdoms.com/api"
+    ],
+    "checked": "2026-12-27",
+    "transport": "Web marketplace",
+    "operation": "Expiring inventory and auction browser",
+    "capabilities": [],
+    "tlds": "29 country and specialty extension families on the landing page.",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The first-party guide describes manual backorder entry and auctions, with no documented programmatic listing interface.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "ukdroplists",
+    "operator": "CatchDoms",
+    "aliases": [
+      "UKDroplists",
+      "UK Backorder Dropping"
+    ],
+    "upstream": "catchdoms",
+    "links": [
+      "https://github.com/Sambel/catchdoms-mcp",
+      "https://catchdoms.com/api",
+      "https://bid.ukbackorder.uk/faq.html"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS REST JSON",
+    "operation": "ukdroplists source filter",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "UK",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "CatchDoms names a UK dropping inventory and exposes this label as a source filter on its existing API. The direct UK Backorder service is separately documented under ukbackorder.",
+    "unblock": "n/a"
+  }
+]

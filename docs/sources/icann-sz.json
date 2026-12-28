@@ -1,0 +1,476 @@
+{
+  "checked": "2026-12-27",
+  "scope": "ICANN hosts S through Z and non-ASCII plus related API and SDK leads. Worksheet for continuing public documentation triage, not proof that other registrars lack interfaces.",
+  "source": "docs/sources/directory-queue.jsonl",
+  "snapshot": "docs/sources/directories.json",
+  "catalog": "docs/providers/icann-sz.json",
+  "filter": "Parse every JSONL row with source=icann and a nonempty host matching ^[s-z\\u0080-\\uffff] (Unicode, case-sensitive). Group exact directory hostnames. Keep every IANA ID in the shared queue. Reconcile catalog aliases, reseller brands, upstream services and API operation links. A host is a lead, not an exclusion or proof of support.",
+  "pagination": "All rows of shared ICANN snapshot. Search engine first result page for each indexed web query only. Follow first-party developer and integration links from those pages. The linked API reference, WSDL and OpenAPI documents are unpaginated. Examples below are excerpts from result links, not confirmations.",
+  "counts": {
+    "hostRows": 144,
+    "registrarIds": 206,
+    "reviewedHere": 25,
+    "linkedForCrossReview": 15,
+    "pendingPrimaryContracts": 104,
+    "queriedPending": 104,
+    "offlineOnly": 0,
+    "catalogRows": 28,
+    "implemented": 9,
+    "blocked": 14,
+    "excluded": 4,
+    "duplicate": 1
+  },
+  "reviewedHere": {
+    "simple-domain.jp": [
+      "simple-domain-jp"
+    ],
+    "spacelama.com": [
+      "spacelama"
+    ],
+    "srsplus.com": [
+      "srsplus"
+    ],
+    "sudu.cn": [
+      "sudu"
+    ],
+    "synergywholesale.com": [
+      "synergy-wholesale",
+      "synergy-whmcs-lookup"
+    ],
+    "tldregistrarsolutions.com": [
+      "tld-registrar-solutions"
+    ],
+    "totalwebsolutions.com": [
+      "total-registrations"
+    ],
+    "ukraine.com.ua": [
+      "hosting-ukraine"
+    ],
+    "ukrnames.com": [
+      "ukrnames"
+    ],
+    "ultahost.com": [
+      "ultahost"
+    ],
+    "variomedia.de": [
+      "variomedia"
+    ],
+    "vautron.de": [
+      "vautron"
+    ],
+    "vodien.com": [
+      "vodien"
+    ],
+    "volcengine.com": [
+      "volcengine"
+    ],
+    "vsys.name": [
+      "vsys-name"
+    ],
+    "wdregistry.net": [
+      "wdregistry"
+    ],
+    "webnames.ca": [
+      "webnames-ca"
+    ],
+    "webnames.ru": [
+      "webnames-ru"
+    ],
+    "webnic.cc": [
+      "webnic"
+    ],
+    "wedos.com": [
+      "wedos"
+    ],
+    "wildwestdomains.com": [
+      "wild-west-domains"
+    ],
+    "xdomain.ne.jp": [
+      "xserver"
+    ],
+    "xtom.com": [
+      "xtom-rdap"
+    ],
+    "yay.com": [
+      "yay"
+    ],
+    "zoho.com": [
+      "zoho-mail-domains"
+    ]
+  },
+  "linkedForCrossReview": {
+    "sav.com": [
+      "sav"
+    ],
+    "sedo.com": [
+      "sedo",
+      "sedo-partner"
+    ],
+    "spaceship.com": [
+      "spaceship-mcp"
+    ],
+    "squarespace.domains": [
+      "squarespace"
+    ],
+    "tenten.vn": [
+      "tenten-direct",
+      "tenten-mcp"
+    ],
+    "tucows.com": [
+      "opensrs"
+    ],
+    "united-domains.de": [
+      "ud-reselling"
+    ],
+    "unstoppabledomains.com": [
+      "unstoppable",
+      "unstoppable-reseller"
+    ],
+    "vebonix.com": [
+      "vebonix"
+    ],
+    "wanwang.aliyun.com": [
+      "alibaba-cloud"
+    ],
+    "west.cn": [
+      "west-cn"
+    ],
+    "whogohost.com": [
+      "whogohost"
+    ],
+    "wix.com": [
+      "wix"
+    ],
+    "wordpress.com": [
+      "wordpress"
+    ],
+    "xinnet.com": [
+      "xinnet"
+    ]
+  },
+  "nonDirectoryLeads": [
+    "resellportal",
+    "suprsonic-domains"
+  ],
+  "pendingPrimaryContracts": [
+    "safebrands.com",
+    "safenames.net",
+    "saiyutech.cn",
+    "salestrar.com",
+    "samoandomains.com",
+    "seaarea.com",
+    "secondgenistrar.com",
+    "securebackorder.com",
+    "securename.com",
+    "secureregistrar.com",
+    "seodomainsnow.com",
+    "serveisweb.com",
+    "serverplan.com",
+    "serverpoint.com",
+    "sgaddress.com",
+    "sh.com.tr",
+    "shangyuglobal.com",
+    "shockhosting.com",
+    "signdomains.com",
+    "sitename.com",
+    "smallworldregistrar.com",
+    "spiritdomains.com",
+    "ssandomain.com",
+    "storkr.si",
+    "strangedomains.com",
+    "suempresa.com",
+    "sundns.com",
+    "supernameworld.com",
+    "superregistry.co",
+    "tagidomains.com",
+    "tailorbrands.com",
+    "takaenterprise.com",
+    "taku.com",
+    "techtyrants.com",
+    "theregistrarcompany.com",
+    "theregistrarservice.com",
+    "thinkpro.cn",
+    "tigertech.net",
+    "tirupatidomains.in",
+    "titanichosting.com",
+    "tname.com",
+    "tracer.ai",
+    "tradestarter.com",
+    "triplecyber.com",
+    "tropicregistry.com",
+    "tuonome.com",
+    "turhost.com",
+    "turkticaret.network",
+    "tuvaludomains.tv",
+    "twt.it",
+    "ubilibet.com",
+    "uk2group.com",
+    "ultraregistrar.com",
+    "umdomain.com",
+    "unifiedservers.com",
+    "uniregistrar.com",
+    "unitedkingdomdomains.com",
+    "unpower.com",
+    "verelink.com",
+    "vertexnames.com",
+    "vezra.com",
+    "vip.domain.com",
+    "virtualia.com",
+    "visualmonster.com",
+    "vm.com",
+    "web.xdns.cn",
+    "webair.com",
+    "webcentral.au",
+    "webdrive.co.nz",
+    "webempresa.com",
+    "webhero.com",
+    "webmasters.com",
+    "webslice.com",
+    "webtuga.pt",
+    "webworld.ie",
+    "whc.ca",
+    "whois.co.kr",
+    "wjbrands.com",
+    "world4you.com",
+    "www190.vip",
+    "wwwmonitor.com",
+    "xiamendomains.com",
+    "xn--26qv08d.xn--3ds443g",
+    "xz.com",
+    "yellowstart.com",
+    "ymw.cn",
+    "your.tube",
+    "yourdomainking.com",
+    "yovole.com",
+    "yuminghome.com",
+    "z.com",
+    "zdns.hk",
+    "zerofox.com",
+    "zhuoyue.wang",
+    "zname.com",
+    "zomro.com",
+    "zonecasting.com",
+    "zuffix.com",
+    "zuuq.cn",
+    "zw.cn",
+    "zxnic.cn",
+    "zysm.wang",
+    "zzy.cn",
+    "瑞吉思.网址"
+  ],
+  "groupedQueries": [
+    {
+      "query": "(site:safebrands.com OR site:safenames.net OR site:salestrar.com OR site:samoandomains.com OR site:secondgenistrar.com) domain availability reseller API documentation",
+      "examples": [
+        "https://whois.safebrands.com/",
+        "https://www.safenames.net/domain-names/domain-management"
+      ]
+    },
+    {
+      "query": "(site:saiyutech.cn OR site:seaarea.com OR site:shangyuglobal.com OR site:sundns.com OR site:thinkpro.cn) 域名查询 代理商 接口 开发文档 API",
+      "examples": [
+        "https://www.sundns.com/kefuzhongxin.php",
+        "https://www.seaarea.com/domain/whois/"
+      ]
+    },
+    {
+      "query": "(site:securebackorder.com OR site:securename.com OR site:secureregistrar.com OR site:seodomainsnow.com) domain availability search API registrar",
+      "examples": [
+        "https://securebackorder.com/information-for-registrants/",
+        "https://seodomainsnow.com/"
+      ]
+    },
+    {
+      "query": "(site:serveisweb.com OR site:suempresa.com OR site:ubilibet.com OR site:webempresa.com) API dominios disponibilidad registro reseller",
+      "examples": [
+        "https://www.webempresa.com/dominios.html",
+        "https://guias.webempresa.com/preguntas-frecuentes/como-registrar-un-dominio/"
+      ]
+    },
+    {
+      "query": "(site:serverpoint.com OR site:sgaddress.com OR site:shockhosting.com OR site:signdomains.com OR site:sitename.com) domain reseller API check availability",
+      "examples": [
+        "https://shockhosting.com/portal/store/shared-hosting/low-shock-shared",
+        "https://www.sgaddress.com/"
+      ]
+    },
+    {
+      "query": "(site:simple-domain.jp OR site:takaenterprise.com) ドメイン API 空き 検索 取得 料金",
+      "examples": [
+        "https://simple-domain.jp/tld/jp",
+        "https://simple-domain.jp/"
+      ]
+    },
+    {
+      "query": "(site:smallworldregistrar.com OR site:spacelama.com OR site:spiritdomains.com OR site:ssandomain.com OR site:storkr.si) domains search availability API registrar",
+      "examples": [
+        "https://spacelama.com/public-api.php",
+        "https://spacelama.com/"
+      ]
+    },
+    {
+      "query": "(site:strangedomains.com OR site:supernameworld.com OR site:superregistry.co OR site:tagidomains.com OR site:tailorbrands.com) domain API search availability registration",
+      "examples": [
+        "https://www.tailorbrands.com/tos",
+        "https://www.tailorbrands.com/products/domains"
+      ]
+    },
+    {
+      "query": "(site:taku.com OR site:techtyrants.com OR site:theregistrarcompany.com OR site:theregistrarservice.com OR site:tigertech.net) domain availability reseller API documentation",
+      "examples": [
+        "https://support.tigertech.net/tlds",
+        "https://taku.com/terms-and-conditions"
+      ]
+    },
+    {
+      "query": "(site:tirupatidomains.in OR site:titanichosting.com OR site:tname.com OR site:tracer.ai OR site:tradestarter.com) domain name API registrar search availability",
+      "examples": [
+        "https://www.tracer.ai/legal/registrar-terms-of-service",
+        "https://www.tname.com/"
+      ]
+    },
+    {
+      "query": "(site:triplecyber.com OR site:tropicregistry.com OR site:tuvaludomains.tv OR site:uk2group.com OR site:ultahost.com) domain availability api reseller documentation",
+      "examples": [
+        "https://partner.ultahost.com/api-docs",
+        "https://ultahost.com/fair-use-policy"
+      ]
+    },
+    {
+      "query": "(site:tuonome.com OR site:twt.it OR site:serverplan.com) API rivenditori disponibilità domini",
+      "examples": [
+        "https://www.serverplan.com/registrazione-domini/",
+        "https://www.serverplan.com/whois/"
+      ]
+    },
+    {
+      "query": "(site:sh.com.tr OR site:turhost.com OR site:turkticaret.network) domain sorgulama API bayi kayıt",
+      "examples": [
+        "https://www.turhost.com/domain/domain-sorgulama/",
+        "https://www.turhost.com/domain/whois-sorgulama/"
+      ]
+    },
+    {
+      "query": "(site:ultraregistrar.com OR site:umdomain.com OR site:unifiedservers.com OR site:uniregistrar.com OR site:unitedkingdomdomains.com) domains reseller availability search API",
+      "examples": [
+        "https://www.umdomain.com/help/2.html",
+        "https://www.umdomain.com/help/15.html"
+      ]
+    },
+    {
+      "query": "(site:unpower.com OR site:vebonix.com OR site:verelink.com OR site:vertexnames.com OR site:vezra.com) domain availability service API developer",
+      "examples": [
+        "https://cp.vebonix.com/kb/answer/832",
+        "https://cp.vebonix.com/kb/answer/751"
+      ]
+    },
+    {
+      "query": "(site:vip.domain.com OR site:virtualia.com OR site:visualmonster.com OR site:vm.com OR site:vodien.com) domain availability service API developer",
+      "examples": [
+        "https://www.vodien.com/learn/domain-api/",
+        "https://www.vodien.com/resellers/api/"
+      ]
+    },
+    {
+      "query": "(site:vsys.name OR site:wdregistry.net OR site:webair.com OR site:webcentral.au OR site:webdrive.co.nz) domain availability API resellers search",
+      "examples": [
+        "https://wdregistry.net/reseller-lookup",
+        "https://wdregistry.net/about"
+      ]
+    },
+    {
+      "query": "(site:webhero.com OR site:webmasters.com OR site:webslice.com OR site:webworld.ie OR site:whc.ca) domain availability api documentation reseller",
+      "examples": [
+        "https://webslice.com/domains",
+        "https://whc.ca/legal/domains/"
+      ]
+    },
+    {
+      "query": "(site:webtuga.pt) API domínios revenda disponibilidade registo",
+      "examples": [
+        "https://www.webtuga.pt/servicos/18-portuguese/dominios",
+        "https://host.tugatech.com.pt/revenda/revenda-dominios/"
+      ]
+    },
+    {
+      "query": "(site:whois.co.kr) 도메인 등록 API 도메인 검색 가능 확인",
+      "examples": [
+        "https://whois.kr/kor/openkey/helper.do",
+        "https://domain.whois.co.kr/regist/dom.php"
+      ]
+    },
+    {
+      "query": "(site:wjbrands.com OR site:world4you.com OR site:wwwmonitor.com OR site:xiamendomains.com OR site:xtom.com) registrar domain availability check API",
+      "examples": [
+        "https://www.world4you.com/en/domain/available-domains",
+        "https://xtom.com/domain-registration/"
+      ]
+    },
+    {
+      "query": "(site:www190.vip OR site:web.xdns.cn OR site:xn--26qv08d.xn--3ds443g OR site:xz.com OR site:ymw.cn) 域名查询 接口 API 文档",
+      "examples": [
+        "https://web.xdns.cn/statement",
+        "https://www.ymw.cn/whois"
+      ]
+    },
+    {
+      "query": "(site:yellowstart.com OR site:your.tube OR site:yourdomainking.com OR site:z.com OR site:zerofox.com) domain registration search API availability",
+      "examples": [
+        "https://web.z.com/us/support/domain/what-is-whois/",
+        "https://web.z.com/us/domain/pricelist/"
+      ]
+    },
+    {
+      "query": "(site:yovole.com OR site:yuminghome.com OR site:zdns.hk OR site:zhuoyue.wang OR site:zname.com) 域名 API 接口 文档 注册查询",
+      "examples": [
+        "https://www.yuminghome.com/whois",
+        "https://www.yuminghome.com/news_in/news/3376"
+      ]
+    },
+    {
+      "query": "(site:zomro.com OR site:zonecasting.com OR site:zuffix.com) domain reseller API documentation search",
+      "examples": [
+        "https://zomro.com/blog/faq/395-how-to-see-whois-of-a-domain",
+        "https://zomro.com/reseller-hosting"
+      ]
+    },
+    {
+      "query": "(site:zuuq.cn OR site:zw.cn OR site:zxnic.cn OR site:zysm.wang OR site:zzy.cn OR site:瑞吉思.网址) 域名 API 接口 文档 注册查询",
+      "examples": [
+        "https://www.zxnic.cn/web/help/RDAPPage",
+        "https://api.zzy.cn/domain/"
+      ]
+    }
+  ],
+  "queries": [
+    "Synergy Wholesale domain availability bulkCheckDomain API v3 price SOAP wsdl",
+    "site:webnames.ru партнер API проверка регистрации доменов цена",
+    "Webnames.ca domains availability API CORE swagger",
+    "site:api.variomedia.de Domain Verfügbarkeit API",
+    "WEDOS WAPI ověření dostupnosti domény domain-check",
+    "WebNIC v2 developer query domain availability premium smart query suggestions pricing reseller marketplace",
+    "site:volcengine.com 火山引擎 域名注册 查询 CheckFee OpenAPI",
+    "site:ukraine.com.ua domain/check response api регистрация домена adm.tools",
+    "site:github.com domain/check ukraine.com.ua is_available",
+    "site:epp.ua domain/check домен response пример",
+    "site:ukrnames.com EPP domain check reseller documentation",
+    "XServer ドメイン API 空き確認 取得可能性 料金 MCP CLI",
+    "site:yay.com Authorization api.yay.com reseller domains REST API",
+    "site:sudu.cn 域名代理 API 域名查询",
+    "site:vautron.de Domains registrieren API XML Verfügbarkeit",
+    "SRSPlus domain availability XML API reseller guide",
+    "Total Registrations domain availability soap API check",
+    "site:wildwestdomains.com CheckAvailability API reseller",
+    "site:zoho.com domains availability API registration domains search",
+    "site:tldregistrarsolutions.com domain lookup API",
+    "site:resellportal.com api search-domain example reference domain availability",
+    "site:suprsonic.ai domains check-availability results available Namecheap response fields",
+    "site:partner.ultahost.com/api-docs availability JSON search results domain",
+    "site:wdregistry.net domains availability api reference response sandbox",
+    "site:vodien.com Domain API reference developer SOAP domain search availability login",
+    "site:vsys.name domain reseller API developer documentation"
+  ],
+  "followup": "Grouped indexed search surfaced an additional public SpaceLama contract and a Vebonix LogicBoxes brand handled by repeat-oz. Retried UltaHost, WDR, VSYS and Vodien references without finding another complete result schema. Search terms above summarize the targeted language variants. Grouped queries below preserve exact search strings.",
+  "provenance": "Follow primary links in the catalog. For SpaceLama open the public Developer documentation linked from public-api.php and inspect Bulk Availability Check, Endpoints, Authentication and Rate Limits. Client-rendered MDX pages were served by index-D9iB0MRh.js on the review date. Read only published manuals, static schemas, source and public price catalog. No live checks or orders.",
+  "gaps": "Grouped search covers possible indexed leads only. Result limits and unrelated storefronts can hide a host. Review the pending list individually for partner portals, local languages and new documentation. Cross-team references do not establish full registrar coverage."
+}

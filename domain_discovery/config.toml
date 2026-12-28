@@ -49,3 +49,17 @@ concurrency = 2
 batch_size = 1
 interval_seconds = 0.6
 concurrency = 2
+
+# Other providers use their native batch limit from docs/bulk-providers.json.
+# Add [verification.<id>] to reduce the batch size or change the pacing.
+[verification.defaults]
+interval_seconds = 5.0
+concurrency = 1
+
+[verification.dnr]
+interval_seconds = 1.1
+concurrency = 1
+
+[verification.name-ai]
+interval_seconds = 21.0
+concurrency = 1

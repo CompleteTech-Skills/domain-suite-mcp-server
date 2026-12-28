@@ -1,0 +1,37 @@
+[
+  {
+    "id": "flazio",
+    "operator": "Flazio Domains",
+    "aliases": [
+      "Flazio"
+    ],
+    "upstream": "flazio",
+    "links": [
+      "https://domains.flazio.com/en/api",
+      "https://domains.flazio.com/api",
+      "https://domains.flazio.com/es/api",
+      "https://domains.flazio.com/en/tutorial",
+      "https://domains.flazio.com/en/faq"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain availability for resellers, version and operation identifier unknown",
+    "transport": "REST",
+    "capabilities": [],
+    "tlds": "Reseller overview advertises all TLDs. Specific exceptions unknown.",
+    "idn": "unknown",
+    "evidence": "Real-time availability advertised. Registry source, exact response states and freshness guarantee unknown.",
+    "auth": "Reseller service. Authentication contract and eligibility unknown.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The official API page confirms registration availability via REST. The available HTML and indexed content discuss documentation, but expose no verifiable method, URL, authentication contract or result mapping. Interactive documentation could not be rendered during this review.",
+    "unblock": "Review the rendered Flazio Domains API section of the official reseller page or obtain its public reference export. Verify availability method, request and response examples, authentication and limits."
+  }
+]

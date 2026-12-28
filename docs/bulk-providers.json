@@ -1,0 +1,3264 @@
+[
+  {
+    "id": "35-com",
+    "upstream": "West.cn",
+    "batchSize": 5,
+    "credentials": [
+      "THIRTYFIVE_COM_ACCESS_KEY_ID",
+      "THIRTYFIVE_COM_ACCESS_KEY_SECRET"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerDomain": 1,
+    "minIntervalMs": 250,
+    "metered": true,
+    "concurrency": 1
+  },
+  {
+    "id": "365-hk",
+    "upstream": "West.cn",
+    "batchSize": 5,
+    "credentials": [
+      "THREESIXTYFIVE_HK_ACCESS_KEY_ID",
+      "THREESIXTYFIVE_HK_ACCESS_KEY_SECRET"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerDomain": 1,
+    "minIntervalMs": 250,
+    "metered": true,
+    "concurrency": 1
+  },
+  {
+    "id": "aftermarket-pl",
+    "upstream": "aftermarket-pl",
+    "batchSize": 20,
+    "credentials": [
+      "AFTERMARKET_PL_KEY",
+      "AFTERMARKET_PL_SECRET"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "airaptr",
+    "upstream": "rdap",
+    "batchSize": 20,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "aivikings",
+    "upstream": "aivikings",
+    "batchSize": 50,
+    "credentials": [
+      "AIVIKINGS_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "apifreaks",
+    "upstream": "apifreaks",
+    "batchSize": 50,
+    "credentials": [
+      "APIFREAKS_API_KEY"
+    ],
+    "optional": [
+      "APIFREAKS_SOURCE",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "metered": true,
+    "concurrency": 1
+  },
+  {
+    "id": "apiverve",
+    "upstream": "apiverve",
+    "batchSize": 50,
+    "credentials": [
+      "APIVERVE_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "metered": true
+  },
+  {
+    "id": "arabyhost-reseller",
+    "upstream": "arabyhost",
+    "batchSize": 50,
+    "credentials": [
+      "ARABYHOST_RESELLER_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 120,
+        "windowMs": 60000
+      },
+      {
+        "units": "domains",
+        "limit": 60,
+        "windowMs": 60000
+      }
+    ]
+  },
+  {
+    "id": "ascio-batch",
+    "upstream": "ascio",
+    "batchSize": 10,
+    "credentials": [
+      "ASCIO_ACCOUNT",
+      "ASCIO_PASSWORD"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerBatch": 2,
+    "requestsPerDomain": 1,
+    "concurrency": 1
+  },
+  {
+    "id": "atom",
+    "upstream": "atom",
+    "batchSize": 50,
+    "credentials": [
+      "ATOM_REGISTRAR_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "badsky",
+    "upstream": "badsky",
+    "batchSize": 20,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "domains",
+        "limit": 40,
+        "windowMs": 60000
+      },
+      {
+        "units": "requests",
+        "limit": 16,
+        "windowMs": 60000
+      }
+    ],
+    "requestsPerBatch": 8
+  },
+  {
+    "id": "bizcn",
+    "upstream": "West.cn",
+    "batchSize": 5,
+    "credentials": [
+      "BIZCN_ACCESS_KEY_ID",
+      "BIZCN_ACCESS_KEY_SECRET"
+    ],
+    "optional": [
+      "BIZCN_PRICE_TIER",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerDomain": 2,
+    "minIntervalMs": 250,
+    "metered": true,
+    "concurrency": 1
+  },
+  {
+    "id": "bloomfilter",
+    "upstream": "bloomfilter",
+    "batchSize": 10,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "domains",
+        "limit": 60,
+        "windowMs": 60000
+      }
+    ],
+    "requestsPerDomain": 1,
+    "concurrency": 1
+  },
+  {
+    "id": "bnamed",
+    "upstream": "bnamed",
+    "batchSize": 75,
+    "credentials": [
+      "BNAMED_UID",
+      "BNAMED_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "bonadeed",
+    "upstream": "bonadeed",
+    "batchSize": 25,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 60,
+        "windowMs": 60000
+      }
+    ],
+    "requestsPerBatch": 8
+  },
+  {
+    "id": "bookmyname",
+    "upstream": "bookmyname",
+    "batchSize": 10,
+    "credentials": [
+      "BOOKMYNAME_ID",
+      "BOOKMYNAME_PASSWORD"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerDomain": 1
+  },
+  {
+    "id": "brandsight",
+    "upstream": "godaddy",
+    "batchSize": 50,
+    "credentials": [
+      "BRANDSIGHT_API_KEY",
+      "BRANDSIGHT_API_SECRET"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 60,
+        "windowMs": 60000
+      }
+    ],
+    "requestsPerBatch": 1,
+    "metered": true
+  },
+  {
+    "id": "bulksearch",
+    "upstream": "bulksearch",
+    "batchSize": 1000,
+    "credentials": [],
+    "optional": [
+      "BULKSEARCH_API_KEY",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 30,
+        "windowMs": 60000
+      },
+      {
+        "units": "domains",
+        "limit": 10000,
+        "windowMs": 86400000
+      }
+    ]
+  },
+  {
+    "id": "canyougrab",
+    "upstream": "canyougrab",
+    "batchSize": 30,
+    "credentials": [
+      "CANYOUGRAB_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 30,
+        "windowMs": 60000
+      }
+    ],
+    "metered": true
+  },
+  {
+    "id": "centralnic",
+    "upstream": "centralnic",
+    "batchSize": 32,
+    "credentials": [
+      "CNR_LOGIN",
+      "CNR_PASSWORD"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "checknewbrands-business",
+    "upstream": "checknewbrands",
+    "batchSize": 10,
+    "credentials": [
+      "CHECKNEWBRANDS_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "domains",
+        "limit": 100,
+        "windowMs": 60000
+      },
+      {
+        "units": "domains",
+        "limit": 1000,
+        "windowMs": 3600000
+      }
+    ],
+    "metered": true
+  },
+  {
+    "id": "clize",
+    "upstream": "clize",
+    "batchSize": 10,
+    "credentials": [
+      "CLIZE_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "cloudflare",
+    "upstream": "cloudflare",
+    "batchSize": 20,
+    "credentials": [
+      "CLOUDFLARE_ACCOUNT_ID",
+      "CLOUDFLARE_API_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 1200,
+        "windowMs": 300000
+      }
+    ]
+  },
+  {
+    "id": "cloudns",
+    "upstream": "cloudns",
+    "batchSize": 2,
+    "credentials": [
+      "CLOUDNS_AUTH_ID",
+      "CLOUDNS_AUTH_PASSWORD"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "cnobin",
+    "upstream": "West.cn",
+    "batchSize": 5,
+    "credentials": [
+      "CNOBIN_ACCESS_KEY_ID",
+      "CNOBIN_ACCESS_KEY_SECRET"
+    ],
+    "optional": [
+      "CNOBIN_PRICE_TIER",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerDomain": 2,
+    "minIntervalMs": 250,
+    "metered": true,
+    "concurrency": 1
+  },
+  {
+    "id": "comlaude",
+    "upstream": "comlaude",
+    "batchSize": 1000,
+    "credentials": [
+      "COMLAUDE_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "connectreseller",
+    "upstream": "ownregistrar",
+    "batchSize": 25,
+    "credentials": [
+      "CONNECTRESELLER_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "cosmotown",
+    "upstream": "cosmotown",
+    "batchSize": 3,
+    "credentials": [
+      "COSMOTOWN_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "metered": true,
+    "concurrency": 1
+  },
+  {
+    "id": "dbrij-partner",
+    "upstream": "dbrij",
+    "batchSize": 20,
+    "credentials": [
+      "DBRIJ_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "metered": true
+  },
+  {
+    "id": "digmyname",
+    "upstream": "digmyname",
+    "batchSize": 12,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 10,
+        "windowMs": 10000
+      },
+      {
+        "units": "requests",
+        "limit": 60,
+        "windowMs": 60000
+      },
+      {
+        "units": "domains",
+        "limit": 5000,
+        "windowMs": 86400000
+      }
+    ],
+    "requestsPerDomain": 1
+  },
+  {
+    "id": "dnr",
+    "upstream": "dnr",
+    "batchSize": 250,
+    "credentials": [],
+    "optional": [
+      "DNR_MCP_SCRIPT",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "minIntervalMs": 1000,
+    "concurrency": 1
+  },
+  {
+    "id": "dns-com-cn",
+    "upstream": "West.cn",
+    "batchSize": 5,
+    "credentials": [
+      "DNS_COM_CN_ACCESS_KEY_ID",
+      "DNS_COM_CN_ACCESS_KEY_SECRET"
+    ],
+    "optional": [
+      "DNS_COM_CN_PRICE_TIER",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerDomain": 2,
+    "minIntervalMs": 250,
+    "metered": true,
+    "concurrency": 1
+  },
+  {
+    "id": "dnsimple-research",
+    "upstream": "dnsimple",
+    "batchSize": 1,
+    "credentials": [
+      "DNSIMPLE_ACCOUNT_ID",
+      "DNSIMPLE_RESEARCH_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "metered": true
+  },
+  {
+    "id": "domai-basic",
+    "upstream": "domai",
+    "batchSize": 20,
+    "credentials": [
+      "DOMAI_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "metered": true
+  },
+  {
+    "id": "domain-af",
+    "upstream": "nic.af",
+    "batchSize": 1,
+    "credentials": [
+      "DOMAINAF_KEY",
+      "DOMAINAF_SECRET"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 60,
+        "windowMs": 60000
+      }
+    ]
+  },
+  {
+    "id": "domain-search-king",
+    "upstream": "rdap",
+    "batchSize": 120,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "domainbox",
+    "upstream": "domainbox",
+    "batchSize": 10,
+    "credentials": [
+      "DOMAINBOX_RESELLER",
+      "DOMAINBOX_USERNAME",
+      "DOMAINBOX_PASSWORD"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "domainiom",
+    "upstream": "domainiom",
+    "batchSize": 50,
+    "credentials": [
+      "DOMAINIOM_MCP_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "metered": true
+  },
+  {
+    "id": "domainkits",
+    "upstream": "domainkits",
+    "batchSize": 50,
+    "credentials": [
+      "DOMAINKITS_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 10,
+        "windowMs": 60000
+      },
+      {
+        "units": "requests",
+        "limit": 50,
+        "windowMs": 86400000
+      }
+    ],
+    "metered": true,
+    "concurrency": 1
+  },
+  {
+    "id": "domainnameapi",
+    "upstream": "domainnameapi",
+    "batchSize": 30,
+    "credentials": [
+      "DOMAINNAMEAPI_KEY",
+      "DOMAINNAMEAPI_RESELLER_ID"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "minIntervalMs": 510
+  },
+  {
+    "id": "domaintrips",
+    "upstream": "domaintrips",
+    "batchSize": 50,
+    "credentials": [
+      "DOMAINTRIPS_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "metered": true
+  },
+  {
+    "id": "domani",
+    "upstream": "Domani registrars and registry RDAP",
+    "batchSize": 20,
+    "credentials": [],
+    "optional": [
+      "DOMANI_API_KEY",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 20,
+        "windowMs": 60000
+      }
+    ]
+  },
+  {
+    "id": "domchecker",
+    "upstream": "domchecker",
+    "batchSize": 100,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "domains",
+        "limit": 120,
+        "windowMs": 60000
+      },
+      {
+        "units": "domains",
+        "limit": 600,
+        "windowMs": 3600000
+      }
+    ]
+  },
+  {
+    "id": "dotbunker",
+    "upstream": "dotbunker",
+    "batchSize": 20,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "domains",
+        "limit": 30,
+        "windowMs": 60000
+      },
+      {
+        "units": "domains",
+        "limit": 300,
+        "windowMs": 86400000
+      }
+    ],
+    "requestsPerBatch": 8
+  },
+  {
+    "id": "dotly",
+    "upstream": "dotly",
+    "batchSize": 50,
+    "credentials": [
+      "DOTLY_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 20,
+        "windowMs": 60000
+      }
+    ]
+  },
+  {
+    "id": "dotslug",
+    "upstream": "dotslug",
+    "batchSize": 3,
+    "credentials": [],
+    "optional": [
+      "DOTSLUG_API_KEY",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 5,
+        "windowMs": 86400000
+      }
+    ],
+    "requestsPerDomain": 1,
+    "metered": true
+  },
+  {
+    "id": "dotsweep",
+    "upstream": "dotsweep",
+    "batchSize": 10,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 120,
+        "windowMs": 60000
+      }
+    ]
+  },
+  {
+    "id": "dreamscape",
+    "upstream": "dreamscape",
+    "batchSize": 2,
+    "credentials": [
+      "DREAMSCAPE_RESELLER_ID",
+      "DREAMSCAPE_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "metered": true
+  },
+  {
+    "id": "drop-radar",
+    "upstream": "drop-radar",
+    "batchSize": 10,
+    "credentials": [
+      "DROP_RADAR_MCP_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "metered": true
+  },
+  {
+    "id": "dynadot",
+    "upstream": "dynadot",
+    "batchSize": 5,
+    "credentials": [
+      "DYNADOT_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "enom",
+    "upstream": "enom",
+    "batchSize": 30,
+    "credentials": [
+      "ENOM_USER",
+      "ENOM_API_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epik",
+    "upstream": "epik",
+    "batchSize": 4,
+    "credentials": [
+      "EPIK_SIGNATURE"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-afnic",
+    "upstream": "afnic",
+    "batchSize": 1,
+    "credentials": [
+      "EPP_AFNIC_ID",
+      "EPP_AFNIC_PASSWORD",
+      "EPP_AFNIC_CERT_FILE",
+      "EPP_AFNIC_KEY_FILE",
+      "EPP_AFNIC_ZONE"
+    ],
+    "optional": [
+      "EPP_AFNIC_CA_FILE",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-centralnic",
+    "upstream": "centralnic-registry",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_CENTRALNIC_ID",
+      "EPP_CENTRALNIC_PASSWORD",
+      "EPP_CENTRALNIC_CERT_FILE",
+      "EPP_CENTRALNIC_KEY_FILE",
+      "EPP_CENTRALNIC_ZONE",
+      "EPP_CENTRALNIC_HOST"
+    ],
+    "optional": [
+      "EPP_CENTRALNIC_CA_FILE",
+      "EPP_CENTRALNIC_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-core",
+    "upstream": "core",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_CORE_ID",
+      "EPP_CORE_PASSWORD",
+      "EPP_CORE_CERT_FILE",
+      "EPP_CORE_KEY_FILE",
+      "EPP_CORE_ZONE",
+      "EPP_CORE_HOST"
+    ],
+    "optional": [
+      "EPP_CORE_CA_FILE",
+      "EPP_CORE_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-cznic",
+    "upstream": "cznic",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_CZNIC_ID",
+      "EPP_CZNIC_PASSWORD",
+      "EPP_CZNIC_CERT_FILE",
+      "EPP_CZNIC_KEY_FILE"
+    ],
+    "optional": [
+      "EPP_CZNIC_CA_FILE",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-dns-belgium",
+    "upstream": "dns-belgium",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_DNS_BELGIUM_ID",
+      "EPP_DNS_BELGIUM_PASSWORD"
+    ],
+    "optional": [
+      "EPP_DNS_BELGIUM_CA_FILE",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 360,
+        "windowMs": 60000
+      }
+    ]
+  },
+  {
+    "id": "epp-dns-lu",
+    "upstream": "dns-lu",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_DNS_LU_ID",
+      "EPP_DNS_LU_PASSWORD"
+    ],
+    "optional": [
+      "EPP_DNS_LU_CA_FILE",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-eis",
+    "upstream": "eis",
+    "batchSize": 1,
+    "credentials": [
+      "EPP_EIS_ID",
+      "EPP_EIS_PASSWORD",
+      "EPP_EIS_CERT_FILE",
+      "EPP_EIS_KEY_FILE"
+    ],
+    "optional": [
+      "EPP_EIS_CA_FILE",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-gmo-registry",
+    "upstream": "gmo-registry",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_GMO_REGISTRY_ID",
+      "EPP_GMO_REGISTRY_PASSWORD",
+      "EPP_GMO_REGISTRY_CERT_FILE",
+      "EPP_GMO_REGISTRY_KEY_FILE",
+      "EPP_GMO_REGISTRY_ZONE",
+      "EPP_GMO_REGISTRY_HOST"
+    ],
+    "optional": [
+      "EPP_GMO_REGISTRY_CA_FILE",
+      "EPP_GMO_REGISTRY_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-godaddy-registry",
+    "upstream": "godaddy-registry",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_GODADDY_REGISTRY_ID",
+      "EPP_GODADDY_REGISTRY_PASSWORD",
+      "EPP_GODADDY_REGISTRY_CERT_FILE",
+      "EPP_GODADDY_REGISTRY_KEY_FILE",
+      "EPP_GODADDY_REGISTRY_ZONE",
+      "EPP_GODADDY_REGISTRY_HOST"
+    ],
+    "optional": [
+      "EPP_GODADDY_REGISTRY_CA_FILE",
+      "EPP_GODADDY_REGISTRY_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-google-registry",
+    "upstream": "google-registry",
+    "batchSize": 50,
+    "credentials": [
+      "EPP_GOOGLE_REGISTRY_ID",
+      "EPP_GOOGLE_REGISTRY_PASSWORD",
+      "EPP_GOOGLE_REGISTRY_CERT_FILE",
+      "EPP_GOOGLE_REGISTRY_KEY_FILE",
+      "EPP_GOOGLE_REGISTRY_ZONE",
+      "EPP_GOOGLE_REGISTRY_HOST"
+    ],
+    "optional": [
+      "EPP_GOOGLE_REGISTRY_CA_FILE",
+      "EPP_GOOGLE_REGISTRY_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-hkirc",
+    "upstream": "hkirc",
+    "batchSize": 1,
+    "credentials": [
+      "EPP_HKIRC_ID",
+      "EPP_HKIRC_PASSWORD",
+      "EPP_HKIRC_HOST"
+    ],
+    "optional": [
+      "EPP_HKIRC_CA_FILE",
+      "EPP_HKIRC_PORT",
+      "EPP_HKIRC_CERT_FILE",
+      "EPP_HKIRC_KEY_FILE",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-hostmaster-ua",
+    "upstream": "hostmaster-ua",
+    "batchSize": 10,
+    "credentials": [
+      "EPP_HOSTMASTER_UA_ID",
+      "EPP_HOSTMASTER_UA_PASSWORD",
+      "EPP_HOSTMASTER_UA_CERT_FILE",
+      "EPP_HOSTMASTER_UA_KEY_FILE"
+    ],
+    "optional": [
+      "EPP_HOSTMASTER_UA_CA_FILE",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 333,
+        "windowMs": 60000
+      },
+      {
+        "units": "requests",
+        "limit": 50,
+        "windowMs": 1000
+      }
+    ]
+  },
+  {
+    "id": "epp-identity-digital",
+    "upstream": "identity-digital",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_IDENTITY_DIGITAL_ID",
+      "EPP_IDENTITY_DIGITAL_PASSWORD",
+      "EPP_IDENTITY_DIGITAL_CERT_FILE",
+      "EPP_IDENTITY_DIGITAL_KEY_FILE",
+      "EPP_IDENTITY_DIGITAL_ZONE",
+      "EPP_IDENTITY_DIGITAL_HOST"
+    ],
+    "optional": [
+      "EPP_IDENTITY_DIGITAL_CA_FILE",
+      "EPP_IDENTITY_DIGITAL_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-internetnz",
+    "upstream": "internetnz",
+    "batchSize": 15,
+    "credentials": [
+      "EPP_INTERNETNZ_ID",
+      "EPP_INTERNETNZ_PASSWORD",
+      "EPP_INTERNETNZ_CERT_FILE",
+      "EPP_INTERNETNZ_KEY_FILE"
+    ],
+    "optional": [
+      "EPP_INTERNETNZ_CA_FILE",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-internetstiftelsen",
+    "upstream": "internetstiftelsen",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_INTERNETSTIFTELSEN_ID",
+      "EPP_INTERNETSTIFTELSEN_PASSWORD",
+      "EPP_INTERNETSTIFTELSEN_CERT_FILE",
+      "EPP_INTERNETSTIFTELSEN_KEY_FILE",
+      "EPP_INTERNETSTIFTELSEN_ZONE"
+    ],
+    "optional": [
+      "EPP_INTERNETSTIFTELSEN_CA_FILE",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "domains",
+        "limit": 120,
+        "windowMs": 60000
+      }
+    ]
+  },
+  {
+    "id": "epp-jprs",
+    "upstream": "jprs",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_JPRS_ID",
+      "EPP_JPRS_PASSWORD",
+      "EPP_JPRS_CERT_FILE",
+      "EPP_JPRS_KEY_FILE",
+      "EPP_JPRS_ZONE",
+      "EPP_JPRS_HOST"
+    ],
+    "optional": [
+      "EPP_JPRS_CA_FILE",
+      "EPP_JPRS_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-lemarit",
+    "upstream": "lemarit",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_LEMARIT_ID",
+      "EPP_LEMARIT_PASSWORD",
+      "EPP_LEMARIT_CERT_FILE",
+      "EPP_LEMARIT_KEY_FILE",
+      "EPP_LEMARIT_ZONE",
+      "EPP_LEMARIT_HOST"
+    ],
+    "optional": [
+      "EPP_LEMARIT_CA_FILE",
+      "EPP_LEMARIT_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-metaregistrar",
+    "upstream": "metaregistrar",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_METAREGISTRAR_ID",
+      "EPP_METAREGISTRAR_PASSWORD",
+      "EPP_METAREGISTRAR_ZONE",
+      "EPP_METAREGISTRAR_HOST"
+    ],
+    "optional": [
+      "EPP_METAREGISTRAR_CA_FILE",
+      "EPP_METAREGISTRAR_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-nic-chile",
+    "upstream": "nic-chile",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_NIC_CHILE_ID",
+      "EPP_NIC_CHILE_PASSWORD",
+      "EPP_NIC_CHILE_CERT_FILE",
+      "EPP_NIC_CHILE_KEY_FILE"
+    ],
+    "optional": [
+      "EPP_NIC_CHILE_CA_FILE",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-nixi",
+    "upstream": "nixi",
+    "batchSize": 2,
+    "credentials": [
+      "EPP_NIXI_ID",
+      "EPP_NIXI_PASSWORD",
+      "EPP_NIXI_CERT_FILE",
+      "EPP_NIXI_KEY_FILE",
+      "EPP_NIXI_HOST"
+    ],
+    "optional": [
+      "EPP_NIXI_CA_FILE",
+      "EPP_NIXI_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-nominet",
+    "upstream": "nominet",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_NOMINET_ID",
+      "EPP_NOMINET_PASSWORD"
+    ],
+    "optional": [
+      "EPP_NOMINET_CA_FILE",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-norid",
+    "upstream": "norid",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_NORID_ID",
+      "EPP_NORID_PASSWORD"
+    ],
+    "optional": [
+      "EPP_NORID_CA_FILE",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "domains",
+        "limit": 500,
+        "windowMs": 86400000
+      }
+    ]
+  },
+  {
+    "id": "epp-pandi",
+    "upstream": "pandi",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_PANDI_ID",
+      "EPP_PANDI_PASSWORD",
+      "EPP_PANDI_HOST"
+    ],
+    "optional": [
+      "EPP_PANDI_CA_FILE",
+      "EPP_PANDI_PORT",
+      "EPP_PANDI_CERT_FILE",
+      "EPP_PANDI_KEY_FILE",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-punktum",
+    "upstream": "punktum",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_PUNKTUM_ID",
+      "EPP_PUNKTUM_PASSWORD"
+    ],
+    "optional": [
+      "EPP_PUNKTUM_CA_FILE",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-registro-it",
+    "upstream": "registro-it",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_REGISTRO_IT_ID",
+      "EPP_REGISTRO_IT_PASSWORD"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "domains",
+        "limit": 20000,
+        "windowMs": 86400000
+      }
+    ],
+    "concurrency": 1
+  },
+  {
+    "id": "epp-registry-co",
+    "upstream": "centralnic-registry",
+    "batchSize": 50,
+    "credentials": [
+      "EPP_REGISTRY_CO_ID",
+      "EPP_REGISTRY_CO_PASSWORD"
+    ],
+    "optional": [
+      "EPP_REGISTRY_CO_CA_FILE",
+      "EPP_REGISTRY_CO_CERT_FILE",
+      "EPP_REGISTRY_CO_KEY_FILE",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 1,
+        "windowMs": 1000
+      }
+    ]
+  },
+  {
+    "id": "epp-ryce",
+    "upstream": "ryce",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_RYCE_ID",
+      "EPP_RYCE_PASSWORD",
+      "EPP_RYCE_CERT_FILE",
+      "EPP_RYCE_KEY_FILE",
+      "EPP_RYCE_ZONE",
+      "EPP_RYCE_HOST"
+    ],
+    "optional": [
+      "EPP_RYCE_CA_FILE",
+      "EPP_RYCE_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-saiyu",
+    "upstream": "saiyu",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_SAIYU_ID",
+      "EPP_SAIYU_PASSWORD",
+      "EPP_SAIYU_CERT_FILE",
+      "EPP_SAIYU_KEY_FILE",
+      "EPP_SAIYU_ZONE",
+      "EPP_SAIYU_HOST"
+    ],
+    "optional": [
+      "EPP_SAIYU_CA_FILE",
+      "EPP_SAIYU_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-sgnic",
+    "upstream": "sgnic",
+    "batchSize": 1,
+    "credentials": [
+      "EPP_SGNIC_ID",
+      "EPP_SGNIC_PASSWORD",
+      "EPP_SGNIC_HOST"
+    ],
+    "optional": [
+      "EPP_SGNIC_CA_FILE",
+      "EPP_SGNIC_PORT",
+      "EPP_SGNIC_CERT_FILE",
+      "EPP_SGNIC_KEY_FILE",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-sidn-business",
+    "upstream": "sidn-business",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_SIDN_BUSINESS_ID",
+      "EPP_SIDN_BUSINESS_PASSWORD",
+      "EPP_SIDN_BUSINESS_CERT_FILE",
+      "EPP_SIDN_BUSINESS_KEY_FILE",
+      "EPP_SIDN_BUSINESS_ZONE",
+      "EPP_SIDN_BUSINESS_HOST"
+    ],
+    "optional": [
+      "EPP_SIDN_BUSINESS_CA_FILE",
+      "EPP_SIDN_BUSINESS_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-sk-nic",
+    "upstream": "sk-nic",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_SK_NIC_ID",
+      "EPP_SK_NIC_PASSWORD"
+    ],
+    "optional": [
+      "EPP_SK_NIC_CA_FILE",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-tango",
+    "upstream": "tango",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_TANGO_ID",
+      "EPP_TANGO_PASSWORD",
+      "EPP_TANGO_CERT_FILE",
+      "EPP_TANGO_KEY_FILE",
+      "EPP_TANGO_ZONE",
+      "EPP_TANGO_HOST"
+    ],
+    "optional": [
+      "EPP_TANGO_CA_FILE",
+      "EPP_TANGO_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-teleinfo",
+    "upstream": "teleinfo",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_TELEINFO_ID",
+      "EPP_TELEINFO_PASSWORD",
+      "EPP_TELEINFO_CERT_FILE",
+      "EPP_TELEINFO_KEY_FILE",
+      "EPP_TELEINFO_ZONE",
+      "EPP_TELEINFO_HOST"
+    ],
+    "optional": [
+      "EPP_TELEINFO_CA_FILE",
+      "EPP_TELEINFO_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-tldbox",
+    "upstream": "tldbox",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_TLDBOX_ID",
+      "EPP_TLDBOX_PASSWORD",
+      "EPP_TLDBOX_CERT_FILE",
+      "EPP_TLDBOX_KEY_FILE",
+      "EPP_TLDBOX_ZONE",
+      "EPP_TLDBOX_HOST"
+    ],
+    "optional": [
+      "EPP_TLDBOX_CA_FILE",
+      "EPP_TLDBOX_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-tucows-registry",
+    "upstream": "tucows-registry",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_TUCOWS_REGISTRY_ID",
+      "EPP_TUCOWS_REGISTRY_PASSWORD",
+      "EPP_TUCOWS_REGISTRY_CERT_FILE",
+      "EPP_TUCOWS_REGISTRY_KEY_FILE",
+      "EPP_TUCOWS_REGISTRY_ZONE",
+      "EPP_TUCOWS_REGISTRY_HOST"
+    ],
+    "optional": [
+      "EPP_TUCOWS_REGISTRY_CA_FILE",
+      "EPP_TUCOWS_REGISTRY_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-verisign",
+    "upstream": "verisign",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_VERISIGN_ID",
+      "EPP_VERISIGN_PASSWORD",
+      "EPP_VERISIGN_CERT_FILE",
+      "EPP_VERISIGN_KEY_FILE",
+      "EPP_VERISIGN_ZONE",
+      "EPP_VERISIGN_HOST"
+    ],
+    "optional": [
+      "EPP_VERISIGN_CA_FILE",
+      "EPP_VERISIGN_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-vnnic",
+    "upstream": "vnnic",
+    "batchSize": 10,
+    "credentials": [
+      "EPP_VNNIC_ID",
+      "EPP_VNNIC_PASSWORD",
+      "EPP_VNNIC_CERT_FILE",
+      "EPP_VNNIC_KEY_FILE",
+      "EPP_VNNIC_HOST"
+    ],
+    "optional": [
+      "EPP_VNNIC_CA_FILE",
+      "EPP_VNNIC_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-whois-corp",
+    "upstream": "whois-corp",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_WHOIS_CORP_ID",
+      "EPP_WHOIS_CORP_PASSWORD",
+      "EPP_WHOIS_CORP_CERT_FILE",
+      "EPP_WHOIS_CORP_KEY_FILE",
+      "EPP_WHOIS_CORP_ZONE",
+      "EPP_WHOIS_CORP_HOST"
+    ],
+    "optional": [
+      "EPP_WHOIS_CORP_CA_FILE",
+      "EPP_WHOIS_CORP_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-zarc",
+    "upstream": "zarc",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_ZARC_ID",
+      "EPP_ZARC_PASSWORD",
+      "EPP_ZARC_CERT_FILE",
+      "EPP_ZARC_KEY_FILE",
+      "EPP_ZARC_ZONE",
+      "EPP_ZARC_HOST"
+    ],
+    "optional": [
+      "EPP_ZARC_CA_FILE",
+      "EPP_ZARC_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "epp-zdns",
+    "upstream": "zdns",
+    "batchSize": 5,
+    "credentials": [
+      "EPP_ZDNS_ID",
+      "EPP_ZDNS_PASSWORD",
+      "EPP_ZDNS_CERT_FILE",
+      "EPP_ZDNS_KEY_FILE",
+      "EPP_ZDNS_ZONE",
+      "EPP_ZDNS_HOST"
+    ],
+    "optional": [
+      "EPP_ZDNS_CA_FILE",
+      "EPP_ZDNS_PORT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "eurodns",
+    "upstream": "eurodns",
+    "batchSize": 10,
+    "credentials": [
+      "EURODNS_APP_ID",
+      "EURODNS_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 10,
+        "windowMs": 10000
+      }
+    ],
+    "minIntervalMs": 1050,
+    "concurrency": 1
+  },
+  {
+    "id": "eurodns-agent",
+    "upstream": "eurodns",
+    "batchSize": 10,
+    "credentials": [
+      "EURODNS_AGENT_LOGIN",
+      "EURODNS_AGENT_PASSWORD"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 10,
+        "windowMs": 10000
+      }
+    ],
+    "minIntervalMs": 1050,
+    "concurrency": 1
+  },
+  {
+    "id": "forgekit",
+    "upstream": "rdap",
+    "batchSize": 50,
+    "credentials": [
+      "FORGEKIT_APIFY_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerBatch": 8,
+    "metered": true,
+    "concurrency": 1
+  },
+  {
+    "id": "gandi-rpc",
+    "upstream": "gandi",
+    "batchSize": 20,
+    "credentials": [
+      "GANDI_RPC_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "minIntervalMs": 75
+  },
+  {
+    "id": "gatehills",
+    "upstream": "gatehills",
+    "batchSize": 30,
+    "credentials": [
+      "GATEHILLS_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 20,
+        "windowMs": 60000
+      }
+    ],
+    "concurrency": 1
+  },
+  {
+    "id": "gethosted",
+    "upstream": "gethosted",
+    "batchSize": 10,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "getnamedot",
+    "upstream": "rdap",
+    "batchSize": 20,
+    "credentials": [],
+    "optional": [
+      "GETNAMEDOT_API_KEY",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "domains",
+        "limit": 200,
+        "windowMs": 86400000
+      },
+      {
+        "units": "requests",
+        "limit": 60,
+        "windowMs": 60000
+      }
+    ]
+  },
+  {
+    "id": "globalhostia",
+    "upstream": "globalhostia",
+    "batchSize": 10,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "domains",
+        "limit": 10,
+        "windowMs": 60000
+      }
+    ]
+  },
+  {
+    "id": "godaddy",
+    "upstream": "godaddy",
+    "batchSize": 25,
+    "credentials": [
+      "GODADDY_PAT"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 60,
+        "windowMs": 60000
+      }
+    ],
+    "requestsPerBatch": 2
+  },
+  {
+    "id": "godaddy-mcp",
+    "upstream": "godaddy",
+    "batchSize": 50,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerBatch": 8
+  },
+  {
+    "id": "heberjahiz",
+    "upstream": "logicboxes",
+    "batchSize": 5,
+    "credentials": [
+      "HEBERJAHIZ_USER_ID",
+      "HEBERJAHIZ_API_KEY"
+    ],
+    "optional": [
+      "HEBERJAHIZ_IDN_LANGUAGE",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "hosting-de",
+    "upstream": "hosting-de",
+    "batchSize": 10,
+    "credentials": [
+      "HOSTING_DE_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "hostinger",
+    "upstream": "hostinger",
+    "batchSize": 10,
+    "credentials": [
+      "HOSTINGER_API_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "domains",
+        "limit": 90,
+        "windowMs": 60000
+      }
+    ]
+  },
+  {
+    "id": "http-net",
+    "upstream": "http-net",
+    "batchSize": 10,
+    "credentials": [
+      "HTTP_NET_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "concurrency": 1
+  },
+  {
+    "id": "hunter-domains",
+    "upstream": "hunter.domains",
+    "batchSize": 20,
+    "credentials": [
+      "HUNTER_DOMAINS_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 30,
+        "windowMs": 60000
+      },
+      {
+        "units": "requests",
+        "limit": 1000,
+        "windowMs": 86400000
+      },
+      {
+        "units": "domains",
+        "limit": 200,
+        "windowMs": 3600000
+      }
+    ]
+  },
+  {
+    "id": "impakt-rapidapi",
+    "upstream": "impakt",
+    "batchSize": 12,
+    "credentials": [
+      "IMPAKT_RAPIDAPI_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "metered": true
+  },
+  {
+    "id": "indo-domains",
+    "upstream": "indo-domains",
+    "batchSize": 60,
+    "credentials": [
+      "INDO_DOMAINS_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 120,
+        "windowMs": 60000
+      }
+    ],
+    "concurrency": 1
+  },
+  {
+    "id": "instadomain",
+    "upstream": "opensrs",
+    "batchSize": 50,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "instant-domain-search",
+    "upstream": "instant-domain-search",
+    "batchSize": 50,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerBatch": 8
+  },
+  {
+    "id": "internetnz",
+    "upstream": "internetnz",
+    "batchSize": 5,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "interweb",
+    "upstream": "interweb",
+    "batchSize": 10,
+    "credentials": [],
+    "optional": [
+      "INTERWEB_API_KEY",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "domains",
+        "limit": 60,
+        "windowMs": 3600000
+      },
+      {
+        "units": "requests",
+        "limit": 30,
+        "windowMs": 60000
+      }
+    ]
+  },
+  {
+    "id": "inwx",
+    "upstream": "inwx",
+    "batchSize": 10,
+    "credentials": [
+      "INWX_USER",
+      "INWX_PASSWORD"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "concurrency": 1
+  },
+  {
+    "id": "justdomain",
+    "upstream": "justdomain",
+    "batchSize": 200,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "kleap",
+    "upstream": "kleap",
+    "batchSize": 5,
+    "credentials": [
+      "KLEAP_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerDomain": 1,
+    "concurrency": 1
+  },
+  {
+    "id": "kmerhosting",
+    "upstream": "kmerhosting",
+    "batchSize": 20,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 20,
+        "windowMs": 60000
+      }
+    ]
+  },
+  {
+    "id": "knipp",
+    "upstream": "knipp",
+    "batchSize": 5,
+    "credentials": [
+      "KNIPP_CUSTOMER_ID",
+      "KNIPP_PERSON_ID",
+      "KNIPP_ATP"
+    ],
+    "optional": [
+      "KNIPP_IDN_LANGUAGE",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 5000,
+        "windowMs": 86400000
+      }
+    ],
+    "requestsPerDomain": 1,
+    "concurrency": 1
+  },
+  {
+    "id": "lemon-domains",
+    "upstream": "lemon-domains",
+    "batchSize": 25,
+    "credentials": [],
+    "optional": [
+      "LEMON_DOMAINS_TOKEN",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "domains",
+        "limit": 10000,
+        "windowMs": 86400000
+      }
+    ]
+  },
+  {
+    "id": "lexsynergy",
+    "upstream": "lexsynergy",
+    "batchSize": 20,
+    "credentials": [
+      "LEXSYNERGY_KEY",
+      "LEXSYNERGY_SECRET"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "logicboxes",
+    "upstream": "logicboxes",
+    "batchSize": 5,
+    "credentials": [
+      "LOGICBOXES_USER_ID",
+      "LOGICBOXES_API_KEY"
+    ],
+    "optional": [
+      "LOGICBOXES_IDN_LANGUAGE",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "metaregistrar",
+    "upstream": "metaregistrar",
+    "batchSize": 5,
+    "credentials": [
+      "METAREGISTRAR_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "mooninc",
+    "upstream": "vercel",
+    "batchSize": 50,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 60,
+        "windowMs": 60000
+      }
+    ]
+  },
+  {
+    "id": "muumuu-domain",
+    "upstream": "GMO / JPRS / eNom",
+    "batchSize": 5,
+    "credentials": [
+      "MUUMUU_DOMAIN_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "minIntervalMs": 500
+  },
+  {
+    "id": "name-ai",
+    "upstream": "name-ai",
+    "batchSize": 20,
+    "credentials": [],
+    "optional": [
+      "NAMEAI_PRICING_TOKEN",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "domains",
+        "limit": 60,
+        "windowMs": 60000
+      },
+      {
+        "units": "requests",
+        "limit": 40,
+        "windowMs": 60000
+      }
+    ]
+  },
+  {
+    "id": "namebay",
+    "upstream": "namebay",
+    "batchSize": 10,
+    "credentials": [
+      "NAMEBAY_LOGIN",
+      "NAMEBAY_PASSWORD"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "namebeta",
+    "upstream": "namebeta",
+    "batchSize": 50,
+    "credentials": [
+      "NAMEBETA_API_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "metered": true
+  },
+  {
+    "id": "namecheap",
+    "upstream": "namecheap",
+    "batchSize": 50,
+    "credentials": [
+      "NAMECHEAP_API_USER",
+      "NAMECHEAP_API_KEY",
+      "NAMECHEAP_CLIENT_IP"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 50,
+        "windowMs": 60000
+      },
+      {
+        "units": "requests",
+        "limit": 700,
+        "windowMs": 3600000
+      },
+      {
+        "units": "requests",
+        "limit": 8000,
+        "windowMs": 86400000
+      }
+    ]
+  },
+  {
+    "id": "namecheap-mcp",
+    "upstream": "namecheap",
+    "batchSize": 20,
+    "credentials": [
+      "NAMECHEAP_MCP_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerBatch": 8
+  },
+  {
+    "id": "namecom",
+    "upstream": "namecom",
+    "batchSize": 50,
+    "credentials": [
+      "NAMECOM_USERNAME",
+      "NAMECOM_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 20,
+        "windowMs": 1000
+      }
+    ]
+  },
+  {
+    "id": "namecrane",
+    "upstream": "namecrane",
+    "batchSize": 50,
+    "credentials": [
+      "NAMECRANE_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "namefi",
+    "upstream": "namefi",
+    "batchSize": 20,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 60,
+        "windowMs": 60000
+      }
+    ]
+  },
+  {
+    "id": "namemyapp",
+    "upstream": "dynadot",
+    "batchSize": 50,
+    "credentials": [],
+    "optional": [
+      "NAMEMYAPP_API_KEY",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 200,
+        "windowMs": 3600000
+      }
+    ]
+  },
+  {
+    "id": "namepico",
+    "upstream": "namepico",
+    "batchSize": 10,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 8,
+        "windowMs": 60000
+      },
+      {
+        "units": "domains",
+        "limit": 300,
+        "windowMs": 3600000
+      }
+    ],
+    "concurrency": 1
+  },
+  {
+    "id": "namesilo",
+    "upstream": "namesilo",
+    "batchSize": 40,
+    "credentials": [
+      "NAMESILO_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "minIntervalMs": 2000
+  },
+  {
+    "id": "namesrs",
+    "upstream": "namesrs",
+    "batchSize": 20,
+    "credentials": [
+      "NAMESRS_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "concurrency": 1
+  },
+  {
+    "id": "namestation",
+    "upstream": "namestation",
+    "batchSize": 50,
+    "credentials": [
+      "NAMESTATION_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "metered": true
+  },
+  {
+    "id": "netearthone",
+    "upstream": "logicboxes",
+    "batchSize": 5,
+    "credentials": [
+      "NETEARTHONE_USER_ID",
+      "NETEARTHONE_API_KEY"
+    ],
+    "optional": [
+      "NETEARTHONE_IDN_LANGUAGE",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "netim",
+    "upstream": "netim",
+    "batchSize": 10,
+    "credentials": [
+      "NETIM_SESSION_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "domains",
+        "limit": 5000,
+        "windowMs": 86400000
+      }
+    ]
+  },
+  {
+    "id": "neubox",
+    "upstream": "neubox",
+    "batchSize": 10,
+    "credentials": [
+      "NEUBOX_API_KEY",
+      "NEUBOX_API_SECRET",
+      "NEUBOX_USER_EMAIL"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "domains",
+        "limit": 10,
+        "windowMs": 60000
+      }
+    ]
+  },
+  {
+    "id": "nextname",
+    "upstream": "nextname",
+    "batchSize": 3,
+    "credentials": [
+      "NEXTNAME_API_KEY"
+    ],
+    "optional": [
+      "NEXTNAME_IDN_LANGUAGE",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 60,
+        "windowMs": 60000
+      }
+    ],
+    "requestsPerBatch": 1
+  },
+  {
+    "id": "nicenic",
+    "upstream": "nicenic",
+    "batchSize": 5,
+    "credentials": [
+      "NICENIC_USERNAME",
+      "NICENIC_API_SECRET"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "minIntervalMs": 500
+  },
+  {
+    "id": "nordname",
+    "upstream": "nordname",
+    "batchSize": 10,
+    "credentials": [
+      "NORDNAME_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "nowcn",
+    "upstream": "nowcn",
+    "batchSize": 20,
+    "credentials": [
+      "NOWCN_MCP_PATH"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "concurrency": 1
+  },
+  {
+    "id": "nymwell-lookup",
+    "upstream": "iana-rdap",
+    "batchSize": 300,
+    "credentials": [],
+    "optional": [
+      "NYMWELL_KEY",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "domains",
+        "limit": 300,
+        "windowMs": 60000
+      }
+    ]
+  },
+  {
+    "id": "onymu",
+    "upstream": "onymu",
+    "batchSize": 25,
+    "credentials": [
+      "ONYMU_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 60,
+        "windowMs": 60000
+      },
+      {
+        "units": "requests",
+        "limit": 600,
+        "windowMs": 3600000
+      }
+    ],
+    "requestsPerBatch": 8
+  },
+  {
+    "id": "openkrill",
+    "upstream": "cloudflare/iana-rdap",
+    "batchSize": 5,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 60,
+        "windowMs": 60000
+      },
+      {
+        "units": "requests",
+        "limit": 2500,
+        "windowMs": 86400000
+      }
+    ],
+    "requestsPerBatch": 8
+  },
+  {
+    "id": "openprovider",
+    "upstream": "openprovider",
+    "batchSize": 10,
+    "credentials": [
+      "OPENPROVIDER_TOKEN"
+    ],
+    "optional": [
+      "OPENPROVIDER_IDN_SCRIPT",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "opusdns",
+    "upstream": "opusdns",
+    "batchSize": 25,
+    "credentials": [
+      "OPUSDNS_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerBatch": 2
+  },
+  {
+    "id": "orbitfour",
+    "upstream": "orbitfour",
+    "batchSize": 10,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "pointer-gr",
+    "upstream": "pointer-gr",
+    "batchSize": 10,
+    "credentials": [
+      "POINTER_GR_USERNAME",
+      "POINTER_GR_PASSWORD"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerBatch": 2,
+    "requestsPerDomain": 1,
+    "concurrency": 1
+  },
+  {
+    "id": "porkbun",
+    "upstream": "porkbun",
+    "batchSize": 25,
+    "credentials": [
+      "PORKBUN_API_KEY",
+      "PORKBUN_SECRET_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "domains",
+        "limit": 200,
+        "windowMs": 60000
+      },
+      {
+        "units": "domains",
+        "limit": 1000,
+        "windowMs": 10800000
+      },
+      {
+        "units": "requests",
+        "limit": 20,
+        "windowMs": 60000
+      }
+    ]
+  },
+  {
+    "id": "primonym",
+    "upstream": "primonym",
+    "batchSize": 20,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "domains",
+        "limit": 200,
+        "windowMs": 60000
+      },
+      {
+        "units": "requests",
+        "limit": 30,
+        "windowMs": 600000
+      },
+      {
+        "units": "requests",
+        "limit": 300,
+        "windowMs": 86400000
+      }
+    ],
+    "requestsPerDomain": 1
+  },
+  {
+    "id": "pscloud-kz",
+    "upstream": "pscloud",
+    "batchSize": 5,
+    "credentials": [
+      "PSCLOUD_KZ_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "pscloud-kz-rpc",
+    "upstream": "pscloud",
+    "batchSize": 5,
+    "credentials": [
+      "PSCLOUD_KZ_API_USER",
+      "PSCLOUD_KZ_API_PASSWORD"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "pscloud-uz",
+    "upstream": "pscloud",
+    "batchSize": 3,
+    "credentials": [
+      "PSCLOUD_UZ_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "rapidapi-helenis",
+    "upstream": "helenis",
+    "batchSize": 50,
+    "credentials": [
+      "HELENIS_RAPIDAPI_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "metered": true
+  },
+  {
+    "id": "rarist",
+    "upstream": "Rarist and partner registrars",
+    "batchSize": 20,
+    "credentials": [
+      "RARIST_API_KEY"
+    ],
+    "optional": [
+      "RARIST_SUGGEST_MODE",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "windowMs": 60000,
+        "limit": 40
+      },
+      {
+        "units": "requests",
+        "windowMs": 3600000,
+        "limit": 600
+      }
+    ],
+    "metered": true
+  },
+  {
+    "id": "rdapapi",
+    "upstream": "rdap",
+    "batchSize": 10,
+    "credentials": [
+      "RDAPAPI_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "metered": true
+  },
+  {
+    "id": "realtime-register",
+    "upstream": "realtime-register",
+    "batchSize": 10,
+    "credentials": [
+      "REALTIME_REGISTER_API_KEY"
+    ],
+    "optional": [
+      "REALTIME_REGISTER_CUSTOMER",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "minIntervalMs": 1000,
+    "concurrency": 1
+  },
+  {
+    "id": "regery",
+    "upstream": "regery",
+    "batchSize": 10,
+    "credentials": [
+      "REGERY_API_KEY",
+      "REGERY_API_SECRET"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "registry-ug",
+    "upstream": "registry-ug",
+    "batchSize": 2,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 6,
+        "windowMs": 60000
+      }
+    ],
+    "metered": true,
+    "concurrency": 1
+  },
+  {
+    "id": "regru",
+    "upstream": "regru",
+    "batchSize": 9,
+    "credentials": [
+      "REGRU_USERNAME",
+      "REGRU_PASSWORD"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "minIntervalMs": 1000,
+    "concurrency": 1
+  },
+  {
+    "id": "regway",
+    "upstream": "logicboxes",
+    "batchSize": 5,
+    "credentials": [
+      "REGWAY_USER_ID",
+      "REGWAY_API_KEY"
+    ],
+    "optional": [
+      "REGWAY_IDN_LANGUAGE",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerDomain": 1
+  },
+  {
+    "id": "remotify",
+    "upstream": "rdap",
+    "batchSize": 20,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_DISCOVERY_API_KEY",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 30,
+        "windowMs": 60000
+      }
+    ]
+  },
+  {
+    "id": "resellbiz",
+    "upstream": "logicboxes",
+    "batchSize": 5,
+    "credentials": [
+      "RESELLBIZ_USER_ID",
+      "RESELLBIZ_API_KEY"
+    ],
+    "optional": [
+      "RESELLBIZ_IDN_LANGUAGE",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerDomain": 1
+  },
+  {
+    "id": "resellerclub",
+    "upstream": "logicboxes",
+    "batchSize": 5,
+    "credentials": [
+      "RESELLERCLUB_USER_ID",
+      "RESELLERCLUB_API_KEY"
+    ],
+    "optional": [
+      "RESELLERCLUB_IDN_LANGUAGE",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "resellerclub-india",
+    "upstream": "logicboxes",
+    "batchSize": 5,
+    "credentials": [
+      "RESELLERCLUB_INDIA_USER_ID",
+      "RESELLERCLUB_INDIA_API_KEY"
+    ],
+    "optional": [
+      "RESELLERCLUB_INDIA_IDN_LANGUAGE",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "scaleway",
+    "upstream": "scaleway",
+    "batchSize": 10,
+    "credentials": [
+      "SCW_SECRET_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "searchwire",
+    "upstream": "rdap",
+    "batchSize": 50,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 20,
+        "windowMs": 86400000
+      }
+    ]
+  },
+  {
+    "id": "spacelama",
+    "upstream": "spacelama",
+    "batchSize": 32,
+    "credentials": [
+      "SPACELAMA_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "minIntervalMs": 1000,
+    "concurrency": 1
+  },
+  {
+    "id": "spaceship",
+    "upstream": "spaceship",
+    "batchSize": 20,
+    "credentials": [
+      "SPACESHIP_API_KEY",
+      "SPACESHIP_API_SECRET"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "minIntervalMs": 1000
+  },
+  {
+    "id": "spaceship-mcp",
+    "upstream": "spaceship",
+    "batchSize": 20,
+    "credentials": [
+      "SPACESHIP_MCP_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerBatch": 8
+  },
+  {
+    "id": "stabledomains",
+    "upstream": "stabledomains",
+    "batchSize": 50,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "startreseller",
+    "upstream": "logicboxes",
+    "batchSize": 5,
+    "credentials": [
+      "STARTRESELLER_USER_ID",
+      "STARTRESELLER_API_KEY"
+    ],
+    "optional": [
+      "STARTRESELLER_IDN_LANGUAGE",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerDomain": 1,
+    "minIntervalMs": 250,
+    "concurrency": 1
+  },
+  {
+    "id": "swhosting",
+    "upstream": "swhosting",
+    "batchSize": 4,
+    "credentials": [
+      "SWHOSTING_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 12,
+        "windowMs": 60000
+      }
+    ],
+    "requestsPerDomain": 1,
+    "concurrency": 1
+  },
+  {
+    "id": "synergy-wholesale",
+    "upstream": "synergy-wholesale",
+    "batchSize": 30,
+    "credentials": [
+      "SYNERGY_RESELLER_ID",
+      "SYNERGY_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "tldbench",
+    "upstream": "tldbench",
+    "batchSize": 50,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "domains",
+        "limit": 60,
+        "windowMs": 60000
+      },
+      {
+        "units": "requests",
+        "limit": 120,
+        "windowMs": 60000
+      }
+    ]
+  },
+  {
+    "id": "tlders",
+    "upstream": "rdap",
+    "batchSize": 100,
+    "credentials": [
+      "TLDERS_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "tpp-legacy",
+    "upstream": "tpp",
+    "batchSize": 10,
+    "credentials": [
+      "TPP_ACCOUNT_NO",
+      "TPP_USER_ID",
+      "TPP_PASSWORD"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerBatch": 2,
+    "metered": true,
+    "concurrency": 1
+  },
+  {
+    "id": "transip",
+    "upstream": "transip",
+    "batchSize": 20,
+    "credentials": [
+      "TRANSIP_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 1000,
+        "windowMs": 900000
+      }
+    ]
+  },
+  {
+    "id": "truehost",
+    "upstream": "Truehost",
+    "batchSize": 5,
+    "credentials": [
+      "TRUEHOST_USERNAME",
+      "TRUEHOST_API_KEY"
+    ],
+    "optional": [
+      "TRUEHOST_CURRENCY",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "minIntervalMs": 500
+  },
+  {
+    "id": "truehost-ke",
+    "upstream": "Truehost",
+    "batchSize": 5,
+    "credentials": [
+      "TRUEHOST_KE_USERNAME",
+      "TRUEHOST_KE_API_KEY"
+    ],
+    "optional": [
+      "TRUEHOST_KE_CURRENCY",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "minIntervalMs": 500
+  },
+  {
+    "id": "ud-reselling",
+    "upstream": "ud-reselling",
+    "batchSize": 32,
+    "credentials": [
+      "UD_RESELLING_LOGIN",
+      "UD_RESELLING_PASSWORD"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "domains",
+        "limit": 40,
+        "windowMs": 60000
+      }
+    ],
+    "concurrency": 1
+  },
+  {
+    "id": "uidomains",
+    "upstream": "uidomains",
+    "batchSize": 25,
+    "credentials": [
+      "UIDOMAINS_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 60,
+        "windowMs": 3600000
+      },
+      {
+        "units": "requests",
+        "limit": 500,
+        "windowMs": 86400000
+      }
+    ]
+  },
+  {
+    "id": "unique-domains-investor",
+    "upstream": "unique-domains",
+    "batchSize": 50,
+    "credentials": [
+      "UNIQUE_DOMAINS_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "metered": true
+  },
+  {
+    "id": "unstoppable",
+    "upstream": "unstoppable",
+    "batchSize": 10,
+    "credentials": [
+      "UNSTOPPABLE_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "unstoppable-reseller",
+    "upstream": "unstoppable",
+    "batchSize": 50,
+    "credentials": [
+      "UNSTOPPABLE_RESELLER_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "value-domain",
+    "upstream": "GMO",
+    "batchSize": 5,
+    "credentials": [
+      "VALUE_DOMAIN_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "minIntervalMs": 500
+  },
+  {
+    "id": "variomedia",
+    "upstream": "variomedia",
+    "batchSize": 10,
+    "credentials": [
+      "VARIOMEDIA_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "concurrency": 1
+  },
+  {
+    "id": "vebonix",
+    "upstream": "logicboxes",
+    "batchSize": 5,
+    "credentials": [
+      "VEBONIX_USER_ID",
+      "VEBONIX_API_KEY"
+    ],
+    "optional": [
+      "VEBONIX_IDN_LANGUAGE",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "vee3",
+    "upstream": "namecheap",
+    "batchSize": 10,
+    "credentials": [
+      "VEE3_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "metered": true
+  },
+  {
+    "id": "vercel",
+    "upstream": "vercel",
+    "batchSize": 200,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "virtualname",
+    "upstream": "tecnocratica",
+    "batchSize": 3,
+    "credentials": [
+      "VIRTUALNAME_TOKEN"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 1000,
+        "windowMs": 3600000
+      }
+    ],
+    "requestsPerBatch": 1
+  },
+  {
+    "id": "webnames-ru",
+    "upstream": "regtime",
+    "batchSize": 50,
+    "credentials": [
+      "WEBNAMES_RU_USERNAME",
+      "WEBNAMES_RU_PASSWORD"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 60,
+        "windowMs": 1800000
+      }
+    ],
+    "concurrency": 1
+  },
+  {
+    "id": "wedos",
+    "upstream": "wedos",
+    "batchSize": 12,
+    "credentials": [
+      "WEDOS_USER",
+      "WEDOS_WAPI_PASSWORD"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 100,
+        "windowMs": 3600000
+      }
+    ]
+  },
+  {
+    "id": "west-cn",
+    "upstream": "West.cn",
+    "batchSize": 5,
+    "credentials": [
+      "WEST_CN_USERNAME",
+      "WEST_CN_API_PASSWORD"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "minIntervalMs": 250
+  },
+  {
+    "id": "west-cn-v4",
+    "upstream": "West.cn",
+    "batchSize": 5,
+    "credentials": [
+      "WEST_CN_V4_ACCESS_KEY_ID",
+      "WEST_CN_V4_ACCESS_KEY_SECRET"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerDomain": 1,
+    "minIntervalMs": 250,
+    "metered": true,
+    "concurrency": 1
+  },
+  {
+    "id": "west-xyz",
+    "upstream": "West.cn",
+    "batchSize": 5,
+    "credentials": [
+      "WEST_XYZ_ACCESS_KEY_ID",
+      "WEST_XYZ_ACCESS_KEY_SECRET"
+    ],
+    "optional": [
+      "WEST_XYZ_PRICE_TIER",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerDomain": 2,
+    "minIntervalMs": 250,
+    "metered": true,
+    "concurrency": 1
+  },
+  {
+    "id": "who-vn",
+    "upstream": "who-vn",
+    "batchSize": 25,
+    "credentials": [],
+    "optional": [
+      "WHO_VN_API_KEY",
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 5,
+        "windowMs": 3600000
+      }
+    ],
+    "concurrency": 1
+  },
+  {
+    "id": "whois-com",
+    "upstream": "logicboxes",
+    "batchSize": 5,
+    "credentials": [
+      "WHOIS_COM_USER_ID",
+      "WHOIS_COM_API_KEY"
+    ],
+    "optional": [
+      "WHOIS_COM_IDN_LANGUAGE",
+      "DOMAIN_MCP_TOOLS"
+    ]
+  },
+  {
+    "id": "whois-info-tr",
+    "upstream": "whois-info-tr",
+    "batchSize": 10,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 60,
+        "windowMs": 60000
+      },
+      {
+        "units": "domains",
+        "limit": 40,
+        "windowMs": 60000
+      }
+    ],
+    "requestsPerBatch": 8
+  },
+  {
+    "id": "whoisfreaks",
+    "upstream": "whoisfreaks",
+    "batchSize": 50,
+    "credentials": [
+      "WHOISFREAKS_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 5,
+        "windowMs": 60000
+      }
+    ],
+    "metered": true
+  },
+  {
+    "id": "winnr",
+    "upstream": "winnr",
+    "batchSize": 100,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "requestsPerBatch": 8,
+    "concurrency": 1
+  },
+  {
+    "id": "zero-link",
+    "upstream": "zero-link",
+    "batchSize": 10,
+    "credentials": [
+      "ZERO_LINK_API_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "limit": 60,
+        "windowMs": 60000
+      }
+    ],
+    "requestsPerBatch": 1
+  },
+  {
+    "id": "zoneproof",
+    "upstream": "zoneproof",
+    "batchSize": 20,
+    "credentials": [
+      "ZONEPROOF_KEY"
+    ],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ],
+    "rateLimits": [
+      {
+        "units": "requests",
+        "windowMs": 1000,
+        "limit": 5
+      }
+    ],
+    "metered": true
+  },
+  {
+    "id": "zonewright",
+    "upstream": "zonewright",
+    "batchSize": 25,
+    "credentials": [],
+    "optional": [
+      "DOMAIN_MCP_TOOLS"
+    ]
+  }
+]

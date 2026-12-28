@@ -1,0 +1,556 @@
+[
+  {
+    "id": "xxapi",
+    "aliases": [
+      "小小API",
+      "XiaoXiao API"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS JSON",
+    "tlds": "Vendor advertises WHOIS for over 1,000 suffixes. Actual availability unknown.",
+    "idn": "unknown",
+    "evidence": "Indexed WHOIS, up to three days old. Per-seller catalog amounts with source timestamps when supplied. Unit currency retained. Annual term and fee treatment unspecified.",
+    "auth": "No key. Provider usage terms apply.",
+    "env": [],
+    "fees": "Free per API catalog",
+    "quotas": "150 queries/s for cached WHOIS, 50/s for price comparison. Local cap 50 requests/s combined.",
+    "batchSize": 1,
+    "restrictions": "Explicit individual lookups only. Ensure permission for third-party data and competing products. No harvesting, sublicensing, or resale.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosts-sz3.ts"
+    ],
+    "tests": [
+      "tests/hosts-sz3.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "operator": "Shandong Yunque Network Technology Co., Ltd.",
+    "upstream": "xxapi",
+    "links": [
+      "https://xxapi.cn/market?category_id=6",
+      "https://xxapi.cn/doc/whois",
+      "https://xxapi.cn/doc/getDomainRegistrarList",
+      "https://xxapi.cn/doc/getRegistrarDomainPrice",
+      "https://xxapi.cn/terms"
+    ],
+    "operation": "v2 GET whois and getDomainRegistrarList",
+    "capabilities": [
+      "check",
+      "estimate"
+    ],
+    "reason": "Published read endpoints provide cached registration hints and compare suffix charges by seller including ChinaSource. The per-seller view is redundant. Preserve unknown price terms."
+  },
+  {
+    "id": "xxapi-realtime",
+    "aliases": [
+      "小小API realtimewhois"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS JSON",
+    "tlds": "Vendor advertises WHOIS for over 1,000 suffixes. Actual availability unknown.",
+    "idn": "unknown",
+    "evidence": "Uncached WHOIS supports active registration evidence only. Missing data cannot confirm availability.",
+    "auth": "Account with an applicable paid package. Bearer API key.",
+    "env": [
+      "XXAPI_KEY"
+    ],
+    "fees": "Test product lists CNY 1 for 10 billed requests. Monthly options. Confirm terms before use.",
+    "quotas": "100 queries/s, plus subscription limits.",
+    "batchSize": 1,
+    "restrictions": "Explicit individual lookups only. Ensure permission for third-party data and competing products. No harvesting, sublicensing, or resale.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosts-sz3.ts"
+    ],
+    "tests": [
+      "tests/hosts-sz3.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "operator": "Shandong Yunque Network Technology Co., Ltd.",
+    "upstream": "xxapi",
+    "links": [
+      "https://xxapi.cn/doc/realtimewhois",
+      "https://xxapi.cn/terms"
+    ],
+    "operation": "v2 GET realtimewhois",
+    "capabilities": [
+      "check"
+    ],
+    "reason": "Separate paid operation explicitly removes the three-day upstream cache. Same operator as xxapi."
+  },
+  {
+    "id": "sitehost",
+    "operator": "SiteHost New Zealand",
+    "aliases": [
+      "SiteHost SRS"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS JSON",
+    "tlds": "SiteHost extensions including .nz and .com. Full list unknown.",
+    "idn": "unknown",
+    "evidence": "Registrar indication only. Upstream registry freshness unknown. Quote requests 12 months, no returned currency, confirmed minimum or mandatory fee breakdown.",
+    "auth": "Account API key in query string. Client ID required for multi-extension check, suggestions and price. Without it, individual checks only.",
+    "env": [
+      "SITEHOST_API_KEY",
+      "SITEHOST_CLIENT_ID"
+    ],
+    "fees": "unknown, conservatively gated as metered",
+    "quotas": "Service limit unknown. At most five names grouped per label, serial calls and regular tool budget.",
+    "batchSize": 5,
+    "restrictions": "Suppress URL logging. Share only a generated label with suggestion requests. No CLI inventory without published permission.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosts-sz3.ts"
+    ],
+    "tests": [
+      "tests/hosts-sz3.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "upstream": "sitehost",
+    "links": [
+      "https://sitehost.nz/services/sitehost-api",
+      "https://docs.sitehost.nz/api/v1.5/?path=%2Fsrs",
+      "https://docs.sitehost.nz/api/v1.5/?action=GET&path=%2Fsrs%2Fdomain_available",
+      "https://docs.sitehost.nz/api/v1.5/?action=GET&path=%2Fsrs%2Fdomain_tlds_available",
+      "https://docs.sitehost.nz/api/v1.5/?action=GET&path=%2Fsrs%2Fget_domain_price",
+      "https://docs.sitehost.nz/developer-notes/",
+      "https://docs.sitehost.nz/versioning/",
+      "https://kb.sitehost.nz/developers/api",
+      "https://webslice.com/domains"
+    ],
+    "operation": "v1.5 GET /srs/domain_available, domain_tlds_available with suggest flag, get_domain_price",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "suggest"
+    ],
+    "reason": "First-party API documents registration checks, suggestions and domain prices. Prefer the specific check over contact-bearing WHOIS. Webslice links SiteHost by support address, independent access to Webslice remains unverified."
+  },
+  {
+    "id": "webslice-beta",
+    "operator": "Webslice International",
+    "aliases": [
+      "IANA 4020"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS website",
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Private beta",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "unblock": "Obtain the Webslice beta documentation confirming availability, permission and response schema.",
+    "upstream": "webslice-beta",
+    "links": [
+      "https://webslice.com/domains"
+    ],
+    "operation": "Private beta domain service, version unknown",
+    "capabilities": [],
+    "reason": "Domain service is advertised as a private beta. No Webslice API contract linked. SiteHost provides a separate API."
+  },
+  {
+    "id": "freeparking-nz",
+    "operator": "Freeparking Limited",
+    "aliases": [
+      "IANA 1583",
+      "webdrive.co.nz"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS website",
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "unblock": "n/a",
+    "upstream": "crazy-domains",
+    "links": [
+      "https://www.freeparking.co.nz/ppc/domain-names"
+    ],
+    "operation": "Retail domain search referral, unversioned",
+    "capabilities": [],
+    "reason": "Freeparking now links the Crazy Domains New Zealand search product. No additional upstream search contract here."
+  },
+  {
+    "id": "webhero-form",
+    "operator": "Webhero",
+    "aliases": [
+      "IANA 112"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS website",
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "upstream": "webhero-form",
+    "links": [
+      "https://webhero.com/domains"
+    ],
+    "operation": "Webhero interactive ideas and exact search, unversioned",
+    "capabilities": [],
+    "reason": "The guided user interface accepts an idea or name. The reviewed page supplies no developer interface for calling this flow."
+  },
+  {
+    "id": "webempresa-form",
+    "operator": "Webempresa Europa",
+    "aliases": [
+      "IANA 3951"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS website",
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "upstream": "webempresa-form",
+    "links": [
+      "https://www.webempresa.com/dominios/buscador-rdap.html",
+      "https://www.webempresa.com/dominios/buscador-rdap/ayuda.html"
+    ],
+    "operation": "Webempresa interactive RDAP form, unversioned",
+    "capabilities": [],
+    "reason": "Browser search form for domains already sponsored by Webempresa. The distinct IANA registrar RDAP service is outside this form decision."
+  },
+  {
+    "id": "whois-kr-form",
+    "operator": "Whois Corp.",
+    "aliases": [
+      "IANA 100",
+      "후이즈"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS website",
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "upstream": "whois-kr-form",
+    "links": [
+      "https://domain.whois.co.kr/regist/dom.php?view=bulk"
+    ],
+    "operation": "Retail multi-name search, unversioned",
+    "capabilities": [],
+    "reason": "This Korean-language workflow provides a browser entry form for up to twenty names. It does not describe a machine interface for that operation."
+  },
+  {
+    "id": "world4you-form",
+    "operator": "World4You Internet Services GmbH",
+    "aliases": [
+      "IANA 1476"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS website",
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "upstream": "world4you-form",
+    "links": [
+      "https://www.world4you.com/en/domain/domain-name",
+      "https://github.com/NerLOR/World4YouApi",
+      "https://github.com/acmesh-official/acme.sh/blob/master/dnsapi/dns_world4you.sh"
+    ],
+    "operation": "Retail domain checker, AI generator and DNS integrations, unversioned",
+    "capabilities": [],
+    "reason": "Retail naming and availability tools are interactive. The community integrations target DNS records. No registration search contract verified."
+  },
+  {
+    "id": "xz-form",
+    "operator": "XZ",
+    "aliases": [
+      "IANA 1019",
+      "IANA 1411",
+      "IANA 1902",
+      "IANA 1905"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS website",
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "upstream": "xz-form",
+    "links": [
+      "https://whois.xz.com/",
+      "https://agentbackend.xz.com/site/index"
+    ],
+    "operation": "WHOIS and auction website, unversioned",
+    "capabilities": [],
+    "reason": "The pages describe public WHOIS and a retail auction portal. They supply no authorized query or feed specification."
+  },
+  {
+    "id": "ymw-form",
+    "operator": "Guangzhou Yi You Information and Technology",
+    "aliases": [
+      "誉名网",
+      "IANA 3821"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS website",
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "upstream": "ymw-form",
+    "links": [
+      "https://www.ymw.cn/domains",
+      "https://www.ymw.cn/whois",
+      "https://www.ymw.cn/aboutUs"
+    ],
+    "operation": "Retail bulk domain search and WHOIS, unversioned",
+    "capabilities": [],
+    "reason": "The operator shows multi-domain browser queries and WHOIS help. No public programmatic call for this interface was identified."
+  },
+  {
+    "id": "zcom-th-form",
+    "operator": "Z.com Thailand",
+    "aliases": [
+      "GMO Z.com"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS website",
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "upstream": "zcom-th-form",
+    "links": [
+      "https://domain.z.com/th/en/program/",
+      "https://domain.z.com/th/en/"
+    ],
+    "operation": "Bulk domain search, unversioned",
+    "capabilities": [],
+    "reason": "The Thai product page describes searching multiple names from a website workflow, without an API request or response schema."
+  },
+  {
+    "id": "china-source-form",
+    "operator": "Xiamen ChinaSource Internet Service",
+    "aliases": [
+      "中资源",
+      "IANA 1366"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS website",
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "upstream": "china-source-form",
+    "links": [
+      "https://api.zzy.cn/domain/",
+      "https://www.zzy.cn/domain/whois.html",
+      "https://www.zzy.cn/site/daili.html"
+    ],
+    "operation": "Retail registration and WHOIS, unversioned",
+    "capabilities": [],
+    "reason": "The api subdomain leads to an interactive registration site. The WHOIS page and reseller information give no programmatic check contract. XXAPI separately reports catalog estimates."
+  },
+  {
+    "id": "zysm-form",
+    "operator": "ZYSM Technologies Limited",
+    "aliases": [
+      "IANA 3783"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS website",
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "upstream": "zysm-form",
+    "links": [
+      "https://www.zysm.wang/"
+    ],
+    "operation": "Online registration and bulk queries, unversioned",
+    "capabilities": [],
+    "reason": "A browser form advertises multi-name search. No developer specification accompanies that form."
+  },
+  {
+    "id": "zxnic-form",
+    "operator": "Fuzhou Zhongxu Network Technology",
+    "aliases": [
+      "IANA 3763",
+      "拍爱拍"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS website",
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "upstream": "zxnic-form",
+    "links": [
+      "https://www.zxnic.cn/"
+    ],
+    "operation": "Retail domain marketplace, expiry and bulk queries, unversioned",
+    "capabilities": [],
+    "reason": "The listed tools are customer web interfaces. The page does not document a supported listing feed or search API."
+  },
+  {
+    "id": "sundns-form",
+    "operator": "SunDNS",
+    "aliases": [
+      "阳光互联"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS website",
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "upstream": "sundns-form",
+    "links": [
+      "https://www.sundns.com/main_md_domain_ac_whois.html"
+    ],
+    "operation": "Interactive domain registration lookup, unversioned",
+    "capabilities": [],
+    "reason": "The documented registration search uses a form with a domain label input. No programmatic binding on this page."
+  }
+]

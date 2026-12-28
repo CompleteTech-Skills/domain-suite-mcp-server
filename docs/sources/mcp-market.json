@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-27",
+  "scope": "Marketplace, expiration and premium domain leads from the official MCP registry, then two expansion rounds and a targeted recheck. Operator facts and restrictions are linked by ID in ../providers/mcp-market.json.",
+  "screened": 26,
+  "implemented": 18,
+  "implementedOperators": 13,
+  "blocked": 4,
+  "excluded": 2,
+  "duplicate": 2,
+  "decisions": [
+    "atom",
+    "atom-market",
+    "atom-auctions",
+    "atom-mcp",
+    "atom-generator",
+    "hugedomains",
+    "199-domains",
+    "domains-fun",
+    "globnic",
+    "4ai",
+    "upsnatch",
+    "catchdoms",
+    "catchdoms-pro",
+    "karma-domains",
+    "domainkits",
+    "continental",
+    "dropped-domains",
+    "hunter-domains",
+    "flipdomain",
+    "valtgeist",
+    "mamba-czds",
+    "vacant-domains",
+    "feedrail",
+    "rentadomain",
+    "prometheus-expired",
+    "rinadelph-domain-mcp"
+  ],
+  "deduplication": "REST, feed, CLI and MCP alternatives against one offer use the same provider unless authorization, scope or inventory differs. Atom has five access paths and CatchDoms has two. Each counts once by operator. Intermediary listing sources are retained when the API includes them. Do not treat the same listing or RDAP record as independent evidence.",
+  "registry": {
+    "snapshot": "directories.json",
+    "queue": "directory-queue.jsonl",
+    "selection": [
+      "com.atom/premium-domains",
+      "com.hugedomains/catalog",
+      "domains.199/marketplace",
+      "fun.domains/public",
+      "io.github.PaKish-NET/globnic-domains",
+      "ai.4ai/domains",
+      "com.upsnatch/search-expired-domains",
+      "com.catchdoms/expired-domains",
+      "domains.karma/mcp",
+      "io.github.ABTdomain/domainkits-mcp",
+      "net.continental/expiring-domains",
+      "net.droppeddomains/dropped-domains",
+      "ai.flipdomain/domain-sales",
+      "io.github.IlumCI/valtgeist-domains",
+      "com.mambabuilt/mcp-zone-file-dropped-domains",
+      "io.github.benthepythondev00/feedrail-expired-domains-mcp",
+      "sh.rentadomain/rentadomain",
+      "io.github.PrometheusAgency/expired-domain-screener"
+    ],
+    "lookup": "GET https://registry.modelcontextprotocol.io/v0.1/servers/{percent-encoded-name}/versions/latest once per name",
+    "pagination": "Use directory pagination and deduplication documented in directories.json. Per-name lookup is a single result."
+  },
+  "discovery": [
+    {
+      "pass": 1,
+      "queries": [
+        "site:hugedomains.com MCP catalog domains tools search premium domains API",
+        "site:atom.com MCP premium domains search tools API",
+        "site:upsnatch.com MCP server tools search expired domains",
+        "site:catchdoms.com MCP server tool domains search",
+        "\"check-bulk\" \"domain_price\" Atom registrar API bulk domain availability response example",
+        "Flipdomain.ai mcp ai.flipdomain domain sales replacement",
+        "Valtgeist tools domain GoDaddy auction MCP search"
+      ],
+      "work": "Resolve registry URLs and vendor documentation. Review OpenAPI, published Markdown, public GitHub READMEs and referenced SDKs. One ranked result set per web query group. No provider tool calls or keyword lookups."
+    },
+    {
+      "pass": 2,
+      "queries": [
+        "\"expired domains\" MCP server search auction Github premium domain -catchdoms -upsnatch -karma -domainkits",
+        "\"site:github.com\" domain auction premium domains MCP server search API expired feed",
+        "MCP 域名 拍卖 过期域名 搜索 接口",
+        "site:hunter.domains API docs bulk availability api/v1 curl"
+      ],
+      "added": [
+        "hunter-domains",
+        "rinadelph-domain-mcp"
+      ],
+      "otherOwners": [
+        "DomCop in resale"
+      ]
+    },
+    {
+      "pass": 3,
+      "queries": [
+        "\"MCP\" \"Domainauktionen\" API Domains kaufen expiring Germany drops",
+        "\"MCP\" \"domaines expirés\" API enchères noms de domaine MCP achat",
+        "\"MCP\" dominios caducados subastas API dominios compra \"MCP server\""
+      ],
+      "added": [
+        "vacant-domains"
+      ],
+      "otherOwners": [
+        "ELITEDOMAINS in resale",
+        "Namester and Nameholder in market-more"
+      ]
+    },
+    {
+      "pass": 4,
+      "queries": [
+        "site:github.com \"expired domains\" MCP upsnatch feedrail catchdoms \"auction\" karma domains Github",
+        "site:atom.com \"MCP\" \"search\" auctions domains marketplace USD",
+        "site:github.com \"CatchDoms\" outils domaines expirés API MCP",
+        "site:hugedomains.com \"MCP\" API listings",
+        "site:vacant.domains \"terms\" MCP automated"
+      ],
+      "added": [],
+      "work": "No additional independent provider in this targeted result set. Skills and server indexes are discovery aids only."
+    }
+  ],
+  "snapshots": [
+    {
+      "url": "https://api.hugedomains.com/documentation/public/doc.json",
+      "sha256": "a8ad07ff0dc552fd1334ad9736440d1c6b8b7c955886e416e660adff0dade733",
+      "bytes": 21902
+    },
+    {
+      "url": "https://api.upsnatch.com/openapi.yaml",
+      "sha256": "c218edff543fdb8a8c0031bcae2ac1fe89b2308df6afe276996ab9f83d972e2b",
+      "bytes": 13699
+    },
+    {
+      "url": "https://199.domains/openapi.json",
+      "sha256": "1bfce11d3375d6ac8aa00ec2c8e8f997e1d64a8c0198008c27db29d3205e296a",
+      "bytes": 6077
+    },
+    {
+      "url": "https://domains.fun/openapi.json",
+      "sha256": "df7e37374b6280dfd39e7549d4e4416e4460c5e8d57f2c0d25c5a257d4819410",
+      "bytes": 42914
+    },
+    {
+      "url": "https://4ai.ai/openapi.json",
+      "sha256": "1186d7b420ed44e6a153f8fa3266dadc5a4c2d5a95978d97fb5bbea3c8b3e7a2",
+      "bytes": 2838
+    },
+    {
+      "url": "https://globnic.com/agent-openapi.json",
+      "sha256": "b7ac0d794d5e45e20d461c9b85b9e13456b2857bb2b157d4609220b8028f2a2e",
+      "bytes": 15243
+    },
+    {
+      "url": "https://karma.domains/openapi.json",
+      "sha256": "0fd01dc12d8b583244543cd593b8ab11cd5d9633c78095f67df9a4b7d333d5b3",
+      "bytes": 269564
+    },
+    {
+      "url": "https://domainkits.com/dev/openapi.yaml",
+      "sha256": "41fea8cc90269fa07505aedc58c7ee8857266a4f466f203f9ac3192f9a90cd56",
+      "bytes": 103605
+    },
+    {
+      "url": "https://apidocs.atom.com/api-reference/registrar_apis/check_domain.md",
+      "sha256": "4c2fc6b334ef21587c96af47d8a16e15c4762ebf5057687919edf639f646982a",
+      "bytes": 8841
+    },
+    {
+      "url": "https://apidocs.atom.com/api-reference/registrar_apis/check_bulk_domains.md",
+      "sha256": "a2e6f236b920fbb1cd14ca33a8d48ca35ebb5767de6425607922671e38c64e94",
+      "bytes": 6472
+    },
+    {
+      "url": "https://apidocs.atom.com/api-reference/registrar_apis/get_tld_pricing.md",
+      "sha256": "5ae80767003ebafb30c8e59d08579d98691df79fe8f04d296cb456b25603fe07",
+      "bytes": 6728
+    },
+    {
+      "url": "https://apidocs.atom.com/api-reference/parnership_apis/partnership_search.md",
+      "sha256": "cc078619bd9c42077d480c1dbe1290f9d27260ba444f483b0f2d51e6efe88abc",
+      "bytes": 16548
+    },
+    {
+      "url": "https://apidocs.atom.com/api-reference/auction_apis/list_lots.md",
+      "sha256": "8795ab0f0a6f73d4f8626df0ecbe994a86f8b8e291c7928a3388449df0933815",
+      "bytes": 8495
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Sambel/catchdoms-mcp/HEAD/README.md",
+      "sha256": "8f293d60c6838574a8a49e49a61d5a466e46934ad649292428d82d1f72671828",
+      "bytes": 11734
+    },
+    {
+      "url": "https://raw.githubusercontent.com/atomdomains/atom-mcp-server/HEAD/README.md",
+      "sha256": "13383bc9346e26b0890d3a0bfd83c1b5af0585a5b50008af4fdf3212c7f574b9",
+      "bytes": 4602
+    }
+  ],
+  "replay": "GET the listed public documentation, follow HTTPS redirects and compare SHA-256 of response bytes after HTTP decompression. No feeds, secrets or traffic to domain search endpoints needed. Latest registry and HEAD revisions drift. Confirm publication dates in each source.",
+  "pagination": "Listing adapters read one bounded page. HugeDomains follows up to ten pages of ten or the local result cap, whichever comes first. Continental and dropped-domains filter capped public feeds locally. No inventory exhaustiveness is implied.",
+  "tests": "ct-ci run -- node --import tsx --test tests/mcp-market.test.ts passed 18/18 with synthetic JSON and simulated MCP. Every implemented capability has attributed normalized public tool output. No sandbox or production requests.",
+  "gaps": [
+    "Provider contracts without a formal response envelope accept one strict structured listing array only. Review specific unblock fields before production. No prose scraping or dynamic endpoints.",
+    "Direct OpenAPI TLS for Hunter failed. Indexed vendor reference supplied the request and response examples. Official CatchDoms REST documentation and GitHub were reachable, standalone OpenAPI returned HTTP 403.",
+    "No access to private catalogs or accounts. Web results vary by date, locale and index. Scope limited to the selected candidates."
+  ]
+}

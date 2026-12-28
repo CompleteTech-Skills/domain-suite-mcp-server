@@ -1,0 +1,383 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Second pass, ICANN J to early M. Screen the listed 27 hosts in docs/sources/icann-jn.json pendingPrimaryContracts against docs/sources/directory-queue.jsonl. Follow operator names and API leads in results.",
+  "inputs": [
+    "docs/sources/icann-jn.json",
+    "docs/sources/directory-queue.jsonl",
+    "docs/sources/directories.json"
+  ],
+  "counts": {
+    "hosts": 27,
+    "ianaIds": 29,
+    "queries": 77,
+    "querySets": 22,
+    "hostDecisions": 12,
+    "hostsWithoutPublishedContractInResults": 13,
+    "crossReference": 2,
+    "extraSearchLeads": 2,
+    "decisions": 14,
+    "implemented": 3,
+    "blocked": 4,
+    "excluded": 7,
+    "duplicate": 0
+  },
+  "pagination": "One web search response per set. resultHeaders is a diagnostic count of returned single-line title and URL headings up to 349 characters, with repeated links and irrelevant items possible. Search ranking is dynamic. Followed first-party pages, PDF, DRS payload specification and linked Swagger JSON. Set 6 initially returned HTTP 429 and succeeded on later retry.",
+  "queries": [
+    {
+      "queries": [
+        "site:jingkewang.net API 开发 文档 域名查询 接口 代理",
+        "site:julyname.com API 代理 域名查询 接口 开发 文档",
+        "site:jumboname.com domain reseller API registration programmatic check availability",
+        "site:jumi.com 域名查询 接口 API 文档 代理商"
+      ],
+      "resultHeaders": 5
+    },
+    {
+      "queries": [
+        "site:jprs-registrar.co.jp レジストラ ドメイン名 空き 検索 登録 API 指定事業者 インタフェース",
+        "site:kagoya.jp ドメイン名 登録 API ドメイン 空き検索 サービス 開発者",
+        "site:kenpai.com 域名 注册 API 可注册域名 查询 接口",
+        "site:keyregistrar.com API documentation availability reseller"
+      ],
+      "resultHeaders": 16
+    },
+    {
+      "queries": [
+        "site:kh86.cn 注册 域名查询 接口 API 文档",
+        "site:kheweul.com API revendeurs documentation domaines disponible WHMCS",
+        "site:knetreg.cn 域名 注册 API 接口 查询 文档",
+        "site:kqw.com 域名注册查询 API 代理商 开发文档 接口"
+      ],
+      "resultHeaders": 6
+    },
+    {
+      "queries": [
+        "site:knipp.de API Domains freie Domains prüfen Verfügbarkeit SOAP XML EPP reseller registrar",
+        "site:lemarit.com domains API registration check availability API Schnittstelle Registrar",
+        "site:kuwaitnet.net domain API reseller domain lookup domain registration WHMCS",
+        "site:landui.com 蓝队 域名注册 代理商 API 文档 查询接口"
+      ],
+      "resultHeaders": 12
+    },
+    {
+      "queries": [
+        "site:launchpad.com domain programmatic availability check API reseller registration developer SDK hostgator",
+        "site:libris.com domains API reseller domain registration developer kit availability",
+        "site:linkdata.com API lookup availability domain reseller registration",
+        "site:lmkj.com 域名 查询 API 文档 注册 开发者 代理商"
+      ],
+      "resultHeaders": 12
+    },
+    {
+      "queries": [
+        "site:loading.es API dominios comprueba disponibilidad documentación registro revendedores WHMCS",
+        "site:longming.com 注册 查询 域名 API 接口 代理商",
+        "site:maff.com API domain reseller 域名 注册 查询 开发者 代理",
+        "site:maffavenue.com API documentation domain availability registration reseller integration"
+      ],
+      "resultHeaders": 10
+    },
+    {
+      "queries": [
+        "site:magicfriday.com domain registration API developer availability",
+        "site:mainreg.com API documentation EPP availability XML reseller domain registration",
+        "site:maprilis.net đại lý tên miền API kiểm tra tên miền đăng ký",
+        "site:mainreg.com регистрация на домейн API проверка"
+      ],
+      "resultHeaders": 12
+    },
+    {
+      "queries": [
+        "聚名网 开放平台 API 域名查询 可注册 域名 API 注册 接口 文档 juming.com",
+        "site:juming.com 可注册域名 API 调用 查询接口 文档"
+      ],
+      "resultHeaders": 12
+    },
+    {
+      "queries": [
+        "聚名网 API 接口文档 API 文档 竞价列表 查询域名注册状态 接口地址",
+        "site:jm.cn 开发文档 删除列表 API 查询域名注册状态 参数",
+        "site:juming.com API 域名注册状态 竞价列表 接口 示例 文档"
+      ],
+      "resultHeaders": 11
+    },
+    {
+      "queries": [
+        "site:api.mxin.me 域名注册情况 API domain check 文档 查询域名可用性",
+        "site:api.mxin.me/api/docs/detail/ 域名 WHOIS"
+      ],
+      "resultHeaders": 2
+    },
+    {
+      "queries": [
+        "Kuwaitnet API reseller registrar registration domain availability domains خدمات النطاقات مزود واجهات برمجية",
+        "kheweul.com API enregistrement disponibilité nom de domaine sénégal revendeur api whmcs kheweul",
+        "registrar.libris.com Domreg Ltd доступность домена регистрация доменов реселлеров api",
+        "launchpad.com domain registration API Hostgator programmatic reseller WHMCS newfold"
+      ],
+      "resultHeaders": 22
+    },
+    {
+      "queries": [
+        "site:whc.ca WHC API Domain Check Domain Availability credentials domain management api endpoints",
+        "\"whc.ca\" \"API\" \"availability\" API domain reseller Web Hosting Canada API endpoint docs checkAvailability github"
+      ],
+      "resultHeaders": 12
+    },
+    {
+      "queries": [
+        "site:mainreg.com API reseller WHMCS integration retrieve check status availability domain register",
+        "site:kheweul.com revendeurs noms domaine documentation disponibilite domaine Kheweul API",
+        "site:maff.com 域名注册 API 接口 开通 代理商 域名查询",
+        "site:kuwaitnet.com Kuwaitnet reseller domains API check domain availability documentation API"
+      ],
+      "resultHeaders": 13
+    },
+    {
+      "queries": [
+        "\"Kheweul\" Sénégal documentation hébergement domaine revendeurs API domaines .sn",
+        "\"Domreg Ltd\" \"Libris\" russian reseller API регистрация доменов",
+        "\"July Name\" 域名注册 Julyname API 香港 接口",
+        "Jumbo Name LLC Key registrar LLC magic friday LLC LogicBoxes site:logicboxes.com OR site:publicdomainregistry.com"
+      ],
+      "resultHeaders": 18
+    },
+    {
+      "queries": [
+        "\"grupo loading\" API dominios revendedores WHMCS",
+        "\"Knipp\" DRS XML Schnittstelle Domains API domain-management reseller programmatische Abfrage Knipp",
+        "site:api.mxin.me/api/docs 版本 计费 价格 限制 接口 频率 域名",
+        "site:drs.knipp.de OR site:knipp.de domain registration system interface reseller API DRS Handbook"
+      ],
+      "resultHeaders": 15
+    },
+    {
+      "queries": [
+        "site:knetreg.cn .网址 注册商 接口 开发文档 域名 查询 接口地址 EPP",
+        "site:kenpai.com 接口 API开发文档 接口地址 域名检查 注册状态 域名API 请求方式",
+        "site:kh86.cn API 域名 接口地址 代理 域名是否可以注册 开发文档",
+        "site:lmkj.com 代理 域名接口 注册查询 API 申请 授权"
+      ],
+      "resultHeaders": 9
+    },
+    {
+      "queries": [
+        "\"MainReg\" \"API\" registrar domains checkAvailability availability whmcs automation integration XML",
+        "site:mainreg.com WHOIS DAC API integrate documentation 'API' domains registration",
+        "site:loading.es API contratación reseller dominios WHMCS gestión dominios registros",
+        "site:linkdata.com domains API registration reseller whmcs documentation registration domains Iraq"
+      ],
+      "resultHeaders": 12
+    },
+    {
+      "queries": [
+        "site:kheweul.cash API domaine revendeur intégration KEHWEUL",
+        "site:longming.com 域名 API 接入 代理商 文档 创建 查询域名是否可注册",
+        "site:maff.com XZ域名网 API 接口 批量 获取 域名注册状态 一口价",
+        "site:landui.com 域名 API 接口 代理 注册 查询 价格 文档"
+      ],
+      "resultHeaders": 12
+    },
+    {
+      "queries": [
+        "site:maff.com 过期删除域名下载 列表 格式 下载 TXT",
+        "\"xz域名网\" \"过期删除域名下载\" 域名下载格式 预定",
+        "site:xz.com XZ域名网 删除域名 下载 代理 API"
+      ],
+      "resultHeaders": 10
+    },
+    {
+      "queries": [
+        "site:xz.com/auction/deldownloadlist 下载 删除域名 格式 txt 下载地址 list .txt 文件名",
+        "site:xz.com 用户协议 域名数据 爬虫 自动 批量 删除域名下载 txt"
+      ],
+      "resultHeaders": 8
+    },
+    {
+      "queries": [
+        "\"Kheweul\" \"API\" domaine registrar documentation site:kheweul.cash OR site:kheweul.com OR site:github.com",
+        "site:github.com knipp DRS API domain check availability OR site:github.com Mainreg reseller domain check",
+        "site:kenpai.com OR site:knetreg.cn OR site:jingkewang.net OR site:kh86.cn 域名查询 API 文档 参数 接口 URL 代理商",
+        "site:loading.es OR site:kuwaitnet.net OR site:kuwaitnet.com OR site:maprilis.net domain registration API availability domain reseller registrar developer portal"
+      ],
+      "resultHeaders": 12
+    },
+    {
+      "queries": [
+        "site:fly.io \"domain registration\" \"fly\" API register registerDomain GraphQL domain search 2026 availability fly.io register custom domain api retired",
+        "site:github.com/namewiz/domainstat provider 3P TLD RDAP availability",
+        "site:github.com/AccessAuthority/DomainLookup TLD WHOIS domain availability API"
+      ],
+      "resultHeaders": 7
+    }
+  ],
+  "hostReviewFormat": "Host -> [decision, catalog ID or reviewed URL (null if no relevant primary source), optional finding]. Decisions link to individual evidence via docs/providers/hosts-jn1.json.",
+  "hosts": {
+    "jingkewang.net": [
+      "no-contract",
+      "https://www.jingkewang.net/a/fuwufanwei/",
+      "General Chinese registration and marketing services. No developer operation appeared in the vendor search."
+    ],
+    "jprs-registrar.co.jp": [
+      "no-contract",
+      "https://jprs-registrar.co.jp/",
+      "Registrar for .jprs. Published rules and disclosure policies do not document a registrar query API. Distinct from JPRS registry-level profiles."
+    ],
+    "julyname.com": [
+      "no-contract",
+      null,
+      "Site-specific and operator queries returned no primary reseller search contract."
+    ],
+    "jumboname.com": [
+      "no-contract",
+      null,
+      "Site and operator search inconclusive. A possible LogicBoxes association cannot establish independent reseller eligibility or a shared contract."
+    ],
+    "jumi.com": [
+      "cross-reference",
+      "https://www.juming.com/api.htm",
+      "Hefei Juming. See juming in docs/providers/resale.json for the partner application and missing technical schema."
+    ],
+    "kagoya.jp": [
+      "no-contract",
+      "https://www.kagoya.jp/solution/domain_plan/",
+      "Domain plan and sign-up flow found. No domain search API reference in the returned material."
+    ],
+    "kenpai.com": [
+      "blocked",
+      "kenpai"
+    ],
+    "keyregistrar.com": [
+      "no-contract",
+      null,
+      "No first-party API reference located. Possible shared infrastructure with LogicBoxes does not verify reseller access."
+    ],
+    "kh86.cn": [
+      "excluded",
+      "kh86-web"
+    ],
+    "kheweul.com": [
+      "no-contract",
+      "https://kheweul.cash/?language=french",
+      "No contract on indexed .com results. Related-name .cash services list domain pricing and terms. Operator relationship unverified."
+    ],
+    "knetreg.cn": [
+      "blocked",
+      "knetreg",
+      "Consolidate equivalent reseller program on IDN site for ID 4583, coordinated with hosts-sz3."
+    ],
+    "knipp.de": [
+      "implemented",
+      "knipp",
+      "The EPP Unikit is a client library. The DRS Payload API supports a separately documented native read-only domain.check command."
+    ],
+    "kqw.com": [
+      "no-contract",
+      null,
+      "No indexed vendor domain API result. No proof of a distinct offer or of a DotMedia reseller contract."
+    ],
+    "kuwaitnet.net": [
+      "no-contract",
+      "https://online.kuwaitnet.com/legal.php",
+      "Followed alternate .com host and reseller, registration and .kw policy links. No supported registrar search interface found."
+    ],
+    "landui.com": [
+      "excluded",
+      "landui-web"
+    ],
+    "launchpad.com": [
+      "no-contract",
+      "https://www.hostgator.com/help/article/hostgator-domain-registrars",
+      "HostGator confirms Launchpad as its own registrar and documents customer portal access alongside separate Enom and PDR services. No Launchpad API contract identified."
+    ],
+    "lemarit.com": [
+      "cross-reference",
+      "https://lemarit.com/agb/",
+      "See epp-lemarit for registry-level EPP only. Registrar search returned legal terms and service contacts with no independently documented reseller protocol."
+    ],
+    "libris.com": [
+      "no-contract",
+      null,
+      "Domreg Ltd. No provider reference in the host and Russian operator search. Do not conflate with DOMREG Lithuania."
+    ],
+    "linkdata.com": [
+      "excluded",
+      "linkdata-rdap"
+    ],
+    "lmkj.com": [
+      "excluded",
+      "lingmao-web"
+    ],
+    "loading.es": [
+      "excluded",
+      "loading-web"
+    ],
+    "longming.com": [
+      "excluded",
+      "longming-web"
+    ],
+    "maff.com": [
+      "blocked",
+      "maff-xz"
+    ],
+    "maffavenue.com": [
+      "no-contract",
+      null,
+      "No indexed vendor API. Preserve separate accreditation from MAFF and avoid inferring the same offer."
+    ],
+    "magicfriday.com": [
+      "no-contract",
+      null,
+      "No first-party availability contract located. A possible LogicBoxes association does not verify reseller access."
+    ],
+    "mainreg.com": [
+      "blocked",
+      "mainreg"
+    ],
+    "maprilis.net": [
+      "excluded",
+      "maprilis-directory"
+    ]
+  },
+  "additional": {
+    "whc": "French WHMCS module help surfaced in the KuwaitNET / Kheweul search. Followed the linked terms and public Swagger definition. Restrict to own or customer provisioning, no generated mass checks or harvesting.",
+    "mxin": "Juming API search surfaced Mxin. Followed the official retirement notice from .moe to .me and read the migrated v1 reference, which names both Tencent and Alibaba. Only best offer presence is normalized, as indirect evidence."
+  },
+  "snapshots": [
+    {
+      "url": "https://drs.knipp.de/domains/drs/docu/drs-payload.html",
+      "sha256": "5177673a9053f3c98ff94de6ca455e771bf2d360c69dc5d9b2ecf72a9d7fadfc",
+      "selection": "Version 2.0, Command type check domains, request and response tables and example. The landing page links to this document. Strip transient path parameters."
+    },
+    {
+      "url": "https://api.mxin.me/api/docs/detail/api/v1/domain/check",
+      "sha256": "893073a57f8935b5ed67cd3abba58f4d070241d734323bac521944fd81d6b7a9",
+      "selection": "Public API reference, GET, query, common code convention, top-level fields and description of best."
+    },
+    {
+      "url": "https://napi.whc.ca/api-docs/public-api.json",
+      "sha256": "5b5482b23360b9f779d34a5e655236fe7e7c58a504d2ad008fc92e4eb5dc5d7e",
+      "selection": "Swagger referenced by /api-docs/. Select operations worldAuthorize, checkDomainAvailability, getDomainSuggestions, worldGetTldPricing."
+    }
+  ],
+  "snapshotMethod": "SHA-256 of the retrieved UTF-8 public reference text. Search-result text and full reference downloads are not retained.",
+  "deduplication": "Match by documented operator and offer. Keep existing Juming and LEMARIT entries by reference. Multiple Longming IDs share the one documented UI. Knet reseller guide appears on the ASCII and IDN sites. Do not infer a supported API from a shared host, similar registrar names or contacts.",
+  "gaps": [
+    "A negative search result establishes no exclusion. Revisit no-contract hosts using reseller onboarding guides and newer local-language publications.",
+    "Some pages were available only as indexed first-party excerpts, including Lingmao and the XZ download listing. Obtain permission and a supported format before use. No unsupported UI automation or live provider checks.",
+    "WHC currency identifiers and Mxin offer fields have no published mappings in the reviewed material. Fees, operator eligibility and registry-specific limits may need direct confirmation."
+  ],
+  "tests": [
+    "tests/hosts-jn1.test.ts, eight synthetic offline public-tool cases. No production or sandbox calls."
+  ],
+  "followUp": {
+    "result": "No additional supported provider in the scoped repeat. Confirmed the Kenpai and Knet API blockers. Indexed projects referencing Fly.io, namewiz and AccessAuthority were checked as potential alternate routes.",
+    "links": [
+      "https://github.com/superfly/domain-reseller-guide",
+      "https://community.fly.io/t/graphql-domain-management-api-reference/3429",
+      "https://github.com/namewiz/domainstat",
+      "https://github.com/AccessAuthority/DomainLookup/blob/main/README.md"
+    ],
+    "deduplication": "Existing fly-io exclusion still applies. Fly.io describes the reseller plan, then states the API was not opened. Namewiz DomainStat and AccessAuthority DomainLookup are community RDAP, DNS or WHOIS wrappers. Their upstreams are already accounted for and an RDAP miss cannot confirm availability."
+  }
+}

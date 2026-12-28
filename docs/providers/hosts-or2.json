@@ -1,0 +1,262 @@
+[
+  {
+    "id": "virtualname",
+    "operator": "Tecnocrática Centro de Datos, S.L.",
+    "upstream": "tecnocratica",
+    "aliases": [
+      "Virtualname",
+      "Registrador.es",
+      "IANA 1600"
+    ],
+    "links": [
+      "https://www.registrador.es/",
+      "https://tecnocratica.net/servicios/dominios/",
+      "https://tecnocratica.net/servicios/dominios/api/",
+      "https://developers.virtualname.net/index.en.html",
+      "https://developers.virtualname.net/index.es.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 POST /domains/domains/register/available and GET /domains/extensions, JSON representation",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "tlds": "Extensions enabled for the reseller account. Operator advertises over 360.",
+    "idn": "unknown, canonical A-labels only",
+    "evidence": "Boolean map of full names. No documented backend freshness. Uncached registrar indications. Extension account rates cached locally for 60 seconds.",
+    "auth": "Customer API access with X-TCpanel-Token. Optional IP restrictions per token.",
+    "env": [
+      "VIRTUALNAME_TOKEN"
+    ],
+    "fees": "API included with reseller service. Lookup fees unspecified.",
+    "quotas": "Per client 1000 GET/HEAD requests per hour and 1000 requests in a separate window for other verbs. Locally 1000 total per hour. Native batch maximum unknown. Adapter uses three names as in the vendor example.",
+    "batchSize": 3,
+    "restrictions": "Use account entitlement only. API cost table gives yearly rates by action and term, without a premium name quote.",
+    "sandbox": "Development at dev.api.virtualname.net with limited operations. Adapter uses production only.",
+    "paths": [
+      "src/providers/hosts-or2.ts"
+    ],
+    "tests": [
+      "tests/hosts-or2.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The official API defines a list-based check and annual prices by term. JSON and XML use the same authority. No registration operation implemented.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "openapi-it",
+    "operator": "Openapi S.p.A.",
+    "upstream": "registro-it",
+    "aliases": [
+      "Openapi .it Domains",
+      "Domini .IT",
+      "Altravia"
+    ],
+    "links": [
+      "https://openapi.it/prodotti/registrazione-domini",
+      "https://console.openapi.com/apis/domains/info",
+      "https://console.openapi.com/oas/en/domains.openapi.json",
+      "https://console.openapi.com/apis/domains/pricing",
+      "https://console.openapi.com/apis/domains/faq"
+    ],
+    "checked": "2026-12-27",
+    "operation": "OpenAPI 1.0.0 GET /check/{domain}",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Direct .it only",
+    "idn": "Unknown. Adapter accepts ASCII without IDN labels.",
+    "evidence": "Real-time .it registry status through a NIC maintainer. Exact name in positive greeting, or negative 412 with code 202. No local result cache.",
+    "auth": "Openapi account with OAuth bearer token authorized for GET /check",
+    "env": [
+      "OPENAPI_IT_TOKEN"
+    ],
+    "fees": "Listed at EUR 0.001 per request with 1440 free daily checks. Metered opt-in required. POST /domain registration price excluded.",
+    "quotas": "1440/day free, local cap 1440 requests per rolling day per process. External wallet usage unknown.",
+    "batchSize": 1,
+    "restrictions": "Per-name only. No CLI inventory checks. Respect account scope and remaining daily allowance.",
+    "sandbox": "test.domains.altravia.com documented. Adapter targets production only.",
+    "paths": [
+      "src/providers/hosts-or2.ts"
+    ],
+    "tests": [
+      "tests/hosts-or2.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Independent Italian API discovered while checking Register.it. Real-time registration availability uses a typed negative error. Never send the chargeable registration request.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "register-it-euromnt",
+    "operator": "Register S.p.A.",
+    "upstream": "euromnt",
+    "aliases": [
+      "Register.it",
+      "Euromnt",
+      "RLS",
+      "IANA 168"
+    ],
+    "links": [
+      "https://www.register.it/company/legal/ods-registrazione-nomi-dominio.html?lang=en",
+      "https://www.register.it/company/legal/ods-registrazione-nomi-dominio.html",
+      "https://www.register.it/assistenza/faq-programma-rivenditori/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Euromnt registry service API, search operations and version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Authorized customers with Euromnt agreement",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Registry services require separate authorization.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The RLS contract describes API access to the domain platform but does not define an availability request, response or production service binding.",
+    "unblock": "Obtain the current Euromnt partner API reference and permission for read-only availability checks."
+  },
+  {
+    "id": "resellerid",
+    "operator": "PT Ardh Global Indonesia",
+    "upstream": "unknown",
+    "aliases": [
+      "ResellerID.com",
+      "IANA 1503"
+    ],
+    "links": [
+      "https://www.resellerid.com/",
+      "http://reseller.resellerid.com/reseller.php?action=doc",
+      "http://reseller.resellerid.com/reseller.php?action=feature&val=api"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller API, version and check operation unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Domain reseller program. Authentication contract unknown.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The official site advertises an API. It links to a legacy HTTP reference and the secure knowledge base counterpart failed hostname verification. No verified production check schema or current upstream binding.",
+    "unblock": "Request the working HTTPS partner reference, account host and current availability operation. Confirm whether the program uses LogicBoxes before sharing its parser."
+  },
+  {
+    "id": "registrygate-whois",
+    "operator": "RegistryGate GmbH",
+    "upstream": "registrygate",
+    "aliases": [
+      "IANA 1328"
+    ],
+    "links": [
+      "https://registrygate.com/en/whois/",
+      "https://registrygate.com/support/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WHOIS web form, version unknown",
+    "transport": "HTTPS web form",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Registration data. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Written permission required to transmit records.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The cited facility is a browser form with restrictions on reuse of WHOIS results. It specifies no supported automated search operation.",
+    "unblock": "Reconsider under a licensed machine-readable contract."
+  },
+  {
+    "id": "rolr",
+    "operator": "Stichting Registrar of Last Resort Foundation",
+    "upstream": "rolr",
+    "aliases": [
+      "RoLR",
+      "IANA 2482"
+    ],
+    "links": [
+      "https://www.rolr.eu/",
+      "https://www.rolr.eu/goals.en.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Malicious domain quarantine, no relevant search contract",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Special-purpose registrar.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The published mission covers quarantine rather than discovery, sale or public registration. The site describes a future WHOIS lookup with no search API.",
+    "unblock": "Recheck if a permitted domain research operation is published."
+  },
+  {
+    "id": "amen-pt-euromnt",
+    "operator": "Amen.pt",
+    "upstream": "euromnt",
+    "aliases": [
+      "Amen Portugal",
+      "Euromnt",
+      "RLS"
+    ],
+    "links": [
+      "https://www.amen.pt/company/legal/registo-nome-de-dominio/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Euromnt registry service API, search operations and version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Authorized customers with Euromnt agreement",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Registry services require separate authorization.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The Portuguese RLS offer requires a separate Euromnt contract. The legal terms do not identify an availability operation or endpoint. Do not assume interoperability with the Italian offer.",
+    "unblock": "Obtain the current Amen Portugal Euromnt service binding, permitted lookups and response examples."
+  }
+]

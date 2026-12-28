@@ -1,0 +1,118 @@
+{
+  "checked": "2026-12-27",
+  "timezone": "America/New_York",
+  "inventory": "docs/providers/registry-tail.json",
+  "source": "Official MCP Registry active latest metadata, narrow follow-up to the full registry scan in directories.json. No search API, tool or agent requests made.",
+  "replay": "Take the identifiers below from directory-queue.jsonl. For each read https://registry.modelcontextprotocol.io/v0.1/servers/{encoded name}/versions/latest with slash encoded %2F. Follow its websiteUrl and repository links, vendor OpenAPI specifications and linked MCP server cards. For static snapshots use HTTP GET and hash the decoded body as bytes.",
+  "queries": [
+    "site:namefi.io API domain availability namefi search domain mcp API",
+    "site:domainsense.org search check availability API domain MCP",
+    "site:tldhawk.com Domain check availability domain MCP API",
+    "site:intesta.io domain availability MCP",
+    "site:messagedomains.us domain check mcp",
+    "site:dnssuper.com domain search API mcp",
+    "site:docs.namefi.io check availability api registry live registrar lookup domain authoritative",
+    "site:namefi.io \"registry\" \"availability\" real-time domain search API EPP Namefi pricing lookup",
+    "\"domainsense_compare_domains\" \"structuredContent\" response domain OpenAPI example",
+    "site:domainsense.org \"rdapState\" domainsense_compare_domains structuredContent"
+  ],
+  "servers": {
+    "com.dnssuper/mcp": "1.0.0",
+    "com.tldhawk/tldhawk-mcp": "1.0.0",
+    "io.intesta/intesta-mcp": "0.2.0",
+    "io.namefi/mcp": "3.0.0",
+    "io.usefulapi/dnsimple": "1.44.0",
+    "io.usefulapi/inwx": "1.7.0",
+    "io.usefulapi/openprovider": "1.3.0",
+    "io.usefulapi/realtime-register": "1.7.0",
+    "org.domainsense/domainsense": "2.0.0",
+    "us.messagedomains/messagedomains": "1.0.0"
+  },
+  "pagination": "One registry latest version response per identifier. Search result first pages and linked primary sources only. Full official registry pagination and screening in directories.json.",
+  "counts": {
+    "screenedRegistryIdentifiers": 10,
+    "duplicateWrappers": 4,
+    "excluded": 3,
+    "implementedOperators": 3,
+    "implementedAdapters": 4,
+    "catalogRows": 11
+  },
+  "deduplication": "Same-account community relays resolve to the primary provider IDs. Namefi has two separately gated adapters for public and authenticated search under one upstream. Repeated MCP and REST contracts from a single operator share one catalog entry for each access mode.",
+  "gaps": [
+    "No live validation. Public and authenticated flows used synthetic examples derived from primary contracts.",
+    "DomainSense MCP compare publishes input schema only. No output schema in the linked server card. Only its REST record check is enabled.",
+    "DNS Super uses credit-holding asynchronous jobs for bulk, outside read-only scope. Only single-name checks are enabled."
+  ],
+  "snapshots": [
+    {
+      "url": "https://api.namefi.io/v-next/openapi/doc.json",
+      "bytes": 651658,
+      "sha256": "347b22659eab8dcdd60a9e6baa03764c19d1e5f9fa832b0363f6c1abb06d57f8"
+    },
+    {
+      "url": "https://domainsense.org/openapi.json",
+      "bytes": 23897,
+      "sha256": "512e781636b78ed141d2fc05944e2893394a95118996c0746fbb29b1973f73cb"
+    },
+    {
+      "url": "https://domainsense.org/.well-known/mcp/server-card.json",
+      "bytes": 11691,
+      "sha256": "28876557eb5f7344604b0e4bec4b3bce68933f655c6ea03f25cf84b432279ea7"
+    },
+    {
+      "url": "https://dnssuper.com/docs/openapi.json",
+      "bytes": 1203024,
+      "sha256": "10bddee1e9c519e213233d880c60d73a73eada8110b78ea3c02f98a09e9b7825"
+    },
+    {
+      "url": "https://dnssuper.com/docs/tools/domain-availability.md",
+      "bytes": 6592,
+      "sha256": "cfb21559c450ef6daea83a66ccdcb2263b5c23fcfb647d39beca086f6ce198a9"
+    },
+    {
+      "url": "https://namefi.io/llms.txt",
+      "bytes": 19371,
+      "sha256": "ee3f144dc1f7a8ff82b04858488cffb3921a0c4ee35a41ca276bd499e1c8ec9f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/FlicLabs/domainsense-mcp/main/README.md",
+      "bytes": 5627,
+      "sha256": "9e3b7af2f17c7e66b0b0f89fce5406362991c615e1c77c43e923fa9df92899f8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/agentlabbusiness/intesta-mcp/main/README.md",
+      "bytes": 4591,
+      "sha256": "7a0b44cc5a09823ac19416604a09d859b1f4133e84bf6196b44f8b63f03dfc65"
+    },
+    {
+      "url": "https://tldhawk.com/llms.txt",
+      "bytes": 14156,
+      "sha256": "540ca9774505202aebfeff6c2f242286bb3e9f73ebd4658465ae3450f2b6a218"
+    },
+    {
+      "url": "https://messagedomains.us/terms",
+      "bytes": 39767,
+      "sha256": "b5ddfe835dccca0f400e9f873886bacfa037771b918e8197f398c701d38e294a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m190/usefulapi-mcp/main/servers/dnsimple/README.md",
+      "bytes": 3807,
+      "sha256": "713af0489190c009c27d85f225fa45636cb205e3bc6a13760c6bc3f0e5e020b7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m190/usefulapi-mcp/main/servers/inwx/README.md",
+      "bytes": 3783,
+      "sha256": "b2c20ede9bfe92b1840e6530d870ee6d561d0ea07cb0ef34a59523f19fd193a5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m190/usefulapi-mcp/main/servers/openprovider/README.md",
+      "bytes": 4609,
+      "sha256": "61db267848965ae9465c60682fd416f2a86a4738aa0131b1ff6cd69f65aad408"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/m190/usefulapi-mcp/main/servers/realtime-register/README.md",
+      "bytes": 4274,
+      "sha256": "51b9058b889c27b409138fb0d2ea1e731deb2d770ed57f290dfe820d9d26c22d"
+    }
+  ]
+}

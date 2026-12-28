@@ -1,0 +1,375 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Review of MCP registrar and indirect hints plus direct documentation and Apify follow-ups",
+  "counts": {
+    "screened": 62,
+    "distinct": 34,
+    "implemented": 1,
+    "blocked": 4,
+    "excluded": 29,
+    "duplicate": 28
+  },
+  "selection": "Fifty previously unmatched registrar or indirect MCP names from docs/sources/directory-queue.jsonl, excluding names with market or search hints. Snapshot below preserves this slice across later catalog reconciliations. Follow-up search result pages added twelve further Apify listings.",
+  "pagination": "Registry 0.1 GET of each versioned issuer record linked in the catalog, a single response per name. Parent receipt docs/sources/directories.json records original paginated scan. One aggregated web result set per group, then selected publisher and legal documentation. No MCP session, provider test query, actor run or checkout attempted.",
+  "method": "Primary screening via publisher-supplied current registry statements. Followed domain-specific products to official references, account terms, APIs and open source when relevant. Classify a repackaged public RDAP or WHOIS observation as the same evidence. Retain distinct services, access or workflows when they add value. Exclude infrastructure-only audits, university registrars, IP registries and contact-history tools. An exclusion is limited to the cited product description. A technical API is still needed to act on a plausible registration contract.",
+  "queries": [
+    "site:who.is domain availability tools mcp registration check API documentation",
+    "site:xranks.com domain data MCP RDAP information domain availability official",
+    "site:mambabuilt.com MCP whois domain lookup supported tools domain availability registration information",
+    "\"Who.is\" domains \"zones/removed\" MCP WHOIS snapshots API terms site:who.is",
+    "\"DomainAge\" \"domainage.mike-tusa\" availability check names registration price domain age API",
+    "\"Frameskim\" registration RDAP domain lookup site:frameskim.dev domain availability",
+    "\"Xranks\" domain data registration WHOIS API documentation availability lookup site:xranks.com",
+    "site:unitcostlab.com trademark-domain-social-handle-namespace-collision-preflight \"domain\" RDAP brand name check trademark namespace candidates",
+    "site:apify.com \"RDAP\" WHOIS domain registration checker domain lookup apify \"Standby\" domain name availability frameskim",
+    "site:radarbg.com \"domain intel\" RDAP availability name registrar API domains",
+    "site:domainvet.pages.dev \"RDAP\" domain registration registrar new availability domain search",
+    "site:who.is/docs \"zone feeds\" \"removed\" REST MCP contract",
+    "site:mambabuilt.com WHOIS Domain lookup \"registered\" domain availability research tool API quote price",
+    "site:apify.com/bepolabs/domain-rdap Domain availability registrar official RDAP API"
+  ],
+  "repeat": "Focused repeat for Who.is, BepoLabs and Mamba Labs found additional wrappers of existing upstreams only. Cross-references apify-sourcewise and apify-makeclean in mcp-more and oss-winters-works-co-domain-whois in mcp-oss.",
+  "gaps": [
+    "Mamba Labs launches an Apify run and persists datasets. Revisit if it offers a read-only batch path.",
+    "UnitCostLab and Pagecraft need usable tool and response contracts. Check the Xranks developer portal after its cooldown.",
+    "Publisher metadata can omit operations. Do not infer API availability from a product name. Several publisher portals returned 403, 404 or 429 as recorded. No attempts to bypass access controls.",
+    "Who.is registration snapshots and dated zone removals are indirect evidence only. No sandbox or live validation."
+  ],
+  "fixtures": "tests/mcp-gap2.test.ts. Synthetic examples based on Who.is v1 normalized domain snapshot, zone removal feed and documented problem codes. No provider credentials or stored contacts.",
+  "publisherPages": [
+    {
+      "url": "https://www.mcpstamp.com/free-servers/rdap-domain-expiry-monitor-mcp/",
+      "result": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://xranks.com/apis/documentation/",
+      "result": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "url": "https://github.com/mayleaf/domainrisk",
+      "result": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://domainage.mike-tusa.workers.dev/",
+      "result": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://apify.com/bepolabs/domain-rdap",
+      "sha256": "0c46887723e31ba321543bcfb36c7ccea0d45ba01251ef6ddbad8c2498c6a455"
+    },
+    {
+      "url": "https://frameskim.dev",
+      "result": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://github.com/rz-apiflow-studio/domain-intel-mcp",
+      "sha256": "4556faf6ecf0f89b9814a35acb31460faa0b0d78a27c2e76156b13409a83083b"
+    },
+    {
+      "url": "https://who.is/docs/api",
+      "sha256": "438eac96fb0a8e300b32805b468a753aa95c443bbdb57fe823bf5e1a9039a5f2"
+    }
+  ],
+  "registry": [
+    {
+      "id": "mamba-whois",
+      "name": "com.mambabuilt/mcp-whois-domain-lookup",
+      "version": "1.0.4",
+      "sha256": "c752501ebb52f3745ff6fb8bdc1bfa0d2db6ffbf9c679d856ead3e64e498031a"
+    },
+    {
+      "id": "mcpstamp-arin",
+      "name": "com.mcpstamp.www/arin-rdap-ip-asn-registry",
+      "version": "1.0.0",
+      "sha256": "f867c4ce0d680191af25ea7cd92c605d1c1203e29a2ca346ab35d8b8203d9016"
+    },
+    {
+      "id": "mcpstamp-expiry",
+      "name": "com.mcpstamp.www/rdap-domain-expiry-monitor",
+      "version": "1.0.0",
+      "sha256": "155c6483d529ca47c4cb37596ca4a924f84730e91b9a1f3317c388a0ce4fb46d"
+    },
+    {
+      "id": "radarbg-rdap",
+      "name": "com.radarbg/domain-intel",
+      "version": "1.1.0",
+      "sha256": "cafaaf533757d57021b3d672431b763c3396ad7fb4a6821943556ac08bcc0e88"
+    },
+    {
+      "id": "saving-investing-lab",
+      "name": "com.savingandinvestinglab/research",
+      "version": "1.2.0",
+      "sha256": "62086ada86f385a16e05b4dd7dcd52760bda31293ccbe84ecc0a7a79d761851d"
+    },
+    {
+      "id": "nexgendata-domain",
+      "name": "com.thenextgennexus/domain-intelligence-mcp-server",
+      "version": "1.0.1",
+      "sha256": "8c96c7d34a01260ef576bc76eaa8c43368136872144263211e73c98d4380e3e6"
+    },
+    {
+      "id": "unitcostlab-brand",
+      "name": "com.unitcostlab.api/trademark-domain-social-handle-namespace-collision-preflight",
+      "version": "2.0.0",
+      "sha256": "b0cd8aaa38560ae92f7942cb1d177a525d8def8a7fa941282a4db8ee04ecc7f8"
+    },
+    {
+      "id": "xranks-domain-data",
+      "name": "com.xranks/domain-data",
+      "version": "1.1.0",
+      "sha256": "f8755a9e081ac4fa9f15a98770a259c9d8d24da710b004df2e8a71b38147b45b"
+    },
+    {
+      "id": "mayleaf-domainrisk",
+      "name": "dev.mayleaf/domainrisk",
+      "version": "0.1.0",
+      "sha256": "31e2190c594fa4d59f6c6daa5f4fa48adffa9d92783ca51208a4261e190bf1e3"
+    },
+    {
+      "id": "domainvet-rdap",
+      "name": "dev.pages.domainvet/domainvet",
+      "version": "1.2.0",
+      "sha256": "7fe66114e9642d58bb62dd10ccd0ba2a2a2f646bded4ae31a281972f038cdd0e"
+    },
+    {
+      "id": "domainlens-rdap",
+      "name": "dev.workers.chainguard-x402.domainlens-x402-api/domainlens",
+      "version": "1.0.0",
+      "sha256": "ce8adafb9d58b00ea4c62de83b98249625a0e190e7d3cf03fcb6bd2bf26a7ddd"
+    },
+    {
+      "id": "cybermax-domaindna",
+      "name": "dev.workers.cybermax-tools.cybermax/domain-intel",
+      "version": "1.0.0",
+      "sha256": "c3ba79da2edaafdf38b5cced2dab5ad4f35210af95595de7b2e21a27f8db26a4"
+    },
+    {
+      "id": "domainage-record",
+      "name": "dev.workers.mike-tusa.domainage/domainage",
+      "version": "0.4.2",
+      "sha256": "e63244ae362eeaeeb337db21075e6d51a39c792aef31796b078977c97a6233eb"
+    },
+    {
+      "id": "quantforge-auditor",
+      "name": "dev.workers.quantforge-data.quantforge-hub/domain-dns-rdap-deliverability-auditor",
+      "version": "1.0.0",
+      "sha256": "d81bb6d739259483cc1f24b134a7d8892fa4788b438ac4fcfb0c115a642fab64"
+    },
+    {
+      "id": "quantforge-auditor-alt",
+      "name": "dev.workers.ryu-7f5.quantforge-hub/domain-dns-rdap-deliverability-auditor",
+      "version": "1.0.0",
+      "sha256": "45fbe6db6b912794d5b2d3c065b12228bbe940366c3e2aa8eb10a9dcc90e0a9c"
+    },
+    {
+      "id": "p0-report",
+      "name": "dev.workers.x402-bazaar-rank-worker.x402-bazaar-rank/cve-package-domain-security",
+      "version": "1.0.9",
+      "sha256": "ed4a804f5435c876ca8617f90b03de408d59eed890a4894e3bf901f38a7acd57"
+    },
+    {
+      "id": "mirai-auditor",
+      "name": "dev.workers.yukutesha.yukutesha-hub/domain-posture-email-tls-auditor",
+      "version": "1.0.0",
+      "sha256": "e685e6642a7c3387f6dfc313355f072351abbe62fc5e64bf42527ab4131d0b1a"
+    },
+    {
+      "id": "anshuman-domain-history",
+      "name": "io.github.AnshumanAtrey/domain-history-contact-osint",
+      "version": "1.0.33",
+      "sha256": "ad5e5df42dea3ff8d8fb3939abd73b41444b273029fee0eab0a5c74254c32e1e"
+    },
+    {
+      "id": "swiftforged-auditor",
+      "name": "io.github.CPOFPUNJAB/domain-whois-ssl-dmarc-mcp",
+      "version": "1.0.0",
+      "sha256": "6666573f50c158e4ea0bdcc543d38d0ac6f9723ebc1656ca4d4017cb044afeb6"
+    },
+    {
+      "id": "cybermax-domaindna-apify",
+      "name": "io.github.CyberMax-tools/domain-intel",
+      "version": "1.0.2",
+      "sha256": "4168e9fceb98429a13ee29b98415e762dd8a79b085fc1bc1393b3ddb749f996b"
+    },
+    {
+      "id": "cyberwarex-domain",
+      "name": "io.github.CyberPunk11147/cyberwarex-domain-intel",
+      "version": "1.0.0",
+      "sha256": "3cbd9961667791e01a3f26f34f9f7b5e6f30a44bd87cdc5688b9394a595cf2f7"
+    },
+    {
+      "id": "klonker-profiler",
+      "name": "io.github.Jueller/klonker-domain-stack-profiler",
+      "version": "1.0.18",
+      "sha256": "d2d23d45726e5a60859958ce138dbbfa053b87a64516982944c96d11b7d24887"
+    },
+    {
+      "id": "innocuous-rdap",
+      "name": "io.github.Lucasyeer/domain-intel-mcp",
+      "version": "1.0.0",
+      "sha256": "14dbdfd3b6be34800716689b2c6de26fb8b2070c36340bdb9a74fc52d4108f01"
+    },
+    {
+      "id": "outbound-armor",
+      "name": "io.github.Maffiay/outbound-armor-b2b-domain-kyb-mcp",
+      "version": "1.1.1",
+      "sha256": "a75209cba4900733beee6662fbe344f60831b46ae0a5b7ea746cc855738ce8b5"
+    },
+    {
+      "id": "orta-security",
+      "name": "io.github.OrtaMarco/domain-security-mcp-server",
+      "version": "1.2.5",
+      "sha256": "1da420f7e82ddb71a19c9b7ddd6dacd1c696c4fa3d887b699694cf5b2535f21e"
+    },
+    {
+      "id": "rsiddiq-rdap",
+      "name": "io.github.Rafi-siddiq/domain-intelligence",
+      "version": "1.0.0",
+      "sha256": "ccc02c1d4f13772466c0b9309f5a71c4a630fd2ce91e812cac97cd602e0d57b2"
+    },
+    {
+      "id": "devpulse-rdap",
+      "name": "io.github.allengoldon/rdap-asn-bgp-whois-radar-mcp",
+      "version": "0.1.1",
+      "sha256": "a8d98bea56856a0e5caadfd4cc384091e0f62cbdc6e75459371df8cdb55f2634"
+    },
+    {
+      "id": "bepolabs-rdap",
+      "name": "io.github.bepolabs/domain-rdap",
+      "version": "1.0.0",
+      "sha256": "4f7e25859b902af7fe8c7b98957693bd2380866c69b8e8be6d26210886670d25"
+    },
+    {
+      "id": "shikitoka-preflight",
+      "name": "io.github.dev-shiki/outbound-domain-preflight",
+      "version": "1.0.4",
+      "sha256": "d108ef1a782a78e3c9841e8da6a57aa6cdd09c86b296e82aaa065512d8b14bd5"
+    },
+    {
+      "id": "drixxpik-rdap",
+      "name": "io.github.drix93/domain-intel-mcp",
+      "version": "1.0.0",
+      "sha256": "808cff0315b54e4a68873a821c836bb282e8180827991dc1f2005bd6c4e2e617"
+    },
+    {
+      "id": "hgreene-stack",
+      "name": "io.github.hgreene624/domain-techstack-dns-osint",
+      "version": "1.0.11",
+      "sha256": "5b2fbab3d6414d737f7ab742dde2febf5ef218ad449c36710bc9693b9074bbb3"
+    },
+    {
+      "id": "frameskim-rdap",
+      "name": "io.github.mettini/domain-lookup",
+      "version": "1.0.0",
+      "sha256": "ed1deae77060ed41c65439084f0fc3dcbb2e6300c1f88eeb3ce6a1a2018fa753"
+    },
+    {
+      "id": "enchantedcolony",
+      "name": "io.github.miguelgandia/enchantedcolony",
+      "version": "0.1.4",
+      "sha256": "4e1f68f4e82ebf89bd65399718ba57afa577212417623c9aed38013af6c8d473"
+    },
+    {
+      "id": "university-registrar-audit",
+      "name": "io.github.mrfentmen/registrar-audit-mcp",
+      "version": "1.0.0",
+      "sha256": "cfa811fc82908ccb4912f1af0e20f3a7c6e50a70daccf41e08a4e7406348b3cf"
+    },
+    {
+      "id": "university-registrar-checklist",
+      "name": "io.github.mrfentmen/registrar-checklist-mcp",
+      "version": "1.0.0",
+      "sha256": "9405f24ed13a6492f447874eeb2ebf86738a7046a6409597714192fe20fccf56"
+    },
+    {
+      "id": "university-registrar-compare",
+      "name": "io.github.mrfentmen/registrar-compare-mcp",
+      "version": "1.0.0",
+      "sha256": "49eaaf47460813d0004bfefae7f8ff39e1aec5355813d26a567410a056bfb9bf"
+    },
+    {
+      "id": "university-registrar-guide",
+      "name": "io.github.mrfentmen/registrar-guide-mcp",
+      "version": "1.0.0",
+      "sha256": "afee437358867c40f83939709ece52867cd4534bf0ccfcbafa6e39dc1650f149"
+    },
+    {
+      "id": "university-registrar-planner",
+      "name": "io.github.mrfentmen/registrar-planner-mcp",
+      "version": "1.0.0",
+      "sha256": "3550530179fdb36d8953d91fdccf705329a0845a155ee0988df648e34921bbad"
+    },
+    {
+      "id": "university-registrar-tracker",
+      "name": "io.github.mrfentmen/registrar-tracker-mcp",
+      "version": "1.0.0",
+      "sha256": "2a8549c2d3eb471b6b864111cd5c927ab9fc0a76aea9ae28e0e0869394b0a0b1"
+    },
+    {
+      "id": "pagecraft-whois",
+      "name": "io.github.pagecraftAPI/domain-whois-lookup",
+      "version": "1.0.0",
+      "sha256": "a13624ec7b91a4c09f72676e0b08baf97683715ef0d2cd30b9a7e2f381aceb5a"
+    },
+    {
+      "id": "apiflow-rdap",
+      "name": "io.github.rz-apiflow-studio/domain-intel-mcp",
+      "version": "1.0.0",
+      "sha256": "3b8fe8909977961fa053ef667420f055ee46f545ccbc4d6fb87e4877acc2351c"
+    },
+    {
+      "id": "cybermax-domaindna-alt",
+      "name": "io.github.shawmena-dotcom/domain-intel",
+      "version": "1.0.2",
+      "sha256": "6ee696c6a70b5e2e9312592c18fe7dd2598cb9bcd04dafa66ca6593bf50a18b7"
+    },
+    {
+      "id": "stellalytics-domain",
+      "name": "io.github.stellalytics/website-domain-intelligence",
+      "version": "0.1.1",
+      "sha256": "8b6cb4c6ff7272f1a8f22956f2a6256a51400091428491929fee5461e221026e"
+    },
+    {
+      "id": "fabricable-rdap",
+      "name": "io.github.storewatch-tools/domain-lookup",
+      "version": "1.1.0",
+      "sha256": "86a05e5e891b6e9f038eca652fea6dd1d0fcf60a93cb4b7027a2ee2dbb1b1883"
+    },
+    {
+      "id": "mcpstamp-apnic",
+      "name": "io.github.theluckystrike/apnic-rdap-apac-network-mcp",
+      "version": "1.0.1",
+      "sha256": "07bed278d906b62913b7230e1005d3ea8ccb46f107f187e18669a39df7d0ddee"
+    },
+    {
+      "id": "mcpstamp-arin-org",
+      "name": "io.github.theluckystrike/arin-rdap-ip-org-lookup-mcp",
+      "version": "1.0.1",
+      "sha256": "469226ab482d08f0ebdad6dcdeb8236bd79898b4acad2f5eeec57a4a22da3d14"
+    },
+    {
+      "id": "mcpstamp-ripe",
+      "name": "io.github.theluckystrike/ripe-ncc-rdap-network-intel-mcp",
+      "version": "1.0.1",
+      "sha256": "ef1ca551d9da59621ad5c7c896f42a9606f25026c8ed57b78b494564703dffc0"
+    },
+    {
+      "id": "neverbreak-rdap",
+      "name": "io.github.whoisgloom/domain-tech-intel-mcp-server",
+      "version": "1.0.0",
+      "sha256": "9497cdba8bf8f6d9a051f7c0bf99d8b451f7e40b10f89755902e205c558db4fc"
+    },
+    {
+      "id": "directapi-history",
+      "name": "io.github.whthpnd/wayback-machine-domain-history",
+      "version": "1.0.0",
+      "sha256": "dfa67aeaba9f99131cd55a66f56183fbea01dbe6c7ab4ac110f36a42abdd76b0"
+    },
+    {
+      "id": "who-is",
+      "name": "is.who/whois",
+      "version": "1.0.0",
+      "sha256": "df71a2335f6a93b319982854201c6e8b7e5cdf3e994fcae8a293d1750688a2f6"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "checked": "2026-12-27",
+  "catalog": "docs/providers/branding.json",
+  "scope": "Eleven branding and naming servers selected by identifier from the second pass over official MCP Registry metadata. Followed vendor sites, primary API specifications, terms, method descriptions and published open-source clients. No live MCP handshakes, account operations or provider lookups.",
+  "screened": 12,
+  "decisions": { "implemented": 5, "blocked": 5, "duplicate": 1, "excluded": 1 },
+  "deduplication": "CheckNewBrands public and Business share an operator but expose different search and batch operations with distinct access and quotas. Count the CLI and MCP offerings with those adapters. BrandCheck reuses existing data sources. Scout My Name and Hivex consult RDAP, so do not treat their findings as independent of registry RDAP.",
+  "registryCrosswalk": {
+    "app.namesmith/namesmith": "namesmith",
+    "cc.namedrop/name-checker": "namedrop",
+    "com.brandcleared/name-check": "brand-cleared",
+    "com.checknewbrands/mcp": "checknewbrands-business",
+    "com.nombrio/name-check": "nombrio",
+    "com.norynta/twinwren": "twinwren",
+    "com.renameproof/name-checker": "renameproof",
+    "com.scoutmyname/scout-my-name": "scout-my-name",
+    "com.soflution/brandcheck": "soflution-brandcheck",
+    "com.tidybutton/name-check": "tidybutton-name-check",
+    "si.hivex/names": "hivex"
+  },
+  "pagination": "Use docs/sources/directories.json for latest MCP enumeration. Select each alias from directory-queue.jsonl and GET https://registry.modelcontextprotocol.io/v0.1/servers/{percent-encoded alias}/versions/latest for website and package links. One record per identifier. First ranked result page per query below, followed by direct references in the catalog. No provider result pagination run during research.",
+  "queries": [
+    "site:hivex.si \"MCP\" orodje .si imen API",
+    "site:hivex.si \"api\" \"find_names\" names .si free index documentation",
+    "site:hivex.si/ \"API\" domene prodaja orodja ime",
+    "\"hivex.si\" \"find_names\" parameters search tool izpis .si domen",
+    "\"mcp.namesmith.app\" \"check_domain\" domain tlds tool input",
+    "\"check_names\" \"namedrop.cc\" input schema \"names\" tool name checker",
+    "site:nombrio.com \"/api/v1/check\" \"JSON\" availability API response schema",
+    "site:renameproof.com \"API\" check_name result .com tool",
+    "\"api.scoutmyname.com\" \"checked_at\" \"status\""
+  ],
+  "snapshots": [
+    {
+      "url": "https://api.checknewbrands.com/docs/openapi.json",
+      "version": "1.0.0",
+      "sha256": "84e5701bc1865d70c5048b2624d25903451277439c1a4d4ab4ca06dbc63a4e06"
+    },
+    {
+      "url": "https://checknewbrands.com/openapi.json",
+      "version": "1.0.0",
+      "sha256": "d57f6603ba83786c730bedb3045d0fe6857079a1592df811b38620e684fadaf7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/GabrielSDG/checknewbrands-cli/main/bin/checknewbrands.mjs",
+      "version": "2.0.0",
+      "sha256": "4c48e3b0902de912c6a59b121b93b5065341e51c45e65f27b9a40de484b2298c"
+    },
+    {
+      "url": "https://api.scoutmyname.com/api/v1/openapi.json",
+      "version": "2.0.0",
+      "sha256": "5693b7c0c68e1d2f6d9da25a2a325e614824bcb8a66d8acc088b00c83db2fa94"
+    },
+    {
+      "url": "https://namedrop.cc/developers/docs",
+      "version": "v1",
+      "sha256": "b92d41c91654ca870c3d4953b9bf11fa9c9823a8f64025d372828bcc54093cfa"
+    },
+    {
+      "url": "https://namedrop.cc/terms",
+      "sha256": "0a412e099172b25d0f15d9f6601b98149fcbdd3277250c1bc00a9b7b0430a71b"
+    },
+    {
+      "url": "https://hivex.si/openapi.json",
+      "version": "1.0.0",
+      "source": "Web search cached the primary OpenAPI document approximately three weeks before inspection. Direct local host resolution failed. No raw-body digest."
+    }
+  ],
+  "verification": "ct-ci run -- node --import tsx --test tests/branding.test.ts, synthetic domain-only projections tested through public tools. Snapshot digests are SHA-256 over decoded HTTP response bytes. Public HTML can change between requests.",
+  "gaps": [
+    "No sandbox or production verification. Provider-specific blocked steps and missing schema details are recorded per catalog entry.",
+    "Free Namedrop MCP is unsuitable for reuse in another service under its terms. Only the explicit, licensed API path is implemented.",
+    "The Hivex schema was retrievable via public web search only. Verify the operator and DNS before enabling it."
+  ]
+}

@@ -1,0 +1,1418 @@
+[
+  {
+    "id": "dns-belgium",
+    "operator": "DNS Belgium",
+    "aliases": [
+      "DNS BE",
+      "DAS .be"
+    ],
+    "upstream": "dns-belgium",
+    "links": [
+      "https://docs.dnsbelgium.be/be/general/whoisanddas.html",
+      "https://www.dnsbelgium.be/en/registrars/services/production",
+      "https://docs.dnsbelgium.be/be/general/tryoutsystem.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "DAS 4.0 domain status",
+    "transport": "TCP das.dns.be:4343",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".be",
+    "idn": "IDN U-label and A-label in replies. A-label required to match when present.",
+    "evidence": "Registry response on demand, no positive cache.",
+    "auth": "Public, no credentials. Explicit operator opt-in.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "50 per minute per IP. Local rolling window and cooldown on RC -2 and -3.",
+    "batchSize": 1,
+    "restrictions": "Cleartext. Explicitly supplied names only. Use status-only DAS for automation. The registry describes native WHOIS as unsuitable for automated checks.",
+    "sandbox": "Registrar tryout system documented. Production target only in adapter.",
+    "paths": [
+      "src/providers/eu-registry.ts",
+      "src/providers/eu-registry/tcp.ts"
+    ],
+    "tests": [
+      "tests/eu-registry.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Only successful RC=0 with the matching domain and an explicit AVAILABLE can affirm. Errors, mismatches and duplicate fields fail.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "registro-it",
+    "operator": "Registro .it (IIT-CNR)",
+    "aliases": [
+      "NIC.it"
+    ],
+    "upstream": "registro-it",
+    "links": [
+      "https://www.nic.it/sites/default/files/documenti/2026/Linee_Guida_Tecniche_Sincrone_v4.0.pdf#page=304",
+      "https://www.nic.it/it/droptime"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Linee guida tecniche v4.0 §16.6 DAS",
+    "transport": "TCP das.nic.it:4343",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".it",
+    "idn": "DAS encoding unknown. Sends A-label and validates any echoed spelling.",
+    "evidence": "Registry response on demand, no positive cache.",
+    "auth": "Public, no credentials. Explicit operator opt-in.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Unknown upstream. Local cap of 60 requests per minute.",
+    "batchSize": 1,
+    "restrictions": "Cleartext. Explicitly supplied names only.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/eu-registry.ts",
+      "src/providers/eu-registry/tcp.ts"
+    ],
+    "tests": [
+      "tests/eu-registry.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Registry distinguishes available, registered and unassignable. Drop Time publishes dated text links with no stable file endpoint documented.",
+    "unblock": "For automatic Drop Time imports, obtain a stable feed URL or documented file index."
+  },
+  {
+    "id": "domreg-lt",
+    "operator": "Kaunas University of Technology, DOMREG",
+    "aliases": [
+      "DOMREG.LT"
+    ],
+    "upstream": "domreg-lt",
+    "links": [
+      "https://www.domreg.lt/en/faq/for-registrars/how-to-get-the-information-on-domains/",
+      "https://www.domreg.lt/duk/paslaugu-teikejams/kaip-gauti-informacija-apie-domenus/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "DAS get 1.0 domain.lt",
+    "transport": "TCP das.domreg.lt:4343",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".lt",
+    "idn": "unknown",
+    "evidence": "Registry response on demand, no positive cache.",
+    "auth": "Public, no credentials. Explicit operator opt-in.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Registry suggests up to several dozen queries per second. Client limits to 10 per second.",
+    "batchSize": 1,
+    "restrictions": "Cleartext. Explicitly supplied names only.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/eu-registry.ts",
+      "src/providers/eu-registry/tcp.ts"
+    ],
+    "tests": [
+      "tests/eu-registry.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Recommended automated interface. Separate reserved, restricted, pending and registered outcomes.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "dns-lu",
+    "operator": "Fondation Restena DNS Luxembourg",
+    "aliases": [
+      "DNS-LU",
+      "dns.lu"
+    ],
+    "upstream": "dns-lu",
+    "links": [
+      "https://dns.lu/en/domains/apiprotocols",
+      "https://dns.lu/en/registrars/api-accredited"
+    ],
+    "checked": "2026-12-27",
+    "operation": "DAS GET 1.0 domain.lu",
+    "transport": "TCP whois.dns.lu:4343",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".lu",
+    "idn": "Requires lower-case A-labels.",
+    "evidence": "Direct status on request. Quarantine and pending create are invisible.",
+    "auth": "Accredited .lu registrars only. Operator must establish eligibility before enabling. No credential fields on the wire.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "No stated limit for accredited DAS users. Client limits to 60 requests per minute.",
+    "batchSize": 1,
+    "restrictions": "Cleartext. Explicitly supplied names only. Accredited registrars only. Bulk WHOIS expressly discouraged.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/eu-registry.ts",
+      "src/providers/eu-registry/tcp.ts"
+    ],
+    "tests": [
+      "tests/eu-registry.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "A successful FREE response establishes absence only. Full verification requires a registrar EPP check.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "switch",
+    "operator": "Switch",
+    "aliases": [
+      "SWITCH Domain Check",
+      "NIC.CH",
+      "NIC.LI"
+    ],
+    "upstream": "switch",
+    "links": [
+      "https://www.nic.ch/whois/domaincheck/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain Check numeric reply codes, version unknown",
+    "transport": "TCP whois.nic.ch:4343",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".ch .li",
+    "idn": "unknown",
+    "evidence": "Registry response on demand, no positive cache.",
+    "auth": "Public, no credentials. Explicit operator opt-in.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Unknown upstream. Client limits to 60 requests per minute and pauses on -95 or -99.",
+    "batchSize": 1,
+    "restrictions": "Cleartext. Explicitly supplied names only.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/eu-registry.ts",
+      "src/providers/eu-registry/tcp.ts"
+    ],
+    "tests": [
+      "tests/eu-registry.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Designed for automated availability checks. Uses numeric codes only. A 0 does not distinguish restriction from registration.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "norid-das",
+    "operator": "Norid AS",
+    "aliases": [
+      "Finn ledig domenenavn"
+    ],
+    "upstream": "norid",
+    "links": [
+      "https://teknisk.norid.no/en/integrere-mot-norid/das/",
+      "https://teknisk.norid.no/uploads/2018/08/Whois_DAS_Interface_Specification.10e1.pdf",
+      "https://teknisk.norid.no/en/administrere-domenenavn/aup/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "DAS v10e1 §3.4 complete domain lookup",
+    "transport": "TCP finger.norid.no:79",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".no",
+    "idn": "ACE queries. Uses the canonical parenthesized label on IDN responses.",
+    "evidence": "On-request registration and policy observation. M1 has limited policy checks.",
+    "auth": "Public, no credentials. Explicit operator opt-in.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Registrar limits 240 per minute and 8,000 per day. Public IP limits unknown.",
+    "batchSize": 1,
+    "restrictions": "Cleartext. Explicitly supplied names only.",
+    "sandbox": "finger.test.norid.no:79",
+    "paths": [
+      "src/providers/eu-registry.ts",
+      "src/providers/eu-registry/tcp.ts"
+    ],
+    "tests": [
+      "tests/eu-registry.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Message M1 reports absence only. M2 supports registration. M3 and M4 indicate policy or syntax limitations.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "punktum-das",
+    "operator": "Punktum dk A/S",
+    "aliases": [
+      "DK Hostmaster DAS"
+    ],
+    "upstream": "punktum",
+    "links": [
+      "https://punktum.dk/en/registrar/systems-and-services/technical-services",
+      "https://github.com/Punktum-dk/das-service-specification"
+    ],
+    "checked": "2026-12-27",
+    "operation": "GET /domain/is_available/{domain}, specification 2.1.1",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".dk",
+    "idn": "UTF-8 U-label required. Punycode rejected by registry.",
+    "evidence": "Registry response on demand, no positive cache.",
+    "auth": "Registrar account and dedicated DAS user, HTTP Basic. No IP allowlisting required.",
+    "env": [
+      "PUNKTUM_DAS_USER",
+      "PUNKTUM_DAS_PASSWORD"
+    ],
+    "fees": "unknown",
+    "quotas": "No fixed rate limit in the specification. Excessive failed authentication can block user and IP for 24 h.",
+    "batchSize": 1,
+    "restrictions": "Proportionate to business needs. Registrar access only.",
+    "sandbox": "https://das-sandbox.dk-hostmaster.dk/",
+    "paths": [
+      "src/providers/eu-registry.ts"
+    ],
+    "tests": [
+      "tests/eu-registry.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "A matching successful check distinguishes application availability, waiting list, pending and in-use names.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "isnic-dac",
+    "operator": "ISNIC",
+    "aliases": [
+      "ISNIC DAC"
+    ],
+    "upstream": "isnic",
+    "links": [
+      "https://www.isnic.is/en/api/rdap",
+      "https://www.isnic.is/is/api/rpp"
+    ],
+    "checked": "2026-12-27",
+    "operation": "ISNIC DAC extension isnic_dac_0 GET /rdap/dac/{domain}",
+    "transport": "HTTPS JSON, nonstandard RDAP extension",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".is",
+    "idn": "ASCII or IDNA. Sends canonical A-label.",
+    "evidence": "Registry response on demand, no positive cache.",
+    "auth": "Public, no credentials. Explicit operator opt-in.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "7,200 per 30 minutes. Separate from ordinary RDAP object lookups.",
+    "batchSize": 1,
+    "restrictions": "Public DAC only. Account-scoped lists are excluded.",
+    "sandbox": "No DAC development environment per operator.",
+    "paths": [
+      "src/providers/eu-registry.ts"
+    ],
+    "tests": [
+      "tests/eu-registry.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The dedicated DAC service explicitly says available in its response body. Generic RDAP object misses, bare 404s and malformed data cannot affirm. Experimental authenticated RPP v0 offers the same availability result at the same limit.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "nask-deleted",
+    "operator": "NASK .pl Registry",
+    "aliases": [
+      "NASK deleted_domains.txt"
+    ],
+    "upstream": "nask",
+    "links": [
+      "https://www.dns.pl/en/list_of_expired_domain_names",
+      "https://www.dns.pl/deleted_domains.txt"
+    ],
+    "checked": "2026-12-27",
+    "operation": "deleted_domains.txt daily feed, version unknown",
+    "transport": "HTTPS text. Local keyword filtering.",
+    "capabilities": [
+      "suggest"
+    ],
+    "tlds": ".pl including requested public suffixes managed by NASK",
+    "idn": "unknown",
+    "evidence": "Names removed from DNS. Published after 08:00 CET, checked on demand and cached for 30 minutes.",
+    "auth": "Public, no credentials. Explicit operator opt-in.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Candidate generation only. Deletion from DNS can precede release.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/eu-registry.ts"
+    ],
+    "tests": [
+      "tests/eu-registry.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The feed supplies names for verification without receiving query text.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "adcelero",
+    "operator": "Adcelero.pl",
+    "aliases": [
+      "Perełki NASK"
+    ],
+    "upstream": "nask",
+    "links": [
+      "https://adcelero.pl/blog/api-perelki-nask-droplist-automatyzacja-dla-agentow-ai"
+    ],
+    "checked": "2026-12-27",
+    "operation": "GET /api/perelki?category=all, version unknown",
+    "transport": "HTTPS JSON. Local keyword filtering.",
+    "capabilities": [
+      "suggest"
+    ],
+    "tlds": ".pl and registry-managed sub-zones",
+    "idn": "unknown",
+    "evidence": "Scored subset of NASK deletions. Refreshes morning and afternoon in Poland. Prior snapshot possible on failure.",
+    "auth": "Public, no credentials. Explicit operator opt-in.",
+    "env": [],
+    "fees": "Public, no authentication required. Fee not indicated.",
+    "quotas": "Top 200. Operator recommends 30–60 minute polling or the two publication windows. Client caches for 30 minutes.",
+    "batchSize": 1,
+    "restrictions": "Scored candidates can be in quarantine. Never count as independent corroboration of NASK.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/eu-registry.ts"
+    ],
+    "tests": [
+      "tests/eu-registry.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Distinct curated ranking and local name matching. No registry evidence or checkout rights.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "internetstiftelsen",
+    "operator": "Internetstiftelsen",
+    "aliases": [
+      "Swedish Internet Foundation",
+      "IIS Free"
+    ],
+    "upstream": "internetstiftelsen",
+    "links": [
+      "https://internetstiftelsen.se/en/domains/how-to-register-a-domain-name/rules-and-description-of-domain-name-searches/",
+      "https://internetstiftelsen.se/domaner/registrera-ett-domannamn/regler-och-beskrivning-av-domannamnssokningar/",
+      "https://internetstiftelsen.se/domaner/registrera-ett-domannamn/se-och-nu-domaner-som-snart-kan-bli-lediga/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Free GET /free?q={domain} and bardate_domains text files, versions unknown",
+    "transport": "Plain HTTP exact lookup and HTTPS text feeds. Local candidate filtering.",
+    "capabilities": [
+      "check",
+      "suggest"
+    ],
+    "tlds": ".se .nu",
+    "idn": "unknown",
+    "evidence": "Direct status on request. Public upcoming release dates are indicative. Feeds cached for 30 minutes.",
+    "auth": "Public, no credentials. Explicit operator opt-in.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "34 Free requests per second per user. Continuing after a refusal prolongs the block. Feed quota unknown.",
+    "batchSize": 1,
+    "restrictions": "Cleartext exact queries on explicitly supplied names only. No interference with registry services.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/eu-registry.ts"
+    ],
+    "tests": [
+      "tests/eu-registry.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Both exact status and dated candidates are published by the operator. A suggestion alone remains inconclusive.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "cznic-rdap",
+    "operator": "CZ.NIC",
+    "aliases": [
+      "FRED RDAP"
+    ],
+    "upstream": "cznic",
+    "links": [
+      "https://fred.nic.cz/documentation/html/RDAPReference/Domain.html",
+      "https://blog.nic.cz/2016/06/09/rdap-nastupce-whois-protokolu/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "FRED 2026.2 GET /domain/{domain}",
+    "transport": "HTTPS RDAP reusing the common validator",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".cz",
+    "idn": "unknown",
+    "evidence": "An exact registration object on request. Not found is inconclusive.",
+    "auth": "Public, no credentials. Explicit operator opt-in.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Explicitly supplied names only. Public registration data only.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/eu-registry.ts",
+      "src/providers/rdap.ts"
+    ],
+    "tests": [
+      "tests/eu-registry.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Production URL published by the registry, absent from the 2026-12-02 IANA DNS bootstrap.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "switch-rdap",
+    "operator": "Switch",
+    "aliases": [
+      "SWITCH RDAP"
+    ],
+    "upstream": "switch",
+    "links": [
+      "https://www.nic.ch/whois/rdap/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "RDAP HEAD /domain/{domain}, RFC 7480",
+    "transport": "HTTPS RDAP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".ch .li",
+    "idn": "unknown",
+    "evidence": "Status code on request. 200 means registered or unavailable and 404 is inconclusive.",
+    "auth": "Public, no credentials. Explicit operator opt-in.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Anonymous status only. No contact data or authority account access. Explicitly supplied names only.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/eu-registry.ts"
+    ],
+    "tests": [
+      "tests/eu-registry.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Encrypted minimal-response alternative to Domain Check. Shares the same source and cannot confirm availability.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "nask-rdap",
+    "operator": "NASK .pl Registry",
+    "aliases": [
+      "NASK RDAP"
+    ],
+    "upstream": "nask",
+    "links": [
+      "https://www.dns.pl/en/RDAP_in_NASK",
+      "https://www.dns.pl/en/NASK_extension_of_RDAP_Response"
+    ],
+    "checked": "2026-12-27",
+    "operation": "GET /domain/{domain}, RFC 9082 with nask0 state extension",
+    "transport": "HTTPS RDAP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".pl and registry-managed sub-zones",
+    "idn": "A-label lookup with ldhName validation.",
+    "evidence": "Live RDAP nask0_state distinguishes registered, reserved, expired and blocked. 404 is inconclusive.",
+    "auth": "Public, no credentials. Explicit operator opt-in.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Explicitly supplied names only. No contact or option holder data returned.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/eu-registry.ts"
+    ],
+    "tests": [
+      "tests/eu-registry.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Registry publishes the RDAP URL independently of the IANA bootstrap. States are more specific than a generic RDAP object.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "dns-lu-whois",
+    "operator": "Fondation Restena DNS Luxembourg",
+    "aliases": [
+      "WHOIS .lu"
+    ],
+    "upstream": "dns-lu",
+    "links": [
+      "https://dns.lu/en/domains/apiprotocols",
+      "https://dns.lu/files/documents/2022-01/RegistreLu_en_WhoisPolicy_2022.pdf",
+      "https://github.com/richardpenman/whois/blob/master/whois/parser.py"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Public name status, RFC 3912 and DNS-LU domaintype field",
+    "transport": "TCP whois.dns.lu:43, ISO-8859-1 replies",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".lu",
+    "idn": "unknown",
+    "evidence": "Direct WHOIS on request. FREE is advisory.",
+    "auth": "Only enable for an individual status query after accepting the .lu WHOIS policy.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Per-IP cap not published. Registry wait doubles on excess. Local cap one request per minute.",
+    "batchSize": 1,
+    "restrictions": "Cleartext. Explicitly supplied names only. Status only. Never use for mass queries. Discard contact details.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/eu-registry.ts",
+      "src/providers/eu-registry/tcp.ts"
+    ],
+    "tests": [
+      "tests/eu-registry.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Official individual verification interface for users without registrar access. Community parser confirms field separators.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-sk-nic",
+    "operator": "SK-NIC",
+    "aliases": [],
+    "upstream": "sk-nic",
+    "links": [
+      "https://sk-nic.sk/en/epp-documentation/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 domain:check (RFC 5731)",
+    "transport": "RFC 5734 XML over TLS",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": ".sk",
+    "idn": "unknown",
+    "evidence": "Registry response on demand, no positive cache.",
+    "auth": "Accredited registrar account and IP access list.",
+    "env": [
+      "EPP_SK_NIC_ID",
+      "EPP_SK_NIC_PASSWORD",
+      "EPP_SK_NIC_CA_FILE"
+    ],
+    "fees": "Registrar agreement required. Per-check fees unknown.",
+    "quotas": "20 concurrent connections per account. Rate cap unknown.",
+    "batchSize": 5,
+    "restrictions": "Authorized registrar accounts and explicit names only. Respect shared account limits. CA_FILE is optional.",
+    "sandbox": "Separate OT&E system",
+    "paths": [
+      "src/providers/eu-registry.ts",
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts"
+    ],
+    "tests": [
+      "tests/eu-registry.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "SK-NIC documents batch domain:check over TLS at epp.sk-nic.sk:700. Local limit five names.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-dns-lu",
+    "operator": "DNS Luxembourg",
+    "aliases": [],
+    "upstream": "dns-lu",
+    "links": [
+      "https://dns.lu/en/registrars/api-accredited",
+      "https://dns.lu/files/documents/2022-01/EN_3.1.2.6_Technical-doc-Registrar.pdf"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 domain:check (RFC 5731)",
+    "transport": "RFC 5734 XML over TLS",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": ".lu",
+    "idn": "ACE required for checks, technical guide 5.6.1.",
+    "evidence": "Registry response on demand, no positive cache.",
+    "auth": "Accredited registrar with authorized IPv4 or IPv6 address.",
+    "env": [
+      "EPP_DNS_LU_ID",
+      "EPP_DNS_LU_PASSWORD",
+      "EPP_DNS_LU_CA_FILE"
+    ],
+    "fees": "Registrar agreement required. Per-check fees unknown.",
+    "quotas": "Three simultaneous logins per IP, five per registrar. Rate cap unknown.",
+    "batchSize": 5,
+    "restrictions": "Authorized registrar accounts and explicit names only. Respect shared account limits. CA_FILE is optional.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/eu-registry.ts",
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts"
+    ],
+    "tests": [
+      "tests/eu-registry.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "EPP domain:check covers quarantine and pending creation. Uses epp.dns.lu:1702 for four-byte framing over TLS without ALPN. The archived guide mislabels the sample reply namespace. Accept only the current domain-1.0 namespace.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-registro-it",
+    "operator": "Registro .it",
+    "aliases": [
+      "CNR IIT"
+    ],
+    "upstream": "registro-it",
+    "links": [
+      "https://www.nic.it/sites/default/files/documenti/2026/Synchronous_Technical_Guidelines_v4.0.pdf#page=160",
+      "https://www.nic.it/sites/default/files/documenti/2026/Linee_Guida_Tecniche_Sincrone_v4.0.pdf",
+      "https://iris.cnr.it/retrieve/40f124d1-5781-47fc-a8ac-8f060a75ec32/prod_477985-doc_195705.pdf#page=24"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP domain:check, Technical Guidelines v4.0 §§4.2.1, 6.11 and 7. CNR §7.1 for HTTPS sessions.",
+    "transport": "XML over HTTPS POST at https://epp.nic.it/",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": ".it",
+    "idn": "Client sends A-labels. Registry language restrictions apply.",
+    "evidence": "Registry response on demand, no positive cache.",
+    "auth": "Authorized registrar with approved static IPs. Login credentials and server-issued JSESSIONID scoped to one batch.",
+    "env": [
+      "EPP_REGISTRO_IT_ID",
+      "EPP_REGISTRO_IT_PASSWORD"
+    ],
+    "fees": "Registrar agreement required. Per-check fee unknown.",
+    "quotas": "20,000 standard checks/day, five concurrent sessions, five authorized IPs. Locally count names against the check limit and serialize sessions per tool call.",
+    "batchSize": 5,
+    "restrictions": "Only explicitly supplied names. Excludes the separate endpoint dedicated to new registrations of recently deleted names.",
+    "sandbox": "CNR documents pub-test.nic.it. Production host pinned by adapter.",
+    "paths": [
+      "src/providers/eu-registry.ts",
+      "src/providers/eu-registry/italy.ts",
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts"
+    ],
+    "tests": [
+      "tests/eu-registry.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Supports native batches over the authenticated HTTPS transport. The public registry DAS uses the same upstream.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "sidn-whois",
+    "operator": "SIDN BV",
+    "aliases": [
+      "WHOIS is"
+    ],
+    "upstream": "sidn",
+    "links": [
+      "https://www.sidn.nl/en/nl-domain-name/explanation-whois",
+      "https://www.sidn.nl/en/about-sidn/whois-terms-and-conditions-of-use"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WHOIS is status query",
+    "transport": "TCP 43",
+    "capabilities": [],
+    "tlds": ".nl",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Public lookup under terms",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Status checks from one location limited to 2,000 per 24 hours. This does not grant automated access.",
+    "batchSize": 1,
+    "restrictions": "Terms classify automated WHOIS use or facilitating it as abuse.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The command-line lookup exists, but the current terms prohibit automation. The generic RDAP adapter handles bootstrapped .nl observations.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "nominet-dac",
+    "operator": "Nominet",
+    "aliases": [
+      "UK DAC",
+      "WHOIS2"
+    ],
+    "upstream": "nominet",
+    "links": [
+      "https://registrars.nominet.uk/uk-namespace/registration-and-domain-management/query-tools/uk-domain-availability-checker/dac-instructions-for-use/",
+      "https://registrars.nominet.uk/registry/dot-uk/faq/",
+      "https://registrars.nominet.uk/uk-namespace/registration-and-domain-management/query-tools/whois/",
+      "https://registrars.nominet.uk/uk-namespace/registration-and-domain-management/contract-terms/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "UK DAC real-time / delayed domain query, legacy WHOIS",
+    "transport": "TCP 3043 or 2043 for DAC, 43 for WHOIS",
+    "capabilities": [],
+    "tlds": ".uk",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "DAC existing registrar members with registered IPs only",
+    "env": [],
+    "fees": "Subscription for DAC. Current amount unknown.",
+    "quotas": "DAC real-time up to 1,000 per minute and 432,000 daily, subject to AUP.",
+    "batchSize": 1,
+    "restrictions": "Closed to new DAC registrars. Nominet directs integrations to EPP.",
+    "sandbox": "DAC testbed documented",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Operator explicitly marks both DAC and legacy WHOIS end of life. DAC shutdown for existing users scheduled for the 11 May 2027 transition. Use the Nominet EPP adapter for supported checks.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "denic-dchk",
+    "operator": "DENIC eG",
+    "aliases": [
+      "IRIS DCHK"
+    ],
+    "upstream": "denic",
+    "links": [
+      "https://www.denic.de/en/news/news-archive/article/shutdown-of-domain-check-dchk-lookup-service-as-of-3-december-2013/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "IRIS Domain Check",
+    "transport": "IRIS DCHK",
+    "capabilities": [],
+    "tlds": ".de",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "DENIC shut down this service on 3 December 2013. Legacy client manuals remain indexed.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "denic-rdap",
+    "operator": "DENIC eG",
+    "aliases": [],
+    "upstream": "denic",
+    "links": [
+      "https://www.denic.de/en/services/whois-service/rdap-service/",
+      "https://www.denic.de/services/whois-service/",
+      "https://data.iana.org/rdap/dns.json"
+    ],
+    "checked": "2026-12-27",
+    "operation": "RDAP HEAD or GET /domain/{domain.de}",
+    "transport": "HTTPS RDAP",
+    "capabilities": [],
+    "tlds": ".de",
+    "idn": "DENIC includes IDN example",
+    "evidence": "200 indicates registration, 404 only indicates no matching object.",
+    "auth": "Public pilot",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "Test operation only",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The only directly documented RDAP service found is expressly a pilot for tests. No .de route in the IANA 2026-12-02 bootstrap. The WHOIS page does not establish a supported automated production response contract.",
+    "unblock": "Obtain production status and query policy from DENIC, or recheck the IANA bootstrap after production launch."
+  },
+  {
+    "id": "eurid-das",
+    "operator": "EURid",
+    "aliases": [
+      "EURid DAS"
+    ],
+    "upstream": "eurid",
+    "links": [
+      "https://www.eurid.eu/sk/baza-znalosti/guidelines-eu-cyrillic/",
+      "https://eurid.eu/pl/centrum-wiedzy/guidelines-eu-greek/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "DAS exact check, version unknown",
+    "transport": "DAS, current wire contract unknown",
+    "capabilities": [],
+    "tlds": ".eu .ею .ευ",
+    "idn": "IDNA2008 subject to script and homoglyph rules.",
+    "evidence": "Registry defines AVAILABLE, NOT AVAILABLE and NOT ALLOWED.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The registry confirms DAS result semantics and extension handling. The public guidelines omit the current production address, framing and access policy. Historic third-party hosts are insufficient.",
+    "unblock": "Obtain the current technical manual from the EURid registrar extranet or an official public DAS specification."
+  },
+  {
+    "id": "traficom-das",
+    "operator": "Finnish Transport and Communications Agency Traficom",
+    "aliases": [
+      "FICORA"
+    ],
+    "upstream": "traficom",
+    "links": [
+      "https://www.traficom.fi/files/media/file/Registrar_guide2026_eng.pdf#page=38",
+      "https://www.traficom.fi/files/media/file/Verkkotunnusv%C3%A4litt%C3%A4j%C3%A4n_opas2026.pdf#page=38"
+    ],
+    "checked": "2026-12-27",
+    "operation": "DAS registration status §2.10.7 and WHOIS §2.10.6",
+    "transport": "UDP das.domain.fi:715, WHOIS whois.fi",
+    "capabilities": [],
+    "tlds": ".fi",
+    "idn": "unknown",
+    "evidence": "Status only. OData is partial, excludes private holders and cannot check availability.",
+    "auth": "Guidance addressed to registrars. Public eligibility unknown.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The 2026 guide identifies the UDP endpoint but refers to a separate service description for its wire protocol. Neither that specification nor WHOIS status framing was located in Finnish or English.",
+    "unblock": "Obtain the current DAS service description with packet and response examples from Traficom."
+  },
+  {
+    "id": "eis-whois",
+    "operator": "Estonian Internet Foundation",
+    "aliases": [
+      "EIF WHOIS",
+      "EIS REST WHOIS"
+    ],
+    "upstream": "eis",
+    "links": [
+      "https://www.internet.ee/domains/whois-terms-and-conditions",
+      "https://www.internet.ee/registrar-portal/new-registry-system",
+      "https://github.com/internetee/rest-whois"
+    ],
+    "checked": "2026-12-27",
+    "operation": "REST WHOIS v1 and native WHOIS",
+    "transport": "REST JSON, WHOIS",
+    "capabilities": [],
+    "tlds": ".ee",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Restricted public information. ReCAPTCHA for full REST data.",
+    "env": [],
+    "fees": "No charge under terms.",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "No search engine back-end, reuse for business, or partial redistribution.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The WHOIS terms forbid using results as the back-end of a search engine. Registrar EPP is a separate documented interface.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "register-bg-regrr",
+    "operator": "Register.BG and Imena.BG",
+    "aliases": [
+      "REGRR"
+    ],
+    "upstream": "register-bg",
+    "links": [
+      "https://www.register.bg/regrr/regrr-specification-v2-0-redaction6-bg.pdf",
+      "https://github.com/getnamingo/epp-client"
+    ],
+    "checked": "2026-12-27",
+    "operation": "REGRR v2.0 revision 6, checkDomain or checkLoDomain, pages 8–10, 24–26 and 75",
+    "transport": "Signed XML over mutually authenticated TCP 703, proprietary protocol",
+    "capabilities": [],
+    "tlds": ".bg .бг",
+    "idn": "Separate Cyrillic registry service.",
+    "evidence": "Per-name availability and reason. Current-state query.",
+    "auth": "Registrar client, registered server and signing certificate required.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "t1nic.register.bg and t1nic.imena.bg",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The required SignedRegrr envelope describes signing the data digest, unlike ordinary XMLDSig SignedInfo. The printed example does not supply byte-exact CDATA or a complete canonical signed test vector. The checked EPP library explicitly lacks REGRR support.",
+    "unblock": "Obtain a registry-supported REGRR client or wire fixtures establishing exact signed bytes, framing and response verification before enabling an authenticated implementation."
+  },
+  {
+    "id": "red-es-whois",
+    "operator": "Red.es",
+    "aliases": [
+      "Dominios.es"
+    ],
+    "upstream": "red-es",
+    "links": [
+      "https://www.dominios.es/es/sobre-dominios/valores-anadidos/whois-43",
+      "https://www.dominios.es/sites/dominios/files/files/Procedimiento%20de%20alta%20servicio%20whois%20puerto%2043.pdf"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Command-line .es WHOIS query",
+    "transport": "TCP whois.nic.es:43",
+    "capabilities": [],
+    "tlds": ".es",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Application, identity and single registered IP per individual or organization.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "10 per minute on the authorized IP. Excess blocks access for two hours.",
+    "batchSize": 1,
+    "restrictions": "Registry conditions and data-protection obligations apply.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Access procedure specifies the request syntax and rate cap. It does not establish which response fields distinguish a registration from a restricted name or a service refusal.",
+    "unblock": "Get the authorized port-43 response specification or sanitized status and refusal examples and confirm automated use terms."
+  },
+  {
+    "id": "dns-pt-whois",
+    "operator": "Associação DNS.PT",
+    "aliases": [
+      ".PT"
+    ],
+    "upstream": "dns-pt",
+    "links": [
+      "https://www.pt.pt/pt/protecao-de-dados/politica-de-whois-pt/",
+      "https://www.pt.pt/pt/perguntas-frequentes/whois/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Single-name WHOIS lookup, version unknown",
+    "transport": "WHOIS, exact automation contract unknown",
+    "capabilities": [],
+    "tlds": ".pt",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Single name. Excess requests may suspend the source IP.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The public policy covers single-name queries and abuse restrictions. No supported machine status format or applicable automation terms were found in the Portuguese policy and FAQ.",
+    "unblock": "Obtain the current technical conditions for automation from .PT or a registrar check specification."
+  },
+  {
+    "id": "ie-registry",
+    "operator": "IE Domain Registry CLG",
+    "aliases": [
+      ".IE",
+      "IEDR"
+    ],
+    "upstream": "ie-registry",
+    "links": [
+      "https://www.weare.ie/wp-content/uploads/2023/12/WHOIS-Services-Policy-2023.pdf",
+      "https://www.weare.ie/deleted-domain-list/",
+      "https://data.iana.org/rdap/dns.json"
+    ],
+    "checked": "2026-12-27",
+    "operation": "RDAP lookup, WHOIS and deleted-domain index",
+    "transport": "HTTPS RDAP, TCP whois.weare.ie:43, HTML index",
+    "capabilities": [],
+    "tlds": ".ie",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Public under acceptable use rules.",
+    "env": [],
+    "fees": "Free under the WHOIS policy.",
+    "quotas": "100 queries per rolling 24 hours per IP.",
+    "batchSize": 1,
+    "restrictions": "No copying a significant portion of the database.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Service policy describes RDAP but no production URL and .ie is absent from the 2026-12-02 bootstrap. No machine WHOIS status contract or downloadable deleted-domain feed located. The HTML index is not an API.",
+    "unblock": "Verify a registry-issued RDAP base URL, WHOIS status contract, or downloadable feed under automated access terms."
+  },
+  {
+    "id": "afnic-rdap",
+    "operator": "Afnic",
+    "aliases": [
+      "AFNIC"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://www.afnic.fr/observatoire-ressources/papier-expert/rdap-obtenir-des-informations-sur-un-nom-de-domaine/",
+      "https://data.iana.org/rdap/dns.json"
+    ],
+    "checked": "2026-12-27",
+    "operation": "RDAP domain lookup",
+    "transport": "HTTPS RDAP",
+    "capabilities": [],
+    "tlds": ".fr",
+    "idn": "unknown",
+    "evidence": "Exact positive registration only. Missing objects inconclusive.",
+    "auth": "Public RDAP",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "The generic RDAP adapter resolves the published .fr service. Registrar EPP remains distinct.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "isnic-ispstat",
+    "operator": "ISNIC",
+    "aliases": [
+      "My domains"
+    ],
+    "upstream": "isnic",
+    "links": [
+      "https://www.isnic.is/en/api/rdap"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Non-standard RDAP lists/ispstat and lists/my_domains",
+    "transport": "HTTPS RDAP",
+    "capabilities": [],
+    "tlds": ".is",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "NIC handle and authenticated account.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Limited to names already associated with the account or name service provider. Public DAC is separate.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "island-networks-whois",
+    "operator": "Island Networks",
+    "aliases": [
+      "Channel Isles"
+    ],
+    "upstream": "island-networks",
+    "links": [
+      "https://www.channelisles.net/about-us/whois/technical"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WHOIS exact name enquiry",
+    "transport": "TCP 43",
+    "capabilities": [],
+    "tlds": ".gg .je .as",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Operator explicitly prohibits automated processes.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Technical instructions bar automated WHOIS queries. Offering a WHOIS service requires prior written permission.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "nic-lv-whois",
+    "operator": "NIC.LV",
+    "aliases": [
+      "Latvian WHOIS"
+    ],
+    "upstream": "nic-lv",
+    "links": [
+      "https://www.nic.lv/en/nic-whois-policy"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WHOIS status query",
+    "transport": "WHOIS",
+    "capabilities": [],
+    "tlds": ".lv",
+    "idn": "unknown",
+    "evidence": "WHOIS refreshes four times daily.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Per IP, threshold unknown.",
+    "batchSize": 1,
+    "restrictions": "Technical and administrative use or legal issues only.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The WHOIS policy limits permitted use to internet operations and legal needs. Commercial naming discovery is outside those purposes.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "arnes-rdap-search",
+    "operator": "ARNES Registry .si",
+    "aliases": [
+      "Register.si"
+    ],
+    "upstream": "rdap.register.si",
+    "links": [
+      "https://www.register.si/en/rdap/",
+      "https://www.register.si/en/terms-of-use/",
+      "https://www.register.si/en/policies-on-the-collection-verification-publication-and-disclosure-of-the-domain-holders-data/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "RDAP GET /domains?name=prefix*.si",
+    "transport": "HTTPS RDAP",
+    "capabilities": [],
+    "tlds": ".si",
+    "idn": "unknown",
+    "evidence": "Search over registered names. Public individual lookup via bootstrapped RDAP.",
+    "auth": "Basic authenticated access with data disclosure authorization.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Registry terms prohibit WHOIS extraction. Non-public disclosure requires justified access.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Authenticated wildcard search may disclose registrants and the public access policy does not authorize extracting names for this use. Exact anonymous lookup is already handled by RDAP.",
+    "unblock": "Obtain registry terms explicitly allowing name-only wildcard use for discovery, with an appropriate account scope."
+  },
+  {
+    "id": "rnids-epp",
+    "operator": "RNIDS",
+    "aliases": [],
+    "upstream": "rnids",
+    "links": [
+      "https://www.rnids.rs/en/become-rnids-registrar"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP availability check, version unknown",
+    "transport": "EPP",
+    "capabilities": [],
+    "tlds": ".rs .срб",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Accredited Serbian legal entity or sole proprietor. Digital certificate.",
+    "env": [],
+    "fees": "Initial advance covering 200 domain years. Per-check fee unknown.",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "EPP access is documented. No current public RNIDS check command and session profile were located. Technical documentation is available on the partner portal.",
+    "unblock": "Obtain the RNIDS technical profile through an accredited registrar. Verify the TLS service, certificate requirements, XML namespaces and check examples."
+  },
+  {
+    "id": "epp-traficom",
+    "operator": "Traficom",
+    "aliases": [],
+    "upstream": "traficom",
+    "links": [
+      "https://www.traficom.fi/files/media/file/Registrar_guide2026_eng.pdf#page=35"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP RFC 5731, profile unknown",
+    "transport": "epp.domain.fi:700",
+    "capabilities": [],
+    "tlds": ".fi",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Registrar status, KATAKRI and approved EPP sandbox testing required.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "Traficom EPP sandbox",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The guideline describes a partial RFC profile and refers to separate interface descriptions and XML schemas. It gives a URL on port 700 without specifying HTTPS versus framed TLS.",
+    "unblock": "Obtain the Traficom XML schemas, check examples and registrar test instructions. Verify session framing and certificate requirements."
+  },
+  {
+    "id": "epp-domreg-lt",
+    "operator": "DOMREG",
+    "aliases": [],
+    "upstream": "domreg-lt",
+    "links": [
+      "https://www.domreg.lt/en/faq/for-registrars/how-to-get-the-information-on-domains/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP, version unknown",
+    "transport": "EPP",
+    "capabilities": [],
+    "tlds": ".lt",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Accredited registrars only",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The registry confirms automated EPP queries and describes the DAS alternative in detail. No EPP service profile or check examples were found in public documentation.",
+    "unblock": "Request the production registrar integration profile including the supported domain check XML and response examples."
+  },
+  {
+    "id": "epp-arnes",
+    "operator": "Register.si (ARNES)",
+    "aliases": [],
+    "upstream": "arnes",
+    "links": [
+      "https://www.register.si/wp-content/uploads/Prijavnica-testiranje-registrar.pdf#page=2",
+      "https://www.register.si/wp-content/uploads/obrazec-za-registrarja.pdf#page=1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP, version unknown",
+    "transport": "EPP",
+    "capabilities": [],
+    "tlds": ".si",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Registered IP and registrar credentials.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "Test accounts by application.",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The registry documents EPP access and onboarding without a public domain:check profile or service specification.",
+    "unblock": "Obtain the .si integration guide and examples from MAT-si or the registry during onboarding."
+  },
+  {
+    "id": "tci-whois",
+    "operator": "Technical Center of Internet",
+    "aliases": [
+      "ТЦИ",
+      "TCI"
+    ],
+    "upstream": "tcinet",
+    "links": [
+      "https://tcinet.ru/whois/",
+      "https://tcinet.ru/documents/whois_ru_rf.pdf",
+      "https://tcinet.ru/documents/whois_su.pdf",
+      "https://tcinet.ru/documents/user_agreement.pdf"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WHOIS .RU and .РФ v1.0 §2.2.2, .SU user guide §4",
+    "transport": "TCP WHOIS (RFC 3912)",
+    "capabilities": [],
+    "tlds": ".ru .рф .su",
+    "idn": "Includes the Cyrillic .рф zone",
+    "evidence": "TCI registration state on request.",
+    "auth": "Public for .ru and .рф. .su access depends on registry terms.",
+    "env": [],
+    "fees": "Public registration information service described as free.",
+    "quotas": "120 queries per IP per minute for .ru and .рф. One-hour block on excess. Separate .su registry limits.",
+    "batchSize": 1,
+    "restrictions": "No mass collection, changed information for redistribution or commercial redistribution. Preserve notices and attribution.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The registry publishes a machine status format. The applicable terms restrict republishing modified results and commercial redistribution. Permission to serve normalized results to MCP clients was not established.",
+    "unblock": "Obtain redistribution rights for the normalized status projection, including how to retain required notices without returning personal data."
+  },
+  {
+    "id": "nic-mc-whois",
+    "operator": "NIC.mc",
+    "aliases": [],
+    "upstream": "nic-mc",
+    "links": [
+      "https://www.nic.mc/whois",
+      "https://www.nic.mc/domaines/disponibilite"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WHOIS, version unknown",
+    "transport": "WHOIS whois.nic.mc",
+    "capabilities": [],
+    "tlds": ".mc",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The operator identifies the registry server via its lookup form but does not document automated status queries or the machine reply format on the reviewed pages.",
+    "unblock": "Confirm programmatic access, quotas and authoritative state fields with NIC.mc."
+  }
+]

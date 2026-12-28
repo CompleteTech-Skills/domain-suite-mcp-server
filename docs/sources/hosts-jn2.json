@@ -1,0 +1,512 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Second pass through entries in docs/sources/icann-jn.json pendingPrimaryContracts, marcaria.com through nameverse.in inclusive, excluding namecrane.com reserved for repeat-fn. Match each host to docs/sources/directory-queue.jsonl then by numeric ID to the IANA CSV. Full host list below.",
+  "counts": {
+    "hosts": 28,
+    "ianaIds": 28,
+    "siteQueries": 28,
+    "followUps": 38,
+    "localDecisions": 7,
+    "implemented": 1,
+    "blocked": 2,
+    "duplicate": 1,
+    "excluded": 3,
+    "outsideLocalDecisions": 21
+  },
+  "method": "Reissue each site query and any associated follow-ups below. Screen first web search result sets only, descending into published primary API references, SDK or KB links. No automated lookups. An initial search throttle required rerunning the final 12 site queries. This receipt records completed searches only. De-duplicate on documented brand and operator relationships. Shared RDAP hosts alone do not establish common reseller offers.",
+  "snapshots": [
+    {
+      "url": "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv",
+      "sha256": "f0dc167a07d9d850eb6b4c199d3913474d161ed542e1cdd49d3a77ea84faeb97"
+    },
+    {
+      "url": "https://www.nextname.nl/kb/nl/api/",
+      "sha256": "1c1a35bd812d05b43d60423088441b66fd742da6f2426792fdaa7e7ec3393731",
+      "bytes": 34084,
+      "status": 200
+    },
+    {
+      "url": "https://www.nextname.nl/kb/nl/api/domains/availability",
+      "sha256": "2f7ee1a0bc9a6c7970f854b25fcce47d4978ad51dcf7de9e181229523bec33c6",
+      "bytes": 37929,
+      "status": 200
+    },
+    {
+      "url": "https://www.nextname.nl/kb/nl/api/tlds/pricing",
+      "sha256": "15f60574fd94ea656f9b8b29ad422741f3eef5b938ea14aea15456d35100d044",
+      "bytes": 43616,
+      "status": 200
+    },
+    {
+      "url": "https://www.nextname.nl/kb/nl/api/auth",
+      "sha256": "540508eee7ef5c04761ac52f27713fd6f66b04fe112a71b54d6688585e6b82c4",
+      "bytes": 35260,
+      "status": 200
+    },
+    {
+      "url": "https://www.nextname.nl/kb/nl/api/test",
+      "sha256": "52e9c826fcb023e67801025c11ee5ffd742bea686a9374668b3487652c9cb4fb",
+      "bytes": 34614,
+      "status": 200
+    }
+  ],
+  "hosts": [
+    {
+      "host": "marcaria.com",
+      "ianaId": 1086,
+      "registrar": "Marcaria International LLC",
+      "query": "site:marcaria.com API domain name availability reseller program domain registration developer",
+      "siteResults": "returned",
+      "followups": [
+        "\"marcaria\" domain availability API reseller program API check availability marcaria.com"
+      ],
+      "sources": [
+        "https://www.marcaria.com/ws/en/terms-and-conditions/services-agreement/domain-name-services-description",
+        "https://support.marcaria.com/hc/en-us/articles/115005244606-Where-can-I-perform-a-Whois-search-of-European-domains"
+      ],
+      "summary": "Service description and WHOIS help cover manual domain research. No published search method in indexed help.",
+      "catalogIds": []
+    },
+    {
+      "host": "marksmile.com",
+      "ianaId": 3777,
+      "registrar": "Hangzhou MarkSmile Technology Co., Ltd",
+      "query": "site:marksmile.com 域名查询 注册 接口 API 文档",
+      "siteResults": "returned",
+      "followups": [
+        "\"明商网\" \"marksmile\" 域名 API 查询 代理商",
+        "名商网 MarkSmile 域名 代理 接口 API 域名查询 API"
+      ],
+      "sources": [
+        "https://m.marksmile.com/help/domainwhoissearch-11951.html",
+        "https://www.jm.cn/agent_api.htm"
+      ],
+      "summary": "Chinese WHOIS help and brand protection UI. Results for other businesses include Juming's program, already blocked for missing contracts.",
+      "catalogIds": []
+    },
+    {
+      "host": "masterhost.ru",
+      "ianaId": 4152,
+      "registrar": "Masterhost, LLC",
+      "query": "site:masterhost.ru API реселлерам проверка доменов партнеров панель",
+      "siteResults": "returned",
+      "followups": [
+        "\"Masterhost\" API проверки доменов партнеров api регистрация доменов .ru"
+      ],
+      "sources": [
+        "https://masterhost.ru/partner_program/",
+        "https://masterhost.ru/domain/"
+      ],
+      "summary": "Partner incentive program and registration policies. Automated partner lookup not documented here.",
+      "catalogIds": []
+    },
+    {
+      "host": "mastername.ru",
+      "ianaId": 3224,
+      "registrar": "Registrator Domenov LLC",
+      "query": "site:mastername.ru API доменов партнерам проверка документация реселлеров",
+      "siteResults": "returned",
+      "followups": [
+        "\"mastername\" HTTP шлюз проверка свободности домена запрос домена API партнеров пример"
+      ],
+      "sources": [
+        "https://mastername.ru/partners/",
+        "https://mastername.ru/partners/docs/"
+      ],
+      "summary": "Partner gateway requires existing account and control panel access.",
+      "catalogIds": [
+        "mastername"
+      ]
+    },
+    {
+      "host": "matbao.net",
+      "ianaId": 1586,
+      "registrar": "MAT BAO CORPORATION",
+      "query": "site:matbao.net API đại lý kiểm tra tên miền whois tài liệu",
+      "siteResults": "returned",
+      "followups": [
+        "\"Mắt Bão\" API kiểm tra tên miền check domain API reseller MatBao registrar"
+      ],
+      "sources": [
+        "https://wiki.matbao.net/kb/huong-dan-nhap-thong-tin-va-nop-ho-so-id-dai-ly/",
+        "https://wiki.matbao.net/kb/huong-dan-upload-ban-khai-dien-tu-dang-ky-ten-mien/",
+        "https://wiki.matbao.net/kb/huong-dan-dang-ky-ten-mien-tren-trang-matbao-net/"
+      ],
+      "summary": "Vietnamese registrar materials explain reseller portal and registration forms. No supported public search operation found.",
+      "catalogIds": []
+    },
+    {
+      "host": "maxinames.com",
+      "ianaId": 3757,
+      "registrar": "Maxinames LTD",
+      "query": "site:maxinames.com API domain name availability reseller program domain registration developer",
+      "siteResults": "returned",
+      "followups": [
+        "\"Maxinames\" \"API\" domain resellers affiliate wholesale \"domains\" API registrar documentation"
+      ],
+      "sources": [
+        "https://www.maxinames.com/kb/domain-names/searching-and-registering-domains/",
+        "https://www.maxinames.com/kb/domain-names/premium-and-aftermarket-domains/"
+      ],
+      "summary": "Manual search and premium selection.",
+      "catalogIds": [
+        "maxinames-ui"
+      ]
+    },
+    {
+      "host": "meshdigital.com",
+      "ianaId": 1390,
+      "registrar": "Mesh Digital Limited",
+      "query": "site:meshdigital.com API domain name availability reseller program domain registration developer",
+      "siteResults": "returned",
+      "followups": [
+        "\"Mesh digital\" \"Domainbox\" API reseller site:domainbox.com",
+        "\"meshdigital.com\" developer API Domainbox registrar Mesh Digital limited registrar"
+      ],
+      "sources": [
+        "https://webform.meshdigital.com/",
+        "https://domainbox.com/about-us/"
+      ],
+      "summary": "Mesh Digital's supported wholesale API is Domainbox.",
+      "catalogIds": [
+        "mesh-digital",
+        "domainbox"
+      ]
+    },
+    {
+      "host": "mighty-bay.com",
+      "ianaId": 986,
+      "registrar": "Mighty Bay, LLC",
+      "query": "site:mighty-bay.com API domain name availability reseller program domain registration developer",
+      "siteResults": "none",
+      "followups": [
+        "\"Mighty Bay, LLC\" domain API Registrar reseller Mighty-bay.com"
+      ],
+      "sources": [],
+      "summary": "Directory listings only. No indexed official search contract.",
+      "catalogIds": []
+    },
+    {
+      "host": "mightywebb.com",
+      "ianaId": 4569,
+      "registrar": "Mighty Warners LLC",
+      "query": "site:mightywebb.com API domain name availability reseller program domain registration developer",
+      "siteResults": "none",
+      "followups": [
+        "\"Mighty Warners\" domain registration API reseller documentation"
+      ],
+      "sources": [],
+      "summary": "Followed Mighty Warners LLC name. Directory listings only.",
+      "catalogIds": []
+    },
+    {
+      "host": "mijninternetoplossing.nl",
+      "ianaId": 1587,
+      "registrar": "NextName B.V. d/b/a RegistrarHub",
+      "query": "site:mijninternetoplossing.nl domeinnamen API domein beschikbaar reseller automatisering",
+      "siteResults": "none",
+      "followups": [
+        "RegistrarHub NextName registrar domain registration availability API reseller documentatie",
+        "site:registrarhub.net API domain check beschikbaarheid domeinnaam"
+      ],
+      "sources": [
+        "https://www.nextname.nl/kb/nl/api/domains/availability",
+        "https://www.registrarhub.net/whois"
+      ],
+      "summary": "IANA 1587 identifies NextName B.V. d/b/a RegistrarHub. Dutch developer manual provides batch checks and prices.",
+      "catalogIds": [
+        "nextname"
+      ]
+    },
+    {
+      "host": "misk.com",
+      "ianaId": 401,
+      "registrar": "Misk.com, Inc.",
+      "query": "site:misk.com API domain name availability reseller program domain registration developer",
+      "siteResults": "returned",
+      "followups": [
+        "\"misk.com\" domain API developer availability bulk search api documentation support"
+      ],
+      "sources": [
+        "https://www.misk.com/kb/domain-search"
+      ],
+      "summary": "Manual real-time and bulk search. No public integration in help article.",
+      "catalogIds": [
+        "misk-ui"
+      ]
+    },
+    {
+      "host": "namebeacon.com",
+      "ianaId": 3976,
+      "registrar": "Namebeacon.Com Inc",
+      "query": "site:namebeacon.com API domain name availability reseller program domain registration developer",
+      "siteResults": "none",
+      "followups": [
+        "\"namebeacon.com\" \"API\" registrar"
+      ],
+      "sources": [],
+      "summary": "IANA and directory listings only.",
+      "catalogIds": []
+    },
+    {
+      "host": "namefort.com",
+      "ianaId": 4314,
+      "registrar": "Hostyaga FZE LLC d/b/a Namefort.com",
+      "query": "site:namefort.com API domain name availability reseller program domain registration developer",
+      "siteResults": "returned",
+      "followups": [],
+      "sources": [
+        "https://namefort.com/article"
+      ],
+      "summary": "RDAP terms reviewed and IANA 4314 referred to the registrar-rdap profile. No separate registration search demonstrated.",
+      "catalogIds": [
+        "registrar-rdap"
+      ]
+    },
+    {
+      "host": "namejuice.com",
+      "ianaId": 636,
+      "registrar": "BRANDON GRAY INTERNET SERVICES INC. (dba \"NameJuice.com”)",
+      "query": "site:namejuice.com API domain name availability reseller program domain registration developer",
+      "siteResults": "returned",
+      "followups": [
+        "\"Brandon Gray\" \"Namejuice\" reseller API documentation XML programming registrar"
+      ],
+      "sources": [
+        "https://www.namejuice.com/regpol.asp",
+        "https://www.namejuice.com/faq.asp"
+      ],
+      "summary": "Registration policy and FAQ. No published query method found.",
+      "catalogIds": []
+    },
+    {
+      "host": "namemart.com",
+      "ianaId": 4162,
+      "registrar": "NameMart Pte. Ltd.",
+      "query": "site:namemart.com 域名 批量 查询 注册 接口 API 文档",
+      "siteResults": "returned",
+      "followups": [
+        "\"NameMart\" \"域名\" 开放平台 \"接口\" API 域名交易 合作",
+        "site:90th.cn API whois 域名是否注册 查询 API 文档"
+      ],
+      "sources": [
+        "https://www.namemart.com/zh/support/legal-details?id=372",
+        "https://www.namemart.com/support/help-details?id=564",
+        "https://www.90th.cn/api_document/domain_auto",
+        "https://www.90th.cn/whois"
+      ],
+      "summary": "NameMart policy and WHOIS help. Independent tools reference DNS management. The 90th WHOIS page is a form.",
+      "catalogIds": []
+    },
+    {
+      "host": "namemax.cn",
+      "ianaId": 1640,
+      "registrar": "Beijing Wangzun Technology Co., Ltd.",
+      "query": "site:namemax.cn 域名 注册 查询 接口 API 说明 代理",
+      "siteResults": "returned",
+      "followups": [
+        "\"域名\" \"北京网尊\" api 接口 域名查询 \"域名代理\" namemax"
+      ],
+      "sources": [
+        "https://www.namemax.cn/whois",
+        "https://www.namemax.cn/domain/check"
+      ],
+      "summary": "Wangzun web search, no relevant developer reference.",
+      "catalogIds": []
+    },
+    {
+      "host": "namepal.com",
+      "ianaId": 997,
+      "registrar": "NamePal.com, LLC",
+      "query": "site:namepal.com API domain name availability reseller program domain registration developer",
+      "siteResults": "returned",
+      "followups": [
+        "\"namepal.com\" \"API\" domain register auction feed integration reseller",
+        "\"Namepal\" \"auctions\" API domain list download closeouts feed"
+      ],
+      "sources": [
+        "https://www.namepal.com/domains/domain-search",
+        "https://www.namepal.com/auth/agreements/public-expiration-schedule.xhtml"
+      ],
+      "summary": "Indexed auction schedule and search UI. No feed in references.",
+      "catalogIds": [
+        "namepal-ui"
+      ]
+    },
+    {
+      "host": "nameperfections.com",
+      "ianaId": 1125,
+      "registrar": "Name Perfections, LLC",
+      "query": "site:nameperfections.com API domain name availability reseller program domain registration developer",
+      "siteResults": "none",
+      "followups": [
+        "\"nameperfections.com\" registrar reseller \"API\""
+      ],
+      "sources": [],
+      "summary": "No results for site or branded API query.",
+      "catalogIds": []
+    },
+    {
+      "host": "namerider.com",
+      "ianaId": 3882,
+      "registrar": "Domain Science Kutatási Szolgáltató Korlátolt Felelősségű Társaság",
+      "query": "site:namerider.com API domain name availability reseller program domain registration developer",
+      "siteResults": "returned",
+      "followups": [
+        "\"AutoBackorder\" \"API\" expired domains list domain science feed download"
+      ],
+      "sources": [
+        "https://namerider.com/site/registration-agreement",
+        "https://whois.namerider.com/site/how-it-works"
+      ],
+      "summary": "AutoBackorder guide to drop catching. No supported inventory download or API in guide.",
+      "catalogIds": []
+    },
+    {
+      "host": "namesaller.com",
+      "ianaId": 4546,
+      "registrar": "NameSaller LLC",
+      "query": "site:namesaller.com API domain name availability reseller program domain registration developer",
+      "siteResults": "returned",
+      "followups": [
+        "\"namesaller.com\" domain registration \"API\" reseller docs",
+        "\"Name Saller\" reseller domain API developers namesaller.com registration WHMCS docs"
+      ],
+      "sources": [
+        "https://namesaller.com/",
+        "https://namesaller.com/domains.php"
+      ],
+      "summary": "Marketing and reseller hosting materials without a domain check operation.",
+      "catalogIds": []
+    },
+    {
+      "host": "namesaw.com",
+      "ianaId": 3977,
+      "registrar": "Namesaw.Com Inc",
+      "query": "site:namesaw.com API domain name availability reseller program domain registration developer",
+      "siteResults": "none",
+      "followups": [
+        "\"namesaw.com\" \"API\" domain register API resellers"
+      ],
+      "sources": [],
+      "summary": "IANA mirror and directory listings only.",
+      "catalogIds": []
+    },
+    {
+      "host": "namescout.com",
+      "ianaId": 186,
+      "registrar": "Namescout Ltd",
+      "query": "site:namescout.com API domain name availability reseller program domain registration developer",
+      "siteResults": "none",
+      "followups": [
+        "\"Namescout\" \"Rebel\" domain reseller API supported site:rebel.com"
+      ],
+      "sources": [],
+      "summary": "Rebel RDAP host and login help are clues only. No independent reseller offer verified. See rebel.",
+      "catalogIds": []
+    },
+    {
+      "host": "namesecure.com",
+      "ianaId": 30,
+      "registrar": "NameSecure L.L.C.",
+      "query": "site:namesecure.com API domain name availability reseller program domain registration developer",
+      "siteResults": "returned",
+      "followups": [],
+      "sources": [],
+      "summary": "Account assistance pages only. No public developer reference in results.",
+      "catalogIds": []
+    },
+    {
+      "host": "nameshare.com",
+      "ianaId": 667,
+      "registrar": "Name Share, Inc.",
+      "query": "site:nameshare.com API domain name availability reseller program domain registration developer",
+      "siteResults": "returned",
+      "followups": [
+        "\"EnCirca\" \"domains\" \"API\" checkAvailability XML registrar docs NameShare",
+        "site:encirca.com api documentation availability checking registration premium API CLI documentation xml EPP"
+      ],
+      "sources": [
+        "https://www.nameshare.com/terms/",
+        "https://www.nameshare.com/",
+        "https://www.encirca.com/consult"
+      ],
+      "summary": "Site references EnCirca. Its consulting material mentions flexible API access without an operation contract. See encirca-mcp for the existing MCP blocker.",
+      "catalogIds": []
+    },
+    {
+      "host": "namespro.ca",
+      "ianaId": 1895,
+      "registrar": "Namespro Solutions Inc.",
+      "query": "site:namespro.ca API domain name availability reseller program domain registration developer",
+      "siteResults": "returned",
+      "followups": [
+        "\"namespro.ca\" \"API\" domain reseller API Canadians",
+        "\"Namespro\" \"api\" domains reseller DNS registrar integration docs"
+      ],
+      "sources": [
+        "https://www.namespro.ca/pricing.asp?sec=1",
+        "https://www.namespro.ca/"
+      ],
+      "summary": "Canadian bulk search form, price table, registered-name lists. No supported programmatic registrar search documented.",
+      "catalogIds": []
+    },
+    {
+      "host": "nametofame.com",
+      "ianaId": 1104,
+      "registrar": "Name To Fame, LLC",
+      "query": "site:nametofame.com API domain name availability reseller program domain registration developer",
+      "siteResults": "none",
+      "followups": [
+        "\"nametofame.com\" registrars availability API domain"
+      ],
+      "sources": [],
+      "summary": "Hosting directories only.",
+      "catalogIds": []
+    },
+    {
+      "host": "nametrust.com",
+      "ianaId": 4315,
+      "registrar": "Nametrust Inc.",
+      "query": "site:nametrust.com API domain name availability reseller program domain registration developer",
+      "siteResults": "returned",
+      "followups": [
+        "site:nametrust.com API domain search docs availability endpoint developer curl",
+        "\"Nametrust\" \"API\" check domain availability developer AI domain tools",
+        "\"Nametrust\" \"OpenAPI\" specifications site:nametrust.com",
+        "\"nametrust\" site:github.com \"openapi\" \"domain\" nametrust.com sdk",
+        "\"nametrust\" \"API\" \"domain\" cli domain search MCP developer tools curl registrar"
+      ],
+      "sources": [
+        "https://nametrust.com/legal/terms",
+        "https://nametrust.com/partners",
+        "https://nametrust.com/legal/rdap-help",
+        "https://nametrust.com/legal/rdap-tos"
+      ],
+      "summary": "Terms reference API with missing developer reference. RDAP separately forwarded to registrar-rdap profile for IANA 4315.",
+      "catalogIds": [
+        "nametrust",
+        "registrar-rdap"
+      ]
+    },
+    {
+      "host": "nameverse.in",
+      "ianaId": 4897,
+      "registrar": "Nameverse Private Limited",
+      "query": "site:nameverse.in API domain name availability reseller program domain registration developer",
+      "siteResults": "none",
+      "followups": [
+        "\"nameverse.in\" reseller api domain names httpapi"
+      ],
+      "sources": [],
+      "summary": "IANA and directories only. No public reseller contract in results.",
+      "catalogIds": []
+    }
+  ],
+  "gaps": [
+    "Follow up registrars with no documented operations through partner portals or newly published primary material. An empty web search is inconclusive.",
+    "Registrar-specific RDAP policies reviewed here only for Namefort and Nametrust. No eligibility inference from IANA rows alone.",
+    "NextName v2 batch size limited to the documented example. Service responses and eligible languages are unverified outside synthetic fixtures. See each record in docs/providers/hosts-jn2.json for unresolved contracts."
+  ],
+  "test": "ct-ci run -- node --import tsx --test tests/hosts-jn2.test.ts and scoped strict TypeScript checking. No live check or account session."
+}

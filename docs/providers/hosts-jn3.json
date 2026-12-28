@@ -1,0 +1,566 @@
+[
+  {
+    "id": "epp-nominet-nrs",
+    "operator": "Nominet Registrar Services Limited",
+    "aliases": [
+      "NRS reseller",
+      "IANA 1708"
+    ],
+    "upstream": "nominet",
+    "links": [
+      "https://nominetregistrar.co.uk/about-us/",
+      "https://www.nominetregistrar.co.uk/reseller-support/reseller-agreement/",
+      "https://nominetregistrar.co.uk/reseller-support/",
+      "https://registrars.nominet.uk/gtlds/gtld-registrar-systems/epp-for-gtlds/",
+      "https://registrars.nominet.uk/gtlds/gtld-registrar-systems/internationalised-domain-names-idns/",
+      "https://registrars.nominet.uk/dragon/epp/fee-extension/",
+      "https://registrars.nominet.uk/gtlds/registry-registrar-agreement/cymru-wales-registry-registrar-agreement/",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1",
+      "https://www.rfc-editor.org/rfc/rfc8748.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 domain:check with RFC 8748 fees when offered",
+    "transport": "RFC 5734 XML over TLS, port 700 at the configured TLD under epp.nominet.uk",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "One of .cymru or .wales per customer account configuration",
+    "idn": "Welsh Latin A-labels, subject to the registry language table",
+    "evidence": "Point-in-time registry check for the reseller. No local cache. Registry cache age unknown.",
+    "auth": "Existing NRS reseller account provisioned for this EPP service, authorized IP and client certificate. Confirm zone and credentials with NRS before enabling.",
+    "env": [
+      "EPP_NOMINET_NRS_ID",
+      "EPP_NOMINET_NRS_PASSWORD",
+      "EPP_NOMINET_NRS_CERT_FILE",
+      "EPP_NOMINET_NRS_KEY_FILE",
+      "EPP_NOMINET_NRS_ZONE",
+      "EPP_NOMINET_NRS_CA_FILE"
+    ],
+    "optional": [
+      "EPP_NOMINET_NRS_CA_FILE"
+    ],
+    "fees": "Reseller rates under the agreement and control panel. Lookup fees unknown. Fee extension optional.",
+    "quotas": "Five concurrent EPP sessions per registrar. Check the NRS account limits. Local batch limit five, upstream maximum unknown.",
+    "batchSize": 5,
+    "restrictions": "Only explicit customer registration requests for the approved zone. No generated checks or automated inventory runs. Registry fees can differ from the final retail amount.",
+    "sandbox": "Nominet OT&E available separately, NRS eligibility unknown. Adapter uses production only.",
+    "paths": [
+      "src/providers/hosts-jn3.ts",
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/providers/epp/prices.ts"
+    ],
+    "tests": [
+      "tests/hosts-jn3.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "NRS reseller agreement section 1.1.12 includes EPP. Reseller support directs partners to the common registrar technical guides. Separate account and rates from direct Dragon accreditation. Registry evidence is shared.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "vnwho",
+    "operator": "HVN Group",
+    "aliases": [
+      "vnwho.com"
+    ],
+    "upstream": "vnwho",
+    "links": [
+      "https://vnwho.com/docs",
+      "https://vnwho.com/",
+      "https://nhanhoa.com/tin-tuc/cach-tao-va-chay-code-kiem-tra-ten-mien.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "REST v1 GET /domain/check?domain= on api.vnwho.com/api/v1",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Vietnamese and international domains including .vn and .com.vn. Full list unknown.",
+    "idn": "unknown",
+    "evidence": "WHOIS-derived indication with premium flag. Backend choice and cache age unknown. A positive indication alone leaves availability unconfirmed.",
+    "auth": "Public tier without authentication. Anonymous requests only.",
+    "env": [],
+    "fees": "Public tier. Per-call fee unknown.",
+    "quotas": "10 requests per minute per IP. Respect Retry-After on 429.",
+    "batchSize": 1,
+    "restrictions": "One explicit name, no high-volume screening. First-party docs were available via search, direct retrieval returned HTTP 503. Confirm service continuity before opting in.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosts-jn3.ts"
+    ],
+    "tests": [
+      "tests/hosts-jn3.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "First-party API reference documents the quick-check resource and available and premium fields. Public checks use no key. The older Nhân Hòa PHP integration is a discovery lead only.",
+    "unblock": "Verify public service status and response types with the vendor before production use."
+  },
+  {
+    "id": "vnwho-partner-bulk",
+    "operator": "HVN Group",
+    "aliases": [
+      "VNWHO Partner"
+    ],
+    "upstream": "vnwho",
+    "links": [
+      "https://vnwho.com/docs",
+      "https://vnwho.com/",
+      "https://nhanhoa.com/tin-tuc/cach-tao-va-chay-code-kiem-tra-ten-mien.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "REST v1 POST /whois/bulk",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Vietnamese and international domains including .vn and .com.vn. Full list unknown.",
+    "idn": "unknown",
+    "evidence": "Multi-source WHOIS. Age and per-name status semantics unknown.",
+    "auth": "Approved partner with administrator-issued API key",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "300 requests per minute per key, 20 domains per request",
+    "batchSize": 20,
+    "restrictions": "Partner access only. No public tier bulk operation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The reference specifies the request body and quota but omits bulk response structure and per-name status values. The public tier cannot validate this operation.",
+    "unblock": "Obtain current partner response documentation, including partial results and per-domain failure and absence states, from HVN Group."
+  },
+  {
+    "id": "neen",
+    "operator": "NEEN S.p.A.",
+    "aliases": [
+      "IANA 1492"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://www.neen.it/domini",
+      "https://www.neen.it/legal-agreements",
+      "https://www.neen.it/uploads/media/file/0001/01/6beaaaa420336c9579d1e02b1ac15b55fa0931a6.pdf#page=1",
+      "https://www.neen.it/uploads/media/file/0001/01/fb4604538f5cbda72db5fd2917bb4d5c0fb9281e.pdf#page=1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registration management API, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No supported programmatic evidence in the cited workflow. Freshness unknown.",
+    "auth": "Reseller agreement available, API access requirements unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Obtain explicit reseller search authorization before use.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "NEEN advertises an API for large registration portfolios. The agreement mentions OrderBox but does not establish a supported availability operation, endpoint or authentication binding. Its DNS REST service is a separate contract.",
+    "unblock": "Request the production API reference and sample availability response from NEEN. Confirm whether its account permits the current LogicBoxes HTTP API."
+  },
+  {
+    "id": "nominate-search",
+    "operator": "BB-Online UK Limited",
+    "aliases": [
+      "Nominate",
+      "IANA 134"
+    ],
+    "upstream": "bb-online",
+    "links": [
+      "https://nominate.com/",
+      "https://www.bb-online.com/domainadministration.shtml"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Retail name lookup, unversioned",
+    "transport": "Browser UI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No supported programmatic evidence in the cited workflow. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Do not automate browser forms.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Nominate identifies itself as a BB Online trading name. See bb-online-search for that retail search workflow.",
+    "unblock": "See bb-online-search."
+  },
+  {
+    "id": "nawang-retail",
+    "operator": "纳网科技",
+    "aliases": [
+      "Nawang",
+      "IANA 1655"
+    ],
+    "upstream": "nawang",
+    "links": [
+      "https://www.nawang.cn/",
+      "https://nawang.cn/agent",
+      "https://18925.cn/nbatchcheck",
+      "https://18925.cn/ntrade"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Bulk search and resale portal, unversioned",
+    "transport": "Browser UI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No supported programmatic evidence in the cited workflow. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Do not automate browser forms.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The linked customer service center offers manual batch lookup and fixed-price listings. Partner onboarding does not document an API for either operation.",
+    "unblock": "Revisit if the vendor documents a supported programmatic search operation."
+  },
+  {
+    "id": "nayana-rdap-ui",
+    "operator": "인터넷나야나",
+    "aliases": [
+      "Nayana",
+      "IANA 3841"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://www.nayana.com/domain/d_rdap_search.php",
+      "https://www.nayana.com/domain/d_whois_search.php"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registration record lookup, unversioned",
+    "transport": "Browser UI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "English and Korean text in the UI",
+    "evidence": "No supported programmatic evidence in the cited workflow. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Do not automate browser forms.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The portal is an interactive RDAP and WHOIS client and warns that an absent record does not establish registrability. The independent RDAP adapter covers supported registration records.",
+    "unblock": "Revisit if the vendor documents a supported programmatic search operation."
+  },
+  {
+    "id": "net-chinese-portfolio",
+    "operator": "Net-Chinese Co., Ltd.",
+    "aliases": [
+      "網路中文",
+      "IANA 1336"
+    ],
+    "upstream": "net-chinese",
+    "links": [
+      "https://net-chinese.com.tw/nc/index.php/PortalPage",
+      "https://www.net-chinese.com.tw/files/html/agentAgreement.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Brand portfolio search and WHOIS monitoring, unversioned",
+    "transport": "Browser UI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No supported programmatic evidence in the cited workflow. Freshness unknown.",
+    "auth": "Contact sales for portal access",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Do not automate browser forms.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The portal searches a managed portfolio and tracks changes to its existing records. No external registration discovery operation documented for this portal.",
+    "unblock": "Revisit if the vendor documents a supported programmatic search operation."
+  },
+  {
+    "id": "netart-whois-ui",
+    "operator": "NetArt Registrar Sp. z o.o.",
+    "aliases": [
+      "IANA 1456"
+    ],
+    "upstream": "netart-registrar",
+    "links": [
+      "https://netart-registrar.com/whois.php",
+      "https://www.netart-registrar.com/offer.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WHOIS form, unversioned",
+    "transport": "Browser UI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No supported programmatic evidence in the cited workflow. Freshness unknown.",
+    "auth": "Interactive CAPTCHA",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Do not automate browser forms.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The documented WHOIS form requires an image CAPTCHA. No automation of that workflow is authorized.",
+    "unblock": "Revisit if the vendor documents a supported programmatic search operation."
+  },
+  {
+    "id": "nhanhoa-toolbox",
+    "operator": "Nhân Hòa",
+    "aliases": [
+      "Nhan Hoa",
+      "IANA 1710"
+    ],
+    "upstream": "nhanhoa",
+    "links": [
+      "https://toolbox.nhanhoa.com/tools/domain-availability",
+      "https://nhanhoa.com/trang/chinh-sach-dai-ly.html",
+      "https://nhanhoa.com/tin-tuc/cach-tao-va-chay-code-kiem-tra-ten-mien.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Availability form and reseller dashboard, unversioned",
+    "transport": "Browser UI",
+    "capabilities": [],
+    "tlds": ".vn and international names",
+    "idn": "unknown",
+    "evidence": "No supported programmatic evidence in the cited workflow. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Do not automate browser forms.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The documented reseller workflow uses a control panel. The PHP tutorial instead points to external VNWHO, separately covered from its first-party reference.",
+    "unblock": "Revisit if the vendor documents a supported programmatic search operation."
+  },
+  {
+    "id": "nfly-retail",
+    "operator": "Nfly.com",
+    "aliases": [
+      "IANA 3790"
+    ],
+    "upstream": "nfly",
+    "links": [
+      "https://www.nfly.com/register",
+      "https://www.nfly.com/deal/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Retail search and investment pages, unversioned",
+    "transport": "Browser UI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No supported programmatic evidence in the cited workflow. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Do not automate browser forms.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The search bar and investment listings are interactive. No developer contract for automating those pages was found.",
+    "unblock": "Revisit if the vendor documents a supported programmatic search operation."
+  },
+  {
+    "id": "nikonic-market",
+    "operator": "Nikonic",
+    "aliases": [
+      "IANA 4891"
+    ],
+    "upstream": "nikonic",
+    "links": [
+      "https://www.nikonic.com/en/ykj.html",
+      "https://www.nikonic.com/en/whois.html",
+      "https://www.nikonic.com/en/help.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "DomainMarket and WHOIS forms, unversioned",
+    "transport": "Browser UI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No supported programmatic evidence in the cited workflow. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Do not automate browser forms.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Keyword filters and fixed-price offers are shown in the retail form. Its help center does not document programmatic access to those offers.",
+    "unblock": "Revisit if the vendor documents a supported programmatic search operation."
+  },
+  {
+    "id": "nominalia-retail",
+    "operator": "Nominalia",
+    "aliases": [
+      "IANA 76"
+    ],
+    "upstream": "nominalia",
+    "links": [
+      "https://www.nominalia.com/help/como-saber-si-un-dominio-esta-disponible-guia-completa-para-elegir-tu-direccion-web/",
+      "https://www.nominalia.com/programa-partners/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registration search, unversioned",
+    "transport": "Browser UI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No supported programmatic evidence in the cited workflow. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Do not automate browser forms.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The vendor describes an interactive availability search. Its reseller program page does not supply an API binding for this operation.",
+    "unblock": "Revisit if the vendor documents a supported programmatic search operation."
+  },
+  {
+    "id": "nominus-generator",
+    "operator": "Nominus",
+    "aliases": [
+      "IANA 4150"
+    ],
+    "upstream": "nominus",
+    "links": [
+      "https://website.nominus.com/en/dm/ai-domain-generator",
+      "https://www.nominus.com/en"
+    ],
+    "checked": "2026-12-27",
+    "operation": "AI suggestions and domain search, unversioned",
+    "transport": "Browser UI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No supported programmatic evidence in the cited workflow. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Do not automate browser forms.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The AI generator and retail search are browser features. No supported external search operation is described on either page.",
+    "unblock": "Revisit if the vendor documents a supported programmatic search operation."
+  },
+  {
+    "id": "nordnet-check",
+    "operator": "Nordnet",
+    "aliases": [
+      "IANA 68"
+    ],
+    "upstream": "nordnet",
+    "links": [
+      "https://nordnet.net/vues/nordnet.net/verifierDomaine.php",
+      "https://nordnet.net/pdf/nordnetnet/fr/information_registrar.pdf?20250724=#page=13"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Vérifier un nom de domaine, unversioned",
+    "transport": "Browser UI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No supported programmatic evidence in the cited workflow. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Do not automate browser forms.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The registrar guide directs the customer to enter a label and select an extension in an online form. No API is specified for this lookup.",
+    "unblock": "Revisit if the vendor documents a supported programmatic search operation."
+  },
+  {
+    "id": "nuxit-store",
+    "operator": "Nuxit",
+    "aliases": [
+      "IANA 820"
+    ],
+    "upstream": "nuxit",
+    "links": [
+      "https://assistance.nuxit.com/knowledge-base/ajouter-enregistrer-un-nom-de-domaine/",
+      "https://store.nuxit.com/?plan=domains&step=1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registration store, unversioned",
+    "transport": "Browser UI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No supported programmatic evidence in the cited workflow. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Do not automate browser forms.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The documented path is an interactive store and customer area. It supplies no supported machine search interface.",
+    "unblock": "Revisit if the vendor documents a supported programmatic search operation."
+  }
+]

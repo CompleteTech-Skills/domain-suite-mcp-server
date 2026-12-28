@@ -1,0 +1,120 @@
+[
+  {
+    "id": "kmerhosting",
+    "operator": "KmerHosting",
+    "aliases": [],
+    "upstream": "kmerhosting",
+    "links": [
+      "https://kmerhosting.com/docs/developer/domain-search-api",
+      "https://kmerhosting.com/es/domain-registration"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Public POST /api/domain-search, unversioned",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Registrar-supported extensions including .cm. Complete set unknown",
+    "idn": "unknown",
+    "evidence": "Public registrar indication. Only production envelopes. Freshness and registry source unknown, cache 15 seconds",
+    "auth": "Anonymous for external applications. No credentials or personal data",
+    "env": [],
+    "fees": "Free public search",
+    "quotas": "20 calls per client IP per 60 seconds",
+    "batchSize": 20,
+    "restrictions": "Up to 20 unique names. Brief cache requested. Respect 429 Retry-After",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/independent.ts"
+    ],
+    "tests": [
+      "tests/independent.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Documented generated bulk lists. The price example shows TLD metadata without monetary amounts. Catalog prices are not exposed.",
+    "unblock": "Obtain the supported amount and currency fields to add prices"
+  },
+  {
+    "id": "nameaction",
+    "operator": "NameAction",
+    "aliases": [
+      "NameAction Connection Kit",
+      "NCK"
+    ],
+    "upstream": "nameaction",
+    "links": [
+      "https://www.nameaction.cl/PromoAPI.asp",
+      "https://www.nameaction.cl/descargas/API-NCK-NameAction.pdf#page=3"
+    ],
+    "checked": "2026-12-27",
+    "operation": "NCK Check, version unknown",
+    "transport": "HTTPS RPC with X.509",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Latin American ccTLDs and global extensions, as enabled for account",
+    "idn": "Encoded IDNs described. Supported languages unknown",
+    "evidence": "Registrar availability, including opposition and unknown, freshness unknown",
+    "auth": "NCK account, user and password, client certificate and CA",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Customers only. No automated screening permission found",
+    "sandbox": "Test environment described in NCK manual",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The Check section shows a test URL and possible answers but no unambiguous production response schema. The XML examples in the guide cover other commands.",
+    "unblock": "Obtain the current production binding and a supported Check success and error envelope from NameAction"
+  },
+  {
+    "id": "apifreaks",
+    "operator": "APIFreaks",
+    "aliases": [
+      "Bulk Domain Checker",
+      "Domain Search with Suggestions"
+    ],
+    "upstream": "apifreaks",
+    "links": [
+      "https://apifreaks.com/api/domain-search/reference",
+      "https://apifreaks.com/api/domain-search-with-suggestions/reference",
+      "https://apifreaks.com/api/bulk-domain-checker/reference",
+      "https://apifreaks.com/api/bulk-domain-checker"
+    ],
+    "checked": "2026-12-27",
+    "operation": "GET v1.0 domain/availability and domain/availability/suggestions. POST v2.0 domain/availability (path and example from the bulk reference).",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "tlds": "Supported gTLDs and ccTLDs, exact list unknown",
+    "idn": "unknown",
+    "evidence": "DNS by default or WHOIS if APIFREAKS_SOURCE is whois. Point-in-time indirect evidence, provider cache age unknown. No local result TTL.",
+    "auth": "APIFreaks account with credits. X-apiKey header.",
+    "env": [
+      "APIFREAKS_API_KEY",
+      "APIFREAKS_SOURCE"
+    ],
+    "fees": "Bulk costs 1 credit per successful DNS check or 15 per WHOIS name. Other charges per plan, confirm suggestion cost before enabling.",
+    "quotas": "Upstream 100 names per bulk POST. Local cap 50. Plan concurrency reported in headers, one concurrent call here.",
+    "batchSize": 50,
+    "restrictions": "Opt-in per tool. Use licensed searches only. Do not infer registrability from a missing record.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/independent.ts"
+    ],
+    "tests": [
+      "tests/independent.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The v2 bulk endpoint and examples use string availability and per-row status, including partial HTTP 206. The reference version paragraph and old marketing page still state v1.0. Unsupported envelopes fail closed.",
+    "unblock": "n/a"
+  }
+]

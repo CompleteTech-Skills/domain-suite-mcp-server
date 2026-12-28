@@ -1,0 +1,395 @@
+{
+  "checked": "2026-12-27",
+  "scope": "ICANN O through R website host screen and related reseller offers. Contract decisions are separate from host triage.",
+  "source": "docs/sources/directory-queue.jsonl",
+  "catalog": "docs/providers/icann-or.json",
+  "filter": "Read all JSONL rows with source=icann and host matching ^[opqr]. Group by exact host with IANA IDs retained in the source queue. Compare against provider IDs, aliases and links and prioritize public developer portals. Shared hosts or reselling technology alone do not establish equivalent offers.",
+  "counts": {
+    "hostRows": 76,
+    "registrarIds": 77,
+    "reviewedHere": 12,
+    "linkedForCrossReview": 13,
+    "pendingPrimaryContracts": 51,
+    "queriedPending": 19,
+    "offlineOnly": 0,
+    "catalogRows": 14,
+    "implemented": 8,
+    "blocked": 6,
+    "duplicate": 0,
+    "excluded": 0,
+    "groupedPending": 32
+  },
+  "reviewedHere": {
+    "onlinenic.com": [
+      "onlinenic"
+    ],
+    "opusdns.com": [
+      "opusdns"
+    ],
+    "ownregistrar.com": [
+      "connectreseller"
+    ],
+    "pananames.com": [
+      "pananames"
+    ],
+    "planethoster.com": [
+      "planethoster"
+    ],
+    "psi.jp": [
+      "registrar-rdap",
+      "psi-japan-api"
+    ],
+    "r01.ru": [
+      "r01"
+    ],
+    "register.com": [
+      "register-com"
+    ],
+    "registrar.pt": [
+      "registrar-pt"
+    ],
+    "registrar.telekom.de": [
+      "registrar-rdap"
+    ],
+    "regtons.com": [
+      "regtons"
+    ],
+    "publicdomainregistry.com": [
+      "publicdomainregistry"
+    ]
+  },
+  "linkedForCrossReview": {
+    "openprovider.com": [
+      "openprovider"
+    ],
+    "orbitfour.com": [
+      "orbitfour"
+    ],
+    "osir.com": [
+      "osir"
+    ],
+    "ovh.com": [
+      "ovh"
+    ],
+    "park.io": [
+      "park-io"
+    ],
+    "porkbun.com": [
+      "porkbun"
+    ],
+    "ps.kz": [
+      "pscloud-kz",
+      "pscloud-kz-rpc"
+    ],
+    "realtimeregister.com": [
+      "realtime-register"
+    ],
+    "rebel.ca": [
+      "rebel"
+    ],
+    "rebel.com": [
+      "rebel"
+    ],
+    "reg.ru": [
+      "regru"
+    ],
+    "regery.com": [
+      "regery"
+    ],
+    "registrar.amazon.com": [
+      "route53"
+    ]
+  },
+  "additionalLeads": {
+    "ahnames": "Appeared while reviewing Papaki reseller integrations. No alias relationship inferred.",
+    "regway": "Found via an HTTP API reseller query while reviewing PDR. The official support quick start links the specific LogicBoxes availability operation."
+  },
+  "snapshotNotes": "SHA-256 of static reference downloads. Additional primary links in each catalog record. Registrar RDAP profiles were checked against the IANA registrar CSV and operator terms for IDs 78 and 226 only.",
+  "snapshots": [
+    {
+      "url": "https://raw.githubusercontent.com/OpusDNS/opusdns-go-client/main/spec/openapi.yaml",
+      "sha256": "feff5ac7c3b9f447ff3d4e9c69d5ee1f852e5763f5449dfa805efd133d0596d6"
+    },
+    {
+      "url": "https://regtons.com/wsdl",
+      "sha256": "ce389635a3bd7d0ac24204bb5cf82c1dd45200f378226b676fb376af42f35640"
+    },
+    {
+      "url": "https://www.onlinenic.com/cp_english/template_api/download/Onlinenic_API_v4.0.9.2_Reseller_Guide.pdf",
+      "sha256": "8c3cb81edf6a40162523ca6259b0e16f26f0e570a6ffaec66c8c3dc13844beb2"
+    },
+    {
+      "url": "https://partner.r01.ru/AB/soap_help.pdf",
+      "sha256": "cf1dcd22a88b6f92a9bc931c7e43a514fd03302641b8db06043936ac7e8d04d1"
+    },
+    {
+      "url": "https://pananames.com/upload/docs/pananames/Registrar_API.pdf",
+      "sha256": "78118369ecc590d70bd517779690172dbc2bf5b0bb6505d3fde28c4333b166c1"
+    },
+    {
+      "url": "https://apidoc.planethoster.com/v4/en/",
+      "sha256": "9a5fbea88f950e72c21e32d1f4246ce39dd99dca81ef4727a2e291780dc9636a"
+    },
+    {
+      "url": "https://www.connectreseller.com/api/",
+      "sha256": "2ea2531cea4974772e93cfc4f52bb580f1d110af9e0b5f7f5e9b1c705b4ac6f6"
+    },
+    {
+      "url": "https://cp.regway.com/kb/answer/764",
+      "sha256": "e14d0e156ae6ea4adab0a5e8323a5e02b29905790b02c5585a359b2de6add4e1"
+    },
+    {
+      "url": "https://cp.regway.com/kb/answer/753",
+      "sha256": "d08d59f864ad8e28ff7ceebe9ff4f48998e324a1a3b5f4eb9def8006c04c1dc1"
+    },
+    {
+      "url": "https://cp.regway.com/kb/answer/1427",
+      "sha256": "2280670db58b1571c26b13d84951a52a8a70bbd7207f724aa101591cf1b89d83"
+    },
+    {
+      "url": "https://cp.regway.com/kb/answer/1948",
+      "sha256": "b0853e424d63401c70f99e7553e2eadb75cac22e0d28ea9914972525c9c6d98c"
+    },
+    {
+      "url": "https://cp.regway.com/kb/answer/1085",
+      "sha256": "37e53cd7ddf9133fe0d8b1dcd4699bb02b73b14b16d034931672b9ce85e5fabc"
+    },
+    {
+      "url": "https://cp.regway.com/kb/answer/1029",
+      "sha256": "e6b0f7b88bd4188f185cd4e039e36be08194ad4e179b2e7107ce6da12f734442"
+    }
+  ],
+  "queries": [
+    "site:developers.opusdns.com availability domain lookup suggestions",
+    "site:ownregistrar.com check domain api availability reseller docs",
+    "OwnRegistrar API reseller check domain availability api.whois.com ownregistrar api docs",
+    "site:connectreseller.com checkDomain availability portal API pricing",
+    "site:connectreseller.com bulkDomainCheck registrationfee available domainType",
+    "site:onlinenic.com domain check API domain query available SDK",
+    "site:onlinenic.com \"API\" v4 guide domain check latest",
+    "site:wiki.onlinenic.com \"timestamp\" \"token\" POST checkDomain API Unix time",
+    "site:regtons.com registrace domén API checkDomain JSON SOAP",
+    "site:regtons.com main login domain available API SOAP reseller period",
+    "site:park.io API feeds json dropping auction list",
+    "site:park.io API csv dropping list json terms",
+    "Pananames API check domain availability docs portal",
+    "site:pananames.com API documentation domain checker authentication entry api.pananames.com",
+    "\"api.pananames.com/api/registrar/\" HTTPS check method Panama domain reseller",
+    "site:github.com \"api.pananames.com\" check",
+    "paknic domain availability api check reseller docs",
+    "site:planethoster.com API revendeur disponibilite noms domaine checkdomain documentation",
+    "site:planethoster.com \"availability\" domain check v4 api v3",
+    "site:r01.ru \"SOAP\" партнерский API регистрация ограничения перенос REG.RU",
+    "site:reg.ru OR site:r01.ru API проверить доступность домена soap CheckDomain",
+    "site:papaki.com domain availability api reseller \"Check\" XML",
+    "site:papaki.gr api μεταπωλητές domain διαθεσιμότητα Check",
+    "Papaki API domain check xml API domain reseller WHMCS search GitHub API",
+    "site:github.com \"domainsCheck\" \"ahnames\" \"available\" PHP",
+    "site:ahnames.com \"domainsCheck\" \"response\" available",
+    "site:one.com API reseller domain availability check API developer",
+    "site:registrygate.com API Verfügbarkeit Domain Prüfen API Registrar",
+    "site:register.it reseller domain api availability search verifica dominio API accesso",
+    "site:pavietnam.vn API đại lý check tên miền đăng ký",
+    "site:rumahweb.com API reseller domain cek ketersediaan domain Indonesia",
+    "site:register4less.com domain api reseller checkdomain",
+    "site:pairdomains.com API domain name registration check availability",
+    "site:register.ca API domain name availability check",
+    "site:hosteur.com API vérification disponibilité domaine documentation revendeur",
+    "site:oray.com 域名注册 接口 检查域名可用性 API",
+    "site:quedomain.com ドメイン 登録 API 空きドメイン",
+    "site:registrar.pt registo domínio disponibilidade api revenda",
+    "site:register.com domain registration partner API check availability API docs",
+    "site:registrador.es api comprobar disponibilidad dominio soporte",
+    "site:registrar.telekom.de API Verfügbarkeit Domain XML",
+    "site:ourdomains.com API domains check registrar reseller domain",
+    "site:oxygen.nyc domain registration API availability",
+    "site:resellerid.com API cek domain nama reseller registrasi",
+    "site:purpleit.com API domain reseller availability registration",
+    "site:registrar.twnic.tw 台灣 網域名稱 API 查詢 受理註冊機構",
+    "site:psi.jp ドメイン 検索 API レジストラ",
+    "site:psi.jp 登録API ドメイン 取得 仕様書 EPP HTTPS",
+    "site:ps.kz domain availability API проверка домена",
+    "(site:odomain.com OR site:orangehost.com OR site:ordertld.com OR \"osrdomainscom\") domain registration availability search API partner",
+    "(site:ownidentity.com OR site:pandomains.com OR site:patmos.tech) registrar domain availability reseller API",
+    "(site:peoplebrowsr.com OR site:personalnames.com OR site:platinumregistrar.com OR site:plisk.com) API documentation check domains availability",
+    "(site:pocketdomain.com OR site:powercarrier.com OR site:powernamers.com OR site:privacypost.com) domain reseller API availability check",
+    "(site:profilebuilder.com OR site:promopeople.com OR site:quantumnames.com OR site:rankusa.com) API registrar partner search domain availability",
+    "(site:qianxiyun.com OR site:qidaodao.com OR site:paimi.com OR site:register.paimi.com) 域名注册 查询 接口 API",
+    "(site:rayname.com OR site:registermatrix.com OR site:registernames.com) API domain lookup availability search docs",
+    "(site:registrarsafe.com OR site:registrarsec.com OR site:regne.net OR site:funcionalia.com) disponibilidad dominios API registrar disponibilidad",
+    "(site:rockenstein.de OR site:rolr.eu) Domain API Verfügbarkeit reseller Schnittstelle Prüfen",
+    "\"Rayname\" domain AI search \"API\" reseller domain checks documentation",
+    "\"PublicDomainRegistry\" partner availability check API Logicboxes site:publicdomainregistry.com",
+    "site:rebel.ca domain reseller check API domain developer",
+    "site:rockenstein.de \"RDAP\" service API Domain",
+    "\"PublicDomainRegistry\" \"HTTP API\" domain check reseller httpapi.com partners API",
+    "site:publicdomainregistry.com \"API\" \"HTTP\" available check domain",
+    "site:docs.whmcs.com \"PublicDomainRegistry\" resellerclub",
+    "site:regway.com API проверить доступность домена HTTP api домен",
+    "site:regway.com \"domain\" API reseller registration",
+    "site:lemon.domains \"PublicDomainRegistry\" \"LogicBoxes\"",
+    "\"Papaki\" reseller domain availability \"API\" documentation HTTPS JSON SDK reg Greece",
+    "\"R01\" \"Regtons\" \"OpusDNS\" домены SOAP Domain reseller integration checkDomainAvailable SOAP pricing",
+    "\"Pananames\" or \"AHnames\" domainscheck go client SDK HTTP API GitHub availability reseller",
+    "site:regway.com \"API\" \"availability\" check premium integration documentation",
+    "site:github.com \"ConnectReseller\" \"bulkDomainCheck\" \"domainType\" availability",
+    "site:papaki.com \"Gold\" \"API\" domains reseller API access Papaki",
+    "site:papaki.gr \"Gold\" \"API\" μεταπωλητές κατοχύρωση API κλειδί",
+    "site:papaki.com \"API\" \"key\" domain reseller Papaki support control panel"
+  ],
+  "pagination": "One search results page per query, reviewing relevant hits and linked documentation. Static manuals, OpenAPI and WSDL read as single resources. No API search traffic or private portals.",
+  "gaps": [
+    "Cross-review links may refer to an upstream or related offer. The PDR direct partnership requires further documentation despite related LogicBoxes contracts.",
+    "The directory does not establish commercial API eligibility. No exclusion inferred from web UI results or incomplete indexing.",
+    "Run individual queries on groupedPending hosts and retry queriedPending using additional local aliases and reseller sources. Grouped search results are subject to result ranking and indexing bias.",
+    "No live verification of request signatures, authorized IP access, premium billing, SOAP versions or sanctions and account eligibility."
+  ],
+  "pendingPrimaryContracts": [
+    "odomain.com",
+    "one.com",
+    "orangehost.com",
+    "oray.com",
+    "ordertld.com",
+    "osrdomainscom",
+    "ourdomains.com",
+    "ownidentity.com",
+    "oxygen.nyc",
+    "paimi.com",
+    "pairdomains.com",
+    "paknic.com",
+    "pandomains.com",
+    "papaki.com",
+    "patmos.tech",
+    "pavietnam.vn",
+    "peoplebrowsr.com",
+    "personalnames.com",
+    "platinumregistrar.com",
+    "plisk.com",
+    "pocketdomain.com",
+    "powercarrier.com",
+    "powernamers.com",
+    "privacypost.com",
+    "profilebuilder.com",
+    "promopeople.com",
+    "purpleit.com",
+    "qianxiyun.com",
+    "qidaodao.com",
+    "quantumnames.com",
+    "quedomain.com",
+    "rankusa.com",
+    "rayname.com",
+    "rdap.funcionalia.com",
+    "rdap.hosteur.com",
+    "register.ca",
+    "register.it",
+    "register.paimi.com",
+    "register4less.com",
+    "registermatrix.com",
+    "registernames.com",
+    "registrador.es",
+    "registrar.twnic.tw",
+    "registrarsafe.com",
+    "registrarsec.com",
+    "registrygate.com",
+    "regne.net",
+    "resellerid.com",
+    "rockenstein.de",
+    "rolr.eu",
+    "rumahweb.com"
+  ],
+  "queriedPending": {
+    "one.com": "Website domain sales pages",
+    "oray.com": "Chinese registration manuals",
+    "ourdomains.com": "Web WHOIS",
+    "oxygen.nyc": "No relevant results",
+    "pairdomains.com": "Website registration",
+    "paknic.com": "Manual registration portal",
+    "papaki.com": "An API lead at https://lemon.domains/domain-registrars/papaki points to https://tickets.papaki.com/en-US/kb/articles/api-domain-names (HTTP 404). Confirm Gold reseller eligibility and obtain the current reseller check contract from Papaki.",
+    "pavietnam.vn": "Vietnamese dealer pages",
+    "purpleit.com": "Contact pages",
+    "quedomain.com": "Japanese manual",
+    "rdap.hosteur.com": "French website WHOIS",
+    "register.ca": "Support manual",
+    "register.it": "Italian support",
+    "register4less.com": "Service overview",
+    "registrador.es": "Contact form",
+    "registrar.twnic.tw": "ICANN registrar contact",
+    "registrygate.com": "WHOIS with registry links",
+    "resellerid.com": "No relevant results",
+    "rumahweb.com": "Buyer manual"
+  },
+  "offlineOnly": [],
+  "groupedQueryResults": [
+    {
+      "query": "(site:odomain.com OR site:orangehost.com OR site:ordertld.com OR \"osrdomainscom\") domain registration availability search API partner",
+      "outcome": "OrangeHost support, terms and signup. ICANN host osrdomainscom has no dot and remains unresolved."
+    },
+    {
+      "query": "(site:ownidentity.com OR site:pandomains.com OR site:patmos.tech) registrar domain availability reseller API",
+      "outcome": "OwnIdentity agency and contact pages."
+    },
+    {
+      "query": "(site:peoplebrowsr.com OR site:personalnames.com OR site:platinumregistrar.com OR site:plisk.com) API documentation check domains availability",
+      "outcome": "PLISK and PeopleBrowsr terms."
+    },
+    {
+      "query": "(site:pocketdomain.com OR site:powercarrier.com OR site:powernamers.com OR site:privacypost.com) domain reseller API availability check",
+      "outcome": "No hits returned."
+    },
+    {
+      "query": "(site:profilebuilder.com OR site:promopeople.com OR site:quantumnames.com OR site:rankusa.com) API registrar partner search domain availability",
+      "outcome": "PromoPeople fees and ProfileBuilder help."
+    },
+    {
+      "query": "(site:qianxiyun.com OR site:qidaodao.com OR site:paimi.com OR site:register.paimi.com) 域名注册 查询 接口 API",
+      "outcome": "Qidaodao website terms and Qianxiyun WHOIS forms."
+    },
+    {
+      "query": "(site:rayname.com OR site:registermatrix.com OR site:registernames.com) API domain lookup availability search docs",
+      "outcome": "Rayname manual search, bulk WHOIS and AI tools. Individual repeat query surfaced a third-party portal."
+    },
+    {
+      "query": "(site:registrarsafe.com OR site:registrarsec.com OR site:regne.net OR site:funcionalia.com) disponibilidad dominios API registrar disponibilidad",
+      "outcome": "Regne terms and Funcionalia registrar information."
+    },
+    {
+      "query": "(site:rockenstein.de OR site:rolr.eu) Domain API Verfügbarkeit reseller Schnittstelle Prüfen",
+      "outcome": "Rockenstein terms and service portal. No indexed RDAP contract in the follow-up."
+    }
+  ],
+  "groupedPending": [
+    "odomain.com",
+    "orangehost.com",
+    "ordertld.com",
+    "osrdomainscom",
+    "ownidentity.com",
+    "paimi.com",
+    "pandomains.com",
+    "patmos.tech",
+    "peoplebrowsr.com",
+    "personalnames.com",
+    "platinumregistrar.com",
+    "plisk.com",
+    "pocketdomain.com",
+    "powercarrier.com",
+    "powernamers.com",
+    "privacypost.com",
+    "profilebuilder.com",
+    "promopeople.com",
+    "qianxiyun.com",
+    "qidaodao.com",
+    "quantumnames.com",
+    "rankusa.com",
+    "rayname.com",
+    "rdap.funcionalia.com",
+    "register.paimi.com",
+    "registermatrix.com",
+    "registernames.com",
+    "registrarsafe.com",
+    "registrarsec.com",
+    "regne.net",
+    "rockenstein.de",
+    "rolr.eu"
+  ],
+  "lastPass": "Rechecked Greek reseller API claims, Russian SOAP references, legacy merchant clients and missing reseller wire examples in the final eight queries. No further verified operations in these results. Remaining hosts require primary documentation review."
+}

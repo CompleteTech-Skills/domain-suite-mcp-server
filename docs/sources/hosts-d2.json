@@ -1,0 +1,377 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Second pass through pending D hosts from domainipr.net through dropping.co inclusive, sorted in the order given by docs/sources/icann-d.json. Additional registrar RDAP profile review coordinated with other ICANN groups.",
+  "inputs": [
+    "docs/sources/directories.json",
+    "docs/sources/directory-queue.jsonl",
+    "docs/sources/icann-d.json",
+    "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv"
+  ],
+  "pagination": "One web result set per group of site-filtered queries, followed by targeted references, quoted-name searches, and IANA CSV review. Result counts use web result title lines containing a source URL. Some follow-up searches were throttled, so the receipt counts completed batches only. No provider operations or name searches were executed.",
+  "counts": {
+    "initialHosts": 38,
+    "initialIanaIds": 38,
+    "siteQueries": 38,
+    "followupQueries": 23,
+    "catalogRows": 8,
+    "blocked": 2,
+    "excluded": 6,
+    "hostsWithRdapProfile": 3,
+    "overlapWithExclusions": 1,
+    "remainingWithoutContract": 28
+  },
+  "deduplication": "Each initial host has a separate site query. Preserve distinct registrar IDs and decisions even where they use common infrastructure. Registrar RDAP profiles share one adapter that selects a single upstream at operator configuration time. DomainPeople’s retired customer service and published registrar RDAP are separate. No additional evidence votes.",
+  "queries": [
+    {
+      "queries": [
+        "site:domainipr.net 域名 API 注册 域名 查询",
+        "site:domainit.com API domain reseller availability checks automation",
+        "site:domainjamboreellc.com API domain reseller availability checks",
+        "site:domainmantra.com reseller domain API availability documentation"
+      ],
+      "results": 12
+    },
+    {
+      "queries": [
+        "site:domainnamebidder.com API domain reseller availability documentation",
+        "site:domainnameblvd.com API domain reseller availability documentation",
+        "site:domainnamebridge.com API domain reseller availability documentation"
+      ],
+      "results": 0
+    },
+    {
+      "queries": [
+        "site:domainnamecom.xyz API domain name bulk availability 域名查询",
+        "site:domainnamedriveway.com API domain reseller availability documentation",
+        "site:domainnamefwy.com API domain reseller availability documentation"
+      ],
+      "results": 0
+    },
+    {
+      "queries": [
+        "site:domainnamelookup.us API domain reseller availability documentation",
+        "site:domainnameparkway.com API domain reseller availability documentation",
+        "site:domainnamepath.com API domain reseller availability documentation"
+      ],
+      "results": 0
+    },
+    {
+      "queries": [
+        "site:domainoo.com API disponibilité noms de domaine revendeur documentation",
+        "site:domainoriental.com 域名接口 可注册查询 reseller API",
+        "site:domainpeople.com API domain reseller availability documentation"
+      ],
+      "results": 12
+    },
+    {
+      "queries": [
+        "site:domainpro.com API domain reseller availability documentation",
+        "site:domainregistry.com API domain reseller availability documentation",
+        "site:domainregistry.de Domainverfügbarkeit prüfen reseller API Dokumentation Schnittstelle"
+      ],
+      "results": 10
+    },
+    {
+      "queries": [
+        "site:domains.coop API domain reseller availability documentation",
+        "site:domains.lt API domenų registravimas domeno tikrinimas registracija partneriams",
+        "site:domains.netclues.com API domain reseller availability documentation"
+      ],
+      "results": 12
+    },
+    {
+      "queries": [
+        "site:domains.ru API регистрация доменов проверить доступность для реселлеров",
+        "site:domainshype.com API domain reseller availability documentation",
+        "site:domaintegrity.com API domain reseller availability documentation"
+      ],
+      "results": 0
+    },
+    {
+      "queries": [
+        "site:domainthenet.com בדיקת זמינות דומיין API תיעוד מפיצים",
+        "site:domdrill.com API domain reseller availability documentation",
+        "site:dominion.domains API domain reseller availability documentation"
+      ],
+      "results": 10
+    },
+    {
+      "queries": [
+        "site:domtake.com API domain reseller availability documentation",
+        "site:doruk.net.tr alan adı sorgulama API bayi kayıt doküman",
+        "site:dotarai.com API ตรวจสอบโดเมน ตัวแทนจำหน่าย domain availability check"
+      ],
+      "results": 8
+    },
+    {
+      "queries": [
+        "site:dotmedia.com API domain reseller availability documentation",
+        "site:dotology.com API domain reseller availability documentation",
+        "site:dotto.com API domain reseller availability documentation"
+      ],
+      "results": 10
+    },
+    {
+      "queries": [
+        "site:dotwee.com API domain reseller availability documentation",
+        "site:dotwingo.com API domain reseller availability documentation",
+        "site:doumaitech.cn API 域名 批量注册 查询 接口"
+      ],
+      "results": 12
+    },
+    {
+      "queries": [
+        "site:dropping.co API domain reseller availability documentation"
+      ],
+      "results": 0
+    },
+    {
+      "queries": [
+        "\"Domtake\" API domain check WHMCS reseller github documentation",
+        "\"Domtake\" Blesta domain pricing github WHMCS module availability API",
+        "\"dotarai\" api domain name availability API documentation wholesale reseller domain",
+        "\"dotarai\" API ตัวแทนจำหน่ายโดเมน เช็กโดเมน ระบบรีเซลเลอร์"
+      ],
+      "results": 12
+    },
+    {
+      "queries": [
+        "\"domainthenet\" domain reseller API domain thenet WHMCS API",
+        "\"domain the net\" API availability Registrar DTNT check domain reseller domain check api",
+        "site:domainthenet.com \"API\" תמיכת תיעוד שותפים ממשק API רישום דומיין",
+        "\"DTNT\" בדיקת דומיינים API partners domain registrar whmcs XML"
+      ],
+      "results": 12
+    },
+    {
+      "queries": [
+        "\"domains.ru\" реселлеров API регистрация доменов API документация",
+        "\"Domainname.com\" registrar domainnamecom.xyz domain reseller API availability",
+        "\"domainregistry.de\" SECURA domain API reseller schnittstelle verfügbarkeit domain checken",
+        "\"domainoo\" revendeur API disponibilité client enregistrement noms de domaine SOAP XML-RPC"
+      ],
+      "results": 17
+    },
+    {
+      "queries": [
+        "\"domains.coop\" registry domain name wholesale registrar API documentation",
+        "\"netclues\" reseller domain API WHMCS available domain ID",
+        "\"dotmedia.com\" API reseller API registrar domain check registration",
+        "\"domainshype.com\" api documentation reseller domain registrations availability logicboxes",
+        "\"domdrill.com\" reseller API availability domains API checking",
+        "\"domaintegrity.com\" domain name reseller programming API registrar"
+      ],
+      "results": 18
+    },
+    {
+      "queries": [
+        "\"Dotto\" API marketplace domain listing search reseller inventory Dotto domains",
+        "\"DotWingo\" API domain reseller pricing API registrar",
+        "\"dropping.co\" domain availability API registrar reseller access domain inventory",
+        "site:doruk.net.tr \"API\" alan adı bayi tescil sorgulama",
+        "site:domains.netclues.com reseller domain api check"
+      ],
+      "results": 12
+    }
+  ],
+  "catalog": {
+    "domainit.com": "domainit-suggestion",
+    "domainoriental.com": "domainoriental-rdap",
+    "domainpeople.com": "domainpeople-retail",
+    "domains.lt": "domains-lt-web",
+    "domainthenet.com": "domainthenet-partner",
+    "dominion.domains": "dominion-domains-web",
+    "domtake.com": "domtake",
+    "dotto.com": "dotto-market"
+  },
+  "coveredByRegistrarRdap": [
+    "domainpeople.com",
+    "domainregistry.com",
+    "dotwee.com"
+  ],
+  "remaining": [
+    {
+      "hosts": [
+        "domainipr.net",
+        "domainjamboreellc.com",
+        "domainmantra.com",
+        "domainnamebidder.com",
+        "domainnameblvd.com",
+        "domainnamebridge.com",
+        "domainnamecom.xyz",
+        "domainnamedriveway.com",
+        "domainnamefwy.com",
+        "domainnamelookup.us",
+        "domainnameparkway.com",
+        "domainnamepath.com",
+        "domainpro.com",
+        "domains.netclues.com",
+        "domains.ru",
+        "domainshype.com",
+        "domaintegrity.com",
+        "domdrill.com",
+        "dotmedia.com",
+        "doumaitech.cn",
+        "dropping.co"
+      ],
+      "finding": "No primary documented reseller or registry search contract surfaced in the completed site searches. Several IANA registrar IDs share services such as rdap.snapnames.com, whois.xz.com and rdapserver.net. Review the individual sponsor and service terms before adding any profile. DomainName.com branding alone does not establish an API for domainnamecom.xyz."
+    },
+    {
+      "hosts": [
+        "domainoo.com",
+        "domainregistry.de",
+        "domains.coop",
+        "doruk.net.tr",
+        "dotarai.com",
+        "dotology.com",
+        "dotwingo.com"
+      ],
+      "finding": "The named references cover a console, user-facing check, public WHOIS page, retail registrar or brokerage business. A supported interface and applicable access terms still need independent verification.",
+      "referencesByHostOrder": [
+        "https://www.domainoo.com/",
+        "https://www.domainregistry.de/domainchecker.html",
+        "https://whois.domains.coop/",
+        "https://doruk.net.tr/alan-adi-sorgulama",
+        "https://www.dotarai.co.th/",
+        "https://dotology.com/search",
+        "https://www.dotwingo.com/"
+      ]
+    }
+  ],
+  "rdap": {
+    "catalog": "docs/providers/icann-or.json#registrar-rdap",
+    "profiles": [
+      {
+        "ianaId": 13,
+        "operator": "Netregistry Wholesale Pty Ltd",
+        "reference": "https://tucowsdomains.com/rdap/tos/"
+      },
+      {
+        "ianaId": 48,
+        "operator": "eNom, LLC",
+        "reference": "https://tucowsdomains.com/rdap/tos/"
+      },
+      {
+        "ianaId": 65,
+        "operator": "DomainPeople, Inc.",
+        "reference": "https://tucowsdomains.com/rdap/tos/"
+      },
+      {
+        "ianaId": 69,
+        "operator": "Tucows Domains Inc.",
+        "reference": "https://tucowsdomains.com/rdap/tos/"
+      },
+      {
+        "ianaId": 78,
+        "operator": "PSI-Japan",
+        "reference": "https://psi.jp/help/rdap_guide"
+      },
+      {
+        "ianaId": 79,
+        "operator": "Easyspace Limited",
+        "reference": "https://tucowsdomains.com/rdap/tos/"
+      },
+      {
+        "ianaId": 99,
+        "operator": "Pair Domains",
+        "reference": "https://www.pairdomains.com/kb/posts/740"
+      },
+      {
+        "ianaId": 128,
+        "operator": "DomainRegistry.com",
+        "reference": "https://rdap.domainregistry.com/"
+      },
+      {
+        "ianaId": 226,
+        "operator": "Deutsche Telekom AG",
+        "reference": "https://registrar.telekom.de/rdap/terms_of_service.jspx"
+      },
+      {
+        "ianaId": 431,
+        "operator": "DreamHost, LLC",
+        "reference": "https://tucowsdomains.com/rdap/tos/"
+      },
+      {
+        "ianaId": 469,
+        "operator": "easyDNS Technologies Inc.",
+        "reference": "https://tucowsdomains.com/rdap/tos/"
+      },
+      {
+        "ianaId": 604,
+        "operator": "In2net Network Inc.",
+        "reference": "https://tucowsdomains.com/rdap/tos/"
+      },
+      {
+        "ianaId": 896,
+        "operator": "Aruba",
+        "reference": "https://whois-rdap.aruba.it/"
+      },
+      {
+        "ianaId": 1375,
+        "operator": "Register.ca Inc.",
+        "reference": "https://tucowsdomains.com/rdap/tos/"
+      },
+      {
+        "ianaId": 1424,
+        "operator": "Wingu Networks, S.A. de C.V.",
+        "reference": "https://tucowsdomains.com/rdap/tos/"
+      },
+      {
+        "ianaId": 1591,
+        "operator": "Promo People, Inc.",
+        "reference": "https://tucowsdomains.com/rdap/tos/"
+      },
+      {
+        "ianaId": 1727,
+        "operator": "Enartia Single Member S.A.",
+        "reference": "https://tucowsdomains.com/rdap/tos/"
+      },
+      {
+        "ianaId": 1750,
+        "operator": "Authentic Web Inc.",
+        "reference": "https://tucowsdomains.com/rdap/tos/"
+      },
+      {
+        "ianaId": 3785,
+        "operator": "domain.cam",
+        "reference": "https://domain.cam/terms-of-usage.php"
+      },
+      {
+        "ianaId": 3866,
+        "operator": "Active.Domains",
+        "reference": "https://active.domains/docs/ispolzovanie-api-rdap-whois/usloviya-ispolzovaniya-servisa-rdap/"
+      },
+      {
+        "ianaId": 3870,
+        "operator": "DotWee",
+        "reference": "https://dotwee.com/policies/rdap"
+      },
+      {
+        "ianaId": 4314,
+        "operator": "Namefort",
+        "reference": "https://namefort.com/article"
+      },
+      {
+        "ianaId": 4315,
+        "operator": "Nametrust",
+        "reference": "https://nametrust.com/legal/rdap-help"
+      },
+      {
+        "ianaId": 4551,
+        "operator": "Greenmark IT",
+        "reference": "https://www.greenmark-it.de/en/whois/help"
+      },
+      {
+        "ianaId": 4563,
+        "operator": "BestCert",
+        "reference": "https://www.bestcerts.com/rdap"
+      }
+    ],
+    "replay": "Retain the initial PSI-Japan and Deutsche Telekom profiles. Join IANA IDs to the registrar-ids-1 CSV and review each named operator’s documentation and restrictions. For Tucows, filter Accredited registrar URLs ending in .rdap.tucows.com/ (13 records) using the Tucows terms and help pages linked in the catalog. Use the vendor-documented URL for BestCert and avoid duplicating Aruba’s domain path segment. Consult the complete catalog entry for additional links. The Active.Domains terms were reviewed in hosts-abc1. A subsequent direct document retrieval hit a challenge, so the prior verified source and published IANA base were retained.",
+    "verification": "Offline synthetic RFC 9083 objects and not-found responses in tests/icann-or.test.ts. All 25 profiles tested with pinned URLs, explicit operation restrictions and operator contact isolation. No live or sandbox calls."
+  },
+  "gaps": [
+    "Grouped search results can omit lower-ranking pages. Repeat with single-host localized queries and vendor partner handbooks where available. A search miss remains a lead, never proof that an API does not exist.",
+    "Registrar RDAP is indirect evidence scoped to sponsored registrations. No 404 confirms registrability. Operator terms and supported TLDs can change. Confirm usage rights before opt-in."
+  ]
+}

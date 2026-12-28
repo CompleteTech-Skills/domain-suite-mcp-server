@@ -1,0 +1,417 @@
+{
+  "checked": "2026-12-27",
+  "scope": "ICANN registrar websites starting with E through I plus related reseller and SDK paths.",
+  "input": "docs/sources/directory-queue.jsonl",
+  "replay": "Filter JSON lines on source == icann and case-insensitive host regex ^[e-i]. Join catalog operator, website, aliases and related entries. Review the public documents linked from each decision.",
+  "counts": {
+    "directoryHosts": 113,
+    "ianaIds": 613,
+    "reviewedHosts": 25,
+    "relatedHosts": 21,
+    "openHosts": 67,
+    "screened": 26,
+    "implemented": 5,
+    "blocked": 9,
+    "duplicate": 2,
+    "excluded": 10
+  },
+  "pagination": "Full local directory slice. Public search first result page per query group, then vendor document links, OpenAPI, SDK source or table of contents. No provider operations.",
+  "deduplication": "Repeated numeric registrar IDs under a host remain directory evidence only. Crosswalk hints do not assert contractual identity. Ascio and CentralNic migrations are duplicates. EuroDNS Agent and User have separate credentials and capabilities on one operator. Heberjahiz has distinct branded reseller prices on LogicBoxes.",
+  "documents": [
+    {
+      "url": "https://docapi.eurodns.com/openapi.json",
+      "sha256": "9fd67a7e49a956bacedec81d98816abefc135766c94bc74c0c8d8cd4fd34c2b4",
+      "version": "1.0.0",
+      "lookups": [
+        "getAvailabilities",
+        "GetDomainsAvailability",
+        "DomainsAvailability",
+        "Tld"
+      ]
+    },
+    {
+      "url": "https://txapi.iisp.com/support/doc/api_agreement.doc",
+      "sha256": "59d2ec077f53fd622f474e67eb2627c7d21967bf5b5f268c1a1f4b92510a6597",
+      "lookups": [
+        "§1",
+        "§2.2.1.9"
+      ]
+    },
+    {
+      "url": "https://www.hosting.de/api/",
+      "lookups": [
+        "domainStatus, corresponding hosting-de registration handled by locales"
+      ]
+    },
+    {
+      "url": "https://docs.truehost.com/docs/help-center/reseller-panel/truehost-domains-reseller-api",
+      "lookups": [
+        "Similar WHMCS server but different wire format. Do not infer other deployments from these examples."
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DNS-Africa/WHMCS-Gateway_SRS/HEAD/modules/registrars/gateway_srs/lib/DNSAPI.php",
+      "sha256": "b2cc116778c934ec96f4325a2b2e25b976730e1b787dbf91fd559ae2d25b666f",
+      "lookups": [
+        "domain_check",
+        "tld_costs",
+        "HOSTS",
+        "curlOptions"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DNS-Africa/WHMCS-Gateway_SRS/HEAD/modules/registrars/gateway_srs/lib/PremiumPricing.php",
+      "sha256": "27a7d8579b8e6a83da4a53c386849c0747d9c70117d9c4f82228909e4d7cc463",
+      "lookups": [
+        "quotes",
+        "fetch",
+        "agreement"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DNS-Africa/WHMCS-Gateway_SRS/HEAD/modules/registrars/gateway_srs/gateway_srs.php",
+      "sha256": "b64c7f752e49538f2c3dfcae3cdb04144133645ab0827138d72c2605215e4265",
+      "lookups": [
+        "gateway_srs_CheckAvailability",
+        "gateway_srs_GetTldPricing"
+      ]
+    },
+    {
+      "url": "https://postman.gateway.africa/?version=latest",
+      "lookups": [
+        "RegistryAPI Domain Check with charge extension. Postman example category premium returned avail=1 and a premium reservation reason."
+      ]
+    }
+  ],
+  "reviewed": {
+    "http.net": [
+      "http-net"
+    ],
+    "eurodns.com": [
+      "eurodns",
+      "eurodns-agent"
+    ],
+    "heberjahiz.com": [
+      "heberjahiz"
+    ],
+    "epag.de": [
+      "epag"
+    ],
+    "instra.com": [
+      "instra-reseller"
+    ],
+    "hostafrica.com": [
+      "hostafrica"
+    ],
+    "genious.net": [
+      "genious"
+    ],
+    "iisp.com": [
+      "iisp"
+    ],
+    "eranet.com": [
+      "eranet"
+    ],
+    "easy.gr": [
+      "easy-gr"
+    ],
+    "galcomm.com": [
+      "galcomm"
+    ],
+    "idwebhost.com": [
+      "idwebhost"
+    ],
+    "idcloudhost.com": [
+      "idcloudhost"
+    ],
+    "iptwins.com": [
+      "iptwins"
+    ],
+    "edomains.com": [
+      "edomains-web"
+    ],
+    "gkg.net": [
+      "gkg-bulk-web"
+    ],
+    "gzidc.com": [
+      "gzidc-web"
+    ],
+    "hosting.kr": [
+      "hosting-kr-web"
+    ],
+    "inet.vn": [
+      "inet-vn-web"
+    ],
+    "inleed.se": [
+      "inleed-web"
+    ],
+    "interdominios.com": [
+      "interdominios-web"
+    ],
+    "instant.domains": [
+      "instant-domains-web"
+    ],
+    "gatewaysrs.com": [
+      "gateway-srs"
+    ],
+    "hupo.com": [
+      "hupo-web"
+    ],
+    "iteasy.co.kr": [
+      "iteasy-web"
+    ]
+  },
+  "related": {
+    "easydns.com": [
+      "easydns"
+    ],
+    "ename.com": [
+      "ename"
+    ],
+    "ename.net": [
+      "ename"
+    ],
+    "encirca.com": [
+      "encirca-mcp"
+    ],
+    "enom.com": [
+      "enom"
+    ],
+    "epik.com": [
+      "epik"
+    ],
+    "freename.com": [
+      "freename"
+    ],
+    "gabia.com": [
+      "gabia"
+    ],
+    "gandi.net": [
+      "gandi",
+      "gandi-rpc"
+    ],
+    "gname.com": [
+      "gname"
+    ],
+    "gname.net": [
+      "gname"
+    ],
+    "godaddy.com": [
+      "godaddy",
+      "godaddy-mcp",
+      "godaddy-auctions",
+      "godaddy-inventory"
+    ],
+    "hetzner.de": [
+      "hetzner"
+    ],
+    "hostinger.com": [
+      "hostinger"
+    ],
+    "hostpoint.ch": [
+      "hostpoint"
+    ],
+    "infomaniak.com": [
+      "infomaniak"
+    ],
+    "internet.gmo": [
+      "onamae",
+      "value-domain"
+    ],
+    "internetbs.net": [
+      "internetbs"
+    ],
+    "internetx.com": [
+      "internetx"
+    ],
+    "inwx.com": [
+      "inwx"
+    ],
+    "ionos.com": [
+      "ionos"
+    ]
+  },
+  "pending": [
+    "easyspace.com",
+    "eb.com.cn",
+    "ebrandservices.com",
+    "ecryptodomains.com",
+    "edoms.com",
+    "enameco.com",
+    "enguard.com",
+    "enrolweb.com",
+    "entorno.es",
+    "everreadynames.com",
+    "extendnames.com",
+    "extremelywild.com",
+    "fabulous.com",
+    "fabulous.com.au",
+    "fcmkh.com",
+    "fgjs.com",
+    "fiducia.com",
+    "findgooddomains.com",
+    "flappydomain.com",
+    "fujiandomains.com",
+    "gadomains.com",
+    "gamefornames.com",
+    "gatehills.com",
+    "gcd.com",
+    "gdntcl.com",
+    "gesloten.cw",
+    "ghana.com",
+    "global-village.de",
+    "globaldomaingroup.com",
+    "goaustraliadomains.com",
+    "gocanadadomains.com",
+    "gochinadomains.com",
+    "gofrancedomains.com",
+    "gofullhouse.com",
+    "gomontenegrodomains.com",
+    "gonbei.jp",
+    "gooddomainregistry.com",
+    "greenmark-it.de",
+    "groundregistry.com",
+    "guangzhoudomains.com",
+    "guokeyun.com",
+    "hello.co",
+    "hellofig.io",
+    "help.com.au",
+    "hkdns.hk",
+    "hoster.by",
+    "hostingireland.ie",
+    "hostlane.com",
+    "hostpro.ua",
+    "hotdomaintrade.com",
+    "huaruidns.com",
+    "huyi.cn",
+    "hydraregistrar.com",
+    "ibi.net",
+    "ihs.com.tr",
+    "ilovewww.com",
+    "imena.ua",
+    "immateriali.sm",
+    "imperialregistrations.com",
+    "in2net.com",
+    "inames.co.kr",
+    "inherent.fr",
+    "inic.ch",
+    "instinctsolutions.com",
+    "interstellar.xyz",
+    "isimtescil.net",
+    "itconnect.se"
+  ],
+  "queries": [
+    "site:http.net API checkDomains DomainCheck verfügbarkeit Domain reseller Hannover",
+    "site:eurodns.com API domain check availability reseller documentation",
+    "site:easy.gr API Domains check available XML",
+    "site:gabia.com API 도메인 검색 등록 가능 리셀러",
+    "\"domainCheck\" \"http.net\" domain API Server",
+    "site:hosting.de api domain check domainStatus",
+    "\"secure.api-eurodns.com\" \"xml\" PHP urlencode login password api connector eurodns request",
+    "eurodns SOAP V2 PHP github API XML check",
+    "site:github.com eurodns/api-sdk xml domain check php request",
+    "site:epag.de API check Domain XML availability docs",
+    "site:freename.com API check availability search ICANN web2 Domain documentation developer",
+    "site:hostpoint.ch domains api verfügbarkeit reseller Domain suche",
+    "site:hostafrica.com api domain search check availability reseller",
+    "site:freename.com reseller API documentation Freename domain availability REST API registration availability",
+    "site:api.freename.io check API domain availability",
+    "site:epag.de reseller API shutdown opensrs closure",
+    "site:instra.com api check domain availability api documentation",
+    "\"Instra\" \"API\" reseller domain availability check site:instra.com",
+    "site:intragra.com xml api instra domains check",
+    "site:hosting.kr 도메인 API 등록 가능 확인 리셀러",
+    "site:idcloudhost.com API cek domain tersedia dokumentasi",
+    "\"Instra\" \"API\" reseller domain availability check site:instra.com",
+    "site:idcloudhost.com API cek domain tersedia dokumentasi",
+    "site:hosting.kr API 도메인 등록 여부 조회",
+    "site:ename.com 域名注册查询 接口 API 文档 域名是否可注册",
+    "site:eranet.com domain check API reseller domain prices",
+    "site:gzidc.com api 域名注册查询接口",
+    "site:iisp.com 域名代理 api 查询域名 文档",
+    "site:partner.eranet.com \"API\" domain registration interface doc domain query",
+    "site:ename.net 域名 api 交易 接口 开发 文档",
+    "site:ename.com 开放平台 查询域名注册 API文档",
+    "\"site:todaynic.com\" DBRRP check domain lookup 查询域名 接口文档",
+    "\"域名查询\" \"DBRRP\" api 接口文档",
+    "site:ihs.com.tr API alan adı sorgulama bayi entegrasyonu",
+    "site:isimtescil.net domain api sorgulama dökümanı reseller alan adı",
+    "site:imena.ua API перевірка вільний домен check API реєстрації доменів",
+    "site:hostpro.ua перевірка домену API реєстрація reseller API",
+    "site:inet.vn API kiểm tra tên miền đăng ký tài liệu tên miền whois",
+    "site:hoster.by API проверка домена доступности регистратор",
+    "site:github.com \"api-eurodns.com:20015\" username xml domain check php user PASSWORD",
+    "site:github.com \"secure.tryout-eurodns.com\" \"xml\" \"domain\"",
+    "EuroDNS Agent xml form http basic authorization username password xml api curl",
+    "\"http.net\" \"hosting.de\" Konzern Domain Registrierung Registrar site:hosting.de",
+    "\"http.net\" \"hosting.de\" Domain Registrierung Unternehmen site:http.net",
+    "site:instra.com/en/resellers \"Centralnic\" API",
+    "site:epag.de domains OpenSRS migrate reseller sunset",
+    "site:easy.gr API domain availability check names xml εγγραφή μεταπωλητών",
+    "site:interdominios.com API dominios comprobar disponibilidad revendedores",
+    "site:entorno.es comprobar dominio API XML registro dominios reseller",
+    "site:galcomm.com reseller api availability domains check",
+    "\"API\" \"api\" domain reseller XML availability site:entorno.es",
+    "\"Reseller\" \"API\" site:galcomm.com API domain availability whmcs",
+    "\"domain\" \"reseller API\" site:hostafrica.com reseller whmcs domains South Africa",
+    "site:hostpoint.ch domainseller API WHMCS reseller domains",
+    "site:hostpro.ua \"API\" \"доменів\" реєстрація реселерська",
+    "site:imena.ua \"API\" проверка доступности домена реселлер",
+    "site:inleed.se API domän registrering domänsök",
+    "site:inleed.se domän API whois availability domain",
+    "\"domain\" \"api\" \"availability\" \"reseller\" \"site:fabulous.com\"",
+    "\"Domain Lookup\" \"site:easyspace.com\" API reseller developer domain availability",
+    "site:edomainS.com API reseller domain availability check",
+    "site:galcomm.com SOAP domain API search availability connect \"domain\"",
+    "site:internet.gmo API Domain available reseller SOAP domain check",
+    "site:instant.domains API domain reseller documentation availability domain lookup",
+    "site:ihs.com.tr \"API\" \"domain\" hizmetleri XML bayi sorgulama",
+    "site:entorno.es API dominios servicios registradores consulta disponibilidad del dominio API EPP documentación",
+    "site:inleed.se \"DNS API\" dokumentation API domäner",
+    "site:easyspace.com \"API\" \"reseller\" domain XML api registrar docs",
+    "site:iptwins.com \"api\" registrar domain registration services API check",
+    "site:idwebhost.com \"API\" domain reseller cek ketersediaan dokumentasi",
+    "site:idcloudhost.com \"API\" cek ketersediaan domain klien app API DNS",
+    "site:hoster.by \"API\" регистрация доменных имен",
+    "site:genious.net \"API\" revendeur disponibilité noms de domaines",
+    "\"domains/lookup\" \"tldsToInclude\" \"result\" \"available\" DomainsReseller WHMCS status \"premiumEnabled\" registrar API response",
+    "site:docs.modulesgarden.com DomainsReseller WHMCS API \"Check Availability\" \"lookup\" json response example",
+    "\"domains/lookup/suggestions\" \"punyCodeSearchTerm\" \"response\" registrar API reseller domain status",
+    "\"IDWEBHOST\" \"domain.idwebhost.com\" API \"http\" WHMCS cara melihat dokumentasi API check domain reseller",
+    "\"genious\" site:clients.genious.net \"isAvailable\" \"domain\" WHMCS json \"lookup\" réponse",
+    "\"domain reseller\" \"hostafrica\" \"domains/lookup\" \"isAvailable\" token registrar",
+    "\"domains\" \"availability\" \"API\" \"site:fabulous.com\" \"documentation\" Fabulous auction",
+    "site:edoms.com \"api\" Domain registration auction API names",
+    "site:ebrand.com \"API\" domain availability registrar network",
+    "site:global-village.de domain api xml Domaincheck Registrierung Abfrage API technische Dokumentation",
+    "\"Reseller\" \"domain\" \"API\" site:geber.com domain avail",
+    "site:gkg.net API Domain registration bulk reseller check pricing XML",
+    "site:heberjahiz.com revendeur API disponibilité domaines",
+    "site:inames.co.kr 도메인 조회 API 파트너 연동",
+    "site:hostpoint.ch \"API\" \"Domains\" Reseller Integration API DNS Schnittstelle Registrar automatisieren Domainprüfung",
+    "site:hoster.by API проверка доступности домена регистратора",
+    "site:inleed.se \"DNS API\" register API password \"api.inleed\"",
+    "\"domain\" reseller API site:gatewaysrs.com search available JSON",
+    "site:gooddomainregistry.com \"API\" \"Reseller\" domain check",
+    "site:hostingireland.ie reseller domains availability API",
+    "\"domain\" availability registrar registration site:gcd.com API documentation",
+    "site:greenmark-it.de \"API\" Domain Schnittstelle domaincheck API registrar",
+    "site:imena.ua API реєстрація доменів перевірка доступності API партнерам",
+    "site:domainoffensive.de reseller API check Domains Domaining checkDomain Preis abfragen schnittstelle XML",
+    "site:gonbei.jp API ドメイン名 レジストラ 販売 API WHOIS",
+    "\"Gateway SRS\" \"Postman\" REST API domain availability registrar \"list\" site:documenter.getpostman.com",
+    "site:gatewaysrs.com EPP commands doc \"domain:check\" XML fee",
+    "site:gateway.africa gateway SRS registrar check availability document api rest check",
+    "site:hupo.com 域名 API 文档 域名可注册 查询",
+    "site:guokeyun.com 域名查询接口 开发者 API 用户",
+    "site:huyi.cn \"API\" \"域名\" 查询域名 接口",
+    "site:iteasy.co.kr 도메인 등록 여부 API 확인",
+    "site:fabulous.com.au API domains reseller check domain availability WHMCS"
+  ],
+  "gaps": [
+    "Pending hosts were screened offline only or received inconclusive web search results. No decisions inferred from silence. Follow up partner referrals and unsupported languages there.",
+    "User-facing forms excluded here do not resolve private account or reseller portal access. See each blocked entry for the next document needed.",
+    "No production or sandbox validation. Agent XML form and Basic authentication detail corroborated by community client, pending confirmation from an approved account.",
+    "Follow-up web searches for Hupo, Guokeyun, Huyi, iTEASY and Fabulous in Chinese, Korean and English added no eligible contract. F–I follow-up for Fabulous, Gatehills and Global Domain Group tracked independently under repeat-fn."
+  ]
+}

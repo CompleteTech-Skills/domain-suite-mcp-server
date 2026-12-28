@@ -1,0 +1,994 @@
+[
+  {
+    "id": "variomedia",
+    "operator": "Variomedia AG",
+    "aliases": [],
+    "upstream": "variomedia",
+    "links": [
+      "https://api.variomedia.de/docs/domain-availability/",
+      "https://api.variomedia.de/docs/principles/",
+      "https://www.variomedia.de/faq/Wie-biete-ich-meinen-Kunden-eine-Verfuegbarkeitspruefung-fuer-Domains-an/article/429"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 GET /domain-availability/{commaNames}",
+    "transport": "HTTPS JSON:API",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Variomedia portfolio, registry-dependent",
+    "idn": "Unicode and ACE response names. Sends ACE.",
+    "evidence": "Registry availability at request time, null indicates failure.",
+    "auth": "API access enabled for customer account, token authorization header",
+    "env": [
+      "VARIOMEDIA_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 10,
+    "restrictions": "Up to 10 names per request. Local concurrency 1.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/icann-sz.ts"
+    ],
+    "tests": [
+      "tests/icann-sz.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Documented registry-dependent batch check distinguishes errors. Legacy reseller credentials add no search function.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "wedos",
+    "operator": "WEDOS",
+    "aliases": [
+      "VEDOS",
+      "WAPI"
+    ],
+    "upstream": "wedos",
+    "links": [
+      "https://kb.wedos.global/wapi/domains/",
+      "https://kb.wedos.global/wapi/manual/",
+      "https://kb.vedos.cz/wapi/manual/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WAPI domain-check, unversioned POST /wapi/json",
+    "transport": "HTTPS form containing JSON RPC",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "WAPI supported extensions",
+    "idn": "unknown",
+    "evidence": "Registry-backed per-name status at request time. Errors and top-level batch success do not imply availability.",
+    "auth": "Enable WAPI, credit account, allowlisted IP, user and WAPI password. Hourly authentication in Europe/Prague time.",
+    "env": [
+      "WEDOS_USER",
+      "WEDOS_WAPI_PASSWORD"
+    ],
+    "fees": "unknown",
+    "quotas": "100 requests/hour shared with domain creation and transfer. 1000 requests/hour overall.",
+    "batchSize": 12,
+    "restrictions": "4 KB encoded requests. Local cap 12 names per request, other clients also consume account quotas.",
+    "sandbox": "Test flag validates requests only, not used.",
+    "paths": [
+      "src/providers/icann-sz.ts"
+    ],
+    "tests": [
+      "tests/icann-sz.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Documented single and multi-name response codes including reserved and restricted.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "webnames-ru",
+    "operator": "Webnames.ru",
+    "aliases": [
+      "RegTime",
+      "RegTimeSRS"
+    ],
+    "upstream": "regtime",
+    "links": [
+      "https://www.webnames.ru/partner/api"
+    ],
+    "checked": "2026-12-27",
+    "operation": "RegTimeSRS revision 0, pispCheckDomain with price, sections 2.3, 3 and 5.1",
+    "transport": "HTTPS form POST, port 81, text records",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "Partner catalog, 67 characters maximum",
+    "idn": "Local integration excludes IDNs rather than guessing legacy Cyrillic encoding.",
+    "evidence": "Registrar result, registry freshness unspecified. Annual RUR rates labeled RUB.",
+    "auth": "Partner username/password submitted as form fields",
+    "env": [
+      "WEBNAMES_RU_USERNAME",
+      "WEBNAMES_RU_PASSWORD"
+    ],
+    "fees": "unknown",
+    "quotas": "60 requests per 30 minutes per account/IP",
+    "batchSize": 50,
+    "restrictions": "No parallel requests for one account. HTTP/1.0 recommended by provider, Node uses HTTP/1.1 and Connection close.",
+    "sandbox": "Provider test account not accepted by this adapter.",
+    "paths": [
+      "src/providers/icann-sz.ts"
+    ],
+    "tests": [
+      "tests/icann-sz.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Documented per-name checks and optional annual quote. Confirm port and protocol interoperability before production use.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "synergy-wholesale",
+    "operator": "Synergy Wholesale",
+    "aliases": [],
+    "upstream": "synergy-wholesale",
+    "links": [
+      "https://synergywholesale.com/wp-content/uploads/2026/04/Synergy-Wholesale-API-Documentation-v3-17.pdf#page=23",
+      "https://api.synergywholesale.com/server.php?wsdl",
+      "https://synergywholesale.com/domain-reseller/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v3.17 bulkCheckDomain and getDomainPricing",
+    "transport": "HTTPS SOAP 1.1 RPC/encoded",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "Reseller TLD price table, including Australian extensions",
+    "idn": "unknown",
+    "evidence": "Registrar prices and availability at request time, registry freshness unspecified.",
+    "auth": "Enabled reseller account, IP allowlist, reseller ID and API key",
+    "env": [
+      "SYNERGY_RESELLER_ID",
+      "SYNERGY_API_KEY"
+    ],
+    "fees": "AUD including GST. Lookup fee unknown.",
+    "quotas": "unknown",
+    "batchSize": 30,
+    "restrictions": "Up to 30 names. Local eligibility, membership, application and preorder restrictions may apply.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/icann-sz.ts",
+      "src/providers/icann-sz/synergy.ts"
+    ],
+    "tests": [
+      "tests/icann-sz.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Exact costPrice covers the minimum term, duration missing, so only the term total is given. Separate annual and minimum-period rates from the catalog.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "webnic",
+    "operator": "Web Commerce Communications",
+    "aliases": [
+      "WebNIC",
+      "WebNIC Marketplace"
+    ],
+    "upstream": "webnic",
+    "links": [
+      "https://webnic.cc/restful-api/",
+      "https://apidoc.webnic.dev/",
+      "https://apidoc.webnic.dev/query-domain-11979218e0.md",
+      "https://apidoc.webnic.dev/smart-query-by-tlds-12623721e0.md",
+      "https://apidoc.webnic.dev/get-extension-price-12828269e0.md",
+      "https://affiliate.webnic.cc/wp-content/uploads/2025/11/Name-Suggestion-API-Integration-Guide.pdf"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v2 query, smart-query, exts/pricing, suggestion-domains",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "quote",
+      "estimate",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "600+ extensions advertised. Smart query considers a limited selection.",
+    "idn": "Punycode response names and separate catalog IDN rates",
+    "evidence": "Online registrar check, registry freshness unspecified. Suggested names require independent verification. Marketplace results are separate listings.",
+    "auth": "Partner JWT and allowlisted IP",
+    "env": [
+      "WEBNIC_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "Standard 5000/day and 100000/month. Local rolling month uses 31 days.",
+    "batchSize": 1,
+    "restrictions": "Smart query returns at most 10 suggestions within 5 seconds, not exhaustive. Shares query only on brief opt-in.",
+    "sandbox": "OTE at https://oteapi.webnic.cc, not used",
+    "paths": [
+      "src/providers/icann-sz.ts",
+      "src/providers/icann-sz/webnic.ts"
+    ],
+    "tests": [
+      "tests/icann-sz.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Premium registration amount has unknown term. Base catalog and marketplace prices have unknown currency unless specified. Partner billing and localized catalog amounts remain separate.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "volcengine",
+    "operator": "Volcengine",
+    "aliases": [
+      "火山引擎"
+    ],
+    "upstream": "volcengine",
+    "links": [
+      "https://docs.volcengine.com/docs/domain-name-service/domain-name-inquiry?lang=zh",
+      "https://docs.volcengine.com/docs/domain_name_service/Billinginstructions-4?lang=zh",
+      "https://docs.volcengine.com/docs/machine-translation/authentication-signature?lang=zh",
+      "https://docs.volcengine.com/docs/domain-name-service/api-list?lang=zh"
+    ],
+    "checked": "2026-12-27",
+    "operation": "CheckFee 2022-12-12, domain_openapi cn-beijing",
+    "transport": "HTTPS signed GET JSON",
+    "capabilities": [
+      "check",
+      "quote",
+      "resale"
+    ],
+    "tlds": "Volcengine catalog, unsupported suffix status",
+    "idn": "Chinese and English names. Client uses ACE.",
+    "evidence": "Registrar status and CNY prices, registry freshness unspecified. Fixed-price listing flag is separate.",
+    "auth": "OpenAPI account and access key authorized for CheckFee",
+    "env": [
+      "VOLCENGINE_ACCESS_KEY_ID",
+      "VOLCENGINE_SECRET_ACCESS_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "100 requests/second",
+    "batchSize": 1,
+    "restrictions": "Exact names only, including resale. Naming-review limits apply.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/icann-sz.ts",
+      "src/providers/icann-sz/volcengine.ts"
+    ],
+    "tests": [
+      "tests/icann-sz.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "CheckFee distinguishes ordinary, premium and fixed-price inventory. Registration fee never becomes a resale listing amount.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "hosting-ukraine",
+    "operator": "Hosting Ukraine",
+    "aliases": [
+      "Хостинг Україна",
+      "adm.tools",
+      "hosting.xyz"
+    ],
+    "upstream": "hosting-ukraine",
+    "links": [
+      "https://github.com/ukraine-com-ua/API/blob/Initial/HostingAPI.class.php",
+      "https://www.ukraine.com.ua/ru/wiki/account/api/",
+      "https://www.ukraine.com.ua/ru/domains/prices/",
+      "https://www.ukraine.com.ua/action/domain/prices/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "HostingAPI.class.php Initial, checkDomain POST /action/domain/check/ and public JSON domain price file",
+    "transport": "HTTPS form POST JSON and static JSON feed",
+    "capabilities": [
+      "check",
+      "estimate"
+    ],
+    "tlds": "432 zones advertised in price catalog",
+    "idn": "unknown",
+    "evidence": "Registrar SDK result, registry freshness unspecified. Negative or erroneous SDK replies are inconclusive. Public feed does not establish availability.",
+    "auth": "Bearer account token for checks only. No key needed for prices.",
+    "env": [
+      "HOSTING_UKRAINE_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "60 calls/minute, replenishment 1/second",
+    "batchSize": 1,
+    "restrictions": "Token can access delegated account services, IP restrictions recommended.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/icann-sz.ts",
+      "src/providers/icann-sz/retail.ts"
+    ],
+    "tests": [
+      "tests/icann-sz.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Official SDK maps result to is_available but cannot disambiguate API failure from a negative. Catalog includes multiple currencies with unspecified term.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "xserver",
+    "operator": "XServer Domain",
+    "aliases": [
+      "Xdomain",
+      "エックスサーバードメイン",
+      "xserver-mcp",
+      "XServer CLI"
+    ],
+    "upstream": "xserver",
+    "links": [
+      "https://developer.xserver.ne.jp/api/domain/",
+      "https://developer.xserver.ne.jp/api/domain/openapi.json",
+      "https://www.xdomain.ne.jp/manual/man_tool_api.php",
+      "https://developer.xserver.ne.jp/cli/domain/",
+      "https://www.xdomain.ne.jp/manual/man_tool_mcp.php"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain API 1.0.0, GET /v1/domain/check and /v1/domain/pricing",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "300+ extensions in acquisition API",
+    "idn": "Japanese names require Punycode",
+    "evidence": "Registrar check and current JPY tax-inclusive prices, registry freshness unspecified.",
+    "auth": "Bearer key with acquisition, transfer and renewal application option enabled even for read-only queries",
+    "env": [
+      "XSERVER_API_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "60/minute, 10000/day and 5 concurrent per user across API keys",
+    "batchSize": 1,
+    "restrictions": "Premium domains unavailable through this API. Restrict IP and permissions when issuing keys.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/icann-sz.ts",
+      "src/providers/icann-sz/retail.ts"
+    ],
+    "tests": [
+      "tests/icann-sz.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Check reports campaign-adjusted prices. Reference prices on registered names omitted. CLI and MCP wrap the same Domain API.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "synergy-whmcs-lookup",
+    "operator": "Synergy Wholesale",
+    "aliases": [
+      "WHMCS Availability Checker"
+    ],
+    "upstream": "synergy-wholesale",
+    "links": [
+      "https://synergywholesale.com/support-centre/whmcs-availability-checker-deprecation/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Standalone WHMCS availability checker, retired 2024-06-01",
+    "transport": "PHP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Provider retired the standalone checker. The replacement SOAP service is covered as synergy-wholesale.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "webnames-ca",
+    "operator": "Webnames.ca",
+    "aliases": [],
+    "upstream": "webnames-ca",
+    "links": [
+      "https://www.webnames.ca/help/wnaccount/Content/Resources/Articles/Webnames_Account/Information_and_Access/API.htm",
+      "https://webnames.ca/_/swagger/v1/swagger.json"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain availability mentioned in account guide. CORE API v1 Swagger lists account domain operations.",
+    "transport": "HTTPS JSON",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "API-User and API-Key for eligible accounts",
+    "env": [],
+    "fees": "Paid toolkit, per-check fee unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The public CORE specification reviewed describes registered account and DNS operations without a registration-availability response contract.",
+    "unblock": "Obtain the current toolkit domain availability operation and schema from Webnames.ca."
+  },
+  {
+    "id": "srsplus",
+    "operator": "Network Solutions",
+    "aliases": [
+      "SRSPlus"
+    ],
+    "upstream": "srsplus",
+    "links": [
+      "https://www.srsplus.com/resellertools/api.aspx",
+      "https://www.srsplus.com/reseller-tools.aspx",
+      "https://www.srsplus.com/programinformation/payment-options.aspx"
+    ],
+    "checked": "2026-12-27",
+    "operation": "SRSPlus XML reseller API, version unknown",
+    "transport": "XML",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Funded reseller account",
+    "env": [],
+    "fees": "Account funding required. Query cost unknown.",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "Development server described for partners",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Public program documentation lists partner environments but does not give the availability command or result fields.",
+    "unblock": "Retrieve the authorized XML partner reference with the check operation, authorization requirements and result examples."
+  },
+  {
+    "id": "wild-west-domains",
+    "operator": "Wild West Domains",
+    "aliases": [
+      "WWD",
+      "WSWWDAPI"
+    ],
+    "upstream": "godaddy",
+    "links": [
+      "https://api.wildwestdomains.com/wswwdapi/wapi.asmx?op=CheckAvailability"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WAPI CheckAvailability, version unknown",
+    "transport": "SOAP 1.1/1.2",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller account and password",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "SOAP method takes names but CheckAvailabilityResult is an opaque string in both public samples. Encoding and account eligibility remain unresolved.",
+    "unblock": "Confirm service eligibility and obtain the partner result grammar including errors and partial batches."
+  },
+  {
+    "id": "sudu",
+    "operator": "华夏名网",
+    "aliases": [
+      "Sudu"
+    ],
+    "upstream": "sudu",
+    "links": [
+      "https://www.sudu.cn/domain/dmapi.php"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain reseller API, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller portal access and support activation",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Vendor describes API activation and download through reseller access. Public page does not specify check request and response.",
+    "unblock": "Request the authorized partner documentation and verify exact availability plus any batch limits."
+  },
+  {
+    "id": "vautron",
+    "operator": "Vautron Rechenzentrum AG",
+    "aliases": [],
+    "upstream": "vautron",
+    "links": [
+      "https://www.vautron.de/",
+      "https://www.vautron.de/domains-registrieren",
+      "https://www.vautron.de/login"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller domain interface, version unknown",
+    "transport": "XML",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Partner access",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Reseller materials identify a domain interface but no public availability operation and response contract were located.",
+    "unblock": "Obtain the XML partner specification and permitted availability operation, including authentication and limits."
+  },
+  {
+    "id": "yay",
+    "operator": "Yay.com",
+    "aliases": [],
+    "upstream": "yay",
+    "links": [
+      "https://www.yay.com/domain-names/api-docs/domains/domain-check/",
+      "https://www.yay.com/domain-names/api-docs/domains/tld-prices/",
+      "https://www.yay.com/blog/api/beginners-guide-part-1/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "POST /dom/domain-check and TLD prices, version unknown",
+    "transport": "HTTPS JSON",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "live option for registry result",
+    "auth": "Reseller access, domain-specific auth unknown",
+    "env": [],
+    "fees": "domain-check marked non-chargeable",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Published command shows a relative path. Could not confirm the Domain API base or credentials. Older VoIP authentication examples cannot establish them.",
+    "unblock": "Confirm current domain-specific API origin, authentication and response envelope with Yay."
+  },
+  {
+    "id": "total-registrations",
+    "operator": "Total Web Solutions",
+    "aliases": [
+      "Total Registrations"
+    ],
+    "upstream": "total-registrations",
+    "links": [
+      "https://www.totalregistrations.com/ResellerAPI.aspx"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller API, version unknown",
+    "transport": "SOAP or email",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Technical resellers",
+    "env": [],
+    "fees": "API advertised as free to eligible resellers",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Public reseller page describes registration and management but lacks availability operation arguments and result codes.",
+    "unblock": "Obtain current SOAP method documentation with check authorization and result codes."
+  },
+  {
+    "id": "ukrnames",
+    "operator": "Ukrnames",
+    "aliases": [],
+    "upstream": "ukrnames",
+    "links": [
+      "https://www.ukrnames.com/eng/domain/reseller/",
+      "https://www.ukrnames.com/docs/epp_manual_v1_0_5.pdf"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP manual labeled 1.0.6, contact:check, domain:list, domain:price",
+    "transport": "EPP XML",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Ukrnames reseller",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Manual documents a contact check, account domain list and pricing. No authorization for domain:check was established. A contact check does not test registration availability.",
+    "unblock": "Verify supported domain:check and session details in the current partner profile before using EPP."
+  },
+  {
+    "id": "zoho-mail-domains",
+    "operator": "Zoho",
+    "aliases": [],
+    "upstream": "zoho-mail-domains",
+    "links": [
+      "https://www.zoho.com/mail/help/api/domain-api.html",
+      "https://www.zoho.com/domains/domain-name-search.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Zoho Mail organization domains, GET list",
+    "transport": "HTTPS REST",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Organization account",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The cited Mail API manages organization domains. Zoho Domains search is a separate interactive storefront and no automation was inferred.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "tld-registrar-solutions",
+    "operator": "TLD Registrar Solutions",
+    "aliases": [],
+    "upstream": "tld-registrar-solutions",
+    "links": [
+      "https://www.tldregistrarsolutions.com/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Hosted registry-specific storefront",
+    "transport": "Web UI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The published offering is a hosted retail interface for registry operators. It does not document a public, callable domain search operation.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "resellportal",
+    "operator": "ResellPortal",
+    "aliases": [],
+    "upstream": "resellportal",
+    "links": [
+      "https://resellportal.com/domain-api/",
+      "https://panel.resellportal.com/docs/platform-usage/generating-your-api-key"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain reseller API, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "30+ advertised",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller key and secret",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Program listing advertises availability but the marketing page returned an access challenge. Public key setup instructions lack a check contract.",
+    "unblock": "Get reseller domain API documentation covering the base URL, authenticated search and response fields."
+  },
+  {
+    "id": "suprsonic-domains",
+    "operator": "Suprsonic",
+    "aliases": [
+      "Suprsonic Domains API"
+    ],
+    "upstream": "Name.com and Namecheap",
+    "links": [
+      "https://suprsonic.ai/apis/domains",
+      "https://suprsonic.ai/domain-checker",
+      "https://suprsonic.ai/compare/domain-availability-api-alternative",
+      "https://suprsonic.ai/openapi.json"
+    ],
+    "checked": "2026-12-27",
+    "operation": "POST /v1/domains, check-availability, suggest-names, search-extensions and pricing. Payment OpenAPI 1.4.0.",
+    "transport": "REST, hosted MCP and SDK",
+    "capabilities": [],
+    "tlds": "50+ advertised",
+    "idn": "unknown",
+    "evidence": "Advertises live registrar responses, registry freshness unknown",
+    "auth": "API key and credits. Separate x402/MPP payment endpoint.",
+    "env": [],
+    "fees": "1 credit per check batch, 5 per name suggestion, 2 per extension search, 1 for pricing",
+    "quotas": "unknown",
+    "batchSize": 50,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The example response documents extension suggestions only. OpenAPI leaves data.results items unconstrained, without domain names, availability flags, units or failure semantics.",
+    "unblock": "Obtain a versioned per-name result schema for API-key requests and the other modes from the provider. Do not use payment endpoints."
+  },
+  {
+    "id": "spacelama",
+    "operator": "SpaceLama",
+    "aliases": [],
+    "upstream": "spacelama",
+    "links": [
+      "https://spacelama.com/public-api.php",
+      "https://dev.spacelama.com/docs/domains-bulk-check",
+      "https://dev.spacelama.com/docs/authentication",
+      "https://dev.spacelama.com/docs/rate-limits",
+      "https://dev.spacelama.com/docs/endpoints"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Public API POST /domains/bulk_check, version unspecified",
+    "transport": "HTTPS REST JSON via path query",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "unknown",
+    "idn": "No Punycode. ASCII names only.",
+    "evidence": "Registrar check with per-name pricing. Registry freshness unspecified.",
+    "auth": "Account owner requests a Bearer key scoped to the client ID.",
+    "env": [
+      "SPACELAMA_API_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "1 request/second per API key",
+    "batchSize": 32,
+    "restrictions": "No duplicate names. Five failed authentications from the same IP in 5 minutes cause a 30-minute block.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/icann-sz.ts"
+    ],
+    "tests": [
+      "tests/icann-sz.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Exact responses include pricing by term in client currency. Marketing mentions alternatives, but no suggestion operation or field appears in the endpoint reference.",
+    "unblock": "For suggestions, get the documented command and output schema."
+  },
+  {
+    "id": "simple-domain-jp",
+    "operator": "SIMPLE DOMAIN",
+    "aliases": [],
+    "upstream": "simple-domain-jp",
+    "links": [
+      "https://simple-domain.jp/developers"
+    ],
+    "checked": "2026-12-27",
+    "operation": "REST v1 external domains list, get, nameservers",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Customer API key",
+    "env": [],
+    "fees": "No additional API fee",
+    "quotas": "60/minute, 5000/day",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Japanese reference explicitly limits the API to details of managed names and nameserver changes. Registration functions are dashboard-only.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "xtom-rdap",
+    "operator": "xTom",
+    "aliases": [
+      "xtomcom/rdap"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://xtom.com/blog/rdap-client/",
+      "https://github.com/xtomcom/rdap"
+    ],
+    "checked": "2026-12-27",
+    "operation": "RDAP CLI domain lookup, version unknown",
+    "transport": "Rust CLI and library using HTTPS RDAP",
+    "capabilities": [],
+    "tlds": "IANA bootstrap",
+    "idn": "unknown",
+    "evidence": "RDAP registration objects. Absence alone inconclusive.",
+    "auth": "Registry-specific",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Wrapper around the same bootstrapped registry RDAP service. No independent availability evidence.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "wdregistry",
+    "operator": "Worldwide Domain Registry",
+    "aliases": [
+      "WDR"
+    ],
+    "upstream": "wdregistry",
+    "links": [
+      "https://wdregistry.net/api"
+    ],
+    "checked": "2026-12-27",
+    "operation": "REST v2 GET /v2/domains/{name}/availability, /v2/tlds/pricing and EPP RFC 5730–5734",
+    "transport": "HTTPS JSON or EPP over TLS",
+    "capabilities": [],
+    "tlds": "500+ extensions",
+    "idn": "unknown",
+    "evidence": "Registry-backed real-time availability with premium flag",
+    "auth": "Partner bearer token for REST, client certificate for EPP",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "20 REST requests/second, four concurrent EPP sessions",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "Sandbox invitation required for detailed documentation",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Page explicitly reserves response schemas and error tables for sandbox invitees. EPP connection details are also absent.",
+    "unblock": "Obtain the partner sandbox reference including schemas, EPP host and check authorization."
+  },
+  {
+    "id": "vsys-name",
+    "operator": "VSYS Name",
+    "aliases": [],
+    "upstream": "vsys-name",
+    "links": [
+      "https://vsys.name/domain-reseller-program",
+      "https://vsys.name/legal/domain-registration-reseller-agreement"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain reseller API, version unknown",
+    "transport": "REST",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Approved reseller with active site and portfolio risk at most 25%",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Public qualification and program guide advertises REST access but no availability method, endpoint or result shape.",
+    "unblock": "Request the authorized reseller REST reference and confirm search, credentials and limits."
+  },
+  {
+    "id": "vodien",
+    "operator": "Vodien",
+    "aliases": [],
+    "upstream": "vodien",
+    "links": [
+      "https://www.vodien.com/resellers/api/",
+      "https://www.vodien.com/en-au/resellers/api/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller domain search, version unknown",
+    "transport": "SOAP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller account",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Program page confirms search but does not specify WSDL location, authentication or returned availability statuses.",
+    "unblock": "Obtain the supported domain-service WSDL, request examples and availability codes from the reseller portal."
+  },
+  {
+    "id": "ultahost",
+    "operator": "UltaHost",
+    "aliases": [
+      "Partner Domains"
+    ],
+    "upstream": "ultahost",
+    "links": [
+      "https://partner.ultahost.com/api-docs",
+      "https://partner.ultahost.com/api-docs/whmcs/domains"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Partner Domains availability via WHMCS registrar module, version unknown",
+    "transport": "HTTPS JSON",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Live availability claimed by module guide",
+    "auth": "Domain reseller enabled by account manager with partner API key",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Indexed module installation guide mentions live checks but lacks wire details. Origin returned HTTP 523 when retrieving the developer reference and module page.",
+    "unblock": "Retry the public reference when available. Verify read-only scope, operation and per-name response against the official WHMCS module."
+  }
+]

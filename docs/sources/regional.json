@@ -1,0 +1,120 @@
+{
+  "checked": "2026-12-27",
+  "timezone": "America/New_York",
+  "scope": "Regional registry availability and discovery beyond the European registry directory. EPP profiles are catalogued separately.",
+  "method": "Start with IANA RDAP bootstrap and regional ccTLD directories. Search each applicable registry in English and local languages. Follow operator API, FAQ, registration agreement, data and protocol links. Use the links in docs/providers/regional.json as primary evidence per row. Test with synthetic records only.",
+  "dedup": "A supported transport is a distinct adapter when it changes eligibility or operation. Share upstream IDs across operators and registrar profiles using the same registry. Regional bootstrap RDAP matches are marked duplicate of rdap. Count neither local-language mirrors nor SDK examples as extra operators. Consolidate the public dotPH market in the partner decision.",
+  "snapshots": [
+    {
+      "url": "https://data.iana.org/rdap/dns.json",
+      "publication": "2026-12-02T20:00:03Z",
+      "pagination": "Single JSON document. See main directory receipt for full counts and digest.",
+      "result": "Cross-check .ar, .tw, .ca, .ng, .ke and .kr. Direct .kz and .my documentation adds authorities missing from bootstrap."
+    },
+    {
+      "url": "https://aptld.org/about/members/",
+      "pagination": "Ordinary member and associate lists, one page",
+      "ordinary": 47,
+      "associate": 29,
+      "result": "Use Asia Pacific ordinary registry list for spot checks. Do not count unevaluated directory members as screened candidates."
+    },
+    {
+      "url": "https://www.aftld.org/",
+      "pagination": "Association site and membership resource page. No complete export obtained.",
+      "result": "Check individual ZA, NG, KE, MA and TN registries against published policy."
+    },
+    {
+      "url": "https://buscador.lactld.org/index-en.html",
+      "pagination": "Single service/terms page. No consumer API published there.",
+      "result": "Check .ar, .cl, .mx and .br operations separately."
+    },
+    {
+      "url": "https://ftp.registro.br/pub/isavail/isavail-0.10.tar.gz",
+      "date": "2025-01-23",
+      "sha256": "824c75b5b4ec125ce8c5d12db0471a4f6b801aa705801156c8793c1868914221",
+      "pagination": "Latest numbered release in one index",
+      "review": "Protocolo-ISAVAIL.txt, README, ChangeLog, python/avail_client.py. Wire version, optional suggestions field and production host follow the current reference client where examples are older."
+    },
+    {
+      "url": "https://www.identitydigital.au/domain-name-drop-list",
+      "pagination": "Two public linked CSV files, no pagination.",
+      "sample": "Static report header and UTC format observed 2026-12-27. Expired 4,158 data rows and deleted 1,702. Dynamic reports change daily, no domain data retained."
+    },
+    {
+      "url": "https://www.nic.cl/dominios/",
+      "pagination": "One-week eliminated TXT export, no pagination.",
+      "sample": "UTF-8 header and 2,817 rows observed 2026-12-27. Dynamic data excluded from checkout. No-cache, no-store."
+    }
+  ],
+  "queries": [
+    "site:registro.br Serviço disponibilidade protocolo isavail API disponibilidade domínios",
+    "site:lactld.org miembros registros latinoamericanos",
+    "site:nic.cl disponibilidad dominios API consulta whois acceso automatizado",
+    "site:nic.cl EPP registradores habilitados acceso técnico",
+    "site:nic.cl eliminados lista formato txt disponible uso términos condiciones",
+    "site:nic.ar dominios disponibilidad acceso API consulta automatizada",
+    "site:registry.mx OR site:todovaenun.mx EPP acceso Protocolo de registro",
+    "site:cira.ca TBR https API domain availability check domain validate CIRA registrars API",
+    "site:about.us registry .us whois epp availability automated query policy",
+    "site:aftld.org members ccTLD African registry list",
+    "site:registry.net.za poll WHOIS use automated query limits",
+    "site:kenic.or.ke OR site:registry.ke OR site:nira.org.ng whois API verify availability",
+    "site:nic.ma OR site:registre.ma OR site:ati.tn disponibilité noms de domaine whois protocole automatisé",
+    "site:aptld.org list members ccTLD Asia",
+    "site:internetnz.nz availability service .nz domain port 43 DAS check WHOIS epp",
+    "site:docs.internetnz.nz/registry/interfaces/ availability api status domain name",
+    "site:docs.internetnz.nz .kiwi API droplist",
+    "site:auda.org.au domain availability check DAS whois api no automated",
+    "site:tdra.gov.ae ae domain availability domaincheck API WHOIS automated queries",
+    "Whois-Based Domain Name Availability Check",
+    "site:nic.sa خدمات البحث الطلبات الآلية بروتوكول تسجيل التوافر البحث النطاقات",
+    "site:nic.kz RDAP domain публичный сервис домена казахстан",
+    "site:cnnic.cn 域名 查询 whois 批量 自动 服务 RDAP 注册局",
+    "site:jprs.jp JPRS WHOIS コマンドライン ドメイン名 検索 /e",
+    "site:twnic.tw 網域 查詢 API WHOIS 申請",
+    "site:whois.kr openapi 도메인 등록 여부 API",
+    "site:data.go.kr 한국인터넷진흥원 도메인 등록정보 whois OpenAPI 조회",
+    "site:dot.ph epp integration registrar protocol connection details test documentation",
+    "site:mynic.my rdap domain query .my registration data lookup",
+    "site:vnnic.vn API tên miền truy vấn tên miền khả dụng whois",
+    "domain availability site:registry.in OR site:sgnic.sg OR site:hkirc.hk API check",
+    "site:nic.pe whois consulta disponibilidad dominio EPP registradores API",
+    "site:nic.uy dominios EPP servicio de consultas API disponibilidad",
+    "site:nic.ve OR site:nic.bo disponibilidad consultas automatizadas WHOIS api dominio .bo",
+    "site:nic.net.sa OR site:nic.sa EPP registrar check technical test domain names",
+    "site:qa registry EPP domain registration testing and certification manual .qa",
+    "site:nic.mu OR site:nic.mg OR site:registry.co.za OR site:nic.na domain:check EPP test",
+    "site:ke.nic OR site:kenic.or.ke OR site:nira.org.ng domain:check test EPP",
+    "site:nic.bw OR site:nic.mw OR site:nic.gh OR site:nic.dz WHOIS API domaine registrar sistem",
+    "site:nic.or.kr 낙장 도메인 공개 리스트 다운로드 예정",
+    "site:tw TWNIC 域名 即將釋出 清單 下載 CSV site:twnic.tw",
+    "site:nic.ad.jp OR site:jprs.jp 再登録 ドメイン リスト 公開 予定",
+    "site:nic.ar dominios CSV vencidos liberación disponibles descarga",
+    "site:nic.ec OR site:dominios.ec OR site:nic.cr dominios descargar liberados disponibles nombre",
+    "site:registre.ma OR site:nic.tn OR site:nic.dz Liste domaines supprimés expirés disponibilité téléchargement",
+    "site:niue.nu OR site:nic.ws OR site:nic.cc OR site:registry.ws check domain availability API documentation wholesale registrar",
+    "site:mintic.gov.co OR site:registry.co RDAP EPP disponibilidad registro dominios .co internet",
+    "site:nic.pr OR site:nic.do OR site:nic.ec OR site:nic.pe registro EPP Protocolo de consulta dominios",
+    "site:nic.uy OR site:anteldominios.com.uy whois puerto 43 dominio uruguay política consultas",
+    "site:nic.pa OR site:nic.cr OR site:registro.bo EPP nombre dominio verificación WHOIS",
+    "site:support.registry.co port 700 EPP TLS production connection host address",
+    "site:support.registry.co fee extension domain check premium fee version 1.0",
+    "site:nic.ec EPP domain:check registrar integración técnico disponibilidad nombres .ec",
+    "site:registre.ma guide EPP disponibilité commandes vérification noms de domaine"
+  ],
+  "pagination": "First result page per search with followed primary references, no assertion of exhaustive search. Directory tabs and file sizes noted above. Restrict repeat runs to public documentation and published file downloads with no domain inputs.",
+  "handoff": "Forwarded NIC Chile, SGNIC, HKIRC, VNNIC and .nz registrar operations to EPP review. Additional Central Asian hosting API leads routed to the hosting group. Keep DNS negatives and 404 responses inconclusive. PuntoCo (.co) explicitly supports batch EPP and prohibits automated WHOIS for availability. See EPP catalog and https://support.registry.co/hc/en-gb/articles/35589792876445-How-to-Check-Domain-Availability-Before-Registering.",
+  "gaps": [
+    "No claim of complete ccTLD coverage. Non-indexed registrar-only portals, inaccessible pages, undocumented WHOIS formats and local policy changes require further review.",
+    "Unscreened regions remain in the project IANA directory replay. Website search pages were not automated. No live provider lookups, registrar sessions or paid requests were used."
+  ],
+  "fixtureProvenance": "tests/regional.test.ts contains synthetic request/response assertions modeled on the linked first-party schemas, protocol examples and official feed headers. No credential values or harvested records. Run ct-ci run -- node --import tsx --test tests/regional.test.ts.",
+  "followup": "Additional searches in Spanish, Arabic, English, French, Korean, Japanese and Chinese added the NIC Bolivia website exclusion and moved .sa and .qa to concrete EPP blockers. No eligible new domain drop contract surfaced in the repeat East Asian pass. Followed Latin American and Moroccan registrar agreements. Added .ec onboarding blocker and revised .ma from website exclusion to a registrar-guide blocker. Subsequent checks for official .ec/.do domain:check documentation, Moroccan EPP guides and downloadable Brazilian release lists did not expose another supported machine contract.",
+  "screened": 29,
+  "decisions": {
+    "implemented": 13,
+    "duplicate": 5,
+    "blocked": 7,
+    "excluded": 4
+  }
+}

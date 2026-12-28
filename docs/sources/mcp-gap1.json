@@ -1,0 +1,393 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Unmatched search and market hints after initial directory reconciliation. Fixed selection in screening, including unrelated language matches. Broad web search led to additional Apify availability interfaces and CLI wrappers.",
+  "catalog": "docs/providers/mcp-gap1.json",
+  "counts": {
+    "registrySlice": 51,
+    "registryCandidates": 14,
+    "metadataOnly": 37,
+    "additionalCandidates": 17,
+    "screened": 31,
+    "distinct": 23,
+    "implemented": 2,
+    "blocked": 13,
+    "duplicate": 8,
+    "excluded": 8
+  },
+  "source": "https://registry.modelcontextprotocol.io/v0.1/servers",
+  "pagination": "Search domain, porkbun and whois with version=latest, limit=100, following metadata.nextCursor until absent. Resolve remaining names through version-specific records. SHA-256 over decompressed bytes. Web queries grouped by pass, single ranked result page per group, followed by linked vendor documentation and project READMEs.",
+  "metadataCitation": "Publisher descriptions at https://registry.modelcontextprotocol.io/v0.1/servers/{percent-encoded-name}/versions/{version}. The record for every metadata-only exclusion is reproducible from name and version. No hosts from returned metadata were contacted as MCP servers.",
+  "receipts": [
+    {
+      "query": "domain",
+      "sha256": "d7a949b68d64b2490edf16c39cbff8740b3b05ff35d1759d94ed05b95dbc3392",
+      "rows": 100
+    },
+    {
+      "query": "domain",
+      "cursor": "com.zrazu/domain-passport:1.0.1",
+      "sha256": "f60b42e630b06953de284b5fa95ddb85da28af7d493ed318533a05dcd12df801",
+      "rows": 100
+    },
+    {
+      "query": "domain",
+      "cursor": "io.github.Spacemandomains/library-mcp:1.2.0",
+      "sha256": "e2a1e0a4f3be072f5035e4666a8668c2ab85d53e95dd9d5209d8b9b6e778e7da",
+      "rows": 100
+    },
+    {
+      "query": "domain",
+      "cursor": "jp.domain-bannin/domain-bannin:0.2.0",
+      "sha256": "41da4bc09b241b237526568cb88869f61f2dd2164f1194d0f6fdbfdef57df724",
+      "rows": 28
+    },
+    {
+      "query": "porkbun",
+      "sha256": "f429dd579b8cbbe653f0a18fdc15c81e4910ab8a424f0925b298a7fd61f1212c",
+      "rows": 5
+    },
+    {
+      "query": "whois",
+      "sha256": "cf073fa13f1b99b423b573dc1ed8aad93eaede5567c5f09c1c14ed0cda75b8e3",
+      "rows": 43
+    },
+    {
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/app.vercel.fable-drop-nine%2Ffable-drop/versions/1.4.0",
+      "sha256": "a93c64b0172435f44424b766e74dc516652e0f79d114ef12dd3768f5315ca4fd"
+    },
+    {
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GhazwanAlemara%2Fcre-dominion/versions/1.0.0",
+      "sha256": "0bc45fbb61e266b9a6268e15b3be13dd4def5323e52477bc68b297c03317b70e"
+    },
+    {
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.dominion525%2Ffamiliar-mcp/versions/0.1.2",
+      "sha256": "dbcd7a0d701c183e147b8f05e97043ca4a6e54f6cd00571628c107ea645ee2ca"
+    },
+    {
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.hushmind3%2Fdominion-invite-mcp/versions/0.1.0",
+      "sha256": "c6c8e276634aba057b0e2b4579f5c2e4d683afc3b012216501e32c469f1aee22"
+    },
+    {
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.overwatchdominion-stack%2Fx402-sec-defi-data-mcp/versions/0.1.0",
+      "sha256": "1e514542568a1b7222839182ed727863654589be1f82c90636d30b039b76c5b3"
+    },
+    {
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.vdineshk%2Fdominion-observatory/versions/1.1.0",
+      "sha256": "801473ee24c4ef1ad5c1ef17e6fb75b48e80ef45077cb3049603a11b610e701b"
+    }
+  ],
+  "screening": [
+    {
+      "name": "app.subdomain/subdomains",
+      "id": "subdomain-app"
+    },
+    {
+      "name": "app.vercel.fable-drop-nine/fable-drop",
+      "id": "fable-drop-expiry"
+    },
+    {
+      "name": "com.astraverify/domain-trust",
+      "version": "1.0.1",
+      "reason": "Website or email analysis, no documented registrar, keyword or resale lookup"
+    },
+    {
+      "name": "com.cal6ix/domain-health-check",
+      "version": "1.1.0",
+      "reason": "Website or email analysis, no documented registrar, keyword or resale lookup"
+    },
+    {
+      "name": "com.cheapaiapi.mcp/b2b-domain-email-tech-api",
+      "version": "1.0.0",
+      "reason": "Website or email analysis, no documented registrar, keyword or resale lookup"
+    },
+    {
+      "name": "com.datatoolsforall/bulk-domain-availability-checker",
+      "id": "apify-datatoolsforall"
+    },
+    {
+      "name": "com.excubitorsecurity/domain-check",
+      "version": "1.0.1",
+      "reason": "Website or email analysis, no documented registrar, keyword or resale lookup"
+    },
+    {
+      "name": "com.foreverworks/porkbun",
+      "id": "foreverworks-porkbun"
+    },
+    {
+      "name": "com.frontsentinel/domain-security",
+      "version": "1.0.0",
+      "reason": "Website or email analysis, no documented registrar, keyword or resale lookup"
+    },
+    {
+      "name": "com.getingeniousai/domainguard",
+      "version": "1.1.0",
+      "reason": "Website or email analysis, no documented registrar, keyword or resale lookup"
+    },
+    {
+      "name": "com.inmybest/domain-intelligence",
+      "id": "apify-openclear"
+    },
+    {
+      "name": "com.jojapi/domain-age-pro",
+      "id": "jojapi-age-pro"
+    },
+    {
+      "name": "com.jojapi/domain-da-pa-check",
+      "version": "1.0.0",
+      "reason": "Authority or ad metrics only"
+    },
+    {
+      "name": "com.mambabuilt/mcp-domain-deliverability-checker",
+      "version": "1.2.3",
+      "reason": "Website or email analysis, no documented registrar, keyword or resale lookup"
+    },
+    {
+      "name": "com.mambabuilt/mcp-moz-domain-authority-checker",
+      "version": "1.0.6",
+      "reason": "Authority or ad metrics only"
+    },
+    {
+      "name": "com.mcpstamp.www/domain-renewal-price-tracker",
+      "id": "mcpstamp-renewal"
+    },
+    {
+      "name": "com.modernmustardseed/domain-health",
+      "version": "1.0.0",
+      "reason": "Website or email analysis, no documented registrar, keyword or resale lookup"
+    },
+    {
+      "name": "com.openbait/lookalike-domains",
+      "version": "1.0.1",
+      "reason": "Website or email analysis, no documented registrar, keyword or resale lookup"
+    },
+    {
+      "name": "com.signalloomdata/email-domain-health",
+      "version": "1.0.0",
+      "reason": "Website or email analysis, no documented registrar, keyword or resale lookup"
+    },
+    {
+      "name": "com.unitcostlab.api/domain-acquisition-risk-audit",
+      "id": "unitcostlab-acquisition"
+    },
+    {
+      "name": "com.unitcostlab.api/entity-domain-consistency",
+      "version": "2.0.0",
+      "reason": "Website or email analysis, no documented registrar, keyword or resale lookup"
+    },
+    {
+      "name": "com.whoisactuallyhiring/public-jobs",
+      "version": "1.5.0",
+      "reason": "Job postings"
+    },
+    {
+      "name": "dev.entitygrid/domain-tech-pricing-diff-mcp",
+      "version": "1.0.1",
+      "reason": "Website or email analysis, no documented registrar, keyword or resale lookup"
+    },
+    {
+      "name": "dev.workers.cybermax-tools.cybermax/domain-authority",
+      "version": "1.0.0",
+      "reason": "Authority or ad metrics only"
+    },
+    {
+      "name": "dev.workers.cybermax-tools.cybermax/domain-availability-checker",
+      "id": "apify-cybermax"
+    },
+    {
+      "name": "dev.workers.cybermax-tools.cybermax/domaindna-api",
+      "version": "1.1.2",
+      "reason": "Website or email analysis, no documented registrar, keyword or resale lookup"
+    },
+    {
+      "name": "io.github.Berrkaydev/company-email-finder-by-domain",
+      "version": "1.0.0",
+      "reason": "Website or email analysis, no documented registrar, keyword or resale lookup"
+    },
+    {
+      "name": "io.github.Check-Domain-Rating/checkdomainrating",
+      "version": "1.0.0",
+      "reason": "Authority or ad metrics only"
+    },
+    {
+      "name": "io.github.CloudCorpRecords/domainshield",
+      "version": "0.1.0",
+      "reason": "Website or email analysis, no documented registrar, keyword or resale lookup"
+    },
+    {
+      "name": "io.github.CyberMax-tools/domain-authority",
+      "version": "1.0.0",
+      "reason": "Authority or ad metrics only"
+    },
+    {
+      "name": "io.github.Devansh-365/moz-domain-authority",
+      "version": "1.0.0",
+      "reason": "Authority or ad metrics only"
+    },
+    {
+      "name": "io.github.Evozim/domain-authority-checker-mcp",
+      "version": "2.0.0",
+      "reason": "Authority or ad metrics only"
+    },
+    {
+      "name": "io.github.GhazwanAlemara/cre-dominion",
+      "version": "1.0.0",
+      "reason": "Commercial real estate leases"
+    },
+    {
+      "name": "io.github.Monkeydscraping/google-ads-domain-checker",
+      "version": "1.0.0",
+      "reason": "Authority or ad metrics only"
+    },
+    {
+      "name": "io.github.NadaHo/domain-authority-checker",
+      "version": "1.0.0",
+      "reason": "Authority or ad metrics only"
+    },
+    {
+      "name": "io.github.Spacemandomains/mcp-registry-search",
+      "version": "1.0.9",
+      "reason": "MCP catalog search"
+    },
+    {
+      "name": "io.github.bkeller-research/domain-intel-check",
+      "version": "0.1.0",
+      "reason": "Website or email analysis, no documented registrar, keyword or resale lookup"
+    },
+    {
+      "name": "io.github.chomkaevan/public-domain-check",
+      "version": "0.7.0",
+      "reason": "Copyright status of creative works"
+    },
+    {
+      "name": "io.github.chunyunglo/domain-dns-trust-checker",
+      "version": "0.1.2",
+      "reason": "Website or email analysis, no documented registrar, keyword or resale lookup"
+    },
+    {
+      "name": "io.github.clytjpgemini/domain-security-audit",
+      "version": "1.2.1",
+      "reason": "Website or email analysis, no documented registrar, keyword or resale lookup"
+    },
+    {
+      "name": "io.github.datadmon/company-domain-finder",
+      "id": "data-daemon-company-domain"
+    },
+    {
+      "name": "io.github.dominion525/familiar-mcp",
+      "version": "0.1.2",
+      "reason": "Browser control"
+    },
+    {
+      "name": "io.github.fernandoguiraud16-coder/website-tech-dns-whois-ssl",
+      "id": "apify-fguiraud-site"
+    },
+    {
+      "name": "io.github.gyunduz/alba-domain-monitor",
+      "id": "apify-alba"
+    },
+    {
+      "name": "io.github.hushmind3/dominion-invite-mcp",
+      "version": "0.1.0",
+      "reason": "Community invite codes"
+    },
+    {
+      "name": "io.github.overwatchdominion-stack/x402-sec-defi-data-mcp",
+      "version": "0.1.0",
+      "reason": "Financial data"
+    },
+    {
+      "name": "io.github.pcp183/domain-check",
+      "id": "pcp183-domain-check"
+    },
+    {
+      "name": "io.github.shawmena-dotcom/domain-authority",
+      "version": "1.0.0",
+      "reason": "Authority or ad metrics only"
+    },
+    {
+      "name": "io.github.theluckystrike/subdomain-finder-mcp",
+      "id": "mcpstamp-subdomain"
+    },
+    {
+      "name": "io.github.vdineshk/dominion-observatory",
+      "version": "1.1.0",
+      "reason": "MCP reliability metrics"
+    },
+    {
+      "name": "uk.co.reliness/email-domain",
+      "version": "1.4.0",
+      "reason": "Website or email analysis, no documented registrar, keyword or resale lookup"
+    }
+  ],
+  "queries": [
+    {
+      "queries": [
+        "site:apify.com datatoolsforall bulk domain availability checker registration status result",
+        "site:apify.com CyberMax tools domain availability checker checking available result",
+        "site:github.com pcp183 domain-check mcp check available domain",
+        "site:foreverworks.github.io porkbun domain availability mcp",
+        "site:mcpstamp.com domain renewal price tracker mcp renewal prices"
+      ],
+      "distinctLinkedHeadings": 12
+    },
+    {
+      "queries": [
+        "\"nameshuck\" domain API site:cybermaxtools.com OR site:cybermax.tools OR site:cybermax-tools.github.io",
+        "\"domain renewal price tracker\" site:mcpstamp.com domain renewal API",
+        "\"@foreverworks/mcp-porkbun\" check domain availability tool porkbun mcp github",
+        "\"fable-drop\" domain expiry rdap API x402 domain MCP"
+      ],
+      "distinctLinkedHeadings": 12
+    },
+    {
+      "queries": [
+        "\"Nameshuck\" REST API domain registered cybermaxtools.com",
+        "\"bulk domain availability checker\" \"Data Tools For All\" REST API domain lookup MCP GitHub API key alternative",
+        "\"ALBA Domain\" api availability MCP registry domain bulk check tg",
+        "\"domain_renewal_price_tracker_query\" github api MCP"
+      ],
+      "distinctLinkedHeadings": 11
+    },
+    {
+      "queries": [
+        "\"domain availability\" site:cybermaxtools.com OR site:datatoolsforall.com OR site:github.com/DataToolsForAll api RDAP authorized TLD",
+        "\"bulk domain availability\" site:github.com/gyunduz OR site:github.com/Orion-Bridge-One MCP read only",
+        "\"domain_renewal_price_tracker\" \"domain\" MCP pricing site:mcpstamp.com OR site:github.com",
+        "\"domain-check\" \"availability\" pcp183 domain mcp site:github.com OR site:registry.modelcontextprotocol.io"
+      ],
+      "distinctLinkedHeadings": 12
+    },
+    {
+      "queries": [
+        "site:github.com/AminulBD/ds docs prices pricing price source registrar RDAP",
+        "site:apify.com/albamediagroup/alba-domain-monitor OR site:apify.com/cybermax/domain-availability-checker OR site:apify.com/datatoolsforall/bulk-domain-availability-checker alternative offline bulk API MCP",
+        "site:github.com/drewster99/InternetNamesMCP OR site:github.com/samsonzone/dotseek domain provider registrar API WHOIS pricing"
+      ],
+      "distinctLinkedHeadings": 7
+    },
+    {
+      "queries": [
+        "\"check_tld_matrix\" \"lookup_domain_rdap\" \"check_domain_availability\" Standby MCP contract ForgeKit \"brandNames\"",
+        "\"forgekit\" \"bulk-domain-availability-rdap-matrix.apify.actor\" \"check_domain_availability\" tool schemas JSON domain responses",
+        "\"DS\" \"pricing.json\" TLD GitHub AminulBD confirmed pricing BD currency source rates domain"
+      ],
+      "distinctLinkedHeadings": 7
+    }
+  ],
+  "deduplication": "Count alternate availability wrappers once with their actual registrar or RDAP backend. A new hosted service involving external jobs and storage is a separate access decision. Treat a documented Standby MCP service separately from the regular Actor API. Generic keyword by suffix expansion is not an independent registration check.",
+  "otherReviewed": [
+    "oss-wearebravelabs-domain-checker-mcp",
+    "oss-dibs",
+    "oss-letsfinddomain",
+    "danielgtmn-domain-mcp",
+    "porkbun-mcp",
+    "oss-fernandoguiraud16-coder-bulk-whois-domain-lookup"
+  ],
+  "lastPass": "The penultimate pass identified ForgeKit, plusonets and ucchiii. The last independent protocol and price-source queries returned only the already documented ForgeKit Standby interface and ds pricing documentation. No additional eligible offers among those hits.",
+  "gaps": [
+    "Review blocked Actors when authors offer a documented read-only service or authorized offline dataset. Do not start jobs to learn response shapes.",
+    "Check ForgeKit output shape with an authorized fixture. The per-row contract and operation are public. Tool responses can differ from ordinary actor output.",
+    "The ds file has no universal publication date. Use permitted local snapshots only. The optional quoted field supersedes converted USD amounts."
+  ],
+  "verification": "ct-ci run -- node --import tsx --test tests/mcp-gap1.test.ts passed both offline public-tool fixtures. No paid calls, actor runs, credentialed requests or live domain checks."
+}

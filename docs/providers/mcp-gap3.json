@@ -1,0 +1,672 @@
+[
+  {
+    "id": "quantagentshop",
+    "operator": "Quant Agent Shop",
+    "aliases": [
+      "com.quantagentshop/web-tools"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://quantagentshop.com/llms.txt",
+      "https://quantagentshop.com/tools/domain-lookup",
+      "https://quantagentshop.com/openapi.json",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.quantagentshop%2Fweb-tools/versions/1.1.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "GET /demo/domain-lookup, registration subset of DomainLookupIn v1.0.0",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Registry RDAP coverage, exact suffix list unknown",
+    "idn": "unknown",
+    "evidence": "Proxy returns RDAP registration state with retrieved_at. No match or stale report cannot confirm availability.",
+    "auth": "No key. Require operator consent to URL logging and explicit selection under the metered quota gate.",
+    "env": [
+      "QUANTAGENTSHOP_PUBLIC_SEARCH"
+    ],
+    "fees": "Free demonstration. Paid x402 API not used.",
+    "quotas": "5/day per address, 300/day overall. Local five per rolling 24 hours.",
+    "batchSize": 1,
+    "restrictions": "Public names only. Demo GET sends the domain in the URL where it may be logged. No automated inventory screening. Consent must be true.",
+    "sandbox": "Public demo of production responses",
+    "paths": [
+      "src/providers/mcp-gap3.ts"
+    ],
+    "tests": [
+      "tests/mcp-gap3.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Vendor documents the free input, registration-only parts selector and matching result envelope. Other transports require per-call payment and add no registration evidence.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "dbrij",
+    "operator": "Dbrij",
+    "aliases": [
+      "com.dbrij/mcp"
+    ],
+    "upstream": "dbrij",
+    "links": [
+      "https://dbrij.com/products/domains/docs",
+      "https://docs.dbrij.com/products/domains/docs",
+      "https://dbrij.com/mcp",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.dbrij%2Fmcp/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "POST /api/v1/domains/search, global and ng, also MCP check_domain",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check",
+      "quote",
+      "suggest"
+    ],
+    "tlds": "Global registrar catalogue and Nigerian .ng family as available",
+    "idn": "unknown",
+    "evidence": "Reseller availability with one-year NGN kobo amounts. Upstream accredited registrars vary. No documented registry timestamp. No caching, positive evidence remains provisional.",
+    "auth": "Public without login",
+    "env": [],
+    "fees": "Free search according to vendor",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Full name or single label, up to 253 characters. Brief consent needed for label suggestions.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-gap3.ts"
+    ],
+    "tests": [
+      "tests/mcp-gap3.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Public search offers single-name checks and bare-label expansion. The signed-in MCP read adds no coverage. Prices can change before registration.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "dbrij-partner",
+    "operator": "Dbrij",
+    "aliases": [
+      "Dbrij Domains API for partners"
+    ],
+    "upstream": "dbrij",
+    "links": [
+      "https://dbrij.com/products/domains/docs",
+      "https://docs.dbrij.com/products/domains/docs",
+      "https://dbrij.com/mcp",
+      "https://dbrij.com/legal/domains-api",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.dbrij%2Fmcp/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "POST /api/v1/partner/domains/check",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "Global registrar catalogue and Nigerian .ng family as available",
+    "idn": "unknown",
+    "evidence": "Reseller availability with one-year NGN kobo amounts. Upstream accredited registrars vary. No documented registry timestamp. No caching, positive evidence remains provisional.",
+    "auth": "Authorized company API partner. Bearer key. Additional metered opt-in.",
+    "env": [
+      "DBRIJ_KEY"
+    ],
+    "fees": "Check fees unknown. Partner-specific whole price for one year.",
+    "quotas": "unknown",
+    "batchSize": 20,
+    "restrictions": "Partner terms apply. Premium names excluded. Confirm permitted volume with Dbrij before running the CLI.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/mcp-gap3.ts"
+    ],
+    "tests": [
+      "tests/mcp-gap3.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Separate partner rates and independent 20-name checks. Amounts are NGN kobo and include registration fees.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "winnr",
+    "operator": "Winnr",
+    "aliases": [
+      "app.winnr/winnr"
+    ],
+    "upstream": "winnr",
+    "links": [
+      "https://winnr.app/mcp.html",
+      "https://github.com/winnr-app/winnr-mcp",
+      "https://pypi.org/project/winnr-mcp/0.6.1/",
+      "https://github.com/winnr-app/winnr-mcp/blob/main/src/winnr_mcp/tools/domains.py",
+      "https://github.com/winnr-app/winnr-mcp/blob/main/src/winnr_mcp/client.py",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/app.winnr%2Fwinnr/versions/0.6.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "winnr_search_domains_bulk, hosted MCP manifest 0.6.1, published Python client 0.6.1",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "Registrar-supported extensions with Winnr-specific exclusions. List unknown.",
+    "idn": "unknown",
+    "evidence": "Live reseller amount in USD and availability indication. Registry source unknown. No cache or assumed term.",
+    "auth": "Signed-out search",
+    "env": [],
+    "fees": "No sign-in required. Registrar amount rounded up plus USD 1 on the offer. Check fees unknown.",
+    "quotas": "100 names per tool call. Request quota unknown.",
+    "batchSize": 100,
+    "restrictions": "Registration search only. No account, provisioning or billing operations.",
+    "sandbox": "API sandbox for test keys advertised. MCP sandbox unknown.",
+    "paths": [
+      "src/providers/mcp-gap3.ts"
+    ],
+    "tests": [
+      "tests/mcp-gap3.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Official anonymous MCP tool and published client document the domain-keyed availability and amount fields. Bulk accepts one name as well.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "winnr-market",
+    "operator": "Winnr",
+    "aliases": [
+      "Winnr aged domain inventory"
+    ],
+    "upstream": "winnr",
+    "links": [
+      "https://winnr.app/pre-warmed-domains.html",
+      "https://github.com/winnr-app/winnr-mcp/blob/main/src/winnr_mcp/tools/prewarmed.py",
+      "https://winnr.app/mcp.html",
+      "https://github.com/winnr-app/winnr-mcp",
+      "https://pypi.org/project/winnr-mcp/0.6.1/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/app.winnr%2Fwinnr/versions/0.6.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "winnr_browse_prewarmed, Python client 0.6.1",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Signed-out inventory browsing",
+    "env": [],
+    "fees": "Monthly address bundle, domain included. Browse fees unknown.",
+    "quotas": "Up to 1000 results per page, default 50",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Vendor client passes the listing payload through without a documented collection or field schema. Bundle cost is not a standalone domain price.",
+    "unblock": "Obtain published listing response schema or an authorized, sanitized specimen including the name field and subscription terms."
+  },
+  {
+    "id": "infobyip",
+    "operator": "InfoByIP",
+    "aliases": [
+      "com.infobyip/infobyip"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://www.infobyip.com/integrations.php",
+      "https://api.infobyip.com/v1",
+      "https://www.infobyip.com/domain_availability_checker.php",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.infobyip%2Finfobyip/versions/1.1.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "check_domain_registration, v1",
+    "transport": "HTTPS JSON or remote MCP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Registry RDAP via InfoByIP, freshness unknown",
+    "auth": "Account and API key or MCP OAuth",
+    "env": [],
+    "fees": "50 free successful operations per account, additional quota on request",
+    "quotas": "20 calls per minute",
+    "batchSize": 1,
+    "restrictions": "No bulk copying, key sharing or resale.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Published v1 schema defines the domain argument and outer result object but lacks result keys to distinguish a registration from absence or an RDAP failure.",
+    "unblock": "Obtain a documented status envelope or approved redacted examples of all three outcomes before enabling the RDAP wrapper."
+  },
+  {
+    "id": "angaze",
+    "operator": "Angazé",
+    "aliases": [
+      "co.angaze.tools/angaze"
+    ],
+    "upstream": "angaze",
+    "links": [
+      "https://tools.angaze.co/",
+      "https://tools.angaze.co/ai/",
+      "https://tools.angaze.co/limits/",
+      "https://tools.angaze.co/terms/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/co.angaze.tools%2Fangaze/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP server plus website inventory search, manifest 1.0.0",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Indexed public and marketplace data, freshness unknown",
+    "auth": "MCP OAuth with user permission",
+    "env": [],
+    "fees": "Public site free",
+    "quotas": "60 lookups and 120 other requests per minute per location. MCP-specific limits unknown.",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The website searches expiring and auction inventory. The publisher MCP guide lists lookups but lacks an inventory search pin, arguments and result format.",
+    "unblock": "Obtain an official read-only inventory or registry lookup schema and a supported restricted OAuth flow."
+  },
+  {
+    "id": "richteg",
+    "operator": "RICHTEG",
+    "aliases": [
+      "com.richteg/web"
+    ],
+    "upstream": "richteg",
+    "links": [
+      "https://richteg.com/docs/mcp/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.richteg%2Fweb/versions/0.5.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "domain_whois, MCP manifest 0.5.1",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "WHOIS-derived record, freshness unknown",
+    "auth": "x402 payment for a successful tool call",
+    "env": [],
+    "fees": "USD 0.005 per call",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Published lookup requires transaction settlement. This read-only client has no payment authority or wallet signing support.",
+    "unblock": "Use a documented non-transactional access plan with permission to request registration data separately and a published response schema."
+  },
+  {
+    "id": "tiiny-host",
+    "operator": "Tiiny Host",
+    "aliases": [
+      "host.tiiny/tiiny-host"
+    ],
+    "upstream": "tiiny-host",
+    "links": [
+      "https://tiiny.host/docs/",
+      "https://tiiny.host/docs/human/guides/mcp/",
+      "https://tiiny.host/docs/human/sites/domains/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/host.tiiny%2Ftiiny-host/versions/1.0.2"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP projects and REST v1",
+    "transport": "MCP Streamable HTTP and REST",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Account with API key or OAuth",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The registry mentions finding domains, but the current guides list site management and connecting existing custom names. No supported search tool is specified.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "toolrator",
+    "operator": "Toolrator",
+    "aliases": [
+      "org.toolrator/mcp"
+    ],
+    "upstream": "toolrator",
+    "links": [
+      "https://toolrator.org/docs/mcp",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/org.toolrator%2Fmcp/versions/0.1.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "resolve_domain, MCP manifest 0.1.1",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Public",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Domain resolution here finds announced MCP services on an existing site. It performs no registration check.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "saas-custom-domains",
+    "operator": "SaaS Custom Domains",
+    "aliases": [
+      "com.saascustomdomains/mcp"
+    ],
+    "upstream": "saas-custom-domains",
+    "links": [
+      "https://saascustomdomains.com/mcp",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.saascustomdomains%2Fmcp/versions/0.1.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP manifest 0.1.1",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Publisher description covers attaching customer-owned names, certificate setup, DNS verification and traffic only.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "sourcelab-domain-lookup",
+    "operator": "SourceLab",
+    "aliases": [
+      "dev.pages.sourcelab-apis/domain-lookup"
+    ],
+    "upstream": "sourcelab-domain-lookup",
+    "links": [
+      "https://sourcelab-apis.pages.dev/domain-lookup/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/dev.pages.sourcelab-apis%2Fdomain-lookup/versions/1.0.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP manifest 1.0.1",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Website categorization and technology profiling of an existing domain. No registration state or inventory operation.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "hostsherlock",
+    "operator": "HostSherlock",
+    "aliases": [
+      "com.hostsherlock/mcp"
+    ],
+    "upstream": "hostsherlock",
+    "links": [
+      "https://www.hostsherlock.com/mcp",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.hostsherlock%2Fmcp/versions/1.0.2"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP manifest 1.0.2",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The publisher lists email DNS verification and DMARC reporting only.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "red-center-studio",
+    "operator": "Red Center Studio",
+    "aliases": [
+      "com.redcenterstudio/website-checks",
+      "io.github.Red-Center-Studio/rcs-tools"
+    ],
+    "upstream": "red-center-studio",
+    "links": [
+      "https://redcenterstudio.com/tools/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Red-Center-Studio%2Frcs-tools/versions/1.2.0",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/com.redcenterstudio%2Fwebsite-checks/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP manifest 1.0.0",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Domain Health Check is for owned names, expiry dates and email configuration. No supported availability or expiring inventory search.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domain-bannin",
+    "operator": "ドメイン番人",
+    "aliases": [
+      "jp.domain-bannin/domain-bannin"
+    ],
+    "upstream": "domain-bannin",
+    "links": [
+      "https://domain-bannin.jp/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/jp.domain-bannin%2Fdomain-bannin/versions/0.2.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP manifest 0.2.0",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The Japanese publisher guide describes validation of existing domains and lookalike monitoring, without a registration or resale interface.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "hostingbrain",
+    "operator": "HostingBrain",
+    "aliases": [
+      "ai.hostingbrain/intelligence"
+    ],
+    "upstream": "hostingbrain",
+    "links": [
+      "https://hostingbrain.ai/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/ai.hostingbrain%2Fintelligence/versions/0.9.2"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP manifest 0.9.2",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Aggregate market pricing, ownership and infrastructure observations for research, without an individual domain availability or sale contract.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "gamely-applaunch",
+    "operator": "Gamely",
+    "aliases": [
+      "cc.gamely/applaunch-check"
+    ],
+    "upstream": "gamely-applaunch",
+    "links": [
+      "https://applaunch.gamely.cc/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/cc.gamely%2Fapplaunch-check/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP manifest 1.0.0",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The publisher manifest describes link and policy file validation for mobile developer websites only.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "apexly",
+    "operator": "Apexly",
+    "aliases": [
+      "dev.apexly/mcp"
+    ],
+    "upstream": "apexly",
+    "links": [
+      "https://docs.apexly.dev/guides/mcp",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/dev.apexly%2Fmcp/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP manifest 1.0.0",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The managed customer domain workflow attaches and checks already-owned names.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "nettool-nl",
+    "operator": "NetTool",
+    "aliases": [
+      "nl.nettool/nettool"
+    ],
+    "upstream": "nettool-nl",
+    "links": [
+      "https://nettool.nl/",
+      "https://registry.modelcontextprotocol.io/v0.1/servers/nl.nettool%2Fnettool/versions/1.0.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP manifest 1.0.0",
+    "transport": "MCP Streamable HTTP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Brand-abuse detection, lookalike monitoring and certificate evidence do not report registration availability.",
+    "unblock": "n/a"
+  }
+]

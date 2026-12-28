@@ -1,0 +1,469 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Second pass through icann-ei pending hosts easyspace.com through gomontenegrodomains.com. Omit Fabulous.com, Fabulous.com.au, Gatehills.com and GlobalDomainGroup.com assigned to repeat-fn. One additional linked offer, Versio.",
+  "input": "docs/sources/icann-ei.json and docs/sources/directory-queue.jsonl, joined by registrar host to IANA IDs. See docs/sources/directories.json for complete directory receipts.",
+  "counts": {
+    "hosts": 31,
+    "ianaIds": 31,
+    "siteQueries": 31,
+    "siteQueriesWithResults": 14,
+    "followUpQueries": 96,
+    "catalogDecisions": 10,
+    "implemented": 1,
+    "blocked": 2,
+    "excluded": 7,
+    "duplicates": 0
+  },
+  "pagination": "One search result set per query. The last six site queries were retried as a single six-query search after throttling. Related follow-up queries were grouped. Inspect indexed vendor pages, linked official product and support pages, specification documents and the published OpenAPI definition. No domain verification traffic or endpoint probing.",
+  "deduplication": "One decision per specific service reviewed. Do not count website aliases, shared RDAP hosts, search misses, or unaffiliated wrapper packages. Preserve the distinct Brandsight corporate offer using the godaddy upstream. Easyspace RDAP is a profile of registrar-rdap. A shared RDAP host is insufficient to infer a shared registrar API.",
+  "snapshots": [
+    {
+      "url": "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv",
+      "sha256": "f0dc167a07d9d850eb6b4c199d3913474d161ed542e1cdd49d3a77ea84faeb97",
+      "note": "Rechecked IANA CSV against directories.json. ICANN CSV refresh returned 403, using recorded queue."
+    },
+    {
+      "url": "https://developer.brandsight.com/",
+      "sha256": "3497a24a3df1580006446404ca83654e6d1e5184679307ac5b5ac9e0781b587e",
+      "bytes": 572305,
+      "note": "Embedded __redoc_definition, OpenAPI 3.2.0, product 1.0.0. Inspect available, availableBulk, DomainAvailableResponse and DomainAvailableBulkMixed. The array schema uses maximum=500. The example instead wraps the names. The implemented schema needs authorized OT&E confirmation."
+    },
+    {
+      "url": "https://developer.godaddy.com/openapi/domains-v2.json",
+      "sha256": "18761574474f6fe62a8e96c9e5c71090b24b0b913bf30ed872f60139f89dfc77",
+      "bytes": 224966,
+      "note": "Retail v2 reference omits the corporate availability binding. Use the corporate contract."
+    },
+    {
+      "url": "https://www.global-village.de/fileadmin/_migrated/content_uploads/gv_handbuch_domain.pdf",
+      "sha256": "8a66bdf5d344399792132221884bcbc97251985741ff9689fd95945b68418a1e",
+      "bytes": 5932391,
+      "note": "2019-10-21 version, command and INQUIRE descriptions in the API section from page 124."
+    }
+  ],
+  "hosts": [
+    {
+      "host": "easyspace.com",
+      "ianaId": 79,
+      "query": "site:easyspace.com domains availability domain registration API developer reseller",
+      "indexedResult": true,
+      "finding": "Interactive search. Tucows-hosted registrar RDAP routed to the shared registrar-rdap adapter owner.",
+      "links": [
+        "https://www.easyspace.com/domain-names",
+        "https://tucowsdomains.com/rdap/tos/",
+        "https://tucowsdomains.com/rdap/help/"
+      ],
+      "candidate": "registrar-rdap"
+    },
+    {
+      "host": "eb.com.cn",
+      "ianaId": 1739,
+      "query": "site:eb.com.cn 域名注册 查询 API 代理 接口 文档",
+      "indexedResult": true,
+      "finding": "ePower storefront. Shared RDAP with 22.cn does not establish the same registrar offer.",
+      "links": [
+        "https://epower.cn/yuming.html",
+        "https://www.eb.com.cn/news/105.html",
+        "https://www.eb.com.cn/domain/whois"
+      ],
+      "candidate": "epower"
+    },
+    {
+      "host": "ebrandservices.com",
+      "ianaId": 1639,
+      "query": "site:ebrandservices.com domains availability domain registration API developer reseller",
+      "indexedResult": true,
+      "finding": "Corporate domain management service. No programmatic lookup operation found. EuroDNS RDAP.",
+      "links": [
+        "https://ebrand.com/solutions/corporate-domain-management/"
+      ]
+    },
+    {
+      "host": "ecryptodomains.com",
+      "ianaId": 4321,
+      "query": "site:ecryptodomains.com domains availability domain registration API developer reseller",
+      "indexedResult": false,
+      "finding": "No results for this host in the site search. Directory-only lead retained for later review.",
+      "links": []
+    },
+    {
+      "host": "edoms.com",
+      "ianaId": 3840,
+      "query": "site:edoms.com domains availability domain registration API developer reseller",
+      "indexedResult": true,
+      "finding": "gTLD.io is the named registrar. WHOIS.WS human use, KWIdeas and SEO.Domains search products also considered. No customer API binding identified.",
+      "links": [
+        "https://edoms.com/",
+        "https://gtld.io/",
+        "https://whois.ws/",
+        "https://seo.domains/service-expired-domains/"
+      ],
+      "candidate": "gtld-io"
+    },
+    {
+      "host": "enameco.com",
+      "ianaId": 66,
+      "query": "site:enameco.com 域名注册 API 查询 接口 接入",
+      "indexedResult": false,
+      "finding": "No site matches. IANA lists SnapNames RDAP.",
+      "links": []
+    },
+    {
+      "host": "enguard.com",
+      "ianaId": 3881,
+      "query": "site:enguard.com domains availability domain registration API developer reseller",
+      "indexedResult": true,
+      "finding": "Affiliate program only per help center. No domain-search protocol found.",
+      "links": [
+        "https://support.enguard.com/Do-you-have-an-affiliate-or-reseller-program"
+      ]
+    },
+    {
+      "host": "enrolweb.com",
+      "ianaId": 4566,
+      "query": "site:enrolweb.com domains availability domain registration API developer reseller",
+      "indexedResult": true,
+      "finding": "Interactive web search reviewed.",
+      "links": [
+        "https://enrolweb.com/domain/",
+        "https://enrolweb.com/"
+      ],
+      "candidate": "enrolweb"
+    },
+    {
+      "host": "entorno.es",
+      "ianaId": 696,
+      "query": "site:entorno.es dominio API registro distribuidores consulta disponibilidad",
+      "indexedResult": true,
+      "finding": "Registration and WHOIS web pages. Tecnocrática lead transferred to hosts-or2.",
+      "links": [
+        "https://www.entorno.com/dominios",
+        "https://www.entorno.com/buscar-titular-de-dominio",
+        "https://www.entorno.com/resellers"
+      ],
+      "candidate": "entorno"
+    },
+    {
+      "host": "everreadynames.com",
+      "ianaId": 1130,
+      "query": "site:everreadynames.com domains availability domain registration API developer reseller",
+      "indexedResult": false,
+      "finding": "No results for this host in the site search. Directory-only lead retained for later review.",
+      "links": []
+    },
+    {
+      "host": "extendnames.com",
+      "ianaId": 1129,
+      "query": "site:extendnames.com domains availability domain registration API developer reseller",
+      "indexedResult": false,
+      "finding": "No results for this host in the site search. Directory-only lead retained for later review.",
+      "links": []
+    },
+    {
+      "host": "extremelywild.com",
+      "ianaId": 1119,
+      "query": "site:extremelywild.com domains availability domain registration API developer reseller",
+      "indexedResult": false,
+      "finding": "No results for this host in the site search. Directory-only lead retained for later review.",
+      "links": []
+    },
+    {
+      "host": "fcmkh.com",
+      "ianaId": 4900,
+      "query": "site:fcmkh.com 域名注册 域名可注册 代理商 API 接口",
+      "indexedResult": true,
+      "finding": "Domain registration via web. API specifically for DNS.",
+      "links": [
+        "https://fcmkh.com/about-us/",
+        "https://fcmkh.com/domains/",
+        "https://fcmkh.com/agreement/"
+      ],
+      "candidate": "fcmkh"
+    },
+    {
+      "host": "fgjs.com",
+      "ianaId": 1916,
+      "query": "site:fgjs.com 域名接口 API 开放 查询 域名",
+      "indexedResult": false,
+      "finding": "No site matches. Followed 62.com RDAP lead without a separate API contract.",
+      "links": []
+    },
+    {
+      "host": "fiducia.com",
+      "ianaId": 620,
+      "query": "site:fiducia.com domains availability domain registration API developer reseller",
+      "indexedResult": true,
+      "finding": "FAQ and terms for existing domain management and reseller agreements. No search binding found.",
+      "links": [
+        "https://fiducia.com/faq.html",
+        "https://fiducia.com/terms_of_use.html"
+      ]
+    },
+    {
+      "host": "findgooddomains.com",
+      "ianaId": 1096,
+      "query": "site:findgooddomains.com domains availability domain registration API developer reseller",
+      "indexedResult": false,
+      "finding": "No results for this host in the site search. Directory-only lead retained for later review.",
+      "links": []
+    },
+    {
+      "host": "flappydomain.com",
+      "ianaId": 1872,
+      "query": "site:flappydomain.com domains availability domain registration API developer reseller",
+      "indexedResult": false,
+      "finding": "No site matches. XZ RDAP lead points to web auctions and seller forms.",
+      "links": [
+        "https://agentbackend.xz.com/"
+      ]
+    },
+    {
+      "host": "fujiandomains.com",
+      "ianaId": 1921,
+      "query": "site:fujiandomains.com 查询 代理商域名 注册 API",
+      "indexedResult": false,
+      "finding": "No site matches. XZ RDAP lead points to web auctions and seller forms.",
+      "links": [
+        "https://qr.xz.com/seller/complex"
+      ]
+    },
+    {
+      "host": "gadomains.com",
+      "ianaId": 4313,
+      "query": "site:gadomains.com domains availability domain registration API developer reseller",
+      "indexedResult": true,
+      "finding": "Registrar RDAP UI found, no accompanying terms supporting automated searches located.",
+      "links": [
+        "https://rdap.gadomains.com/"
+      ]
+    },
+    {
+      "host": "gamefornames.com",
+      "ianaId": 1120,
+      "query": "site:gamefornames.com domains availability domain registration API developer reseller",
+      "indexedResult": false,
+      "finding": "No results for this host in the site search. Directory-only lead retained for later review.",
+      "links": []
+    },
+    {
+      "host": "gcd.com",
+      "ianaId": 3786,
+      "query": "site:gcd.com domains availability domain registration API developer reseller",
+      "indexedResult": true,
+      "finding": "Separate Brandsight corporate developer portal with v2 availability.",
+      "links": [
+        "https://developer.brandsight.com/",
+        "https://developer.godaddy.com/en/docs/api-users/concepts/how-godaddy-apis-work",
+        "https://developer.godaddy.com/en/docs/api-users/auth",
+        "https://gcd.com/solutions/domain-management/"
+      ],
+      "candidate": "brandsight"
+    },
+    {
+      "host": "gdntcl.com",
+      "ianaId": 3792,
+      "query": "site:gdntcl.com 域名注册 API 查询 开发 接口",
+      "indexedResult": true,
+      "finding": "Explicit ownership-only restriction.",
+      "links": [
+        "https://www.gdntcl.com/rdap"
+      ],
+      "candidate": "gdntcl-rdap"
+    },
+    {
+      "host": "gesloten.cw",
+      "ianaId": 1506,
+      "query": "site:gesloten.cw domeinnamen API registratie beschikbaarheid EPP",
+      "indexedResult": false,
+      "finding": "International Domain Portal. Related Versio lead from Lemon Domains.",
+      "links": [
+        "https://gesloten.com/international-domain-portal/",
+        "https://lemon.domains/domain-registrars/gesloten"
+      ],
+      "candidate": "gesloten"
+    },
+    {
+      "host": "ghana.com",
+      "ianaId": 1499,
+      "query": "site:ghana.com domains availability domain registration API developer reseller",
+      "indexedResult": true,
+      "finding": "HTTP API found is for an AI chatbot. Ghana ccTLD handled in repeat-roots.",
+      "links": [
+        "https://ai.ghana.com/lab/api.html"
+      ]
+    },
+    {
+      "host": "global-village.de",
+      "ianaId": 1725,
+      "query": "site:global-village.de Domaindienste API Domain Abfrage Prüfung XML Registrierung",
+      "indexedResult": true,
+      "finding": "Management order templates and INQUIRE for existing objects.",
+      "links": [
+        "https://www.global-village.de/domains/",
+        "https://www.global-village.de/fileadmin/_migrated/content_uploads/gv_handbuch_domain.pdf#page=124",
+        "https://www.global-village.de/fileadmin/_migrated/content_uploads/gv_handbuch_domain.pdf#page=133"
+      ],
+      "candidate": "global-village"
+    },
+    {
+      "host": "goaustraliadomains.com",
+      "ianaId": 1151,
+      "query": "site:goaustraliadomains.com domains availability domain registration API developer reseller",
+      "indexedResult": false,
+      "finding": "No results for this host in the site search. Directory-only lead retained for later review.",
+      "links": []
+    },
+    {
+      "host": "gocanadadomains.com",
+      "ianaId": 1150,
+      "query": "site:gocanadadomains.com domains availability domain registration API developer reseller",
+      "indexedResult": false,
+      "finding": "No results for this host in the site search. Directory-only lead retained for later review.",
+      "links": []
+    },
+    {
+      "host": "gochinadomains.com",
+      "ianaId": 1149,
+      "query": "site:gochinadomains.com domains availability domain registration API developer reseller",
+      "indexedResult": false,
+      "finding": "No results for this host in the site search. Directory-only lead retained for later review.",
+      "links": []
+    },
+    {
+      "host": "gofrancedomains.com",
+      "ianaId": 1153,
+      "query": "site:gofrancedomains.com domains availability domain registration API developer reseller",
+      "indexedResult": false,
+      "finding": "No results for this host in the site search. Directory-only lead retained for later review.",
+      "links": []
+    },
+    {
+      "host": "gofullhouse.com",
+      "ianaId": 1121,
+      "query": "site:gofullhouse.com domains availability domain registration API developer reseller",
+      "indexedResult": false,
+      "finding": "No results for this host in the site search. Directory-only lead retained for later review.",
+      "links": []
+    },
+    {
+      "host": "gomontenegrodomains.com",
+      "ianaId": 1152,
+      "query": "site:gomontenegrodomains.com domains availability domain registration API developer reseller",
+      "indexedResult": false,
+      "finding": "No results for this host in the site search. Directory-only lead retained for later review.",
+      "links": []
+    }
+  ],
+  "followUpQueries": [
+    "site:seo.domains API marketplace expired domains lists CSV download API",
+    "site:whois.ws \"API\" developer domains lookup tool.domains",
+    "site:kwideas.com \"API\" domain names API suggestions",
+    "site:gtld.io \"api\" domains developer partners EPP reseller",
+    "site:registr.io \"api\" availability domains API epp pricing",
+    "site:fcmkh.com API партнерів перевірити наявність доменного імені API EPP реєстрації",
+    "\"Entorno Digital\" API de comprobación dominios \"API\" entorno.es entorno.domains EPP XML dominios registro programador",
+    "API \"EBRAND\" domain registration search API docs EBRAND group EBRAND.com",
+    "\"Easyspace\" API registrar check availability domain API site:help.easyspace.com OR site:github.com OR site:easyspace.com",
+    "\"GoDaddy Corporate Domains\" API documentation \"availability\" Brandsight Registrar API",
+    "\"gtld.io\" \"API\" registrar domains API docs OpenAPI GitHub \"search\" API",
+    "\"gtld.io\" registrar documentation endpoint search request docs site:gtld.io",
+    "site:seo.domains \"CSV\" inventory export list spreadsheet domains download",
+    "site:whois.ws \"API\" commercial API Bulk lookup",
+    "site:registr.io registrar API XML EPP documents",
+    "site:kwideas.com API results domains developer bulk",
+    "\"Ghana Dot Com\" domain registrars API domain reseller .gh website Ghana.com EPP check",
+    "\"enrolweb\" API domain resellers WHMCS domain availability API",
+    "\"Ecryptodomains\" registrar API \"Nura\" domain search",
+    "\"Enameco\" domain API registrar official availability Snapnames",
+    "\"Gesloten\" Domain N.V. .cw availability search API domains",
+    "site:global-village.de filetype:pdf gv_handbuch_domain \"WHOIS\" Abfrage Verfügbarkeit \"Domaincheck\"",
+    "site:global-village.de filetype:pdf gv_handbuch_domain \"Check\" \"Template\" Domainverfügbarkeit prüfen Auftragstypen API",
+    "site:global-village.de filetype:pdf gv_handbuch_domain \"Abfrage\" \"Template\" API Versand \"Domänen\"",
+    "site:global-village.de filetype:pdf gv_handbuch_domain \"Domainauftrag\" \"API\" Auftragsarten DOMAININFO",
+    "site:global-village.de \"API\" \"Handbuch Domain Verwaltung\" Format Aufträgen",
+    "site:global-village.de \"Domain\" Abfrage ermitteln Verfügbarkeit whois XML Interface",
+    "Versio.nl domeinnaam beschikbaarheid API status registreren check domein Versio API get DNS availability v1",
+    "site:versio.nl domeinnaam controleren API versio registrar docs domain check availability",
+    "site:github.com versio.nl domains API available domeinnaam availability",
+    "site:versio.nl \"DomainsCheckAvailability\" \"Domeinnaam\" voorbeelden beschikbaarheid parameters code API",
+    "site:versio.nl \"REST\" \"check\" domain api domains availability api-doc check domain",
+    "site:versio.eu API integration domains availability API discontinued api-domeinnamen",
+    "site:versio.nl \"API\" \"API\" verouderd einde Versio API verdwijnen vernieuwde API stopgezet",
+    "\"https://www.versio.nl\" \"/domains\" available api versio.nl REST domain check .nl Github domainscheckavailability API domain check",
+    "\"Versio\" \"domainsCheckAvailability\" API PHP GitHub \"check\"",
+    "\"api.versio.nl\" \"availability\" domain api domains bulk",
+    "\"versio\" \"api.versio.nl\" domains \"available\" github",
+    "\"versio.nl\" \"domains/check\" \"domains\" available domain \"RESTapidoc\" check domein",
+    "\"versio.nl\" \"domains/check\" \"domains\" available domain \"RESTapidoc\" check domein github check availability",
+    "\"Versio\" \"domains/check\" \"api.versio.nl\" \"domain check\" PHP documentation status github Nederland registrar",
+    "site:versio.eu api \"Domain\" API registreren checkdomain available availability MCP",
+    "site:versio.eu/api-doc/pages \"DomainsCheckAvailability\" availability API \"domain\"",
+    "site:versio.eu/api-doc/ \"availability\" \"domains\" domain check domein",
+    "site:versio.eu/api-doc/ \"Domain\" \"API\" \"sandbox\" \"IP\" API calls availability",
+    "site:versio.eu/api-doc/ versio API \"https://\" version PHP class download commands",
+    "\"Entorno Digital\" \"API\" dominios \"distribuidores\" registro de dominios entorno.es disponible \"API\" partner Entorno",
+    "\"entorno.es\" API de dominios consultar disponibilidad dominios revendedores webservice XMLRPC SOAP API php integración WHMCS Entorno Digital S.A.",
+    "\"Entorno Digital\" registros de dominios \"API\" Entorno.es domain API partner account registration portal",
+    "site:entorno.com API webservice disponibilidad \"dominios\" revendedores",
+    "site:entorno.domains \"API\" disponibilidad dominio revendedor registro dominios",
+    "site:ebrand.com \"API\" \"Domain\" check availability Ebrand domain API register domain docs",
+    "site:gcd.com \"API\" domain search availability",
+    "API Tecnocrática disponibilidad dominios whois API registro dominios registrador Tecnocratica api documentación consulta disponibilidad registrar precios netim",
+    "site:fcmkh.com \"API\" реєстрація доменів перевірка доступності інтеграція Hostmedia API українських доменів підключення дилер реселер",
+    "\"FCMKH\" API \"реєстрації\" доменів Hostmedia підключити автоматичну реєстрацію API документація",
+    "site:ebrand.com API \"domain names\" API integration \"registration\" register domain REST API search service EBRAND",
+    "site:gcd.com \"API\" corporate domains API documentation GoDaddy Brandsight",
+    "site:brandsight.com API client registration domain availability portfolio",
+    "\"第一商务\" 域名开放平台 代理接口 接口文档 开发 API 查询域名 22.cn \"eb.com.cn\"",
+    "\"Shenzhen Analysis Build Technology Service\" API 域名注册代理 可注册 62.com",
+    "\"XZ\" 域名 批量注册 域名查询 \"API\" xz.com 域名接口",
+    "\"杭州电子商务\" 第一商务 域名接口 API 域名注册开放平台 文档",
+    "site:epower.cn API 接口文档 域名查询 接口 代理商 域名注册 查询状态 域名是否可注册",
+    "site:eb.com.cn \"ePower\" 开放平台 接口 域名 API 文档",
+    "\"ePower\" \"域名接口\" API 申请域名 企服引擎 API 接入 查询 域名注册 支持 开发文档 \"epower.cn\"",
+    "site:gadomains.com \"RDAP\" registration terms \"domain\" registrar",
+    "site:fiducia.com \"RDAP\" automated query terms availability",
+    "site:enrolweb.com \"RDAP\" automated query terms availability",
+    "site:entorno.es \"RDAP\" consulta términos del servicio",
+    "site:global-village.de \"RDAP\" Abfrage Nutzung",
+    "site:gcd.com \"RDAP\" terms availability \"Automated\"",
+    "site:easyspace.com \"RDAP\" automated query usage RDAP lookup",
+    "site:edoms.com \"RDAP\" terms usage query",
+    "site:tucowsdomains.com \"RDAP\" terms automated query registration",
+    "site:gesloten.com \"RDAP\" or domains query registry WHOIS automated",
+    "\"goaustraliadomains.com\" \"domain\" registrar api reseller search availability portfolio",
+    "\"gocanadadomains.com\" domain registration API reseller search availability",
+    "\"gochinadomains.com\" registrar domain lookup API domain availability",
+    "\"gofrancedomains.com\" api domaine vérifier disponibilité revendeur registrar",
+    "\"gomontenegrodomains.com\" API reseller domain search registration",
+    "\"gofullhouse.com\" registrar domain API seller automated domain availability",
+    "\"ecryptodomains.com\" \"Domain\" API registrar or reseller portal registration check WHOIS support Nura",
+    "\"everreadynames.com\" API reseller registrar domain search availability check API",
+    "\"extendnames.com\" API registrar domain registration search domain availability check partner",
+    "\"extremelywild.com\" registrar reseller api domains check availability registration",
+    "\"findgooddomains.com\" domain registration API availability developer",
+    "\"gamefornames.com\" registrar reseller availability checks API",
+    "\"Brandsight\" \"sso-key\" \"api.godaddy.com\" API key domain API v2 authentication headers",
+    "\"Brandsight\" \"API\" \"Authorization\" \"API Key\" GoDaddy Corporate Domains GCD API credentials request \"sso-key\" header",
+    "site:developer.godaddy.com \"sso-key\" API key secret availability Auth v2 domains available",
+    "site:developer.godaddy.com \"micro\" \"1,000,000\" price domains currency-micro-unit",
+    "site:developer.godaddy.com \"micro-units\" \"v2\" \"availability\" domain price registration pricing availability ACCURACY definitive",
+    "\"Global Village\" Domain API Zugang Verfügbarkeitsprüfung domain RegAPI XML Domanregistrierung global-village.de",
+    "site:62.com 域名开放平台 API 域名注册 API 接口文档",
+    "site:xz.com 域名注册 API 文档 域名查询 接口"
+  ],
+  "followUpCandidates": [
+    {
+      "id": "versio",
+      "source": "https://lemon.domains/domain-registrars/gesloten",
+      "reference": "https://www.versio.eu/versio-api",
+      "result": "Documentation HTTP 500 at the official .eu product button, HTTP 403 at the .nl reference. Only legacy changelog identified."
+    }
+  ],
+  "verification": "ct-ci run -- node --import tsx --test tests/hosts-ei1.test.ts passed 3/3 offline. Synthetic examples use only the documented corporate response fields. No sandbox or live checks.",
+  "gaps": [
+    "Search misses and absent public terms are unresolved. Review additional partner documentation before assigning excluded or implemented decisions to such hosts.",
+    "Follow up with gTLD.io and Versio for current read-only search schemas. Verify Brandsight key policy and bulk payload in authorized OT&E.",
+    "The follow-up searches depend on search indexing, translations and result order. Recheck using IANA operator names after documentation changes."
+  ]
+}

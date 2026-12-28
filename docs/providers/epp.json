@@ -1,0 +1,2433 @@
+[
+  {
+    "id": "epp-dns-belgium",
+    "operator": "DNS Belgium",
+    "aliases": [
+      "DNS Belgium EPP"
+    ],
+    "upstream": "dns-belgium",
+    "links": [
+      "https://www.dnsbelgium.be/en/registrars/services/production",
+      "https://docs.dnsbelgium.be/be/epp/login.html",
+      "https://docs.dnsbelgium.be/be/epp/checkdomain.html",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 check-domain v1.0",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "epp.registry.be:33128",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": ".be",
+    "idn": "A-label and U-label examples. Client sends A-labels.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Registrar account with approved source IP. Public DAS has a separate access path.",
+    "env": [
+      "EPP_DNS_BELGIUM_ID",
+      "EPP_DNS_BELGIUM_PASSWORD",
+      "EPP_DNS_BELGIUM_CA_FILE"
+    ],
+    "optional": [
+      "EPP_DNS_BELGIUM_CA_FILE"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "360 check commands per 60 seconds per IP for v1.0",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "test system",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Version 1 supports several names per check, including A-labels. The public DAS adapter shares this upstream.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-nominet",
+    "operator": "Nominet UK",
+    "aliases": [
+      "Nominet UK legacy EPP"
+    ],
+    "upstream": "nominet",
+    "links": [
+      "https://registrars.nominet.uk/uk-namespace/registration-and-domain-management/registration-systems/epp/registration/",
+      "https://registrars.nominet.uk/uk-namespace/registration-and-domain-management/registration-systems/epp/epp-commands/",
+      "https://registrars.nominet.uk/uk-namespace/registration-and-domain-management/acceptable-use-policy/",
+      "https://registrars.nominet.uk/registry/dot-uk/preparing-for-standardisation/",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 UK pre-transition domain:check",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "epp.nominet.org.uk:700",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": ".uk, .co.uk, .org.uk, .me.uk, .net.uk, .ltd.uk, .plc.uk and .sch.uk",
+    "idn": "A-labels sent. Permitted scripts and registry eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Activate EPP for tag, register IP. Two-character tags require the documented leading #.",
+    "env": [
+      "EPP_NOMINET_ID",
+      "EPP_NOMINET_PASSWORD",
+      "EPP_NOMINET_CA_FILE"
+    ],
+    "optional": [
+      "EPP_NOMINET_CA_FILE"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "No hard daily check cap. Repeated drop monitoring can violate the AUP.",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "testbed and OT&E",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Revalidate the host and switch to the Dragon profile at UK migration scheduled for 2027-05-11. No polling of drops.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-nominet-dragon",
+    "operator": "Nominet Dragon",
+    "aliases": [
+      "Nominet Registry Services"
+    ],
+    "upstream": "nominet",
+    "links": [
+      "https://registrars.nominet.uk/dragon/epp/session/",
+      "https://registrars.nominet.uk/dragon/epp/domain/",
+      "https://registrars.nominet.uk/dragon/epp/fee-extension/",
+      "https://registrars.nominet.uk/dragon/how-to/check-domain-availability/",
+      "https://registrars.nominet.uk/registry/dot-pn/",
+      "https://registrars.nominet.uk/registry/dot-wales/",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1",
+      "https://www.rfc-editor.org/rfc/rfc8748.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 Dragon domain:check + RFC 8748 where advertised",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "<registry>.epp.nominet.uk:700, with dots changed to hyphens",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "One of .wales, .cymru, .gov.uk or .pn",
+    "idn": "A-labels sent. Permitted scripts and registry eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Registry accreditation, authorized IP and pre-registered client certificate.",
+    "env": [
+      "EPP_NOMINET_DRAGON_ID",
+      "EPP_NOMINET_DRAGON_PASSWORD",
+      "EPP_NOMINET_DRAGON_CERT_FILE",
+      "EPP_NOMINET_DRAGON_KEY_FILE",
+      "EPP_NOMINET_DRAGON_ZONE",
+      "EPP_NOMINET_DRAGON_CA_FILE"
+    ],
+    "optional": [
+      "EPP_NOMINET_DRAGON_CA_FILE"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "Five concurrent sessions for these zones. No explicit session command quota.",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling. No automated inventory screening. Use for a specific registration inquiry only.",
+    "sandbox": "testbed and OT&E",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/providers/epp/prices.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Distinct access from legacy UK registrations. EPP is the registry’s recommended live availability method. Capture the fee response when the server advertises fee-1.0.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-internetnz",
+    "operator": "InternetNZ",
+    "aliases": [
+      "IRS",
+      "InternetNZ EPP"
+    ],
+    "upstream": "internetnz",
+    "links": [
+      "https://docs.internetnz.nz/registry/environments/production/",
+      "https://docs.internetnz.nz/registry/interfaces/epp/",
+      "https://cdn.internetnz.nz/n_rdmvR9jLxrD/ARdP8Xpd8krGv/IRS_RegistrarGuide_7.21_en.pdf#page=167",
+      "https://datatracker.ietf.org/doc/html/draft-brown-epp-fees-06",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 IRS domain:check + fee-0.9 where advertised",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "epp.irs.net.nz:700",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": ".nz including .co.nz",
+    "idn": "A-labels sent. Permitted scripts and registry eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "IRS registrar account, client certificate issued by InternetNZ and allowlisted IP.",
+    "env": [
+      "EPP_INTERNETNZ_ID",
+      "EPP_INTERNETNZ_PASSWORD",
+      "EPP_INTERNETNZ_CERT_FILE",
+      "EPP_INTERNETNZ_KEY_FILE",
+      "EPP_INTERNETNZ_CA_FILE"
+    ],
+    "optional": [
+      "EPP_INTERNETNZ_CA_FILE"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "1–15 domain names per check. Other limits unknown.",
+    "batchSize": 15,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "OTE",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/providers/epp/prices.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Protected registry interface with fee extension. Shared upstream with registry HTTPS and WHOIS. No connections to the separate TBR service.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-norid",
+    "operator": "Norid",
+    "aliases": [
+      "Norid AS"
+    ],
+    "upstream": "norid",
+    "links": [
+      "https://teknisk.norid.no/en/integrere-mot-norid/epp/",
+      "https://teknisk.norid.no/uploads/2025/03/EPP_Interface_Specification.2e1.pdf",
+      "https://teknisk.norid.no/en/administrere-domenenavn/aup/",
+      "https://teknisk.norid.no/en/integrere-mot-norid/epp/eksempler/?op=glhl-ad",
+      "https://teknisk.norid.no/en/integrere-mot-norid/epp/epp-sertifikater/",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 Draupne domain:check, EPP interface 1.0.2",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "epp.norid.no:700",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": ".no including supported second-level zones",
+    "idn": "A-labels sent. Permitted scripts and registry eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "EPP registrar agreement and account. Norid does not require a client certificate.",
+    "env": [
+      "EPP_NORID_ID",
+      "EPP_NORID_PASSWORD",
+      "EPP_NORID_CA_FILE"
+    ],
+    "optional": [
+      "EPP_NORID_CA_FILE"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "500–5,000 host and domain checks/day depending on portfolio. Local cap 500 names per 24h.",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "test accounts",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Use lower-cost DAS where sufficient. Conserve EPP allowance and account for usage outside this tool.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-punktum",
+    "operator": "Punktum dk",
+    "aliases": [
+      "DK Hostmaster"
+    ],
+    "upstream": "punktum",
+    "links": [
+      "https://github.com/Punktum-dk/epp-service-specification/blob/master/README.md",
+      "https://www.iana.org/assignments/epp-extensions",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 domain:check with dkhm-4.5 login",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "epp.dk-hostmaster.dk:700",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": ".dk",
+    "idn": "A-labels sent. Permitted scripts and registry eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Service user created by an active registrar, IP allowlist.",
+    "env": [
+      "EPP_PUNKTUM_ID",
+      "EPP_PUNKTUM_PASSWORD",
+      "EPP_PUNKTUM_CA_FILE"
+    ],
+    "optional": [
+      "EPP_PUNKTUM_CA_FILE"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "Multiple domains supported. Hard cap unknown.",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "registrar sandbox",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The first-party EPP service specification documents the live endpoint and multi-name response.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-internetstiftelsen",
+    "operator": "Internetstiftelsen",
+    "aliases": [
+      "IIS",
+      "Swedish Internet Foundation"
+    ],
+    "upstream": "internetstiftelsen",
+    "links": [
+      "https://support.registry.se/en-US/downloads/files/epp-protocol-description-for-se-and-nu",
+      "https://support.registry.se/en-US/kb/articles/hur-n-r-vi-era-epp-servrar-3",
+      "https://support.registry.se/en-US/kb/articles/vilken-port-ska-jag-anvanda-for-epp-protokollet",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 Protocol description 2.1 §6.5 domain:check",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "epp.iis.se:700 or epp.iis.nu:700",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "One of .se or .nu",
+    "idn": "Registry-specific character tables for .se and .nu. Client sends A-labels.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Certificate, approved IP and registrar account.",
+    "env": [
+      "EPP_INTERNETSTIFTELSEN_ID",
+      "EPP_INTERNETSTIFTELSEN_PASSWORD",
+      "EPP_INTERNETSTIFTELSEN_CERT_FILE",
+      "EPP_INTERNETSTIFTELSEN_KEY_FILE",
+      "EPP_INTERNETSTIFTELSEN_ZONE",
+      "EPP_INTERNETSTIFTELSEN_CA_FILE"
+    ],
+    "optional": [
+      "EPP_INTERNETSTIFTELSEN_CA_FILE"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "4 sessions and 360 commands per rolling minute. One check unit per name plus login/logout. Local cap 120 names/minute.",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "test platform",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The Swedish Registry Services specification shows RFC 5731 multi-name support. Shared upstream with the registry’s other channels.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-afnic",
+    "operator": "Afnic",
+    "aliases": [
+      "AFNIC French overseas TLDs"
+    ],
+    "upstream": "afnic",
+    "links": [
+      "https://www.afnic.fr/wp-media/uploads/2024/12/guide_d_integration_technique_FR_et_ultramarins_VF_12_24.pdf",
+      "https://www.afnic.fr/wp-media/uploads/2024/12/technical_integration_guide_FR_and_overseas_TLD_12_24.pdf",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1",
+      "https://www.rfc-editor.org/rfc/rfc8748.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 December 2024 guide §§4.3, 7.3 domain:check, frnic-2.0 and fee-1.0 where advertised",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "epp.nic.<tld>:700",
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "tlds": "One of .fr, .re, .pm, .yt, .wf, .tf",
+    "idn": "IDNA2008 under Afnic character policies. A-labels.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Registrar certificate registered per extension.",
+    "env": [
+      "EPP_AFNIC_ID",
+      "EPP_AFNIC_PASSWORD",
+      "EPP_AFNIC_CERT_FILE",
+      "EPP_AFNIC_KEY_FILE",
+      "EPP_AFNIC_ZONE",
+      "EPP_AFNIC_CA_FILE"
+    ],
+    "optional": [
+      "EPP_AFNIC_CA_FILE"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "3 concurrent sessions on production. Public multi-check ceiling unknown. Single-name adapter.",
+    "batchSize": 1,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "preproduction",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/providers/epp/prices.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "French and English guides document availability. Verify mandatory extension URIs from greeting before login.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-cznic",
+    "operator": "CZ.NIC FRED",
+    "aliases": [
+      "CZ.NIC",
+      "FRED"
+    ],
+    "upstream": "cznic",
+    "links": [
+      "https://www.nic.cz/cs/domeny/pro-registratory/registracni-system-fred/",
+      "https://fred.nic.cz/documentation/html/EPPReference/CommandStructure/Login.html",
+      "https://fred.nic.cz/documentation/html/EPPReference/CommandStructure/Check/CheckDomain.html",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 FRED 2026.2 CheckDomain, domain-1.4 schema 1.4.5",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "epp.nic.cz:700",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": ".cz",
+    "idn": "A-labels sent. Permitted scripts and registry eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Signed registrar agreement, dedicated credentials and client certificate, source IP approval.",
+    "env": [
+      "EPP_CZNIC_ID",
+      "EPP_CZNIC_PASSWORD",
+      "EPP_CZNIC_CERT_FILE",
+      "EPP_CZNIC_KEY_FILE",
+      "EPP_CZNIC_CA_FILE"
+    ],
+    "optional": [
+      "EPP_CZNIC_CA_FILE"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "Multiple names documented. Hard cap unknown.",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "regtest",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Uses the FRED-specific domain namespace and schema. The eppic CLI accesses the same registry.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-eis",
+    "operator": "Estonian Internet Foundation",
+    "aliases": [
+      "Eesti Interneti SA",
+      "EIS"
+    ],
+    "upstream": "eis",
+    "links": [
+      "https://www.internet.ee/registrar-portal/new-registry-system",
+      "https://github.com/internetee/registry/blob/master/doc/epp/domain.md",
+      "https://github.com/internetee/registry/blob/master/doc/epp/session.md",
+      "https://github.com/internetee/registry/blob/master/doc/epp_examples.md",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 domain:check, epp-ee-1.0 and domain-eis-1.0",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "reg.internet.ee:700",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".ee",
+    "idn": "Unicode names documented. Client transmits A-labels.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Registrar account, certificate request and IP approval.",
+    "env": [
+      "EPP_EIS_ID",
+      "EPP_EIS_PASSWORD",
+      "EPP_EIS_CERT_FILE",
+      "EPP_EIS_KEY_FILE",
+      "EPP_EIS_CA_FILE"
+    ],
+    "optional": [
+      "EPP_EIS_CA_FILE"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "One name per check. Other quotas unknown.",
+    "batchSize": 1,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "test EPP",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The registry documents custom EPP and domain namespaces. A reserved auction name can require a reservation code.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-verisign",
+    "operator": "Verisign SRS",
+    "aliases": [
+      "Verisign GRS",
+      "NameStore"
+    ],
+    "upstream": "verisign",
+    "links": [
+      "https://www.verisign.com/assets/epp-sdk/verisign_epp-extension_namestoreext_v00.html",
+      "https://www1.verisign.com/assets/Verisign-EPP-SDK-Prog-Guide.pdf",
+      "https://www.verisign.com/assets/epp-sdk/1_19_0_6/Verisign-EPP-SDK-Prog-Guide.pdf",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 domain:check + namestoreExt-1.1 routing",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "One of .com, .net or .cc",
+    "idn": "A-labels sent. Permitted scripts and registry eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Onboarded registrar, approved client certificate and production server details.",
+    "env": [
+      "EPP_VERISIGN_ID",
+      "EPP_VERISIGN_PASSWORD",
+      "EPP_VERISIGN_CERT_FILE",
+      "EPP_VERISIGN_KEY_FILE",
+      "EPP_VERISIGN_ZONE",
+      "EPP_VERISIGN_HOST",
+      "EPP_VERISIGN_CA_FILE",
+      "EPP_VERISIGN_PORT"
+    ],
+    "optional": [
+      "EPP_VERISIGN_CA_FILE",
+      "EPP_VERISIGN_PORT"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "Multiple names per product supported. Hard cap unknown.",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "OT&E",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Require the registry subproduct in both request and reply. The published subproduct mapping covers dotCOM, dotNET and dotCC.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-centralnic",
+    "operator": "CentralNic Registry",
+    "aliases": [
+      "CentralNic registry back end"
+    ],
+    "upstream": "centralnic-registry",
+    "links": [
+      "https://centralnicregistry.com/policies/whois-guidance/",
+      "https://centralnic.support/hc/en-gb/articles/7065010709277-dotGL-Migration-FAQ",
+      "https://centralnic.support/hc/en-gb/articles/4402900591249-How-do-I-add-edit-the-whitelisted-IPs-for-EPP-Whois",
+      "https://centralnic.support/hc/en-gb/articles/4405885442833-How-do-premium-promotions-look-like-through-EPP",
+      "https://centralnic.support/hc/en-gb/articles/9754346534685-How-Grandfathered-domains-behave-on-EPP",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1",
+      "https://www.rfc-editor.org/rfc/rfc8748.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 domain:check with fee-0.5 or fee-1.0 if advertised",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "One contracted CentralNic Registry suffix",
+    "idn": "A-labels sent. Permitted scripts and registry eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Registrar console IP allowlist, production connection and client certificate.",
+    "env": [
+      "EPP_CENTRALNIC_ID",
+      "EPP_CENTRALNIC_PASSWORD",
+      "EPP_CENTRALNIC_CERT_FILE",
+      "EPP_CENTRALNIC_KEY_FILE",
+      "EPP_CENTRALNIC_ZONE",
+      "EPP_CENTRALNIC_HOST",
+      "EPP_CENTRALNIC_CA_FILE",
+      "EPP_CENTRALNIC_PORT"
+    ],
+    "optional": [
+      "EPP_CENTRALNIC_CA_FILE",
+      "EPP_CENTRALNIC_PORT"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "EPP recommended for volume checks. Contract rate unknown.",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/providers/epp/prices.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Distinct from CentralNic Reseller. Supports signed fee reductions for premium promotions. No WHOIS fallback for bulk.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-identity-digital",
+    "operator": "Identity Digital",
+    "aliases": [
+      "Donuts",
+      "Afilias"
+    ],
+    "upstream": "identity-digital",
+    "links": [
+      "https://www.identity.digital/help-articles/are-there-limitations-on-domain-check-commands",
+      "https://www.identity.digital/help-articles/guide-to-ssl",
+      "https://files.identity.digital/epp-extensions/EPP-Charge-Extension.pdf",
+      "https://www.iana.org/assignments/epp-extensions",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 domain:check + charge-1.0 if advertised",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "One subscribed Identity Digital registry suffix",
+    "idn": "A-labels sent. Permitted scripts and registry eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Onboarded registrar account and TLS client certificate.",
+    "env": [
+      "EPP_IDENTITY_DIGITAL_ID",
+      "EPP_IDENTITY_DIGITAL_PASSWORD",
+      "EPP_IDENTITY_DIGITAL_CERT_FILE",
+      "EPP_IDENTITY_DIGITAL_KEY_FILE",
+      "EPP_IDENTITY_DIGITAL_ZONE",
+      "EPP_IDENTITY_DIGITAL_HOST",
+      "EPP_IDENTITY_DIGITAL_CA_FILE",
+      "EPP_IDENTITY_DIGITAL_PORT"
+    ],
+    "optional": [
+      "EPP_IDENTITY_DIGITAL_CA_FILE",
+      "EPP_IDENTITY_DIGITAL_PORT"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "Provider states no per-minute check limit. Server capacity and contractual restrictions apply.",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "OT&E",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/providers/epp/prices.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Price-category amounts use unknown currency and term unless documented by a separate agreement. No currency or annual price inferred.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-zarc",
+    "operator": "ZARC",
+    "aliases": [
+      "ZA Registry Consortium"
+    ],
+    "upstream": "zarc",
+    "links": [
+      "https://api.registry.net.za/content.php?contentid=15&title=Domain+Check&wiki=1",
+      "https://api.registry.net.za/content.php?contentid=54&title=SSL+Requirements&wiki=1",
+      "https://api.registry.net.za/content.php?contentid=107&gen=1&title=Frequently+Asked+Questions",
+      "https://api.registry.net.za/content2.php?contentid=155&title=Price+Charge+Extension&wiki=1",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 domain:check, General Availability",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "One of .co.za, .org.za, .net.za, .web.za",
+    "idn": "A-labels sent. Permitted scripts and registry eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Accredited registrar, X.509 client certificate and approved IP.",
+    "env": [
+      "EPP_ZARC_ID",
+      "EPP_ZARC_PASSWORD",
+      "EPP_ZARC_CERT_FILE",
+      "EPP_ZARC_KEY_FILE",
+      "EPP_ZARC_ZONE",
+      "EPP_ZARC_HOST",
+      "EPP_ZARC_CA_FILE",
+      "EPP_ZARC_PORT"
+    ],
+    "optional": [
+      "EPP_ZARC_CA_FILE",
+      "EPP_ZARC_PORT"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "Several names documented. Hard cap unknown.",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "OT&E",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Registry reservations are account dependent. Omit optional price-charge login, which would change registrar enrollment. This adapter only checks ordinary availability.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-hkirc",
+    "operator": "HKIRC",
+    "aliases": [
+      "Hong Kong Internet Registration Corporation"
+    ],
+    "upstream": "hkirc",
+    "links": [
+      "https://www.hkirc.hk/wp-content/uploads/2025/10/20250929-OnBoard-Testing-Guideline-v2.5.1.pdf#page=25",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 DNRS2 EPP 1.0, OT&E 2.5.1 §2.2 domain:check",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".hk and .香港 namespaces",
+    "idn": "A-labels, not bundle eligibility checks.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Qualified registrar. Use production onboarding settings after competency tests. Client certificate if required.",
+    "env": [
+      "EPP_HKIRC_ID",
+      "EPP_HKIRC_PASSWORD",
+      "EPP_HKIRC_HOST",
+      "EPP_HKIRC_CA_FILE",
+      "EPP_HKIRC_PORT",
+      "EPP_HKIRC_CERT_FILE",
+      "EPP_HKIRC_KEY_FILE"
+    ],
+    "optional": [
+      "EPP_HKIRC_CA_FILE",
+      "EPP_HKIRC_PORT",
+      "EPP_HKIRC_CERT_FILE",
+      "EPP_HKIRC_KEY_FILE"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "Multi-name contract unknown. Single-name adapter.",
+    "batchSize": 1,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "OT&E",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Login declares the documented tracking object where offered and ext-1.0. Live endpoint and policies must be verified at onboarding.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-sgnic",
+    "operator": "SGNIC",
+    "aliases": [
+      "Singapore Network Information Centre"
+    ],
+    "upstream": "sgnic",
+    "links": [
+      "https://www.sgnic.sg/faq/being-a-registrar",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 EPP domain check under standard Domain Mapping",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".sg including approved second-level namespaces",
+    "idn": "A-labels sent. Permitted scripts and registry eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Accredited registrar, allowlisted IP. Use assigned credentials and any required client certificate.",
+    "env": [
+      "EPP_SGNIC_ID",
+      "EPP_SGNIC_PASSWORD",
+      "EPP_SGNIC_HOST",
+      "EPP_SGNIC_CA_FILE",
+      "EPP_SGNIC_PORT",
+      "EPP_SGNIC_CERT_FILE",
+      "EPP_SGNIC_KEY_FILE"
+    ],
+    "optional": [
+      "EPP_SGNIC_CA_FILE",
+      "EPP_SGNIC_PORT",
+      "EPP_SGNIC_CERT_FILE",
+      "EPP_SGNIC_KEY_FILE"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "Unknown. Single-name adapter.",
+    "batchSize": 1,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "OTE",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "SGNIC mandates the EPP check for availability and prohibits WHOIS as a substitute. Custom registration extensions are outside the check.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-vnnic",
+    "operator": "VNNIC",
+    "aliases": [
+      "Vietnam Internet Network Information Center"
+    ],
+    "upstream": "vnnic",
+    "links": [
+      "https://vnnic.vn/sites/default/files/89af6cf9-b188-4fde-bb7a-c7e07b4a2ac2.pdf#page=30",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 2025 EPP Gateway §§2.1, 2.3.2 domain:check",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": ".vn including second-level namespaces",
+    "idn": "A-labels sent. Permitted scripts and registry eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Authorized .vn registrar, production host and client certificate.",
+    "env": [
+      "EPP_VNNIC_ID",
+      "EPP_VNNIC_PASSWORD",
+      "EPP_VNNIC_CERT_FILE",
+      "EPP_VNNIC_KEY_FILE",
+      "EPP_VNNIC_HOST",
+      "EPP_VNNIC_CA_FILE",
+      "EPP_VNNIC_PORT"
+    ],
+    "optional": [
+      "EPP_VNNIC_CA_FILE",
+      "EPP_VNNIC_PORT"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "1–10 names per check. Other quotas unknown.",
+    "batchSize": 10,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "OTE",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The Vietnamese gateway guide shows availability and multi-name XML responses. Negotiate Vietnamese for replies without exposing registry text.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-nic-chile",
+    "operator": "NIC Chile",
+    "aliases": [
+      "NIC Chile"
+    ],
+    "upstream": "nic-chile",
+    "links": [
+      "https://registry.nic.cl/wp-content/uploads/docs/NIC_Chile_EPP_Documentation_1.0.6.pdf",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 NIC Chile EPP 1.0.6 §§1–4, RFC 5731 domain:check",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "registry.nic.cl:700",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": ".cl",
+    "idn": "A-labels sent. Permitted scripts and registry eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Accredited registrar with certificate and source IP registered with NIC Chile.",
+    "env": [
+      "EPP_NIC_CHILE_ID",
+      "EPP_NIC_CHILE_PASSWORD",
+      "EPP_NIC_CHILE_CERT_FILE",
+      "EPP_NIC_CHILE_KEY_FILE",
+      "EPP_NIC_CHILE_CA_FILE"
+    ],
+    "optional": [
+      "EPP_NIC_CHILE_CA_FILE"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "5 concurrent sessions. Check count cap unknown.",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "NIC Chile adopts the RFC 5731 domain mapping, which defines the availability check. Local batch cap is conservative.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-registro-br",
+    "operator": "Registro.br",
+    "aliases": [
+      "NIC.br EPP"
+    ],
+    "upstream": "registro-br",
+    "links": [
+      "https://ftp.registro.br/pub/libepp-nicbr/",
+      "https://ftp.registro.br/pub/libepp-nicbr/en-policy-restrictions-espec.txt",
+      "https://ftp.registro.br/pub/libepp-nicbr/draft-neves-epp-brdomain-05.txt",
+      "https://ftp.registro.br/pub/libepp-nicbr/libepp-nicbr-1.20_2.tar.gz",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 libepp-nicbr 1.20_2 BRDOMAIN CHECK with brdomain-1.0",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": ".br for a managed registration entity",
+    "idn": "A-labels sent. Permitted scripts and registry eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Authorized provider, EPP credentials and identifier of the managed organization.",
+    "env": [
+      "EPP_REGISTRO_BR_ID",
+      "EPP_REGISTRO_BR_PASSWORD",
+      "EPP_REGISTRO_BR_CERT_FILE",
+      "EPP_REGISTRO_BR_KEY_FILE",
+      "EPP_REGISTRO_BR_HOST",
+      "EPP_REGISTRO_BR_ORGANIZATION",
+      "EPP_REGISTRO_BR_CA_FILE",
+      "EPP_REGISTRO_BR_PORT"
+    ],
+    "optional": [
+      "EPP_REGISTRO_BR_CA_FILE",
+      "EPP_REGISTRO_BR_PORT"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "Multiple names documented. Numeric cap unknown.",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. No CLI bulk verification.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Only for names requested on behalf of the configured organization. Authorization errors stay inconclusive. No CLI bulk. Use IsAvail via registro-br for independent public checks.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-google-registry",
+    "operator": "Google Registry Nomulus",
+    "aliases": [
+      "Charleston Road Registry",
+      "Google Registry"
+    ],
+    "upstream": "google-registry",
+    "links": [
+      "https://github.com/google/nomulus/blob/master/docs/registrar-faq.md",
+      "https://www.registry.google/policies/xap/",
+      "https://www.registry.google/faqs/",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1",
+      "https://www.rfc-editor.org/rfc/rfc8748.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 Nomulus EPP 1.0 §7.23 domain:check + RFC 8748",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "One onboarded Google Registry suffix",
+    "idn": "Lowercase A-labels. Language-specific support varies.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "ICANN-accredited registrar after OT&E. Approved client certificate and proxy endpoint.",
+    "env": [
+      "EPP_GOOGLE_REGISTRY_ID",
+      "EPP_GOOGLE_REGISTRY_PASSWORD",
+      "EPP_GOOGLE_REGISTRY_CERT_FILE",
+      "EPP_GOOGLE_REGISTRY_KEY_FILE",
+      "EPP_GOOGLE_REGISTRY_ZONE",
+      "EPP_GOOGLE_REGISTRY_HOST",
+      "EPP_GOOGLE_REGISTRY_CA_FILE",
+      "EPP_GOOGLE_REGISTRY_PORT"
+    ],
+    "optional": [
+      "EPP_GOOGLE_REGISTRY_CA_FILE",
+      "EPP_GOOGLE_REGISTRY_PORT"
+    ],
+    "fees": "No XAP charge for checks. Other commercial terms unknown.",
+    "quotas": "50 names per check. No session volume quota in FAQ.",
+    "batchSize": 50,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "OT&E and sandbox",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/providers/epp/prices.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Lowercase names. Expiry Access Period visibility requires separate enrollment. A check does not acknowledge fees or submit a claim.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-tango",
+    "operator": "TANGO Registry Services",
+    "aliases": [
+      "TANGO Registry Services"
+    ],
+    "upstream": "tango",
+    "links": [
+      "https://www.tango-rs.com/epp/tango-domain-eligibility-epp-extension-1.0.pdf",
+      "https://www.tango-rs.com/epp/tango-idn-epp-extension.pdf",
+      "https://newgtldprogram-2026-documents.icann.org/rsp-documents/KMUK2514/KMUK2514-M53.html",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1",
+      "https://www.rfc-editor.org/rfc/rfc8748.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 TANGO registration system domain:check + RFC 8748 if advertised",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "One contracted TANGO registry suffix",
+    "idn": "IDNA2008 A-labels. Registry variant policies apply.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Contracted registrar, production endpoint and TLS client certificate from onboarding.",
+    "env": [
+      "EPP_TANGO_ID",
+      "EPP_TANGO_PASSWORD",
+      "EPP_TANGO_CERT_FILE",
+      "EPP_TANGO_KEY_FILE",
+      "EPP_TANGO_ZONE",
+      "EPP_TANGO_HOST",
+      "EPP_TANGO_CA_FILE",
+      "EPP_TANGO_PORT"
+    ],
+    "optional": [
+      "EPP_TANGO_CA_FILE",
+      "EPP_TANGO_PORT"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "unknown",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/providers/epp/prices.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Optional IDN language and script filters omitted. A blocked variant does not identify an existing registration. Fee support depends on registry.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-core",
+    "operator": "CORE Association",
+    "aliases": [],
+    "upstream": "core",
+    "links": [
+      "https://newgtldprogram-2026-documents.icann.org/rsp-documents/CA2578/CA2578-M43.html",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1",
+      "https://www.rfc-editor.org/rfc/rfc5734.html",
+      "https://www.rfc-editor.org/rfc/rfc8748.html",
+      "https://corenic.org/epp-extensions/core-idn-epp-extension-1.0.pdf",
+      "https://corenic.org/epp-extensions/core-auction-epp-extension-1.0.pdf"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 RFC 5731 domain:check + RFC 8748 if advertised",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "One contracted gTLD, e.g. .swiss",
+    "idn": "A-labels. Registry-specific eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Contracted registrar, production endpoint and TLS client certificate from onboarding.",
+    "env": [
+      "EPP_CORE_ID",
+      "EPP_CORE_PASSWORD",
+      "EPP_CORE_CERT_FILE",
+      "EPP_CORE_KEY_FILE",
+      "EPP_CORE_ZONE",
+      "EPP_CORE_HOST",
+      "EPP_CORE_CA_FILE",
+      "EPP_CORE_PORT"
+    ],
+    "optional": [
+      "EPP_CORE_CA_FILE",
+      "EPP_CORE_PORT"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "unknown",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/providers/epp/prices.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Operator filing MAIN.5 declares the domain and TCP mappings. Use only for a contracted operating gTLD, including any applicable brand restrictions. Only negotiate the standard fee-1.0 URI if the server advertises it. The CORE auction extension adds no check or listing operation.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-teleinfo",
+    "operator": "Beijing Tele-info Technology Co., Ltd.",
+    "aliases": [
+      "Beijing Tele-info"
+    ],
+    "upstream": "teleinfo",
+    "links": [
+      "https://newgtldprogram-2026-documents.icann.org/rsp-documents/BTTC2517/BTTC2517-M24.html",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1",
+      "https://www.rfc-editor.org/rfc/rfc5734.html",
+      "https://www.rfc-editor.org/rfc/rfc8748.html",
+      "https://www.iana.org/domains/root/db/xn--vuq861b.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 RFC 5731 domain:check + RFC 8748 if advertised",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": ".xn--vuq861b",
+    "idn": "A-labels. Registry-specific eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Contracted registrar, production endpoint and TLS client certificate from onboarding.",
+    "env": [
+      "EPP_TELEINFO_ID",
+      "EPP_TELEINFO_PASSWORD",
+      "EPP_TELEINFO_CERT_FILE",
+      "EPP_TELEINFO_KEY_FILE",
+      "EPP_TELEINFO_ZONE",
+      "EPP_TELEINFO_HOST",
+      "EPP_TELEINFO_CA_FILE",
+      "EPP_TELEINFO_PORT"
+    ],
+    "optional": [
+      "EPP_TELEINFO_CA_FILE",
+      "EPP_TELEINFO_PORT"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "unknown",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/providers/epp/prices.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Operator filing MAIN.5 declares the domain and TCP mappings. Use only for a contracted operating gTLD, including any applicable brand restrictions. Only negotiate the standard fee-1.0 URI if the server advertises it.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-gmo-registry",
+    "operator": "GMO Registry, Inc.",
+    "aliases": [
+      "GMO Registry"
+    ],
+    "upstream": "gmo-registry",
+    "links": [
+      "https://newgtldprogram-2026-documents.icann.org/rsp-documents/GRI2530/GRI2530-M62.html",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1",
+      "https://www.rfc-editor.org/rfc/rfc5734.html",
+      "https://www.rfc-editor.org/rfc/rfc8748.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 RFC 5731 domain:check + RFC 8748 if advertised",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "One contracted gTLD, e.g. .shop",
+    "idn": "A-labels. Registry-specific eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Contracted registrar, production endpoint and TLS client certificate from onboarding.",
+    "env": [
+      "EPP_GMO_REGISTRY_ID",
+      "EPP_GMO_REGISTRY_PASSWORD",
+      "EPP_GMO_REGISTRY_CERT_FILE",
+      "EPP_GMO_REGISTRY_KEY_FILE",
+      "EPP_GMO_REGISTRY_ZONE",
+      "EPP_GMO_REGISTRY_HOST",
+      "EPP_GMO_REGISTRY_CA_FILE",
+      "EPP_GMO_REGISTRY_PORT"
+    ],
+    "optional": [
+      "EPP_GMO_REGISTRY_CA_FILE",
+      "EPP_GMO_REGISTRY_PORT"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "unknown",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/providers/epp/prices.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Operator filing MAIN.5 declares the domain and TCP mappings. Use only for a contracted operating gTLD, including any applicable brand restrictions. Only negotiate the standard fee-1.0 URI if the server advertises it.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-zdns",
+    "operator": "Internet Domain Name System Beijing Engineering Research Center Ltd. (ZDNS)",
+    "aliases": [
+      "ZDNS"
+    ],
+    "upstream": "zdns",
+    "links": [
+      "https://newgtldprogram-2026-documents.icann.org/rsp-documents/IDNS2486/IDNS2486-M57.html",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1",
+      "https://www.rfc-editor.org/rfc/rfc5734.html",
+      "https://www.rfc-editor.org/rfc/rfc8748.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 RFC 5731 domain:check + RFC 8748 if advertised",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "One contracted gTLD, e.g. .wang",
+    "idn": "A-labels. Registry-specific eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Contracted registrar, production endpoint and TLS client certificate from onboarding.",
+    "env": [
+      "EPP_ZDNS_ID",
+      "EPP_ZDNS_PASSWORD",
+      "EPP_ZDNS_CERT_FILE",
+      "EPP_ZDNS_KEY_FILE",
+      "EPP_ZDNS_ZONE",
+      "EPP_ZDNS_HOST",
+      "EPP_ZDNS_CA_FILE",
+      "EPP_ZDNS_PORT"
+    ],
+    "optional": [
+      "EPP_ZDNS_CA_FILE",
+      "EPP_ZDNS_PORT"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "unknown",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/providers/epp/prices.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Operator filing MAIN.5 declares the domain and TCP mappings. Use only for a contracted operating gTLD, including any applicable brand restrictions. Only negotiate the standard fee-1.0 URI if the server advertises it.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-jprs",
+    "operator": "Japan Registry Services Co., Ltd.(JPRS)",
+    "aliases": [
+      "JPRS"
+    ],
+    "upstream": "jprs",
+    "links": [
+      "https://newgtldprogram-2026-documents.icann.org/rsp-documents/JRSC2582/JRSC2582-M97.html",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1",
+      "https://www.rfc-editor.org/rfc/rfc5734.html",
+      "https://www.iana.org/domains/root/db/jprs.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 RFC 5731 domain:check",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": ".jprs",
+    "idn": "A-labels. Registry-specific eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Contracted registrar, production endpoint and TLS client certificate from onboarding.",
+    "env": [
+      "EPP_JPRS_ID",
+      "EPP_JPRS_PASSWORD",
+      "EPP_JPRS_CERT_FILE",
+      "EPP_JPRS_KEY_FILE",
+      "EPP_JPRS_ZONE",
+      "EPP_JPRS_HOST",
+      "EPP_JPRS_CA_FILE",
+      "EPP_JPRS_PORT"
+    ],
+    "optional": [
+      "EPP_JPRS_CA_FILE",
+      "EPP_JPRS_PORT"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "unknown",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Operator filing MAIN.5 declares the domain and TCP mappings. Use only for a contracted operating gTLD, including any applicable brand restrictions. No active RFC 8748 support established.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-lemarit",
+    "operator": "LEMARIT GmbH",
+    "aliases": [
+      "LEMARIT"
+    ],
+    "upstream": "lemarit",
+    "links": [
+      "https://newgtldprogram-2026-documents.icann.org/rsp-documents/LG2479/LG2479-M16.html",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1",
+      "https://www.rfc-editor.org/rfc/rfc5734.html",
+      "https://www.rfc-editor.org/rfc/rfc8748.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 RFC 5731 domain:check + RFC 8748 if advertised",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": ".aco, .gea, .schaeffler",
+    "idn": "A-labels. Registry-specific eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Contracted registrar, production endpoint and TLS client certificate from onboarding.",
+    "env": [
+      "EPP_LEMARIT_ID",
+      "EPP_LEMARIT_PASSWORD",
+      "EPP_LEMARIT_CERT_FILE",
+      "EPP_LEMARIT_KEY_FILE",
+      "EPP_LEMARIT_ZONE",
+      "EPP_LEMARIT_HOST",
+      "EPP_LEMARIT_CA_FILE",
+      "EPP_LEMARIT_PORT"
+    ],
+    "optional": [
+      "EPP_LEMARIT_CA_FILE",
+      "EPP_LEMARIT_PORT"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "unknown",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/providers/epp/prices.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Operator filing MAIN.5 declares the domain and TCP mappings. Use only for a contracted operating gTLD, including any applicable brand restrictions. Only negotiate the standard fee-1.0 URI if the server advertises it.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-ryce",
+    "operator": "RyCE GmbH",
+    "aliases": [
+      "RyCE DNSA"
+    ],
+    "upstream": "ryce",
+    "links": [
+      "https://newgtldprogram-2026-documents.icann.org/rsp-documents/RG2433/RG2433-M64.html",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1",
+      "https://www.rfc-editor.org/rfc/rfc5734.html",
+      "https://www.rfc-editor.org/rfc/rfc8748.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 RFC 5731 domain:check + RFC 8748 if advertised",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": ".cologne, .koeln, .tirol, .wien",
+    "idn": "A-labels. Registry-specific eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Contracted registrar, production endpoint and TLS client certificate from onboarding.",
+    "env": [
+      "EPP_RYCE_ID",
+      "EPP_RYCE_PASSWORD",
+      "EPP_RYCE_CERT_FILE",
+      "EPP_RYCE_KEY_FILE",
+      "EPP_RYCE_ZONE",
+      "EPP_RYCE_HOST",
+      "EPP_RYCE_CA_FILE",
+      "EPP_RYCE_PORT"
+    ],
+    "optional": [
+      "EPP_RYCE_CA_FILE",
+      "EPP_RYCE_PORT"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "unknown",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/providers/epp/prices.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Operator filing MAIN.5 declares the domain and TCP mappings. Use only for a contracted operating gTLD, including any applicable brand restrictions. Only negotiate the standard fee-1.0 URI if the server advertises it.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-saiyu",
+    "operator": "Saiyu Technology (Beijing) LLC",
+    "aliases": [
+      "Saiyu Technology"
+    ],
+    "upstream": "saiyu",
+    "links": [
+      "https://newgtldprogram-2026-documents.icann.org/rsp-documents/STBL2589/STBL2589-M75.html",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1",
+      "https://www.rfc-editor.org/rfc/rfc5734.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 RFC 5731 domain:check",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": ".xn--xhq521b, .xn--1qqw23a",
+    "idn": "A-labels. Registry-specific eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Contracted registrar, production endpoint and TLS client certificate from onboarding.",
+    "env": [
+      "EPP_SAIYU_ID",
+      "EPP_SAIYU_PASSWORD",
+      "EPP_SAIYU_CERT_FILE",
+      "EPP_SAIYU_KEY_FILE",
+      "EPP_SAIYU_ZONE",
+      "EPP_SAIYU_HOST",
+      "EPP_SAIYU_CA_FILE",
+      "EPP_SAIYU_PORT"
+    ],
+    "optional": [
+      "EPP_SAIYU_CA_FILE",
+      "EPP_SAIYU_PORT"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "unknown",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Operator filing MAIN.5 declares the domain and TCP mappings. Use only for a contracted operating gTLD, including any applicable brand restrictions. No active RFC 8748 support established.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-sidn-business",
+    "operator": "SIDN Business B.V.",
+    "aliases": [
+      "SIDN Business"
+    ],
+    "upstream": "sidn-business",
+    "links": [
+      "https://newgtldprogram-2026-documents.icann.org/rsp-documents/SBB2462/SBB2462-M88.html",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1",
+      "https://www.rfc-editor.org/rfc/rfc5734.html",
+      "https://www.rfc-editor.org/rfc/rfc8748.html",
+      "https://www.iana.org/domains/root/db/amsterdam.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 RFC 5731 domain:check + RFC 8748 if advertised",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": ".amsterdam",
+    "idn": "A-labels. Registry-specific eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Contracted registrar, production endpoint and TLS client certificate from onboarding.",
+    "env": [
+      "EPP_SIDN_BUSINESS_ID",
+      "EPP_SIDN_BUSINESS_PASSWORD",
+      "EPP_SIDN_BUSINESS_CERT_FILE",
+      "EPP_SIDN_BUSINESS_KEY_FILE",
+      "EPP_SIDN_BUSINESS_ZONE",
+      "EPP_SIDN_BUSINESS_HOST",
+      "EPP_SIDN_BUSINESS_CA_FILE",
+      "EPP_SIDN_BUSINESS_PORT"
+    ],
+    "optional": [
+      "EPP_SIDN_BUSINESS_CA_FILE",
+      "EPP_SIDN_BUSINESS_PORT"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "unknown",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/providers/epp/prices.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Operator filing MAIN.5 declares the domain and TCP mappings. Use only for a contracted operating gTLD, including any applicable brand restrictions. Only negotiate the standard fee-1.0 URI if the server advertises it. This does not establish the separate .nl DRS contract.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-tldbox",
+    "operator": "tldbox GmbH",
+    "aliases": [
+      "tldbox"
+    ],
+    "upstream": "tldbox",
+    "links": [
+      "https://newgtldprogram-2026-documents.icann.org/rsp-documents/TG2593/TG2593-M14.html",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1",
+      "https://www.rfc-editor.org/rfc/rfc5734.html",
+      "https://www.rfc-editor.org/rfc/rfc8748.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 RFC 5731 domain:check + RFC 8748 if advertised",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": ".berlin, .hamburg, .versicherung, .ikano",
+    "idn": "A-labels. Registry-specific eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Contracted registrar, production endpoint and TLS client certificate from onboarding.",
+    "env": [
+      "EPP_TLDBOX_ID",
+      "EPP_TLDBOX_PASSWORD",
+      "EPP_TLDBOX_CERT_FILE",
+      "EPP_TLDBOX_KEY_FILE",
+      "EPP_TLDBOX_ZONE",
+      "EPP_TLDBOX_HOST",
+      "EPP_TLDBOX_CA_FILE",
+      "EPP_TLDBOX_PORT"
+    ],
+    "optional": [
+      "EPP_TLDBOX_CA_FILE",
+      "EPP_TLDBOX_PORT"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "unknown",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/providers/epp/prices.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Operator filing MAIN.5 declares the domain and TCP mappings. Use only for a contracted operating gTLD, including any applicable brand restrictions. Only negotiate the standard fee-1.0 URI if the server advertises it.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-tucows-registry",
+    "operator": "Tucows.com Co",
+    "aliases": [
+      "Tucows Registry Services"
+    ],
+    "upstream": "tucows-registry",
+    "links": [
+      "https://newgtldprogram-2026-documents.icann.org/rsp-documents/TCX2518/TCX2518-M11.html",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1",
+      "https://www.rfc-editor.org/rfc/rfc5734.html",
+      "https://www.rfc-editor.org/rfc/rfc8748.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 RFC 5731 domain:check + RFC 8748 if advertised",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "One contracted gTLD, e.g. .click",
+    "idn": "A-labels. Registry-specific eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Contracted registrar, production endpoint and TLS client certificate from onboarding.",
+    "env": [
+      "EPP_TUCOWS_REGISTRY_ID",
+      "EPP_TUCOWS_REGISTRY_PASSWORD",
+      "EPP_TUCOWS_REGISTRY_CERT_FILE",
+      "EPP_TUCOWS_REGISTRY_KEY_FILE",
+      "EPP_TUCOWS_REGISTRY_ZONE",
+      "EPP_TUCOWS_REGISTRY_HOST",
+      "EPP_TUCOWS_REGISTRY_CA_FILE",
+      "EPP_TUCOWS_REGISTRY_PORT"
+    ],
+    "optional": [
+      "EPP_TUCOWS_REGISTRY_CA_FILE",
+      "EPP_TUCOWS_REGISTRY_PORT"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "unknown",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/providers/epp/prices.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Operator filing MAIN.5 declares the domain and TCP mappings. Use only for a contracted operating gTLD, including any applicable brand restrictions. Only negotiate the standard fee-1.0 URI if the server advertises it.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-whois-corp",
+    "operator": "Whois Corp.",
+    "aliases": [
+      "WHOIS Corp."
+    ],
+    "upstream": "whois-corp",
+    "links": [
+      "https://newgtldprogram-2026-documents.icann.org/rsp-documents/WC2671/WC2671-M98.html",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1",
+      "https://www.rfc-editor.org/rfc/rfc5734.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 RFC 5731 domain:check",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": ".samsung",
+    "idn": "A-labels. Registry-specific eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Contracted registrar, production endpoint and TLS client certificate from onboarding.",
+    "env": [
+      "EPP_WHOIS_CORP_ID",
+      "EPP_WHOIS_CORP_PASSWORD",
+      "EPP_WHOIS_CORP_CERT_FILE",
+      "EPP_WHOIS_CORP_KEY_FILE",
+      "EPP_WHOIS_CORP_ZONE",
+      "EPP_WHOIS_CORP_HOST",
+      "EPP_WHOIS_CORP_CA_FILE",
+      "EPP_WHOIS_CORP_PORT"
+    ],
+    "optional": [
+      "EPP_WHOIS_CORP_CA_FILE",
+      "EPP_WHOIS_CORP_PORT"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "unknown",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Operator filing MAIN.5 declares the domain and TCP mappings. Use only for a contracted operating gTLD, including any applicable brand restrictions. No active RFC 8748 support established.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-godaddy-registry",
+    "operator": "GoDaddy Registry",
+    "aliases": [
+      "GoDaddy Registry",
+      "Neustar Registry"
+    ],
+    "upstream": "godaddy-registry",
+    "links": [
+      "https://godaddyregistry.github.io/doc/variant-1.0/variant-1.0.html",
+      "https://www.iana.org/assignments/epp-extensions",
+      "https://domains.registry.godaddy/policiespdf/GoDaddy_Registry_Universal/GDR-DNSSEC_Practice_Statement-GoDaddy_Registry-1.1.pdf",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1",
+      "https://newgtldprogram-2026-documents.icann.org/rsp-documents/RSL2591/RSL2591-M58.html",
+      "https://www.rfc-editor.org/rfc/rfc8748.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 RFC 5731 domain:check, variant extension 1.0 §3.1.1 + RFC 8748 if advertised",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "Production hostname from registrar onboarding. Pin only this registry’s assigned server. Port defaults to the EPP standard 700.",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "One GoDaddy Registry operator-approved zone",
+    "idn": "A-labels. Does not enumerate domain variants.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Authorized registry client with the assigned endpoint and client certificate.",
+    "env": [
+      "EPP_GODADDY_REGISTRY_ID",
+      "EPP_GODADDY_REGISTRY_PASSWORD",
+      "EPP_GODADDY_REGISTRY_CERT_FILE",
+      "EPP_GODADDY_REGISTRY_KEY_FILE",
+      "EPP_GODADDY_REGISTRY_ZONE",
+      "EPP_GODADDY_REGISTRY_HOST",
+      "EPP_GODADDY_REGISTRY_CA_FILE",
+      "EPP_GODADDY_REGISTRY_PORT"
+    ],
+    "optional": [
+      "EPP_GODADDY_REGISTRY_CA_FILE",
+      "EPP_GODADDY_REGISTRY_PORT"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "unknown",
+    "batchSize": 5,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/providers/epp/prices.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "First-party variant mapping specifies standard EPP check without variant-specific check extensions. Separate from GoDaddy registrar REST and MCP.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-registry-co",
+    "operator": ".CO Registry",
+    "aliases": [
+      "PuntoCo",
+      "CO registry EPP"
+    ],
+    "upstream": "centralnic-registry",
+    "links": [
+      "https://support.registry.co/hc/en-gb/articles/35589792876445-How-to-Check-Domain-Availability-Before-Registering",
+      "https://support.registry.co/hc/en-gb/articles/35589877605533-Fair-Use-Policy-When-the-Registry-Can-Restrict-Your-Access",
+      "https://support.registry.co/hc/en-gb/articles/35590866129821-Using-the-EPP-Fee-Extension-for-Premium-Domains",
+      "https://support.registry.co/hc/en-gb/articles/35589002761629-How-to-Build-Your-EPP-Client-Getting-Started-Guide",
+      "https://support.registry.co/hc/en-gb/articles/35589145345053-How-to-Manage-IP-Access-Lists-for-EPP-and-FTP",
+      "https://support.registry.co/hc/en-gb/articles/35590222129437-Understanding-EPP-Session-Limits-and-Timeouts",
+      "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1",
+      "https://www.rfc-editor.org/rfc/rfc8748.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP 1.0 domain:check + mandatory fee-1.0 login for premium discovery",
+    "transport": "RFC 5734 XML over TLS",
+    "endpoint": "epp.registry.co:700",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": ".co including second-level namespaces",
+    "idn": "A-labels sent. Permitted scripts and registry eligibility unknown.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Authorized registrar on the production IP allowlist. Supply client certificate if required.",
+    "env": [
+      "EPP_REGISTRY_CO_ID",
+      "EPP_REGISTRY_CO_PASSWORD",
+      "EPP_REGISTRY_CO_CA_FILE",
+      "EPP_REGISTRY_CO_CERT_FILE",
+      "EPP_REGISTRY_CO_KEY_FILE"
+    ],
+    "optional": [
+      "EPP_REGISTRY_CO_CA_FILE",
+      "EPP_REGISTRY_CO_CERT_FILE",
+      "EPP_REGISTRY_CO_KEY_FILE"
+    ],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "50 names per check. Fair use threshold 2 million checks or failed creates/day or 50,000 per registration. At most one query per second per object. Adapter caps the entire profile at one check per second.",
+    "batchSize": 50,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. Local batch size may be lower than the registry ceiling.",
+    "sandbox": "OT&E",
+    "paths": [
+      "src/providers/epp.ts",
+      "src/providers/epp/session.ts",
+      "src/providers/epp/prices.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts",
+      "tests/fixtures/epp/socket.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Use this dedicated .co profile rather than the generic CentralNic profile. No automated WHOIS. Check the account’s registration ratio and suspension status before submitting any queue.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-nask",
+    "operator": "NASK via ElasticName",
+    "aliases": [
+      "Adcelero ElasticName",
+      "NASK via local gateway"
+    ],
+    "upstream": "nask",
+    "links": [
+      "https://www.dns.pl/en/become_registrar_domain_pl",
+      "https://www.dns.pl/formularze/NASK_EPP_Extension_en.pdf",
+      "https://www.dns.pl/formularze/draft-ietf-provreg-epp-domain-05.txt",
+      "https://github.com/adcelero/elasticname-epp-engine",
+      "https://github.com/adcelero/elasticname-epp-engine/blob/HEAD/elasticnameengine/conf/routes",
+      "https://github.com/adcelero/elasticname-epp-engine/blob/HEAD/DialectPL/src/main/scala/pl/elasticname/dialect/pl/epp/domain/Check.scala"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Adcelero ElasticName POST /api/domain/check to NASK EPP 2.1",
+    "transport": "Local HTTP JSON gateway for NASK EPP",
+    "endpoint": "127.0.0.1:9000 on the same machine",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".pl",
+    "idn": "Client transmits A-labels.",
+    "evidence": "Point-in-time registry availability for this registrar. Name-specific response only. No server-side cache here. Registry caching unknown.",
+    "auth": "Self-hosted registrar gateway with its own user and password. Gateway operator must verify production mode and set EPP_NASK_ENVIRONMENT to prod.",
+    "env": [
+      "EPP_NASK_USER",
+      "EPP_NASK_PASSWORD",
+      "EPP_NASK_ENVIRONMENT"
+    ],
+    "optional": [],
+    "fees": "Registrar agreement required. Per-check charge unknown.",
+    "quotas": "One name per wrapper check. Other quotas unknown.",
+    "batchSize": 1,
+    "restrictions": "Only authorized, explicitly supplied names under the registry agreement. Respect account-wide limits including traffic outside this tool. No CLI bulk verification.",
+    "sandbox": "ElasticName mock and OT&E excluded",
+    "paths": [
+      "src/providers/epp.ts"
+    ],
+    "tests": [
+      "tests/epp.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Community wrapper used for NASK’s modified EPP transport. The operator must attest production because the wrapper omits its mode. No direct registry credentials go to the wrapper. No generic discovery or bulk.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "epp-sidn",
+    "operator": "SIDN",
+    "aliases": [],
+    "upstream": "sidn",
+    "links": [
+      "https://www.sidn.nl/en/definitions",
+      "https://www.sidn.nl/en/nl-domain-name/finding-a-registrar"
+    ],
+    "checked": "2026-12-27",
+    "operation": "DRS EPP (version unknown)",
+    "transport": "EPP",
+    "capabilities": [],
+    "tlds": ".nl",
+    "idn": "unknown",
+    "evidence": "Prospective registry check. No requests sent.",
+    "auth": "Registrar agreement. Technical requirements unknown.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "SIDN identifies EPP as the DRS interface. The public registrar guidance reviewed does not establish the current check namespace and command contract for .nl.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "SIDN identifies EPP as the DRS interface. The public registrar guidance reviewed does not establish the current check namespace and command contract for .nl.",
+    "unblock": "Obtain the current SIDN DRS check and session specification from the registrar portal and test it against an authorized simulator."
+  },
+  {
+    "id": "epp-cira",
+    "operator": "CIRA",
+    "aliases": [],
+    "upstream": "cira",
+    "links": [
+      "https://www.cira.ca/uploads/2023/05/applicationservices.pdf",
+      "https://www.cira.ca/en/resources/documents/registry/cira-fury-21-epp-extension/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Fury EPP CHECK (version unknown)",
+    "transport": "EPP",
+    "capabilities": [],
+    "tlds": ".ca",
+    "idn": "unknown",
+    "evidence": "Prospective registry check. No requests sent.",
+    "auth": "Registrar agreement. Technical requirements unknown.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "The .CA application policy limits EPP access to objects of the registrar of record and prohibits harvesting. The public CHECK section only discusses monitoring. It does not clearly grant arbitrary candidate checking.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The .CA application policy limits EPP access to objects of the registrar of record and prohibits harvesting. The public CHECK section only discusses monitoring. It does not clearly grant arbitrary candidate checking.",
+    "unblock": "Obtain CIRA guidance approving this use and the production CHECK profile, including volume limits."
+  },
+  {
+    "id": "epp-nic-at",
+    "operator": "nic.at",
+    "aliases": [],
+    "upstream": "nic-at",
+    "links": [
+      "https://www.nic.at/en/how-at-works/faqs/registrars"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registrar EPP (version unknown)",
+    "transport": "EPP",
+    "capabilities": [],
+    "tlds": ".at",
+    "idn": "unknown",
+    "evidence": "Prospective registry check. No requests sent.",
+    "auth": "Registrar agreement. Technical requirements unknown.",
+    "env": [],
+    "fees": "Minimum monthly sales EUR 180 according to the registrar FAQ. Per-query price unknown.",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "The registrar FAQ identifies EPP for order processing. It does not establish the production availability request or restrictions.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The registrar FAQ identifies EPP for order processing. It does not establish the production availability request or restrictions.",
+    "unblock": "Obtain the registrar EPP domain check specification and permitted use rules."
+  },
+  {
+    "id": "epp-eurid",
+    "operator": "EURid",
+    "aliases": [],
+    "upstream": "eurid",
+    "links": [
+      "https://eurid.eu/en/knowledge-centre/rules-for-eu-domains/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registrar EPP (version unknown)",
+    "transport": "EPP",
+    "capabilities": [],
+    "tlds": ".eu and related IDN extensions",
+    "idn": "unknown",
+    "evidence": "Prospective registry check. No requests sent.",
+    "auth": "Registrar agreement. Technical requirements unknown.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Public availability guidance points to web WHOIS. No documented technical EPP check profile was found on the reviewed public pages.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Public availability guidance points to web WHOIS. No documented technical EPP check profile was found on the reviewed public pages.",
+    "unblock": "Obtain the registrar check specification and restrictions from EURid."
+  },
+  {
+    "id": "epp-cnnic",
+    "operator": "CNNIC",
+    "aliases": [],
+    "upstream": "cnnic",
+    "links": [
+      "https://www.iana.org/assignments/epp-extensions",
+      "https://ngboss.ngtld.cn/EN/view/noside/cnnic-idn-epp-extension-1.0.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "CNNIC IDN EPP extension 1.0, standard check unknown",
+    "transport": "EPP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Prospective registry check. No requests sent.",
+    "auth": "Registrar agreement. Technical requirements unknown.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "IANA records an active IDN extension. The linked CNNIC document was inaccessible and the reviewed sources did not establish the check mapping.",
+    "unblock": "Obtain the current EPP check and session profile from CNNIC."
+  },
+  {
+    "id": "epp-it-com",
+    "operator": "IT.COM Domains Ltd",
+    "aliases": [],
+    "upstream": "it-com",
+    "links": [
+      "https://get.it.com/downloads/it.com_integration_epp_v_1.8.pdf",
+      "https://get.it.com/blog/how-to-get-new-epp-certificate/",
+      "https://newgtldprogram-2026-documents.icann.org/rsp-documents/IDL2447/IDL2447-M73.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Integration EPP 1.8 domain:check",
+    "transport": "EPP",
+    "capabilities": [],
+    "tlds": "Private suffix it.com",
+    "idn": "unknown",
+    "evidence": "Prospective registry check. No requests sent.",
+    "auth": "Registrar dashboard, client certificate, EPP login and authorized source IP.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Up to 100 names per domain:check. Other limits unknown.",
+    "batchSize": 100,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "This contract provisions subdomains under it.com. Public tools currently validate ICANN public suffixes only. The MAIN filing reports no gTLD service.",
+    "unblock": "Introduce an explicit private suffix mode isolated from ICANN availability and purchase tools before enabling private subdomain offerings."
+  },
+  {
+    "id": "epp-verisign-suggestion",
+    "operator": "Verisign",
+    "aliases": [],
+    "upstream": "verisign",
+    "links": [
+      "https://www.iana.org/assignments/epp-extensions"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP Suggestion extension, version unknown",
+    "transport": "EPP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Prospective registry check. No requests sent.",
+    "auth": "Registrar agreement. Technical requirements unknown.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "IANA marks the Verisign Suggestion mapping inactive.",
+    "unblock": "Revisit only on documentation of a supported replacement."
+  },
+  {
+    "id": "epp-alibaba-rsp",
+    "operator": "Alibaba Cloud (Beijing) Technology Co., Ltd.",
+    "aliases": [],
+    "upstream": "alibaba-rsp",
+    "links": [
+      "https://newgtldprogram-2026-documents.icann.org/rsp-documents/ACBT2596/ACBT2596-M52.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Prospective RFC 5731 domain:check",
+    "transport": "EPP",
+    "capabilities": [],
+    "tlds": "No active gTLD confirmed",
+    "idn": "unknown",
+    "evidence": "Prospective registry check. No requests sent.",
+    "auth": "Registrar agreement. Technical requirements unknown.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "MAIN application reports no gTLD in service for this RSP at filing. This screening covers the proposed registry backend only.",
+    "unblock": "Revisit once the operator documents production gTLD service."
+  },
+  {
+    "id": "epp-dotbrand",
+    "operator": "Dotbrand Limited",
+    "aliases": [],
+    "upstream": "dotbrand",
+    "links": [
+      "https://newgtldprogram-2026-documents.icann.org/rsp-documents/DL2563/DL2563-M35.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Prospective RFC 5731 domain:check",
+    "transport": "EPP",
+    "capabilities": [],
+    "tlds": "No active gTLD confirmed",
+    "idn": "unknown",
+    "evidence": "Prospective registry check. No requests sent.",
+    "auth": "Registrar agreement. Technical requirements unknown.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "MAIN application reports no gTLD in service for this RSP at filing. This screening covers the proposed registry backend only.",
+    "unblock": "Revisit once the operator documents production gTLD service."
+  },
+  {
+    "id": "epp-dynazone",
+    "operator": "DynaZone Inc",
+    "aliases": [],
+    "upstream": "dynazone",
+    "links": [
+      "https://newgtldprogram-2026-documents.icann.org/rsp-documents/DI2612/DI2612-M50.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Prospective RFC 5731 domain:check",
+    "transport": "EPP",
+    "capabilities": [],
+    "tlds": "No active gTLD confirmed",
+    "idn": "unknown",
+    "evidence": "Prospective registry check. No requests sent.",
+    "auth": "Registrar agreement. Technical requirements unknown.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "MAIN application reports no gTLD in service for this RSP at filing. This screening covers the proposed registry backend only.",
+    "unblock": "Revisit once the operator documents production gTLD service."
+  },
+  {
+    "id": "epp-tldtr",
+    "operator": "TLDTR DANIŞMANLIK YAZILIM ANONİM ŞİRKETİ",
+    "aliases": [],
+    "upstream": "tldtr",
+    "links": [
+      "https://newgtldprogram-2026-documents.icann.org/rsp-documents/TDYA2570/TDYA2570-M91.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Prospective RFC 5731 domain:check",
+    "transport": "EPP",
+    "capabilities": [],
+    "tlds": "No active gTLD confirmed",
+    "idn": "unknown",
+    "evidence": "Prospective registry check. No requests sent.",
+    "auth": "Registrar agreement. Technical requirements unknown.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "MAIN application reports no gTLD in service for this RSP at filing. This screening covers the proposed registry backend only.",
+    "unblock": "Revisit once the operator documents production gTLD service."
+  },
+  {
+    "id": "epp-unstoppable-rsp",
+    "operator": "Unstoppable Domains Inc",
+    "aliases": [],
+    "upstream": "unstoppable-rsp",
+    "links": [
+      "https://newgtldprogram-2026-documents.icann.org/rsp-documents/UDI2569/UDI2569-M62.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Prospective RFC 5731 domain:check",
+    "transport": "EPP",
+    "capabilities": [],
+    "tlds": "No active gTLD confirmed",
+    "idn": "unknown",
+    "evidence": "Prospective registry check. No requests sent.",
+    "auth": "Registrar agreement. Technical requirements unknown.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "MAIN application reports no gTLD in service for this RSP at filing. This screening covers the proposed registry backend only.",
+    "unblock": "Revisit once the operator documents production gTLD service."
+  },
+  {
+    "id": "epp-yandex-rsp",
+    "operator": "YANDEX LLC",
+    "aliases": [],
+    "upstream": "yandex-rsp",
+    "links": [
+      "https://newgtldprogram-2026-documents.icann.org/rsp-documents/YL2548/YL2548-M28.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Prospective RFC 5731 domain:check",
+    "transport": "EPP",
+    "capabilities": [],
+    "tlds": "No active gTLD confirmed",
+    "idn": "unknown",
+    "evidence": "Prospective registry check. No requests sent.",
+    "auth": "Registrar agreement. Technical requirements unknown.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "MAIN application reports no gTLD in service for this RSP at filing. This screening covers the proposed registry backend only.",
+    "unblock": "Revisit once the operator documents production gTLD service."
+  }
+]

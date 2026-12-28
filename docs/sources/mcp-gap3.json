@@ -1,0 +1,502 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Residual official MCP Registry second-pass hints without catalogHints at initial offline reconciliation. The input is frozen below so that later catalog joins do not change membership.",
+  "directory": "docs/sources/directory-queue.jsonl",
+  "snapshot": "docs/sources/directories.json#/mcpScan",
+  "replay": "Filter queue to source=mcp and hints=[second-pass], then intersect with the recorded names under versionedManifests and nameScreenOnly. Reconstruct the public manifest URLs with https://registry.modelcontextprotocol.io/v0.1/servers/{encodeURIComponent(name)}/versions/{version}. SHA-256 digests cover the UTF-8 response.",
+  "method": "Inspect qualified names, websites and distribution, then resolve ambiguous matches and follow vendor documentation. Distinguish terms for domain search, domain-linked email services, third-party website research, custom domain management and public-domain media. Group aliases by operator and interface. Dbrij partner and public search have distinct credentials and prices but share one service. Winnr has a separate unresolved subscription inventory operation. Other agents own first-pass Duplicates and registrar hints.",
+  "pagination": "Registry full-scan cursors are in the directory snapshot. Individual manifests, public manuals, OpenAPI and publisher package metadata are single documents. Used one ranked search result set per query group plus linked primary pages. No MCP tools were invoked live. No domain checks, payment flows or account actions.",
+  "counts": {
+    "directoryRows": 262,
+    "versionedManifestChecks": 42,
+    "nameScreenOnly": 220,
+    "implemented": 4,
+    "blocked": 4,
+    "excluded": 11,
+    "duplicate": 0,
+    "contractDecisions": 19
+  },
+  "queries": [
+    "site:tiiny.host \"domain\" \"tools\" MCP search_domains check_domain_availability",
+    "site:quantagentshop.com domain \"availability\" pricing",
+    "site:infobyip.com \"domain\" search availability API MCP",
+    "site:tiiny.host/docs \"domain\" buy check availability domains search domains v1",
+    "site:tiiny.host/docs \"domain\" name search MCP custom domain",
+    "\"check_domain_registration\" \"infobyip\" registered available domain json arguments",
+    "\"quantagentshop\" \"domain\" domain-check x402 whois",
+    "\"domain\" registration toolrator MCP domain lookup tool",
+    "site:tools.angaze.co MCP search domains tools buy tools pricing",
+    "\"winnr_browse_prewarmed\" data output domain result available list \"winnr.app\"",
+    "site:tools.angaze.co MCP \"domain search\" \"domain\" tools names availability",
+    "site:sw arminc12.github.io Gregswarm WHOIS registered public domain open API data",
+    "site:richteg.com domain whois price x402 free key"
+  ],
+  "repeat": {
+    "queries": [
+      "\"gregswarm\" domain whois check API domain registrar site:github.io",
+      "site:tools.angaze.co/ai search domain names support \"MCP\" availability",
+      "site:dbrij.com/products/domains/docs availability wholesale check domain \"priceMinor\" API",
+      "site:tiiny.host/docs \"search_domains\" MCP date domain availability"
+    ],
+    "additionalEligible": 0,
+    "notes": "Dbrij exposes the signed-in check_domain alias for the same public search. No additional publisher-supported registrations or inventory schema identified. Gregswarm public OpenAPI and llms.txt did not enumerate a domain operation."
+  },
+  "evidence": {
+    "sha256": {
+      "https://quantagentshop.com/llms.txt": "7bc553ed4b1c882b52a6cf249fb0f003364b68622ef35cc4ac85261c8762c5fb",
+      "https://quantagentshop.com/openapi.json": "d932fc0810bbc9c7649a8f2ba30abff066475bc038e98bb78fc8dd98a4baea31",
+      "https://quantagentshop.com/tools/domain-lookup": "9afd01d833486037712b22d76f7a049b04a5ff803bb7f115f5dfc12f5aa89a24",
+      "https://api.infobyip.com/v1": "66098b4707df8743b41ffc1be86f00d21c8d069df8d8f45b94a53cd2357376a2",
+      "https://dbrij.com/products/domains/docs": "0c38317e18faff6cd4e54138f401d0bb79e6763987f3f62a0667e4fdfc3ffeee",
+      "https://winnr.app/mcp.html": "9b0b5b05c364ce1a3a1f7eec6ae9bb77fdc12d1f690d584fe60ca3712916652a",
+      "https://tools.angaze.co/ai/": "c40df9dd92cd36b15a7a48268221f633e2d23d035ef087afd89da89ed977df23",
+      "https://richteg.com/docs/mcp/": "ab935cab1cfa31ae70f622a248d86169119b2e4f07ee426636bb8571e85f03eb",
+      "winnr_mcp-0.6.1-py3-none-any.whl": "44013e62621729d765a1012d82591bcb48752c9c3e5986e78edb46105259c54a"
+    },
+    "additionalLinks": [
+      "https://pypi.org/pypi/winnr-mcp/0.6.1/json",
+      "https://swarminc12.github.io/openapi.json",
+      "https://swarminc12.github.io/llms.txt"
+    ],
+    "fixtures": "tests/mcp-gap3.test.ts contains synthetic public-tool fixtures derived from Quant Agent Shop public OpenAPI DomainLookupIn and the vendor demo example, Dbrij public and partner response tables, and Winnr client.py to_json plus tools/domains.py search_bulk and quote validation. Read wheel source without installation. Simulated transport only."
+  },
+  "gaps": [
+    "Name-level screening is provisional. Publishable operations under generic names may need further review. Follow the queued nameScreenOnly records and obtain publisher contracts for blocked rows.",
+    "Winnr subscription inventory needs a collection schema. The public single-name tool has the same purpose as an array of one. No authentication was attempted.",
+    "All prices, caps, eligibility and server responses require independent validation before production use."
+  ],
+  "versionedManifests": [
+    {
+      "name": "ai.focusfish/focusfish",
+      "version": "1.0.0",
+      "sha256": "0c1dcf1cc18db1d28aea27458cf9185c7a1754071480ee568816a06854edb81f"
+    },
+    {
+      "name": "ai.hostingbrain/intelligence",
+      "version": "0.9.2",
+      "sha256": "946ec68188d68022153c74697691181c70f5b8533b42ead995c2f45a0d768af9"
+    },
+    {
+      "name": "ai.ripae/join",
+      "version": "0.2.8",
+      "sha256": "3a6ac6b35bcc06d0176ef7f4e9a7fadaed985c980ce937370a6af91f7a04d40a"
+    },
+    {
+      "name": "app.usefulwork/useful-work",
+      "version": "1.1.0",
+      "sha256": "995cd60cfb9777438cc0f0f6998aee24f0030e012460f8b832d72297b4cc8fd5"
+    },
+    {
+      "name": "app.winnr/winnr",
+      "version": "0.6.1",
+      "sha256": "ae5d6641d3eb17144d25573aa023677a060231aac9466090de143537574b6591"
+    },
+    {
+      "name": "cc.gamely/applaunch-check",
+      "version": "1.0.0",
+      "sha256": "81a939787c7abb903a432ac1854b70cc036d5ddcc5a067b54a7d82f119f23a3a"
+    },
+    {
+      "name": "cn.tuskin/base",
+      "version": "1.0.0",
+      "sha256": "0c3cb67ca8a32fc1322a975e4724f37902cff873cb169ce6eff00cc1da523d77"
+    },
+    {
+      "name": "co.angaze.tools/angaze",
+      "version": "1.0.0",
+      "sha256": "5da2a42a63590c5aa6b76b2d8c56a5ee8563531818efc99a3ba76716f09e5193"
+    },
+    {
+      "name": "com.artnap/artnap",
+      "version": "1.0.1",
+      "sha256": "d0fb7dab52b6f257711db577e412911f02d54393ae6f45d4f3fb5210fb2da393"
+    },
+    {
+      "name": "com.bruev/preflight",
+      "version": "0.4.23",
+      "sha256": "6d882e0bb9e53de46fdd159a6bca324825cb28a1975527c98f4081e2b8bc47c4"
+    },
+    {
+      "name": "com.contentum/contentum",
+      "version": "1.0.0",
+      "sha256": "7892353887f5f0bc0567bebd80762e3072cdf135d2387ca858a6a52d5341703d"
+    },
+    {
+      "name": "com.dbrij/mcp",
+      "version": "1.0.0",
+      "sha256": "fa1d078dfdeb9f1199814dfba02ef039db1cc7e20fd11fdf39183c897f2e632f"
+    },
+    {
+      "name": "com.demisignal/mcp",
+      "version": "1.0.0",
+      "sha256": "dd9044ff5209edf1711b21f2ad98bbdc9639841b7bb72b7412ec07f3de520cb0"
+    },
+    {
+      "name": "com.hostsherlock/mcp",
+      "version": "1.0.2",
+      "sha256": "b131c0cbfc10a06cf495346ad73321948f6ceb4737d9d910efb553a6500392b2"
+    },
+    {
+      "name": "com.infobyip/infobyip",
+      "version": "1.1.0",
+      "sha256": "4bc776299ef0e00b7efcdd7dfc681b4efa6a7d68a1c283385eaefd93bd3d5a24"
+    },
+    {
+      "name": "com.launchpigeon/launchpigeon",
+      "version": "1.3.0",
+      "sha256": "adfdbf2e6aae4d38db4f2356b755e52dc7148bb080ba0bc214fa24331bf190c4"
+    },
+    {
+      "name": "com.quantagentshop/web-tools",
+      "version": "1.1.0",
+      "sha256": "0775d531ded827b5cd0824c4c881da312b98876d5cd88f417b6eed7ad274664b"
+    },
+    {
+      "name": "com.redcenterstudio/website-checks",
+      "version": "1.0.0",
+      "sha256": "79a5dfda6e9eef0e9deb44e3a3ca6c157eadb2e070cbdf0b250712d607981333"
+    },
+    {
+      "name": "com.richteg/web",
+      "version": "0.5.1",
+      "sha256": "fab13c72ccaaac5753b7294a483c1f1bbd67ed725a99325e108ac6f0d22688b3"
+    },
+    {
+      "name": "com.saascustomdomains/mcp",
+      "version": "0.1.1",
+      "sha256": "c91cb3451b1420f6b6001d7db087fd0f8fa9c6853a2b517e917b513b039f6a0c"
+    },
+    {
+      "name": "com.t2ind/t2",
+      "version": "1.0.1",
+      "sha256": "d64d2f449258e81cec0822f8d6eac84910f170f9d65d03664fcb3302c6ac0230"
+    },
+    {
+      "name": "com.vaartix/mcp",
+      "version": "0.3.2",
+      "sha256": "8d7194cde58cd570004bb42fd74f7d6985c1a61bfbe0714aa47b3484e5ea08e9"
+    },
+    {
+      "name": "computer.construct/tools",
+      "version": "1.0.2",
+      "sha256": "9f8732fc39ffce8b987a3733f7d962e5b05f9a952e5029b628537ce4a3367d04"
+    },
+    {
+      "name": "dev.apexly/mcp",
+      "version": "1.0.0",
+      "sha256": "2ea35ab293cb965cfa5d70242cc625ac21dccec95122fce08847074197783374"
+    },
+    {
+      "name": "dev.pages.sourcelab-apis/domain-lookup",
+      "version": "1.0.1",
+      "sha256": "4773d9c345972b4f2252f749f9e6f98e1daf8f5eb28ef803ec193a3a605f81f6"
+    },
+    {
+      "name": "host.tiiny/tiiny-host",
+      "version": "1.0.2",
+      "sha256": "3c8663ed88addedb200a37b59093a7ae917bdcdf410cc9d038c2aed492a6d34d"
+    },
+    {
+      "name": "in.straitlink/mcp",
+      "version": "0.9.7",
+      "sha256": "2dcf226a636e2a30accd4c4a8947c9a5bc34230bbfbf9798c21c54573ac8fc0f"
+    },
+    {
+      "name": "info.programmable/programmable",
+      "version": "1.0.0",
+      "sha256": "4b1fdf2eb798fa8a7fa13f46f42ab5cbdcccb626b40981f5dcb19e5bd5e46838"
+    },
+    {
+      "name": "io.github.Red-Center-Studio/rcs-tools",
+      "version": "1.2.0",
+      "sha256": "bef97767df54b3a9c9bb4a78f8bad343ee38be4814b4a3f6f497ee613d3dd181"
+    },
+    {
+      "name": "io.github.devinkso/x402-utility-mcp",
+      "version": "0.1.2",
+      "sha256": "cb1ecd3752ecf328e106e4e696966ab472e584dd17b57f7f3571fcd818aca3cc"
+    },
+    {
+      "name": "io.github.iparadise71/x402-web-tools",
+      "version": "1.1.0",
+      "sha256": "5af7463ce5805528484dedeb48aae43879e4d1d60f9bcd5ffdc9f1d2f5b66ef1"
+    },
+    {
+      "name": "io.github.liujiayi7-vic/company-domain-intel",
+      "version": "1.0.0",
+      "sha256": "443f92176ec64bf19780000a69ba184e7c50cd62dd7c38f64e8fae9c78797b0e"
+    },
+    {
+      "name": "io.lifestep/dns",
+      "version": "1.1.0",
+      "sha256": "7a058ffbbad65e99ef6079bf53d737cf10a83ba0b1598c8833da66bc0b1d3e95"
+    },
+    {
+      "name": "jp.domain-bannin/domain-bannin",
+      "version": "0.2.0",
+      "sha256": "abc2bda335e5dfa731d8648ab28c7ea7a09eea197e48a98501fd5c9840a9e6f1"
+    },
+    {
+      "name": "kr.aidodo/aidodo-mcp",
+      "version": "1.9.1",
+      "sha256": "80e395b3fcd83c510c91d834abafcc0d137195572a069a89966c6f0dc75fd4bf"
+    },
+    {
+      "name": "nl.nettool/nettool",
+      "version": "1.0.0",
+      "sha256": "68fd875252a31a6fcb3b683f22b7e2997af1c4383ac193b9c6b5b045b272420d"
+    },
+    {
+      "name": "now.shiply/shiply",
+      "version": "1.1.0",
+      "sha256": "866d37575599e81c8e6a2e368a278332e7badab340cb99f2d6fb0fce1b90fb9a"
+    },
+    {
+      "name": "online.getlanding/getlanding",
+      "version": "1.0.0",
+      "sha256": "a8d45ea9d70ab4012acece755d2324c3566de66762d794afcad03ecfb515ad28"
+    },
+    {
+      "name": "org.duckdns.gregswarm.api/open-data",
+      "version": "1.0.20261027",
+      "sha256": "ed4613e1545253c644fb342fdfd3f61e70049498ed9db05b99f9cd132a36aec2"
+    },
+    {
+      "name": "org.toolrator/mcp",
+      "version": "0.1.1",
+      "sha256": "9740c1482dc124c1fa0cfd5c3219ceb4fd58d78cfc8b85b9e5141d88b5b4b85a"
+    },
+    {
+      "name": "tools.structura/structura",
+      "version": "0.5.13",
+      "sha256": "81b1629847b64a33e0a8f18496123dac14eefada7385f580c7190c95133591d0"
+    },
+    {
+      "name": "wiki.agenticweb/probe",
+      "version": "1.3.0",
+      "sha256": "99ecf3271cd3122e67f7f3674c4b5f4b326881a75ad4fc662c330af1d1c6e632"
+    }
+  ],
+  "nameScreenOnly": [
+    "ai.28in28/agent-service-desk",
+    "ai.aeoengine/best-ai-search-agency-aeo-report",
+    "ai.boostsale/email-checks",
+    "ai.inite/atlas-owners",
+    "ai.kaiv/email-check",
+    "ai.spotafraud/spotafraud",
+    "app.auditae/mcp",
+    "app.authfix/email-auth-check",
+    "app.domailo/mail",
+    "app.justemails/mcp",
+    "ca.airiskmanagement/shadow-ai-list",
+    "cc.gamely/dmarc-check",
+    "ch.antevo/guard",
+    "co.pixelcove/citation-tracker",
+    "co.riftpoint/ai-search-readiness",
+    "com.ahasend/mcp",
+    "com.anysearch/anysearch-mcp",
+    "com.attackerview/website-security-check",
+    "com.b2bprofileapi/b2b-company-serp-web-search-mcp",
+    "com.bestagent-ai/bestagent-vpn",
+    "com.checkdmarcrecord/email-authentication",
+    "com.checkpostquantum/checker",
+    "com.clawhard/stake",
+    "com.clawhard/stamp",
+    "com.crawlwitness/oracle",
+    "com.creasework.geopulse/geopulse",
+    "com.darkradar/mcp",
+    "com.defendemy/defendemy",
+    "com.disify/mcp",
+    "com.dmarcshark/email-dns-checker",
+    "com.duoleads.keywords/keyword-search-volume-google-trends",
+    "com.emayler/mail",
+    "com.ffraud/mcp",
+    "com.flintiva/shopradar",
+    "com.flintiva/stackradar",
+    "com.frameanyphoto/prints",
+    "com.generect/generect-mcp",
+    "com.getecommerceleads/ecommerce-leads",
+    "com.ghostmailonline/mail",
+    "com.hackedemail/breach-catalog",
+    "com.humerly/audit",
+    "com.igamingfinder/igaming-finder",
+    "com.inboxguardstest.api/email",
+    "com.ip-db/ip-reputation",
+    "com.kamiforge/cyber-check",
+    "com.maileroo/mcp",
+    "com.mambabuilt/mcp-domain-to-linkedin-url-resolver",
+    "com.mambabuilt/mcp-event-presence-index",
+    "com.mambabuilt/mcp-linkedin-jobs-feed",
+    "com.mambabuilt/mcp-page-finder-extractor",
+    "com.mambabuilt/mcp-partner-member-directory-extractor",
+    "com.mambabuilt/mcp-shopify-app-store-chrome-web-store-listings",
+    "com.mcp-revenue-empire/japan-public-ledgers",
+    "com.norynta/certwren",
+    "com.norynta/mailwren",
+    "com.notolens/notolens",
+    "com.privateemail.mcp/privateemail",
+    "com.radarbg/bulk-website-contacts",
+    "com.radarbg/disposable-email-check",
+    "com.radarbg/ssl-certificate-check",
+    "com.ransomware-tracker.api/dragons-eye-apify",
+    "com.raqibo/raqibo",
+    "com.resolvary/email-finder",
+    "com.rfi-irfos/managed-soc",
+    "com.sendfinery/spf-dkim-dmarc-checker",
+    "com.sendplico/sendplico",
+    "com.seranking/mcp",
+    "com.simpleverifier/email-verifier",
+    "com.spamfixer/email-deliverability-check",
+    "com.spurvik/eu-ai-act",
+    "com.stockcake/stockcake",
+    "com.terlihat/terlihat-com",
+    "com.tidybutton/lookalike-watch",
+    "com.tidybutton/mail-doctor",
+    "com.trivsend/mcp",
+    "com.tryspook/spook",
+    "com.ucpchecker/ucp-checker",
+    "com.undassay/mail-check",
+    "com.unitcostlab.api/hiring-funding-velocity",
+    "com.useopsis/opsis",
+    "com.verdettoqr/mcp",
+    "com.veriflowb2b/verifyflow",
+    "com.website2vat/website2vat",
+    "com.x402router/eu-opendata",
+    "com.xfeixie.apps/china-website-icp-check",
+    "com.yeevu/email-deliverability",
+    "com.zeisec/security-audit",
+    "consulting.sh/bulk-dmarc",
+    "consulting.sh/dangling-dns",
+    "dev.bp/website-traffic",
+    "dev.cotlet/google-discover",
+    "dev.paypercall.extract/vend-api-merchant",
+    "dev.postyard/postyard",
+    "dev.steadysite/steadysite",
+    "dev.webtraffic/webtraffic",
+    "dev.workers.angu-duel.meridian-402/web",
+    "dev.workers.bsptimber.linkproof/linkproof",
+    "dev.workers.cybermax-tools.cybermax/commonkite",
+    "dev.workers.cybermax-tools.cybermax/hacker-news",
+    "dev.workers.mike-tusa.dnsguard/dnsguard",
+    "dev.workers.pomlabs.pom-data-api/google-ads-transparency-scraper",
+    "dev.workers.quietworklabs.email-auth-check/email-auth-check",
+    "dev.workers.ultiwrite.saaspocalypse-os/commercial-intelligence-mcp",
+    "dev.workers.venturesites.answerplume/citations",
+    "email.bottled/bottled",
+    "eu.machinewitness/archive",
+    "eu.novamx/public",
+    "free.clipart/mcp",
+    "host.beacon.worker.slatetern/previews",
+    "io.github.Ahmedmkarrar/simpleverifier",
+    "io.github.AnshumanAtrey/company-contact-list",
+    "io.github.BigBoyWeazle/mailmoose",
+    "io.github.Br0ski777/email-finder",
+    "io.github.Burapa-J/apexsignal-b2b-mcp-suite",
+    "io.github.CloudCorpRecords/answerscope",
+    "io.github.CollinJ0/vendorcheck",
+    "io.github.CyberMax-tools/creative-commons-images",
+    "io.github.DataLeadsPRO/company-enrichment",
+    "io.github.Dawaxwx/email-check",
+    "io.github.Evozim/domain-dnssec-trust-verifier-mcp",
+    "io.github.Fiction000/yomeru-mcp",
+    "io.github.GeminiGeorge22/email-verifier-mcp",
+    "io.github.HealthCheckEmail/mcp-server",
+    "io.github.Integrity-Os/deliverability-doctor",
+    "io.github.Joshuv-AI/tower-of-babel",
+    "io.github.MagzhanSan/snowleo-risk",
+    "io.github.MatchKraft/matchkraft-mcp",
+    "io.github.NELPROINC/nel-veil",
+    "io.github.Radarbg/bulk-website-contacts",
+    "io.github.Radarbg/disposable-email-check",
+    "io.github.Radarbg/ssl-certificate-check",
+    "io.github.SandeepAi369/searchwala",
+    "io.github.TaroSchenker/tarot-card-data",
+    "io.github.TudorLane/tudorlane-monitors-watches",
+    "io.github.addshoppers/minty-mcp",
+    "io.github.addychang/miniurl",
+    "io.github.aiispower/easyserp",
+    "io.github.aiterra-il/israel-mcp",
+    "io.github.akshaycu777-ui/bouncelens-email-check",
+    "io.github.aloth/cred-1",
+    "io.github.andacuzel/citehound",
+    "io.github.apifymcpfactory-droid/career-site-posting-index",
+    "io.github.apifymcpfactory-droid/google-search-position-review",
+    "io.github.biome-venture/apify-b2b-workflows",
+    "io.github.bkeller-research/google-ads-transparency-center",
+    "io.github.bkeller-research/google-play-app-check",
+    "io.github.bkeller-research/hiring-signal-check",
+    "io.github.chtwebllc/counterparty-check",
+    "io.github.cognesian/rgpd-asset-check",
+    "io.github.cyanheads/interpro-mcp-server",
+    "io.github.danielhagever/career-site-jobs",
+    "io.github.deepakshe/youtube-channel-sponsor-email-lead-finder-mcp-api",
+    "io.github.disclose/lookup-disclose-io",
+    "io.github.dlove-png/price-point-plus",
+    "io.github.ebi-wp/ebisearch-mcp",
+    "io.github.findemailapi/findemailapi-mcp",
+    "io.github.firebearss/korean-shop-business-check",
+    "io.github.forgemeshlabs/library-mcp",
+    "io.github.futurebets/placement-api",
+    "io.github.fxjima/shopify-woocommerce-store-intelligence",
+    "io.github.gridinsoft/inspector",
+    "io.github.hernaninverso/eleion-scanner-mcp",
+    "io.github.james-robson/push-realm",
+    "io.github.jbobbink/glippy-mcp",
+    "io.github.johnnywon/plaramail",
+    "io.github.kriton-dev/dns-and-email-auth",
+    "io.github.mcp-dir/detran_mg_reg_intencao_venda-mcp",
+    "io.github.mrfentmen/dnstwister-mcp",
+    "io.github.mrfentmen/interpro-mcp",
+    "io.github.mrfentmen/poetrydb-mcp",
+    "io.github.mrfentmen/wikisource-mcp",
+    "io.github.muammar-yacoob/bottled",
+    "io.github.nerdydata/mcp",
+    "io.github.openIE-dev/commons-scholar",
+    "io.github.pagecraftAPI/lead-contact-enricher",
+    "io.github.parnasheps-eng/dark-search-protocol",
+    "io.github.pcp183/email-verify",
+    "io.github.physics-star-cat/databutler-provenance",
+    "io.github.pubsign/pubsign",
+    "io.github.pucilpet/linkcensus-mcp",
+    "io.github.qiaoxutaoa-sketch/donecove-b2b-saas-enricher-mcp",
+    "io.github.richelo/isitdisposable-mcp",
+    "io.github.saravanaspar/zevuki-connect",
+    "io.github.scott2121/bookstore4agents",
+    "io.github.seanpark1222/edgeradar-b2b-battlecard-pricing-monitor",
+    "io.github.serkandrgn/glympt",
+    "io.github.serper-live/serper-live-mcp",
+    "io.github.shawmena-dotcom/creative-commons-images",
+    "io.github.siopenany/ai-search-visibility-mcp",
+    "io.github.snowtimber/serp-cloud",
+    "io.github.sumitrmardy/website-contact-finder",
+    "io.github.theluckystrike/backlink-checker",
+    "io.github.troyhunt/hibp",
+    "io.github.vmoranv/jshookmcp",
+    "io.github.w0h1v/shodan",
+    "io.github.winters-works-co/bulk-email-verifier",
+    "io.github.wrenfielddata/seo-data",
+    "io.github.xinxinhenaixin/emailfinder-mcp",
+    "io.github.yasaiiko/vetto",
+    "io.github.yun87457-web/google-ads-transparency-mcp",
+    "io.github.yvonne-chow/htmlpub-mcp",
+    "io.ihateemail/ihateemail",
+    "io.phishdestroy/cti",
+    "io.scalably/hunter-mcp",
+    "io.webz/news-search",
+    "net.flowmails/mcp",
+    "nz.tier1.mcp/it-assessment",
+    "org.codethrift/codethrift",
+    "org.inboxsetup/email-dns-checker",
+    "org.seasr/quote-checker",
+    "pl.naczarter/charter",
+    "sh.logoapi/logos",
+    "sh.surge.pulseworks-geo-kit/orgpulse-mcp",
+    "site.chatgpt.vocaotri789.lastwin-replay/companies",
+    "to.lotsmail/lotsmail",
+    "uk.co.amivulnerable/website-check",
+    "uk.co.theemailagency/email-marketing",
+    "uk.tcp123/m365-tenant-lookup",
+    "us.mehyar/mailposture",
+    "work.agentexchange/bot-town"
+  ]
+}

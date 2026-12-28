@@ -24,6 +24,9 @@ def splitter(fmt):
             _, separator, rest = line.partition(b"\t")
             domain = rest.partition(b"\t")[0].rstrip(b"\r\n") if separator else b""
             tld, _, label = domain.partition(b".")
+            if b"." in label:
+                reversed_suffix, _, label = domain.rpartition(b".")
+                tld = b".".join(reversed(reversed_suffix.split(b".")))
             return label, tld
         return parse
     if fmt in {"rank_csv", "majestic"}:

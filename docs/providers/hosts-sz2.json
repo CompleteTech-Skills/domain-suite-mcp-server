@@ -1,0 +1,293 @@
+[
+  {
+    "id": "resellbiz",
+    "operator": "Resell.biz",
+    "aliases": [
+      "Stargate/UK2 reseller account",
+      "cp.us2.net"
+    ],
+    "upstream": "logicboxes",
+    "links": [
+      "https://cp.us2.net/kb/answer/753",
+      "https://docs.whmcs.com/9-0/domains/domain-registrar-modules/stargate/",
+      "https://cp.us2.net/kb/answer/751",
+      "https://cp.us2.net/kb/answer/750",
+      "https://cp.us2.net/kb/answer/764",
+      "https://cp.us2.net/kb/answer/1427",
+      "https://cp.us2.net/kb/answer/1948",
+      "https://cp.us2.net/kb/answer/1085",
+      "https://manage.resellerclub.com/kb/answer/1029",
+      "https://manage.resellerclub.com/kb/node/1918"
+    ],
+    "checked": "2026-12-27",
+    "operation": "GET domains/available, domains/idn-available, domains/v5/suggest-names, domains/premium/available, products/reseller-cost-price. Version unknown except v5 suggestions.",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Account products. Limited estimate map using the shared KB 1918 product keys. No third-level .name.",
+    "idn": "Punycode, explicit language required for IDN checks. Registry-specific script restrictions.",
+    "evidence": "Point-in-time LogicBoxes registry status. Upstream cache duration unknown. Price list cached in process up to one hour, premium inventory separate from registrations.",
+    "auth": "Reseller account, user ID, API key and allowlisted egress IP. Optional IDN language setting.",
+    "env": [
+      "RESELLBIZ_USER_ID",
+      "RESELLBIZ_API_KEY",
+      "RESELLBIZ_IDN_LANGUAGE"
+    ],
+    "fees": "unknown",
+    "quotas": "Shared API allows 5 strings for Donuts groups, 15 for CA and one UK name for rights checks. Local checks split by suffix and language.",
+    "batchSize": 5,
+    "restrictions": "Do not log URLs. Credentials are query parameters. Respect platform and registry limits, including parallel use outside this service.",
+    "sandbox": "test.httpapi.com with a dedicated demo account. Not wired.",
+    "paths": [
+      "src/providers/hosts-sz2.ts",
+      "src/providers/resellers/logicboxes.ts"
+    ],
+    "tests": [
+      "tests/hosts-sz2.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The Resell.biz developer KB links explicit HTTP API commands and lookup host. The branded account has its own pricing, with the reseller tariff request and product keys defined in shared HTTP API references.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "startreseller",
+    "operator": "Startreseller",
+    "aliases": [
+      "Worldwide Domain Registry Limited reseller program"
+    ],
+    "upstream": "logicboxes",
+    "links": [
+      "https://www.startreseller.com/api-documentation",
+      "https://www.startreseller.com/api-documentation/domains",
+      "https://www.startreseller.com/api-documentation/billing-and-orders",
+      "https://www.startreseller.com/about",
+      "https://cp.us2.net/kb/answer/764",
+      "https://cp.us2.net/kb/answer/1427",
+      "https://cp.us2.net/kb/answer/1948",
+      "https://cp.us2.net/kb/answer/1085",
+      "https://manage.resellerclub.com/kb/answer/1029",
+      "https://manage.resellerclub.com/kb/node/1918"
+    ],
+    "checked": "2026-12-27",
+    "operation": "GET domains/available, domains/idn-available, domains/v5/suggest-names, domains/premium/available, products/reseller-cost-price. Version unknown except v5 suggestions.",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Account products. Limited estimate map using the shared KB 1918 product keys. No third-level .name.",
+    "idn": "Punycode, explicit language required for IDN checks. Registry-specific script restrictions.",
+    "evidence": "Point-in-time LogicBoxes registry status. Upstream cache duration unknown. Price list cached in process up to one hour, premium inventory separate from registrations.",
+    "auth": "Reseller account, user ID, API key and allowlisted egress IP. Optional IDN language setting.",
+    "env": [
+      "STARTRESELLER_USER_ID",
+      "STARTRESELLER_API_KEY",
+      "STARTRESELLER_IDN_LANGUAGE"
+    ],
+    "fees": "API included with the reseller account for reasonable volumes. Account-specific product charges.",
+    "quotas": "Shared API allows 5 strings for Donuts groups, 15 for CA and one UK name for rights checks. Local checks split by suffix and language. Undisclosed platform limits. Excessive calls can block the IP for 24 hours or lead to account closure. Local cap of one concurrent job with 250 ms minimum interval.",
+    "batchSize": 5,
+    "restrictions": "Do not log URLs. Credentials are query parameters. Respect platform and registry limits, including parallel use outside this service.",
+    "sandbox": "test.httpapi.com with a dedicated demo account. Not wired.",
+    "paths": [
+      "src/providers/hosts-sz2.ts",
+      "src/providers/resellers/logicboxes.ts"
+    ],
+    "tests": [
+      "tests/hosts-sz2.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "First-party reseller docs specify httpapi.com for every operation, including name checks, and link to the shared KB command numbers. Separate access from the invitation-only direct wdregistry API.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "theregistrarcompany-oxxa",
+    "operator": "The Registrar Company B.V.",
+    "aliases": [
+      "IANA 1480"
+    ],
+    "upstream": "oxxa",
+    "links": [
+      "https://www.oxxa.com/storage/uploads/80ea6ecb-24f1-47f1-b0ba-4252286e30b7/OXXA.com---Overstappen-brochure-2025_web.pdf#page=4",
+      "https://www.oxxa.com/domeinnamen/api"
+    ],
+    "checked": "2026-12-27",
+    "operation": "OXXA reseller DOMAIN_CHECK and PRICECHECK v1.99",
+    "transport": "OXXA reseller HTTP API",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "See oxxa for availability and pricing contracts.",
+    "auth": "See oxxa",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "See oxxa",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "OXXA documents The Registrar Company as the white-label registrar profile for its resellers. The account and API are already represented by oxxa.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "tigertech-form",
+    "operator": "Tiger Technologies",
+    "aliases": [],
+    "upstream": "tigertech",
+    "links": [
+      "https://www.tigertech.net/search-for-names.shtml"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Web domain availability search, unversioned",
+    "transport": "Browser form",
+    "capabilities": [],
+    "tlds": ".com, .net, .org, .biz, .info, .us and .uk",
+    "idn": "unknown",
+    "evidence": "No supported machine-readable evidence in the cited UI. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The instructions describe an interactive registration input. No supported machine contract accompanies the form.",
+    "unblock": "Reconsider if a supported programmatic contract for this operation is published."
+  },
+  {
+    "id": "turkticaret-form",
+    "operator": "Turkticaret.Net",
+    "aliases": [],
+    "upstream": "turkticaret",
+    "links": [
+      "https://www.turkticaret.net/toplu-domain-sorgulama"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Toplu Domain Sorgulama, unversioned",
+    "transport": "Browser form",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No supported machine-readable evidence in the cited UI. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The multi-name workflow instructs users to enter comma-separated names into a website form. No API binding is published there.",
+    "unblock": "Reconsider if a supported programmatic contract for this operation is published."
+  },
+  {
+    "id": "ubilibet-form",
+    "operator": "Ubilibet",
+    "aliases": [],
+    "upstream": "ubilibet",
+    "links": [
+      "https://www.ubilibet.com/es/disponibilidad-de-dominios/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Disponibilidad de dominios guide, unversioned",
+    "transport": "Browser form",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No supported machine-readable evidence in the cited UI. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The guide recommends using a registrar search bar and illustrates Nominalia. It provides no callable availability contract.",
+    "unblock": "Reconsider if a supported programmatic contract for this operation is published."
+  },
+  {
+    "id": "umdomain-form",
+    "operator": "UM Domains",
+    "aliases": [],
+    "upstream": "umdomain",
+    "links": [
+      "https://www.umdomain.com/help/13.html",
+      "https://www.umdomain.com/site/help_article.do?id=39"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Web registration and marketplace listing guide, unversioned",
+    "transport": "Browser form",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No supported machine-readable evidence in the cited UI. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Chinese guides describe the interactive order and fixed-price listing workflows. No supported search contract or resale feed is published there.",
+    "unblock": "Reconsider if a supported programmatic contract for this operation is published."
+  },
+  {
+    "id": "vm-com-form",
+    "operator": "VM.com",
+    "aliases": [],
+    "upstream": "vm-com",
+    "links": [
+      "https://docs.vm.com/guide/registration"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registration guide, unversioned",
+    "transport": "Browser form",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No supported machine-readable evidence in the cited UI. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The vendor guide instructs users to enter a domain and click Search. It does not document a machine-readable interface.",
+    "unblock": "Reconsider if a supported programmatic contract for this operation is published."
+  }
+]

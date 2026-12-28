@@ -1,0 +1,1537 @@
+[
+  {
+    "id": "bulksearch",
+    "operator": "bulksearch.domains",
+    "aliases": [
+      "bulksearch.domains MCP"
+    ],
+    "upstream": "bulksearch",
+    "links": [
+      "https://bulksearch.domains/docs/reference/search",
+      "https://bulksearch.domains/api",
+      "https://bulksearch.domains/docs/methodology"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 POST /check and /names",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "tlds": "906 open extensions advertised at review, includes compound extensions",
+    "idn": "unknown",
+    "evidence": "Registration index from zone files, lists, DNS and WHOIS, rebuilt hourly with changes applied about every minute. Indexed suggestions and checks never confirm availability.",
+    "auth": "Public or optional bearer key",
+    "env": [
+      "BULKSEARCH_API_KEY"
+    ],
+    "fees": "Anonymous or free key for non-commercial work. Commercial use requires a paid plan.",
+    "quotas": "Without a key 30 calls/min and 10,000 names/day per IP. One free key permits 1M checks/month. Adapter retains anonymous caps.",
+    "batchSize": 1000,
+    "restrictions": "One name and the requested extensions for /names. Index is not a registry. Only use where the plan permits.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/indirect.ts",
+      "src/providers/indirect/shared.ts"
+    ],
+    "tests": [
+      "tests/indirect.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Published public bulk and extension-expansion contracts.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "lemon-domains",
+    "operator": "Lemon Domains",
+    "aliases": [
+      "lemon-domains CLI",
+      "Lemon Domains MCP"
+    ],
+    "upstream": "lemon-domains",
+    "links": [
+      "https://docs.lemon.domains/docs/free-api",
+      "https://docs.lemon.domains/llms.txt",
+      "https://www.npmjs.com/package/lemon-domains/v/1.2.0"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Free GET /api/tools/availability or authenticated v1 POST /availability, CLI 1.2.0 commands.json and bin/lemon.js",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "tlds": "Registry coverage varies. Full names and explicit TLD lists supported.",
+    "idn": "unknown",
+    "evidence": "Shared RDAP or WHOIS answers cached for up to 15 minutes when free and a day when taken. Both remain indirect.",
+    "auth": "Public, optional REST bearer token for authenticated variants and word transformations",
+    "env": [
+      "LEMON_DOMAINS_TOKEN"
+    ],
+    "fees": "Free tools. Account costs unknown.",
+    "quotas": "Public batch 25, authenticated 50 and 10,000 checks/account/day. Adapter caps batches at 25.",
+    "batchSize": 25,
+    "restrictions": "Private names appear in free-mode URLs. Authenticated suggestions request plural and domain-hack variants for at most ten extensions.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/indirect.ts",
+      "src/providers/indirect/shared.ts"
+    ],
+    "tests": [
+      "tests/indirect.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Official CLI documents row identity and the public and private routes.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "dotsweep",
+    "operator": "dotsweep",
+    "aliases": [
+      "check_domains",
+      "dotsweep MCP"
+    ],
+    "upstream": "dotsweep",
+    "links": [
+      "https://dotsweep.com/docs",
+      "https://dotsweep.com/llms.txt",
+      "https://github.com/stanmaygo/dotsweep"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Unversioned POST /check and GET /whois/{domain}",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate",
+      "resale"
+    ],
+    "tlds": "RDAP and WHOIS extensions. Closed brands reported separately.",
+    "idn": "A-label input and output",
+    "evidence": "RDAP, WHOIS, DNS or cached results. Estimate is standard TLD pricing from registrar catalogs. WHOIS indicates possible resale, not seller confirmation.",
+    "auth": "Public",
+    "env": [],
+    "fees": "Free",
+    "quotas": "120 requests/minute. Batch limit 10.",
+    "batchSize": 10,
+    "restrictions": "Exact-name resale only. No affiliate links, no redirects. Only explicit registered results from certain RDAP/WHOIS checks count as registration.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/indirect.ts",
+      "src/providers/indirect/shared.ts"
+    ],
+    "tests": [
+      "tests/indirect.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "One batch yields per-name evidence and TLD estimates. A separate WHOIS route supplies sale signals.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "enczone",
+    "operator": "EncZone",
+    "aliases": [],
+    "upstream": "enczone",
+    "links": [
+      "https://www.enczone.com/api_docs.php"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Unversioned GET /api_whois.php",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "estimate"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Reported real-time WHOIS availability plus USD registration and renewal rates. Registry and premium coverage unknown.",
+    "auth": "Public",
+    "env": [],
+    "fees": "Free",
+    "quotas": "Fair use, numerical limit unknown. Local two-call cap.",
+    "batchSize": 1,
+    "restrictions": "One full domain. Names appear in URLs. No quoted term or premium amount.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/indirect.ts",
+      "src/providers/indirect/shared.ts"
+    ],
+    "tests": [
+      "tests/indirect.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Public documented single-domain contract. Prices returned even for taken names are estimates.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "bulksearch-dropping",
+    "operator": "bulksearch.domains",
+    "aliases": [
+      "Expiring & Dropping Domains"
+    ],
+    "upstream": "bulksearch",
+    "links": [
+      "https://bulksearch.domains/docs/reference/data",
+      "https://bulksearch.domains/data/dropping"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 GET /data/dropping",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "resale"
+    ],
+    "tlds": "Extension access determined by subscription",
+    "idn": "unknown",
+    "evidence": "Daily snapshot of redemption, pending-delete or held inventory. Release is uncertain.",
+    "auth": "Bearer key with Expiring & Dropping subscription",
+    "env": [
+      "BULKSEARCH_API_KEY"
+    ],
+    "fees": "Paid feed subscription",
+    "quotas": "Up to 10,000 rows per page. Adapter scans at most 1,000 from one page.",
+    "batchSize": 1,
+    "restrictions": "Dedicated feed entitlement. Keyword filter applied locally to newest first page only. No seller price or guaranteed release date.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/indirect.ts",
+      "src/providers/indirect/shared.ts"
+    ],
+    "tests": [
+      "tests/indirect.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Separate operator opt-in for a licensed feed. Shared upstream with the public index.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "botoi",
+    "operator": "Botoi",
+    "aliases": [],
+    "upstream": "rdap",
+    "links": [
+      "https://botoi.com/blog/domain-availability-check-api/",
+      "https://botoi.com/pt/blog/domain-availability-check-api/",
+      "https://botoi.com/pricing/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 POST /domain/availability",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "RDAP-enabled extensions",
+    "idn": "unknown",
+    "evidence": "RDAP registration boolean. Cache age unknown. A negative cannot prove availability.",
+    "auth": "Anonymous in development. Optional bearer key for production.",
+    "env": [
+      "BOTOI_API_KEY"
+    ],
+    "fees": "Anonymous and free account tiers, paid daily quota upgrades. Requests over quota return 429.",
+    "quotas": "Anonymous tier 5 requests/minute, 100 requests/day per IP. Local limits also apply to keys.",
+    "batchSize": 1,
+    "restrictions": "Development and demo use anonymously. Use a key in production.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/indirect.ts",
+      "src/providers/indirect/shared.ts"
+    ],
+    "tests": [
+      "tests/indirect.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "First-party example identifies request and status envelope.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "interweb",
+    "operator": "Interweb Angola",
+    "aliases": [
+      "Interweb.ao"
+    ],
+    "upstream": "interweb",
+    "links": [
+      "https://docs.interweb.ao/whois/",
+      "https://docs.interweb.ao/en/domains/",
+      "https://docs.interweb.ao/openapi.json",
+      "https://docs.interweb.ao/en/authentication/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 GET /whois, /whois/{domain}, /domains/availability, /catalog/tlds",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "suggest"
+    ],
+    "tlds": "Interweb catalog including .ao and .mz. Unsupported extensions flagged in batches.",
+    "idn": "unknown",
+    "evidence": "Public batch WHOIS includes a timestamp and one-year reference price. Authenticated single checks include account-specific term prices. Registry provenance not specified, so affirmative checks remain inconclusive.",
+    "auth": "Free WHOIS. Optional production bearer key with domains:read and catalog:read.",
+    "env": [
+      "INTERWEB_API_KEY"
+    ],
+    "fees": "Public WHOIS free. Account fees unknown. Currency as supplied, typically AOA.",
+    "quotas": "60 names/hour/IP public, 1,000/hour keyed, 10,000/hour resellers. Account domain checks 30/minute. Adapter also enforces 30 requests/minute.",
+    "batchSize": 10,
+    "restrictions": "Adapter retains public limits and uses production mode with keys. Up to four WHOIS alternatives per seed. Only domain-bearing objects accepted. Ask for a quote on quote_required names.",
+    "sandbox": "Separate sandbox keys supported by operator. Adapter requests production only.",
+    "paths": [
+      "src/providers/indirect.ts",
+      "src/providers/indirect/shared.ts",
+      "src/providers/indirect/interweb.ts"
+    ],
+    "tests": [
+      "tests/indirect.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Documented batch WHOIS, single account check and extension catalog have distinct pricing and status semantics.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "searchwire",
+    "operator": "Searchwire",
+    "aliases": [
+      "Searchwire SEO MCP check_domains"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://searchwire.dev/rdap-lookup"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 POST /domains/check?fresh=1",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "IANA RDAP bootstrap with WHOIS fallback",
+    "idn": "unknown",
+    "evidence": "Requests a fresh lookup. Uncached registry registrations can establish taken status. Missing records remain inconclusive.",
+    "auth": "Public",
+    "env": [],
+    "fees": "Free",
+    "quotas": "20 requests per day per IP, up to 50 names each",
+    "batchSize": 50,
+    "restrictions": "By default registered answers can be cached a day, absent answers an hour. No availability confirmation from either.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/indirect.ts",
+      "src/providers/indirect/shared.ts"
+    ],
+    "tests": [
+      "tests/indirect.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Free documented JSON route with per-item cache metadata.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "monwhois",
+    "operator": "MonWhois",
+    "aliases": [
+      "MonWhois MCP"
+    ],
+    "upstream": "monwhois",
+    "links": [
+      "https://monwhois.fr/api",
+      "https://monwhois.fr/api/v1/openapi.json",
+      "https://monwhois.fr/en/api"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 GET /domaine/{nom}?actualiser=1",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Registry and WHOIS coverage unknown. Separate availability matrix advertises 14 extensions.",
+    "idn": "unknown",
+    "evidence": "Timestamped RDAP/WHOIS report. Only fresh uncached registrations count as taken.",
+    "auth": "Free account and bearer key",
+    "env": [
+      "MONWHOIS_API_KEY"
+    ],
+    "fees": "Free",
+    "quotas": "1,000 calls/day, 100 new collections/day and 60 requests/minute per key",
+    "batchSize": 1,
+    "restrictions": "Fair use. Adapter asks for fresh records and caps at two calls per request. Discards hosting and personal data.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/indirect.ts",
+      "src/providers/indirect/shared.ts"
+    ],
+    "tests": [
+      "tests/indirect.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The full report documents registration fields. The alternate /disponibilite/{nom} returns an unspecified object in OpenAPI.",
+    "unblock": "To add the extension matrix, obtain an official per-extension result example or schema."
+  },
+  {
+    "id": "rapidapi-helenis",
+    "operator": "Helenis API",
+    "aliases": [
+      "Helenis Domain Availability API",
+      "Helenis Apify Actor"
+    ],
+    "upstream": "helenis",
+    "links": [
+      "https://helenis-api.com/docs/domain",
+      "https://helenis-api.com/apis/domain/",
+      "https://helenis-api.com/blog/domain-availability-api-whois-lookup-python",
+      "https://rapidapi.com/helenis-api-helenis-api-data/api/domain-availability-whois-lookup-rdap/pricing"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 POST /domain/availability/bulk, GET /domain/check",
+    "transport": "RapidAPI HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "tlds": "Up to 20 extensions on /check. Registry coverage varies by protocol.",
+    "idn": "unknown",
+    "evidence": "RDAP, WHOIS or DNS fallback. Only registration records count as taken. Availability and DNS signals are inconclusive.",
+    "auth": "RapidAPI key with Helenis subscription via X-RapidAPI-Key and fixed host",
+    "env": [
+      "HELENIS_RAPIDAPI_KEY"
+    ],
+    "fees": "One credit per domain or extension except unknowns. Paid overage applies on some plans.",
+    "quotas": "BASIC 10 credits/day. Body limit 50 names. Adapter requests at most five extensions for suggestions.",
+    "batchSize": 50,
+    "restrictions": "One invalid name can reject the batch. Account must allow costs for all names in each batch.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/indirect.ts",
+      "src/providers/indirect/shared.ts",
+      "src/providers/indirect/marketplace.ts"
+    ],
+    "tests": [
+      "tests/indirect.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Publisher documentation verified the marketplace host, billing, authentication and per-name response.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "impakt",
+    "operator": "Impakt Plughub",
+    "aliases": [
+      "Plughub Domain and Email Toolkit demo"
+    ],
+    "upstream": "impakt",
+    "links": [
+      "https://impakt.dev/plughub/apis/domain-email-toolkit/",
+      "https://impakt.dev/plughub/apis/domain-availability-rdap/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Unversioned GET /domains/availability, public demo",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "RDAP or DNS fallback",
+    "idn": "unknown",
+    "evidence": "Timestamped RDAP and DNS status. DNS-only results are inconclusive.",
+    "auth": "No key on demo host",
+    "env": [],
+    "fees": "Free demo shared daily service budget",
+    "quotas": "5 requests per address per day. Single row per call.",
+    "batchSize": 1,
+    "restrictions": "Explicit domain only. No batch or bulk CLI usage on demo.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/indirect.ts",
+      "src/providers/indirect/shared.ts",
+      "src/providers/indirect/marketplace.ts"
+    ],
+    "tests": [
+      "tests/indirect.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Keyless single lookup uses a different public hostname and limit from the marketplace.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "impakt-rapidapi",
+    "operator": "Impakt Plughub",
+    "aliases": [
+      "Domain and Email Toolkit RapidAPI",
+      "mauve_bunch/domain-availability-rdap"
+    ],
+    "upstream": "impakt",
+    "links": [
+      "https://impakt.dev/plughub/apis/domain-email-toolkit/",
+      "https://impakt.dev/plughub/apis/domain-availability-rdap/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Unversioned GET /domains/availability with domains or names and tlds",
+    "transport": "RapidAPI HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "tlds": "RDAP with DNS fallback. Extension lists capped at ten.",
+    "idn": "unknown",
+    "evidence": "Timestamped RDAP or DNS status. Only recent RDAP registration counts as registered.",
+    "auth": "RapidAPI key subscribed to the Domain and Email Toolkit via X-RapidAPI-Key and fixed host",
+    "env": [
+      "IMPAKT_RAPIDAPI_KEY"
+    ],
+    "fees": "Free BASIC tier. Paid plans list $0.035 overage per request.",
+    "quotas": "BASIC 10 calls/month. Up to 12 names per call.",
+    "batchSize": 12,
+    "restrictions": "No per-customer details requested. Capped at three requests per tool.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/indirect.ts",
+      "src/providers/indirect/shared.ts",
+      "src/providers/indirect/marketplace.ts"
+    ],
+    "tests": [
+      "tests/indirect.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Separate opt-in for the RapidAPI contract adds multi-name and extension-search capabilities.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "whoisxml",
+    "operator": "WhoisXML API",
+    "aliases": [
+      "WhoisXML Domain Availability API",
+      "Domains & Subdomains Discovery API",
+      "io.github.whois-api-llc/mcp-whoisxmlapi"
+    ],
+    "upstream": "whoisxml",
+    "links": [
+      "https://domain-availability.whoisxmlapi.com/api/documentation/making-requests",
+      "https://domain-availability.whoisxmlapi.com/api/documentation/output-format",
+      "https://domains-subdomains-discovery.whoisxmlapi.com/api/documentation/making-requests",
+      "https://domains-subdomains-discovery.whoisxmlapi.com/api/documentation/output-format",
+      "https://mcp.whoisxmlapi.com/tools"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain Availability v1 GET and Domains & Subdomains Discovery v2 POST",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "suggest"
+    ],
+    "tlds": "RDAP and WHOIS coverage varies by TLD",
+    "idn": "unknown",
+    "evidence": "DNS_AND_WHOIS performs existence checks using DNS and automatic WHOIS/RDAP fallback. Discovery searches an index. Neither is registry confirmation.",
+    "auth": "WhoisXML API key and separate DA and DRS balances",
+    "env": [
+      "WHOISXML_API_KEY"
+    ],
+    "fees": "100 complimentary availability checks on signup. DA credits explicitly selected. One DRS credit for domain-only discovery.",
+    "quotas": "30 availability calls/second. Discovery returns up to 10,000 rows/page. Local cap three calls total.",
+    "batchSize": 1,
+    "restrictions": "Key is a query parameter for availability. One domain-only search page, no subdomain data, no automatic continuation.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/indirect.ts",
+      "src/providers/indirect/shared.ts",
+      "src/providers/indirect/metered.ts"
+    ],
+    "tests": [
+      "tests/indirect.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Current supported endpoints explicitly separate evidence checks and indexed discovery.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "whoisfreaks",
+    "operator": "WhoisFreaks",
+    "aliases": [
+      "io.github.WhoisFreaks/whoisfreaks-mcp-server"
+    ],
+    "upstream": "whoisfreaks",
+    "links": [
+      "https://whoisfreaks.com/documentation/domain-availability-api",
+      "https://whoisfreaks.com/products/domain-availability-api",
+      "https://whoisfreaks.com/documentation/api-rate-limiting",
+      "https://whoisfreaks.com/integrations/third-party/mcp-server"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v3.0 POST /domain/availability and GET with sug=true",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "tlds": "7,800+ TLDs and second-level domains advertised",
+    "idn": "unknown",
+    "evidence": "Live WHOIS. Lifecycle identifies registered and restricted names. Absence is not a check for registry restrictions.",
+    "auth": "Billing dashboard API key",
+    "env": [
+      "WHOISFREAKS_API_KEY"
+    ],
+    "fees": "500 signup credits. One credit per domain, plus one per five suggestions. The adapter requests five suggestions.",
+    "quotas": "Free plan 5 bulk and 10 single requests/minute. Adapter caps combined requests to five per minute, two per tool call.",
+    "batchSize": 100,
+    "restrictions": "Key in query string. Large batches may exceed local time limits. HTTP 206 may carry item-specific errors.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/indirect.ts",
+      "src/providers/indirect/shared.ts",
+      "src/providers/indirect/metered.ts"
+    ],
+    "tests": [
+      "tests/indirect.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Native unordered bulk checks and extension suggestions documented separately.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "fastly",
+    "operator": "Fastly",
+    "aliases": [
+      "Domain Research API",
+      "Domainr"
+    ],
+    "upstream": "fastly",
+    "links": [
+      "https://www.fastly.com/documentation/reference/api/domain-management/domain-research/",
+      "https://docs.fastly.com/products/domain-research-api",
+      "https://www.fastly.com/documentation/reference/api/",
+      "https://github.com/fastly/fastly-go/blob/main/docs/DomainResearchAPI.md",
+      "https://github.com/fastly/fastly-go/blob/main/docs/InlineResponse20016.md",
+      "https://domainr.com/docs/api/v2/status"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain Management v1 GET /tools/suggest and /tools/status (Precise and Estimated)",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Known zone database, subject to account coverage",
+    "idn": "Suggestion engine normalizes IDNs",
+    "evidence": "Default Precise uses a registry-level check. Only inactive by itself or undelegated inactive counts as available. Estimated status supplies aftermarket offers. Suggestions do not check availability.",
+    "auth": "Fastly-Key token on account with Domain Research enabled by superuser",
+    "env": [
+      "FASTLY_API_TOKEN"
+    ],
+    "fees": "Billable request classes for Suggest, Precise and Estimated status.",
+    "quotas": "One domain per status call. Provider runtime up to 30 seconds. Adapter caps calls at three and may time out sooner.",
+    "batchSize": 1,
+    "restrictions": "Use a full domain to search for resale offers. Fallback unknown or undelegated is inconclusive.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/indirect.ts",
+      "src/providers/indirect/shared.ts",
+      "src/providers/indirect/metered.ts"
+    ],
+    "tests": [
+      "tests/indirect.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Supported replacement for the deprecated Domainr v2 endpoints. The SDK documents top-level status and results models.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "whoxy",
+    "operator": "Whoxy",
+    "aliases": [],
+    "upstream": "whoxy",
+    "links": [
+      "https://www.whoxy.com/docs/live-whois-api/",
+      "https://www.whoxy.com/docs/reverse-whois-api/",
+      "https://www.whoxy.com/docs/credits-and-limits/",
+      "https://www.whoxy.com/docs/bulk-whois-lookups/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Unversioned GET with whois or reverse=whois and keyword",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "suggest"
+    ],
+    "tlds": "unknown",
+    "idn": "Punycode without trailing dot",
+    "evidence": "Live registry/registrar WHOIS for a name. Prefix keyword search from archive.",
+    "auth": "API key, separate Live WHOIS and Reverse WHOIS balances",
+    "env": [
+      "WHOXY_API_KEY"
+    ],
+    "fees": "One respective credit per successful lookup or page. Eligible business accounts start with 500 of each.",
+    "quotas": "1,000 requests/minute/IP across all services. Prefix results limited to first 100.",
+    "batchSize": 1,
+    "restrictions": "Server-side key in query. Only domain names are returned from keyword matching. No identity searches. Provider advises allowing 30 seconds, local deadline may expire earlier.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/indirect.ts",
+      "src/providers/indirect/shared.ts",
+      "src/providers/indirect/metered.ts"
+    ],
+    "tests": [
+      "tests/indirect.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Single checks and keyword-only domain archive search. Bulk guide loops over single requests.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "api-ninjas",
+    "operator": "API Ninjas",
+    "aliases": [],
+    "upstream": "api-ninjas",
+    "links": [
+      "https://api-ninjas.com/api/domain",
+      "https://api-ninjas.com/api/whois"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 GET /domain",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Free tier .com only. Other extensions require premium.",
+    "idn": "unknown",
+    "evidence": "Domain endpoint provides registration dates and registrar when taken. Exact upstream and data age unspecified.",
+    "auth": "X-Api-Key after signup",
+    "env": [
+      "API_NINJAS_KEY"
+    ],
+    "fees": "Free personal .com tier. Premium for commercial use or other extensions.",
+    "quotas": "Plan-dependent",
+    "batchSize": 1,
+    "restrictions": "Commercial work requires premium. Do not treat an available flag as a registry check.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/indirect.ts",
+      "src/providers/indirect/shared.ts",
+      "src/providers/indirect/metered.ts"
+    ],
+    "tests": [
+      "tests/indirect.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Explicit availability boolean and registration fields without requesting detailed ownership records.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "ip2whois",
+    "operator": "IP2WHOIS",
+    "aliases": [
+      "IP2WHOIS CLI",
+      "io.github.ip2whois/mcp-ip2whois"
+    ],
+    "upstream": "ip2whois",
+    "links": [
+      "https://www.ip2whois.com/developers-api",
+      "https://www.ip2whois.com/cli",
+      "https://github.com/ip2whois/mcp-ip2whois"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v2 GET domain WHOIS",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "1,221 TLDs and 634 ccTLDs per service documentation",
+    "idn": "unknown",
+    "evidence": "WHOIS domain and creation date only. Record age unknown.",
+    "auth": "License key via key query parameter",
+    "env": [
+      "IP2WHOIS_API_KEY"
+    ],
+    "fees": "Free allowance and paid plans",
+    "quotas": "500 lookups/month free",
+    "batchSize": 1,
+    "restrictions": "Only the registration evidence is used. No reverse searches or contact fields returned.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/indirect.ts",
+      "src/providers/indirect/shared.ts",
+      "src/providers/indirect/metered.ts"
+    ],
+    "tests": [
+      "tests/indirect.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Documented registration date on a successful exact WHOIS match.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "whoisjson",
+    "operator": "WhoisJSON",
+    "aliases": [
+      "@whoisjson/mcp-server",
+      "io.github.Whoisjson/mcp-server"
+    ],
+    "upstream": "whoisjson",
+    "links": [
+      "https://whoisjson.com/documentation",
+      "https://whoisjson.com/domain-availability-api",
+      "https://github.com/Whoisjson/mcp-server"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 GET /domain-availability",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "1,500+ TLDs and ccTLDs",
+    "idn": "unknown",
+    "evidence": "WHOIS/RDAP boolean with three-hour cache. Reported as indexed and inconclusive.",
+    "auth": "API key in Authorization TOKEN header",
+    "env": [
+      "WHOISJSON_API_KEY"
+    ],
+    "fees": "1,000 free requests/month shared across services. Paid plans. No double-credit refresh.",
+    "quotas": "20–900 requests/minute depending on plan. Adapter uses 20.",
+    "batchSize": 1,
+    "restrictions": "Shared quota. Optional MCP transport provides same service.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/indirect.ts",
+      "src/providers/indirect/shared.ts",
+      "src/providers/indirect/metered.ts"
+    ],
+    "tests": [
+      "tests/indirect.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Minimal response for a domain, independent of contact data.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "scrappa",
+    "operator": "Scrappa",
+    "aliases": [],
+    "upstream": "rdap",
+    "links": [
+      "https://scrappa.co/apis/domain-availability-api"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Unversioned GET /api/domains/availability",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "IANA RDAP bootstrap",
+    "idn": "Converts to Punycode",
+    "evidence": "Live RDAP. Exact registered result requires code 200. Probably available remains inconclusive.",
+    "auth": "X-API-KEY",
+    "env": [
+      "SCRAPPA_API_KEY"
+    ],
+    "fees": "One credit per check. 500 free credits/month.",
+    "quotas": "Plan-dependent",
+    "batchSize": 1,
+    "restrictions": "Shares the underlying RDAP evidence with direct registry lookups.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/indirect.ts",
+      "src/providers/indirect/shared.ts",
+      "src/providers/indirect/metered.ts"
+    ],
+    "tests": [
+      "tests/indirect.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Structured RDAP status and source with domain identity.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domaintools",
+    "operator": "DomainTools",
+    "aliases": [
+      "Parsed Domain RDAP"
+    ],
+    "upstream": "rdap",
+    "links": [
+      "https://docs.domaintools.com/api/lookups/parsed-rdap/",
+      "https://docs.domaintools.com/authentication/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 GET /{domain}/rdap/parsed/",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "RDAP-covered TLDs",
+    "idn": "unknown",
+    "evidence": "Most recent cached RDAP registration. Only matching domain records collected within the freshness window establish registration.",
+    "auth": "X-Api-Key with lookup access",
+    "env": [
+      "DOMAINTOOLS_API_KEY"
+    ],
+    "fees": "Contract-specific",
+    "quotas": "Account-specific. 503 may indicate service limit.",
+    "batchSize": 1,
+    "restrictions": "Discard records except domain, timestamp and source. A DomainTools 404 means no data.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/indirect.ts",
+      "src/providers/indirect/shared.ts",
+      "src/providers/indirect/metered.ts"
+    ],
+    "tests": [
+      "tests/indirect.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Current read API includes the domain record and the observation timestamp.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domainr-v2",
+    "operator": "Fastly",
+    "aliases": [
+      "Domainr RapidAPI"
+    ],
+    "upstream": "fastly",
+    "links": [
+      "https://domainr.com/docs/api/v2/status",
+      "https://www.fastly.com/documentation/reference/api/domain-management/domain-research/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Deprecated Domainr v2 status and search",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Original Domainr docs direct users to Fastly Domain Research, implemented as fastly.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domaintools-domain-search",
+    "operator": "DomainTools",
+    "aliases": [],
+    "upstream": "domaintools",
+    "links": [
+      "https://docs.domaintools.com/api/lookups/domain-search/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain Search v2",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Vendor marks the API deprecated and closed to new accounts. No legacy customer contract supplied.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "whoisxml-rapidapi",
+    "operator": "WhoisXML API",
+    "aliases": [],
+    "upstream": "whoisxml",
+    "links": [
+      "https://rapidapi.com/whoisapi/api/domain-availability/details",
+      "https://domain-availability.whoisxmlapi.com/api/documentation/making-requests"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain Availability via RapidAPI",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "Operator listing refers back to the same WhoisXML API contract.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "abstractapi",
+    "operator": "Abstract API",
+    "aliases": [],
+    "upstream": "unknown",
+    "links": [
+      "https://www.abstractapi.com/pricing",
+      "https://www.abstractapi.com/tools/domain-age-checker",
+      "https://www.abstractapi.com/api/company-enrichment"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain age website tool and company enrichment API",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Website age checker is not a documented domain availability API. The company service requires an existing company domain and returns company attributes.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "whose-domains",
+    "operator": "Whose.Domains",
+    "aliases": [],
+    "upstream": "unknown",
+    "links": [
+      "https://whose.domains/api-docs"
+    ],
+    "checked": "2026-12-27",
+    "operation": "POST /api/tools/bulk-search and GET /api/expiring-domains",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "X-API-Key mentioned for /api/v1 only",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "100 requests/day across keys on free account",
+    "batchSize": 100,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Public reference lists request fields and a generic data envelope but no per-name status or expiring rows. Eligibility of the unversioned tools routes with the new public keys is unclear.",
+    "unblock": "Obtain versioned access rules and a per-domain successful/partial result schema from Whose.Domains."
+  },
+  {
+    "id": "domainsdb",
+    "operator": "DomainsDB",
+    "aliases": [],
+    "upstream": "domains-index.com",
+    "links": [
+      "https://domainsdb.info/docs",
+      "https://github.com/sneg55/domainsdb.info-api",
+      "https://github.com/sneg55/domainsdb.info-api/blob/master/swagger.json",
+      "https://github.com/public-apis/public-apis/issues/4331"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registered domain keyword search",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Published older Swagger declares GET /search with query while the community catalog lists /v1/domains/search. The current developer site returned only a JavaScript shell. Could not verify current authorized contract.",
+    "unblock": "Verify the supported path, auth, response and limits in the vendor’s current rendered documentation or a published OpenAPI export."
+  },
+  {
+    "id": "whoisapi-net",
+    "operator": "WhoisAPI.net",
+    "aliases": [],
+    "upstream": "unknown",
+    "links": [
+      "https://whoisapi.net/domain-availability-api",
+      "https://whoisapi.net/docs/api-reference"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v2 GET /domain/{domain}/availability",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Bearer API token",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Product description mentions status values but no exact JSON fields. Direct retrieval of the primary page returned HTTP 404 during review.",
+    "unblock": "Obtain a current supported production reference and representative response schema from WhoisAPI.net."
+  },
+  {
+    "id": "arsenkin",
+    "operator": "ARSENKIN TOOLS",
+    "aliases": [],
+    "upstream": "unknown",
+    "links": [
+      "https://help.arsenkin.ru/api/mass-whois",
+      "https://arsenkin.ru/tools/whois/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "API tools_name=whois",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 500,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The bulk WHOIS task documents an input list but not a domain-result schema. Task submission would create an upstream job.",
+    "unblock": "Obtain per-domain output and a supported read-only check flow or permission for creating metered processing jobs."
+  },
+  {
+    "id": "taskcontrolfeng",
+    "operator": "taskcontrolfeng.com",
+    "aliases": [],
+    "upstream": "unknown",
+    "links": [
+      "https://taskcontrolfeng.com/api_docs.php"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Public API documentation lead",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Documentation could not be validated. TLS hostname mismatch on the publisher’s URL.",
+    "unblock": "Publisher must supply a working official domain with a valid TLS certificate and current API documentation."
+  },
+  {
+    "id": "rapidapi-layered",
+    "operator": "layered",
+    "aliases": [],
+    "upstream": "unknown",
+    "links": [
+      "https://rapidapi.com/layered-layered-default/api/domains-api/details"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domains API",
+    "transport": "RapidAPI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "RapidAPI account, subscription eligibility unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The public Domains API listing exposed no verifiable request and per-name result contract in the retrieved documentation.",
+    "unblock": "Obtain a supported publisher OpenAPI or equivalent reference, including the RapidAPI host, access limits and example responses."
+  },
+  {
+    "id": "rapidapi-stellarx",
+    "operator": "stellarx",
+    "aliases": [],
+    "upstream": "unknown",
+    "links": [
+      "https://rapidapi.com/stellarx-stellarx-default/api/bulk-domain-availability-checker2/pricing"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Bulk Domain Availability Checker",
+    "transport": "RapidAPI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "RapidAPI account, subscription eligibility unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The public Bulk Domain Availability Checker listing exposed no verifiable request and per-name result contract in the retrieved documentation.",
+    "unblock": "Obtain a supported publisher OpenAPI or equivalent reference, including the RapidAPI host, access limits and example responses."
+  },
+  {
+    "id": "rapidapi-symonegates",
+    "operator": "symonegates",
+    "aliases": [],
+    "upstream": "unknown",
+    "links": [
+      "https://rapidapi.com/SymoneGates/api/domain-whois-age-and-availability-lookup"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain WHOIS, Age and Availability Lookup",
+    "transport": "RapidAPI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "RapidAPI account, subscription eligibility unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The public Domain WHOIS, Age and Availability Lookup listing exposed no verifiable request and per-name result contract in the retrieved documentation.",
+    "unblock": "Obtain a supported publisher OpenAPI or equivalent reference, including the RapidAPI host, access limits and example responses."
+  },
+  {
+    "id": "rapidapi-openregistry",
+    "operator": "openregistry",
+    "aliases": [],
+    "upstream": "unknown",
+    "links": [
+      "https://rapidapi.com/openregistry/api/domain-lookup-rdap-whois-dns-spf-dmarc",
+      "https://apify.com/openregistry/domain-rdap-dns-lookup/api/openapi"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain Lookup",
+    "transport": "RapidAPI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "RapidAPI account, subscription eligibility unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The public Domain Lookup listing exposed no verifiable request and per-name result contract in the retrieved documentation. The Apify listing describes a different job-based interface.",
+    "unblock": "Obtain a supported publisher OpenAPI or equivalent reference, including the RapidAPI host, access limits and example responses."
+  },
+  {
+    "id": "rapidapi-steadyscrape",
+    "operator": "steadyscrape",
+    "aliases": [],
+    "upstream": "unknown",
+    "links": [
+      "https://rapidapi.com/steadyscrape/api/domain-rdap-lookup-whois-replacement-and-availability/details"
+    ],
+    "checked": "2026-12-27",
+    "operation": "RDAP Lookup and Availability",
+    "transport": "RapidAPI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "RapidAPI account, subscription eligibility unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The public RDAP Lookup and Availability listing exposed no verifiable request and per-name result contract in the retrieved documentation.",
+    "unblock": "Obtain a supported publisher OpenAPI or equivalent reference, including the RapidAPI host, access limits and example responses."
+  },
+  {
+    "id": "apify-mediapro-tools",
+    "operator": "mediapro-tools",
+    "aliases": [],
+    "upstream": "unknown",
+    "links": [
+      "https://apify.com/mediapro-tools/bulk-domain-availability-checker/api",
+      "https://docs.apify.com/api/v2/actors-runs-post"
+    ],
+    "checked": "2026-12-27",
+    "operation": "RDAP Names x TLDs",
+    "transport": "Apify Actor",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Apify account and token",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The documented callable starts a hosted Actor run and writes a remote dataset. No verified stateless contract was found for RDAP Names x TLDs.",
+    "unblock": "Obtain an official read-only endpoint and result contract without starting a stored Actor run."
+  },
+  {
+    "id": "apify-halhalha",
+    "operator": "halhalha",
+    "aliases": [],
+    "upstream": "unknown",
+    "links": [
+      "https://apify.com/halhalha/domain-check/api",
+      "https://docs.apify.com/api/v2/actors-runs-post"
+    ],
+    "checked": "2026-12-27",
+    "operation": "RDAP Names x TLDs",
+    "transport": "Apify Actor",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Apify account and token",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The documented callable starts a hosted Actor run and writes a remote dataset. No verified stateless contract was found for RDAP Names x TLDs.",
+    "unblock": "Obtain an official read-only endpoint and result contract without starting a stored Actor run."
+  },
+  {
+    "id": "apify-fabrikit",
+    "operator": "fabrikit",
+    "aliases": [],
+    "upstream": "unknown",
+    "links": [
+      "https://apify.com/fabrikit/domain-availability-checker/api/openapi",
+      "https://docs.apify.com/api/v2/actors-runs-post"
+    ],
+    "checked": "2026-12-27",
+    "operation": "RDAP with DNS fallback",
+    "transport": "Apify Actor",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Apify account and token",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The documented callable starts a hosted Actor run and writes a remote dataset. No verified stateless contract was found for RDAP with DNS fallback.",
+    "unblock": "Obtain an official read-only endpoint and result contract without starting a stored Actor run."
+  },
+  {
+    "id": "apify-chuchudachuchu",
+    "operator": "chuchudachuchu",
+    "aliases": [],
+    "upstream": "unknown",
+    "links": [
+      "https://apify.com/chuchudachuchu/domain-availability-checker/api",
+      "https://docs.apify.com/api/v2/actors-runs-post"
+    ],
+    "checked": "2026-12-27",
+    "operation": "RDAP/WHOIS and Name Ideas",
+    "transport": "Apify Actor",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Apify account and token",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The documented callable starts a hosted Actor run and writes a remote dataset. No verified stateless contract was found for RDAP/WHOIS and Name Ideas.",
+    "unblock": "Obtain an official read-only endpoint and result contract without starting a stored Actor run."
+  },
+  {
+    "id": "apify-tudorlane",
+    "operator": "tudorlane",
+    "aliases": [],
+    "upstream": "unknown",
+    "links": [
+      "https://apify.com/tudorlane/domain-availability/api",
+      "https://docs.apify.com/api/v2/actors-runs-post"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain Availability",
+    "transport": "Apify Actor",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Apify account and token",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The documented callable starts a hosted Actor run and writes a remote dataset. No verified stateless contract was found for Domain Availability.",
+    "unblock": "Obtain an official read-only endpoint and result contract without starting a stored Actor run."
+  },
+  {
+    "id": "apify-brasildados",
+    "operator": "brasildados",
+    "aliases": [],
+    "upstream": "unknown",
+    "links": [
+      "https://apify.com/brasildados/verificador-dominios-disponiveis-api",
+      "https://docs.apify.com/api/v2/actors-runs-post"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Verificador de domínios disponíveis",
+    "transport": "Apify Actor",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Apify account and token",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The documented callable starts a hosted Actor run and writes a remote dataset. No verified stateless contract was found for Verificador de domínios disponíveis.",
+    "unblock": "Obtain an official read-only endpoint and result contract without starting a stored Actor run."
+  },
+  {
+    "id": "apify-datagrit",
+    "operator": "datagrit",
+    "aliases": [],
+    "upstream": "unknown",
+    "links": [
+      "https://getdatagrit.github.io/domain-whois-rdap-lookup/",
+      "https://docs.apify.com/api/v2/actors-runs-post"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain WHOIS RDAP Lookup v0.2",
+    "transport": "Apify Actor",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Apify account and token",
+    "env": [],
+    "fees": "From USD 10/run plus usage",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The supported operation starts a billed Actor run with an exported dataset. No verified stateless check contract was found.",
+    "unblock": "Obtain an official read-only endpoint and result contract without starting a stored Actor run."
+  }
+]

@@ -1,0 +1,494 @@
+[
+  {
+    "id": "whc",
+    "operator": "Web Hosting Canada",
+    "aliases": [
+      "Hébergement Web Canada"
+    ],
+    "upstream": "whc",
+    "links": [
+      "https://napi.whc.ca/api-docs/",
+      "https://napi.whc.ca/api-docs/public-api.json",
+      "https://whc.ca/legal/api-terms-of-service",
+      "https://help.whc.ca/en/articles/756682-using-the-whc-domain-management-api-and-whmcs-registrar-module"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Public API 1.0.0 worldAuthorize, checkDomainAvailability, getDomainSuggestions and worldGetTldPricing",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "quote",
+      "estimate",
+      "suggest"
+    ],
+    "tlds": "WHC supported extensions. Bare suggestions default to .ca.",
+    "idn": "unknown",
+    "evidence": "Registry-backed query per explicit name. No local caching. Suggestions are unconfirmed. One-year account quotes only with known premium classification. Otherwise estimates.",
+    "auth": "WHC client in good standing. Accept API terms, enable access and configure IP allowlist. Client ID and API key exchanged for a bearer token per operation.",
+    "env": [
+      "WHC_CLIENT_ID",
+      "WHC_API_KEY"
+    ],
+    "fees": "Activation free. Lookup fees unknown. Provisioning charged separately.",
+    "quotas": "WHC fair-use limits apply. Numeric upstream thresholds unknown. Local 12 HTTP requests per minute, four per tool call. Suggestions allow 1–100, tool capped at 50.",
+    "batchSize": 1,
+    "restrictions": "WHC service provisioning for own account or customers only. No mass checks, harvesting, redistributing access or auction advantage. One explicit name per check. Suggestions require brief-sharing consent. No CLI screening.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosts-jn1.ts"
+    ],
+    "tests": [
+      "tests/hosts-jn1.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The official OpenAPI contract distinguishes registry failures from registered names, and standard, premium and unconfirmed pricing. Numeric account currency identifiers remain unranked. Prices exclude tax.",
+    "unblock": "Confirm the currency mapping with WHC before adding cross-provider rankings."
+  },
+  {
+    "id": "mxin",
+    "operator": "铭心の接口",
+    "aliases": [
+      "Mxin",
+      "api.mxin.moe"
+    ],
+    "upstream": "tencent-cloud+alibaba-cloud",
+    "links": [
+      "https://api.mxin.me/migration",
+      "https://api.mxin.me/api/docs",
+      "https://api.mxin.me/api/docs/detail/api/v1/domain/check"
+    ],
+    "checked": "2026-12-27",
+    "operation": "GET /api/v1/domain/check v1",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Alibaba Cloud and Tencent Cloud inventory. Exact list unknown.",
+    "idn": "Punycode response documented. Supported language set unknown.",
+    "evidence": "Indirect registrar aggregate, no registry assurance. Freshness unknown. Null best is inconclusive. No local caching.",
+    "auth": "No authorization parameter documented.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Unknown upstream rate and quota limits. One explicit lookup per invocation.",
+    "batchSize": 1,
+    "restrictions": "Single explicit name only. May disclose the name to both suppliers. No automated bulk permission verified.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosts-jn1.ts"
+    ],
+    "tests": [
+      "tests/hosts-jn1.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The current reference documents normalized domain, supplier lists, offers and a nullable best object indicating a registrable offer. The inner offer amount, currency and units are unspecified. No registration quote inferred.",
+    "unblock": "Request the per-offer field contract and pricing units before normalizing quotes."
+  },
+  {
+    "id": "knipp",
+    "operator": "Knipp Medien und Kommunikation GmbH",
+    "aliases": [
+      "Knipp DRS"
+    ],
+    "upstream": "knipp",
+    "links": [
+      "https://drs.knipp.de/domains/drs/docu/api.do",
+      "https://drs.knipp.de/domains/drs/docu/drs-payload.html",
+      "https://www.knipp.de/domains/p3"
+    ],
+    "checked": "2026-12-27",
+    "operation": "DRS Payload 2.0 domain.check with period.value=1 and period.unit=y",
+    "transport": "HTTPS POST, UTF-8 form with line-oriented key-value payload",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "DRS-supported registries identified by .TLD, including .com and .de. One registry per request.",
+    "idn": "Punycode supported. Some registries including Afilias and PIR require a language tag for IDNs.",
+    "evidence": "Real-time registry-specific DRS availability command. No local caching. Unstandardized reasons discarded. One-year creation, renewal and transfer totals if returned.",
+    "auth": "Authorized Knipp DRS client, customer ID, person ID and DRS any-time password (ATP).",
+    "env": [
+      "KNIPP_CUSTOMER_ID",
+      "KNIPP_PERSON_ID",
+      "KNIPP_ATP",
+      "KNIPP_IDN_LANGUAGE"
+    ],
+    "fees": "unknown",
+    "quotas": "Verisign maximum five domains per command. Nominet 5,000 commands per calendar day. Local cap five names per batch and 5,000 requests per rolling 24 hours across registries. Other quotas unknown.",
+    "batchSize": 5,
+    "restrictions": "Observe applicable registry access rights and quotas. No launch-phase or claims acceptance. CLI reserves at most one request per domain for mixed TLDs.",
+    "sandbox": "Knipp DRS Evaluation system documented. Production profile only, fixture-tested.",
+    "paths": [
+      "src/providers/hosts-jn1.ts",
+      "src/providers/hosts-jn1/knipp.ts"
+    ],
+    "tests": [
+      "tests/hosts-jn1.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The DRS specification supports registry-specific multi-name checks, claim flags and optional itemized charges. Nonstandard prices may be discounts or premiums. Suppress incomplete or mixed currency amounts.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "kenpai",
+    "operator": "Kenpai Technology Co., Ltd.",
+    "aliases": [
+      "垦派科技",
+      "IANA 4890"
+    ],
+    "upstream": "kenpai",
+    "links": [
+      "https://www.kenpai.com/cms/27401/",
+      "https://www.kenpai.com/batch.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registration API and batch inquiries, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": ".com, .cn and .net mentioned. Remaining scope unknown.",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Verified enterprise account and API key/secret application.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The vendor article describes API onboarding and registration fields. The separate batch search form supplies no supported availability command or response model.",
+    "unblock": "Obtain the enterprise API manual with availability operation, documented host, authentication and query limits."
+  },
+  {
+    "id": "knetreg",
+    "operator": "Knet Registrar Co., Ltd.",
+    "aliases": [
+      "瑞吉思.网址",
+      "Knet Registrar (Beijing) Co., Ltd.",
+      "IANA 3225",
+      "IANA 4583"
+    ],
+    "upstream": "knetreg",
+    "links": [
+      "https://knetreg.cn/help.shtml",
+      "https://xn--9pry4znmq.xn--ses554g/help.shtml"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Mode B domain registration partner API, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": ".网址",
+    "idn": "Chinese .网址 service. Wire format unknown.",
+    "evidence": "unknown",
+    "auth": "Partner agreement and channel approval.",
+    "env": [],
+    "fees": "Advance deposit required for partner enrollment. Query costs unknown.",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Partner policy includes restrictions on competing services. Verify applicability to multi-provider tools.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The reseller policy describes an API for partners with their own platforms. It does not specify a read-only availability operation or its wire contract.",
+    "unblock": "Obtain the Mode B partner manual and permission for read-only availability checks from the channel team."
+  },
+  {
+    "id": "mainreg",
+    "operator": "MainReg Inc.",
+    "aliases": [
+      "IANA 1917"
+    ],
+    "upstream": "mainreg",
+    "links": [
+      "https://my.mainreg.com/en/about-company",
+      "https://my.mainreg.com/en/additional-support",
+      "https://my.mainreg.com/en/domain-register"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller integration and domain selection, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "Optional integration support may be billed separately. Query fees unknown.",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "MainReg offers reseller services and API integration assistance but publishes no supported domain search command in the reviewed material.",
+    "unblock": "Request confirmation of a read-only search method, current reseller API documentation and supported quotas from MainReg."
+  },
+  {
+    "id": "maff-xz",
+    "operator": "MAFF Inc.",
+    "aliases": [
+      "XZ域名网",
+      "XZ.COM",
+      "IANA 817"
+    ],
+    "upstream": "maff-xz",
+    "links": [
+      "https://www.maff.com/",
+      "https://www.xz.com/auction/deldownloadlist",
+      "https://www.xz.com/user/serviceContract"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Dated expired and deleted inventory export, version unknown",
+    "transport": "TXT download",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Expiration inventory only. Dates do not establish current registration availability.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "No website automation. Check the account agreement and obtain written permission where required for reuse.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The download index describes dated TXT lists. No row format or permitted programmatic reuse contract was verified. Service agreement §5.1.3 restricts commercial reuse and sharing.",
+    "unblock": "Obtain an authorized export specification and permission for the intended local use before implementing a feed importer."
+  },
+  {
+    "id": "linkdata-rdap",
+    "operator": "LinkData",
+    "aliases": [
+      "IANA 3979"
+    ],
+    "upstream": "linkdata-rdap",
+    "links": [
+      "https://linkdata.com/legal/rdap-tos/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "RDAP domain query, version unknown",
+    "transport": "HTTPS RDAP",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "No automated, bulk or high-volume access.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Section 1 prohibits automated access to the documented RDAP service.",
+    "unblock": "Obtain specific written authorization from LinkData for automation and an approved access profile."
+  },
+  {
+    "id": "kh86-web",
+    "operator": "万商云集",
+    "aliases": [
+      "IANA 3869"
+    ],
+    "upstream": "kh86-web",
+    "links": [
+      "https://www.kh86.cn/domain.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain availability search, unversioned",
+    "transport": "Web UI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The cited interface is a browser search box. No supported machine contract appeared in the developer search.",
+    "unblock": "Revisit if the vendor publishes a supported read-only search interface."
+  },
+  {
+    "id": "lingmao-web",
+    "operator": "Xiamen Lingmao Digital Technology Co., Ltd.",
+    "aliases": [
+      "IANA 4584"
+    ],
+    "upstream": "lingmao-web",
+    "links": [
+      "https://www.lmkj.com/domain/batchCheck"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Multi-suffix bulk checker, unversioned",
+    "transport": "Web UI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Indexed documentation describes a browser form accepting prefixes and selecting up to five suffixes. No published machine protocol verified.",
+    "unblock": "Revisit if the vendor publishes a supported read-only search interface."
+  },
+  {
+    "id": "longming-web",
+    "operator": "Longming",
+    "aliases": [
+      "龙名网",
+      "IANA 3888",
+      "IANA 3961",
+      "IANA 3970"
+    ],
+    "upstream": "longming-web",
+    "links": [
+      "https://help.longming.com/detail/37"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain registration search, unversioned",
+    "transport": "Web UI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The official registration guide directs customers to search through a website account and select a name. No supported search API was identified.",
+    "unblock": "Revisit if the vendor publishes a supported read-only search interface."
+  },
+  {
+    "id": "loading-web",
+    "operator": "Grupo Loading Systems S.L.",
+    "aliases": [
+      "IANA 3853"
+    ],
+    "upstream": "loading-web",
+    "links": [
+      "https://www.loading.es/generador-dominios-ia/index.html",
+      "https://www.loading.es/dominios/registro-de-dominios/index.html",
+      "https://www.loading.es/resellers/index.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "AI suggestions and domain registration search, unversioned",
+    "transport": "Web UI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The generator documents entering a brief in the browser. Its registrar and reseller pages provide no machine interface for this operation.",
+    "unblock": "Revisit if the vendor publishes a supported read-only search interface."
+  },
+  {
+    "id": "landui-web",
+    "operator": "Yunnan Landui Cloud Computing Co., Ltd.",
+    "aliases": [
+      "IANA 4157"
+    ],
+    "upstream": "landui-web",
+    "links": [
+      "https://www.landui.com/help/show-613",
+      "https://api.landui.com/domain/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Single and batch domain search, unversioned",
+    "transport": "Web UI",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The registration guide documents the member interface. Even the indexed registration page on api.landui.com is a web form. No API contract verified.",
+    "unblock": "Revisit if the vendor publishes a supported read-only search interface."
+  },
+  {
+    "id": "maprilis-directory",
+    "operator": "April Sea Corporation Company Limited",
+    "aliases": [
+      "IANA 1475"
+    ],
+    "upstream": "maprilis-directory",
+    "links": [
+      "https://maprilis.net/policies.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Tiered registration directory access, unversioned",
+    "transport": "Manual email request",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Legitimate interest with named domains required.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The policy directs parties with a legitimate interest to submit access requests by email, outside automated domain discovery.",
+    "unblock": "Revisit if the vendor publishes a supported read-only search interface."
+  }
+]

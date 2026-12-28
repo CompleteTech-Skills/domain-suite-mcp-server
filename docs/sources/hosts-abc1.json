@@ -1,0 +1,641 @@
+{
+  "checked": "2026-12-27",
+  "scope": "ICANN second pass from 001.ca through allaccessdomains.com in docs/sources/icann-abc.json queuedAfterSearch. Skip 1api.net and alantron.com for repeat-ae. Match exact host to source=icann in docs/sources/directory-queue.jsonl. Numeric IDs and ICANN and IANA hashes are in the queue and docs/sources/directories.json.",
+  "deduplication": "29 host-level screenings, 34 IANA IDs. Decisions in docs/providers/hosts-abc1.json are at operation and account level. Retain separate Afriregister country accounts, tariffs and country-specific keys under one shared upstream. A shared RDAP base does not establish shared reseller contracts or automatic query rights. Directory and UI-only screenings below are follow-up leads, outside the catalog decision counts.",
+  "pagination": "One combined ranked web result set for each numbered query group. Fields titled linksReturned count title/URL heading pairs including duplicates, not unique sites. Follow official documentation and help links manually. Retried groups after a temporary search service rate limit. No API transactions, sessions, automated storefront access or provider lookups.",
+  "counts": {
+    "hosts": 29,
+    "ianaIds": 34,
+    "catalogRows": 8,
+    "implemented": 4,
+    "blocked": 3,
+    "excluded": 1,
+    "duplicate": 0,
+    "verifiedLive": 0,
+    "queryGroups": 31,
+    "searchQueries": 94
+  },
+  "searches": [
+    {
+      "group": 1,
+      "queries": [
+        "site:3dns.box check domain availability API registrar docs query pricing domains search",
+        "site:afriregister.com api domain availability integration reseller documentation whmcs",
+        "site:akky.mx API disponibilidad dominio documentación registrar revendedor registros API"
+      ],
+      "linksReturned": 13
+    },
+    {
+      "group": 2,
+      "queries": [
+        "\"3DNS\" get domain availability SDK docs API site:docs.3dns.box OR site:github.com OR site:npmjs.com",
+        "3dns domain bulk availability onchain APIs 3dns box get domain free api registration domains",
+        "site:3dns.box \"API\" domain reseller SDK availability domains check"
+      ],
+      "linksReturned": 18
+    },
+    {
+      "group": 3,
+      "queries": [
+        "\"Afriregister\" API documentation integration reseller whmcs API search domain availability",
+        "Akky mx revendedor API disponibilidad dominio registrar API negociación EPP",
+        "site:acens.com resellers API dominios consultar disponibilidad contratación API desarrolladores"
+      ],
+      "linksReturned": 15
+    },
+    {
+      "group": 4,
+      "queries": [
+        "site:acens.com API registro dominios disponibilidad distribuidores mayorista reventa",
+        "site:2imagen.net API dominios registro",
+        "site:alfena.com API dominios registro disponibilidad"
+      ],
+      "linksReturned": 15
+    },
+    {
+      "group": 5,
+      "queries": [
+        "site:001.ca domain registration API partners reseller developer documentation",
+        "site:007names.com API reseller whmcs domain registration availability"
+      ],
+      "linksReturned": 12
+    },
+    {
+      "group": 6,
+      "queries": [
+        "site:1198.cn 域名查询 注册接口 API 文档 代理接口",
+        "site:17domain.com API注册 代理 域名查询接口 开发文档",
+        "site:22net.com 域名 API 开放平台 代理接口 注册查询域名"
+      ],
+      "linksReturned": 12
+    },
+    {
+      "group": 7,
+      "queries": [
+        "\"17domain.com\" 域名 API 代理商 注册 接口 文档 合作查询",
+        "\"22.cn\" 爱名网 API 开放平台 域名查询 API 注册商 文档",
+        "\"22net.com\" api registration reseller domain API check documentation"
+      ],
+      "linksReturned": 18
+    },
+    {
+      "group": 8,
+      "queries": [
+        "site:51web.com 域名注册 API 域名查询 接口 代理 文档",
+        "site:55hl.com 代理 域名注册 API 域名查询 接口 在线文档",
+        "site:59.cn 域名注册 API 域名查询 接口 开放平台"
+      ],
+      "linksReturned": 12
+    },
+    {
+      "group": 9,
+      "queries": [
+        "site:55hl.com 互联先锋  江苏邦宁 网络 域名注册 API 代理接口 文档",
+        "site:72e.net 代理 域名注册 API 域名查询 接口 平台",
+        "site:8hy.hk 域名注册 API 域名查询 接口 代理商文档"
+      ],
+      "linksReturned": 12
+    },
+    {
+      "group": 10,
+      "queries": [
+        "site:agent.zdns.cn 域名查询 接口 开放平台 代理商 API 文档",
+        "site:aimi.com.cn 域名注册 API 开放平台 查询 开发 文档",
+        "site:51web.com \"接口\" API 注册域名 代理开发 接口文档"
+      ],
+      "linksReturned": 7
+    },
+    {
+      "group": 11,
+      "queries": [
+        "\"55hl.com\" 域名代理商 \"API\" 域名接口",
+        "\"8hy.hk\" 域名代理 \"接口\" API 服务商",
+        "\"agent.zdns.cn\" 域名 代理 API 服务 EPP 接口 说明"
+      ],
+      "linksReturned": 12
+    },
+    {
+      "group": 12,
+      "queries": [
+        "site:123-reg.co.uk support API developers domains reseller search check register API XML",
+        "site:123domain.eu domain registrar API Verfügbarkeit Domain Check Domains Schnittstelle Verfügbarkeitsprüfung API reseller",
+        "site:123domainrenewals.com domain registration reseller api"
+      ],
+      "linksReturned": 12
+    },
+    {
+      "group": 13,
+      "queries": [
+        "\"AIT Domains\" domain registration API reseller API registration integration check API support AIT domains",
+        "site:ait.com \"API\" domain reseller registration API integration"
+      ],
+      "linksReturned": 16
+    },
+    {
+      "group": 14,
+      "queries": [
+        "site:1800-website.com reseller domain registration API availability document",
+        "site:1st-for-domain-names.com reseller api domain registration availability",
+        "site:24x7domains.com reseller domain registration API availability developer",
+        "site:995discountdomains.com api domain registration registrar reseller check API"
+      ],
+      "linksReturned": 0
+    },
+    {
+      "group": 15,
+      "queries": [
+        "site:allaccessdomains.com domain registration API reseller registrar developer",
+        "site:addressontheweb.com registrar reseller API domain availability docs",
+        "site:active.domains reseller api domains available check registrar",
+        "site:ait.com domain reseller whmcs api domains registration availability XML check api"
+      ],
+      "linksReturned": 14
+    },
+    {
+      "group": 16,
+      "queries": [
+        "site:active.domains \"domaininfo\" Проверка домена зарегистрирован свободен ответ",
+        "site:active.domains \"WHOIS\" \"RDAP\" API домены ограничения ответы",
+        "\"my.active.domains\" \"domaininfo\" github"
+      ],
+      "linksReturned": 8
+    },
+    {
+      "group": 17,
+      "queries": [
+        "\"active.domains\" registrar wholesale domains API availability reseller \"Active.Domains\"",
+        "\"alfena.com\" domain registration availability API documentation registrar",
+        "\"allaccessdomains.com\" domain API check availability registrar"
+      ],
+      "linksReturned": 18
+    },
+    {
+      "group": 18,
+      "queries": [
+        "\"1800-website.com\" domains registration api",
+        "\"1st-for-domain-names.com\" API register reseller",
+        "\"24x7domains.com\" API reseller registration",
+        "\"995discountdomains.com\" registrar whmcs domain API registration documentation",
+        "\"addressontheweb.com\" API check domain availability registrar"
+      ],
+      "linksReturned": 17
+    },
+    {
+      "group": 19,
+      "queries": [
+        "site:active.domains регистрация домена .ru .рф .su тц интернет домены партнеры",
+        "site:active.domains регистрация domaininfo API запрос проверить доступность ответ cgi free",
+        "site:active.domains \"проверка\" запрос API доступность свободен с помощью API"
+      ],
+      "linksReturned": 16
+    },
+    {
+      "group": 20,
+      "queries": [
+        "\"rdap.51web.com\" RDAP 服务 协议 代理商 域名",
+        "\"rdap.007names.net\" service documentation limits registrar RDAP",
+        "\"rdap.ait.com\" RDAP terms registrar API"
+      ],
+      "linksReturned": 16
+    },
+    {
+      "group": 21,
+      "queries": [
+        "\"55hl\" \"江苏邦宁\" 域名接口 代理商 注册文档",
+        "\"8hy.hk\" 互易 域名 代理 注册商接口 查询 API 文档",
+        "\"17domain\" 域名 代理 注册商 开放接口 API \"17domain\""
+      ],
+      "linksReturned": 12
+    },
+    {
+      "group": 22,
+      "queries": [
+        "site:active.domains \"новый биллинг\" API обновление документация ограничения функции домены проверка",
+        "\"Актив.Домэинс\" \"domaininfo\" \"API\" Проверка на занятость домена формат ответа \"domain\"",
+        "\"domaininfo\" \"active.domains\" availability php github ru python checker домены"
+      ],
+      "linksReturned": 7
+    },
+    {
+      "group": 23,
+      "queries": [
+        "\"001.ca\" registrar \"API\" reseller HTTP API logicboxes registration \"001\"",
+        "\"007Names\" DNS availability API reseller registrar API \"007Names\" registrar domain search registration whmcs",
+        "\"2imagen.net\" registro dominios disponibilidad API distribuidores \"2Imagen\" dominios SOAP"
+      ],
+      "linksReturned": 15
+    },
+    {
+      "group": 24,
+      "queries": [
+        "\"123-reg\" \"API\" domain check site:123-reg.co.uk \"API\" domain reseller",
+        "\"123domain.eu\" Schnittstelle SOAP XML API Domainregistrierung Check Domain Registrar API",
+        "\"aitdomains\" \"API\" PHP domain reseller check names AIT domains WHMCS API script"
+      ],
+      "linksReturned": 17
+    },
+    {
+      "group": 25,
+      "queries": [
+        "\"云指\" \"72e\" 域名接口 域名查询 接口文档 ASP 代理 api 联动天下 注册 域名 接口 sdk",
+        "\"世纪东方\" \"域名\" \"接口\" API 域名注册 代理 开放平台 51web 接入开放 API 查询 文档",
+        "\"海域网\" \"API\" 域名查询接口 代理 在线注册 接口 1198 开发"
+      ],
+      "linksReturned": 9
+    },
+    {
+      "group": 26,
+      "queries": [
+        "\"59.cn\" 域名 交易 API 文档 开放数据 接口 域名注册 挂售接口 代理 59网",
+        "\"爱米网\" \"aimi.com.cn\" 域名 交易 API 文档 注册 接口 一口价域名 开放平台",
+        "site:zdns.cn 域名 代理商 域名注册 服务接口 ZDNS 开放 API 域名查询 文档"
+      ],
+      "linksReturned": 12
+    },
+    {
+      "group": 27,
+      "queries": [
+        "site:afriregister.africa \"API\" domain registrations API documentation reseller API WHMCS",
+        "site:afriregister.com \"API\" disponibilité intégration API nom de domaine revendeur",
+        "\"Afriregister\" \"API\" noms domaine systeme revendeurs hébergement API noms vérification Burundi documentation"
+      ],
+      "linksReturned": 12
+    },
+    {
+      "group": 28,
+      "queries": [
+        "site:afriregister.africa \"reseller_pricing\" domain_name tld check WHMCS",
+        "\"reseller_pricing\" \"afriregister\" domains/check github OpenAPI specification",
+        "\"afriregister\" reseller API countries Tanzania Burundi Burkina Faso Uganda Rwanda country sites"
+      ],
+      "linksReturned": 18
+    },
+    {
+      "group": 29,
+      "queries": [
+        "\"Resellers & API\" \"Afriregister\" site:afriregister.rw OR site:afriregister.co.ke OR site:afriregister.bi OR site:afriregister.bf OR site:afriregister.com OR site:afriregister.cd",
+        "\"API revendeur\" \"Afriregister\" Burkina Faso Burundi Rwanda Côte d’ivoire domaine démarrage rapide"
+      ],
+      "linksReturned": 2
+    },
+    {
+      "group": 30,
+      "queries": [
+        "\"Afriregister\" \"reseller-api-quick-start\" Kenya Rwanda Mali Niger Senegal Ghana Burundi Uganda API \"domains/check\" registrar Tanzania API reseller_pricing api",
+        "\"Afriregister\" documentation tarif API revendeur domaine Afrique site:afriregister.cd OR site:afriregister.ne OR site:afriregister.mg OR site:afriregister.bi OR site:afriregister.sn",
+        "\"Afriregister\" \"reseller_pricing\" API JSON github prices \"premium\" integrations"
+      ],
+      "linksReturned": 12
+    },
+    {
+      "group": 31,
+      "queries": [
+        "site:my.box register domain availability API supported API for registrar partner domain check .box integration",
+        "\"3dns\" \"my.box\" API SDK mint availability registrar .box docs domains",
+        "\"Afriregister\" WHMCS module reseller \"domains/check\" documentation API Uganda Tanzania Burkina Faso SDK pricing field \"reseller_pricing\""
+      ],
+      "linksReturned": 11
+    }
+  ],
+  "sources": [
+    "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv",
+    "https://www.icann.org/en/contracted-parties/accredited-registrars/list-of-accredited-registrars?page=1"
+  ],
+  "reviewed": {
+    "3dns.box": {
+      "groups": [
+        1,
+        2,
+        31
+      ],
+      "catalog": [
+        "3dns"
+      ],
+      "note": "Official end-of-service notice. NameSilo separately covered. No new supported my.box search contract found."
+    },
+    "51web.com": {
+      "groups": [
+        8,
+        10,
+        20,
+        25
+      ],
+      "catalog": [
+        "51web-reseller"
+      ],
+      "note": "Interface announced. Need partner documentation."
+    },
+    "72e.net": {
+      "groups": [
+        9,
+        25
+      ],
+      "catalog": [
+        "72e-reseller"
+      ],
+      "note": "Domain lookup feature documented without supported third-party binding."
+    },
+    "active.domains": {
+      "groups": [
+        15,
+        16,
+        17,
+        19,
+        22
+      ],
+      "catalog": [
+        "active-domains-check",
+        "registrar-rdap"
+      ],
+      "note": "Operator documents registrar RDAP for domain status and explicitly limits use. RDAP profile handed to shared registrar-rdap adapter. A separate CGI example has no check result schema. Export function is account inventory. WHOIS adds no documented access benefit.",
+      "links": [
+        "https://active.domains/docs/ispolzovanie-api-rdap-whois/",
+        "https://active.domains/docs/ispolzovanie-api-rdap-whois/usloviya-ispolzovaniya-servisa-rdap/",
+        "https://active.domains/docs/ispolzovanie-api-rdap-whois/usloviya-ispolzovaniya-whois-servisa/"
+      ]
+    },
+    "afriregister.com": {
+      "groups": [
+        1,
+        3,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "catalog": [
+        "afriregister",
+        "afriregister-bf",
+        "afriregister-ug",
+        "afriregister-tz"
+      ],
+      "note": "Country support portals document reseller-specific accounts. English and French quick starts supply the base rule and JSON envelope. Retain four documented country site pins, with Uganda using the explicit bare host in the API example. Prices and additional sites need country-specific reference material. Storefront bulk terms do not authorize API batches.",
+      "links": [
+        "https://www.afriregister.com/registration-agreement.php",
+        "https://afriregister.africa/domains/bulk-search/",
+        "https://afriregister.co.tz/helpdesk/kb/category/resellers/",
+        "https://www.afriregister.co.ug/helpdesk/kb/category/resellers/",
+        "https://afriregister.bf/helpdesk/kb/"
+      ]
+    }
+  },
+  "screenings": [
+    {
+      "hosts": [
+        "001.ca"
+      ],
+      "groups": [
+        5,
+        23
+      ],
+      "note": "Hosting and domain storefront. No confirmed access to a branded reseller integration.",
+      "links": [
+        "https://www.001.ca/"
+      ]
+    },
+    {
+      "hosts": [
+        "007names.com"
+      ],
+      "groups": [
+        5,
+        20,
+        23
+      ],
+      "note": "Bulk search and IDN forms plus FAQs. Need an operator-supplied API.",
+      "links": [
+        "https://www.007names.com/domain/domain-search-bulk.xhtml",
+        "https://www.007names.com/support/faq.xhtml"
+      ]
+    },
+    {
+      "hosts": [
+        "1198.cn"
+      ],
+      "groups": [
+        6,
+        25
+      ],
+      "note": "海域网 presents international domain registration and web search. No external contract located.",
+      "links": [
+        "https://www.1198.cn/DomainSearch.aspx",
+        "https://www.1198.cn/Domain.aspx"
+      ]
+    },
+    {
+      "hosts": [
+        "123-reg.co.uk"
+      ],
+      "groups": [
+        12,
+        24
+      ],
+      "note": "123 Reg availability instructions concern its web search. No binding for these accounts found.",
+      "links": [
+        "https://www.123-reg.co.uk/blog/domains/check-domain-name-available/",
+        "https://www.123-reg.co.uk/domain-names/"
+      ]
+    },
+    {
+      "hosts": [
+        "123domain.eu"
+      ],
+      "groups": [
+        12,
+        24
+      ],
+      "note": "123domain.eu documents customer portal and support email orders. Automation with registries is internal.",
+      "links": [
+        "https://www.123domain.eu/en/domains/domain-management/domain-registration.html"
+      ]
+    },
+    {
+      "hosts": [
+        "123domainrenewals.com",
+        "1800-website.com",
+        "1st-for-domain-names.com",
+        "24x7domains.com",
+        "995discountdomains.com",
+        "addressontheweb.com",
+        "allaccessdomains.com"
+      ],
+      "groups": [
+        12,
+        14,
+        15,
+        17,
+        18
+      ],
+      "note": "IANA reports rdap.snapnames.com for all seven registrar IDs. No operator-specific search documentation appeared. See separate snapnames for authorized auction snapshots.",
+      "links": [
+        "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv",
+        "https://www.snapnames.com/download.action"
+      ]
+    },
+    {
+      "hosts": [
+        "17domain.com"
+      ],
+      "groups": [
+        6,
+        7,
+        21
+      ],
+      "note": "Six current IANA IDs share a directory host. No direct reseller documentation surfaced.",
+      "links": [
+        "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv"
+      ]
+    },
+    {
+      "hosts": [
+        "22net.com"
+      ],
+      "groups": [
+        6,
+        7
+      ],
+      "note": "22 Net Group shares the rdap.22.cn host. 22net.com documents a web service. Candidate 22-cn in asia.json covers the separate 22.cn application. The additional download page surfaced in search but could not be retrieved. No common commercial terms assumed.",
+      "links": [
+        "https://www.22net.com/about",
+        "https://whois.22net.com/",
+        "https://www.22.cn/help_141.html"
+      ]
+    },
+    {
+      "hosts": [
+        "2imagen.net"
+      ],
+      "groups": [
+        4,
+        23
+      ],
+      "note": "Portal and general terms only. API support remains unconfirmed.",
+      "links": [
+        "https://secure.2imagen.net/?locale=es",
+        "https://secure.2imagen.net/es/pages/tos"
+      ]
+    },
+    {
+      "hosts": [
+        "55hl.com",
+        "8hy.hk"
+      ],
+      "groups": [
+        8,
+        9,
+        11,
+        21
+      ],
+      "note": "No primary binding for these two registrars after Chinese reseller and operator-name queries. Company listings did not establish availability contracts.",
+      "links": [
+        "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv",
+        "https://www.cnnic.cn/n4/2026/0105/c219-11453.html"
+      ]
+    },
+    {
+      "hosts": [
+        "59.cn"
+      ],
+      "groups": [
+        8,
+        26
+      ],
+      "note": "Domain lifecycle service and WHOIS web form. No public feed or reseller search contract located.",
+      "links": [
+        "https://www.59.cn/",
+        "https://www.59.cn/whois.html"
+      ]
+    },
+    {
+      "hosts": [
+        "acens.com"
+      ],
+      "groups": [
+        3,
+        4
+      ],
+      "note": "Registrar website and knowledge base describe the web flow. No supported API contract located.",
+      "links": [
+        "https://www.acens.com/hosting/dominios/",
+        "https://ayuda.acens.com/hc/es/articles/360013743277-Registrar-un-Dominio-desde-acens-com"
+      ]
+    },
+    {
+      "hosts": [
+        "agent.zdns.cn"
+      ],
+      "groups": [
+        10,
+        11,
+        26
+      ],
+      "note": "See epp-zdns for registry EPP. A registrar account API is a distinct access question. No independent reseller contract found in primary material.",
+      "links": [
+        "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv",
+        "https://m.zdns.cn/dne.html"
+      ]
+    },
+    {
+      "hosts": [
+        "aimi.com.cn"
+      ],
+      "groups": [
+        10,
+        26
+      ],
+      "note": "Public domain marketplace table and affiliate program. Licensed search API or feed rights remain unknown.",
+      "links": [
+        "https://www.aimi.com.cn/index2.html"
+      ]
+    },
+    {
+      "hosts": [
+        "ait.com"
+      ],
+      "groups": [
+        13,
+        15,
+        20,
+        24
+      ],
+      "note": "AIT describes a turnkey reseller interface. No availability binding located in the publicly surfaced guide.",
+      "links": [
+        "https://www.ait.com/domain-reseller/",
+        "https://www.ait.com/wp-content/uploads/2022/12/DomainReseller_Guide.pdf"
+      ]
+    },
+    {
+      "hosts": [
+        "akky.mx"
+      ],
+      "groups": [
+        1,
+        3
+      ],
+      "note": "Akky documents the web search and cart. External registrar search access remains unconfirmed.",
+      "links": [
+        "https://soporte.akky.mx/sitioayuda2/s/temas-de-ayuda?articleId=kA0Pb000000U5VJKA0&language=es_MX"
+      ]
+    },
+    {
+      "hosts": [
+        "alfena.com"
+      ],
+      "groups": [
+        4,
+        17
+      ],
+      "note": "Registrar index entries with no first-party programmatic search reference located.",
+      "links": [
+        "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv"
+      ]
+    }
+  ],
+  "gaps": [
+    "Rescreen the listed site or contact its operator for a supported machine-readable contract. Storefront pages alone do not authorize automation. A search miss does not settle eligibility.",
+    "The four Afriregister contracts are fixture-only. Validate the reseller_pricing and premium fields and any other country sites using an approved account and the current reference, excluding orders.",
+    "A support page or registrar in several languages may be missed by the grouped search. The last follow-up group added no further eligible interface."
+  ],
+  "validation": "ct-ci run -- node --import tsx --test tests/hosts-abc1.test.ts passed 6 tests with mocked upstream. Strict targeted tsc passed."
+}

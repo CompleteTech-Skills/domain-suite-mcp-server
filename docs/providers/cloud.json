@@ -1,0 +1,616 @@
+[
+  {
+    "id": "vercel",
+    "operator": "Vercel Inc.",
+    "aliases": [
+      "Vercel Domains",
+      "Domains Registrar API"
+    ],
+    "upstream": "vercel",
+    "links": [
+      "https://vercel.com/docs/domains/registrar-api",
+      "https://vercel.com/docs/rest-api/domains-registrar/get-domain-availability-and-pricing",
+      "https://openapi.vercel.sh/",
+      "https://vercel.com/docs/rest-api/domains-registrar/get-tld-price-data",
+      "https://vercel.com/domains/pricing",
+      "https://vercel.com/docs/pricing/taxes",
+      "https://vercel.com/changelog/domain-search-is-now-available-through-the-vercel-cli",
+      "https://vercel.com/docs/limits",
+      "https://vercel.com/changelog/vercel-domains-at-cost-pricing-and-the-fastest-on-the-web"
+    ],
+    "operation": "v1 POST registrar/domains/search and GET registrar/tlds/{tld}/price",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "Vercel supported TLDs, subject to the registrar catalog",
+    "idn": "unknown for Registrar API. CLI only accepts ASCII.",
+    "evidence": "Real-time exact registrar check on request. The OpenAPI false variant includes inconclusive results. TLD pricing is an estimate.",
+    "auth": "Public. No account or token required.",
+    "env": [],
+    "fees": "Public search. Prices in USD for the initial term, before applicable taxes.",
+    "quotas": "Per endpoint, dynamic X-RateLimit headers and HTTP 429. Exact public search allowance unknown.",
+    "batchSize": 200,
+    "restrictions": "1–200 exact names. No automatic keyword expansion on this endpoint. Registry and TLD constraints apply.",
+    "sandbox": "unknown",
+    "reason": "Public batch checks return prices and premium status. A negative cannot distinguish unavailability from failure to confirm. The old domains API has been sunset.",
+    "checked": "2026-12-27",
+    "paths": [
+      "src/providers/cloud.ts"
+    ],
+    "tests": [
+      "tests/cloud.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a"
+  },
+  {
+    "id": "route53",
+    "operator": "Amazon Web Services",
+    "aliases": [
+      "Amazon Route 53 Domains",
+      "AWS Route53Domains",
+      "aws route53domains"
+    ],
+    "upstream": "amazon-registrar/gandi",
+    "links": [
+      "https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_CheckDomainAvailability.html",
+      "https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_GetDomainSuggestions.html",
+      "https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_GetDomainPrices.html",
+      "https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_ListPrices.html",
+      "https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_PriceWithCurrency.html",
+      "https://aws.amazon.com/route53/pricing/",
+      "https://docs.aws.amazon.com/cli/latest/userguide/cli_route-53-domains_code_examples.html",
+      "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html",
+      "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-domain-registration.html",
+      "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/registrar-tld-list.html",
+      "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/com.html",
+      "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/ai.html",
+      "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/co.html",
+      "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/io.html",
+      "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/app.html",
+      "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dev.html",
+      "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/org.html",
+      "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/net.html"
+    ],
+    "operation": "2014-05-15 GetDomainSuggestions, CheckDomainAvailability, GetDomainPrices and ListPrices",
+    "transport": "AWS SDK for JavaScript v3, AWS JSON 1.1 with SigV4 over HTTPS",
+    "capabilities": [
+      "check",
+      "quote",
+      "estimate",
+      "suggest"
+    ],
+    "tlds": "Route 53 registrar list. Amazon Registrar or Gandi may be upstream. Term metadata verified for com, ai, co, io, app, dev, org and net only.",
+    "idn": "Per TLD, A-label input. IdnLangCode is reserved.",
+    "evidence": "Synchronous named TLD registry check. Only AVAILABLE affirms. Registration price plus separate matching price details when permitted. Suggestions and standard TLD rates never confirm availability.",
+    "auth": "IAM credentials scoped to listed route53domains reads in us-east-1. Temporary credentials also require AWS_SESSION_TOKEN.",
+    "env": [
+      "AWS_ACCESS_KEY_ID",
+      "AWS_SECRET_ACCESS_KEY",
+      "AWS_SESSION_TOKEN"
+    ],
+    "fees": "Per-read fee unknown. Published registration prices are per domain per year unless stated otherwise.",
+    "quotas": "Per-account throttling. Domain API action-specific rates unknown. 1–50 suggestions per query.",
+    "batchSize": 1,
+    "restrictions": "One seed FQDN at the first requested suffix. One exact name per check. Preorders excluded.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/cloud.ts",
+      "src/providers/cloud/route53.ts"
+    ],
+    "reason": "The SDK exposes availability, premium quotes, native suggestions and the TLD catalog. The CLI uses the same commands. A GetDomainPrices denial leaves any CheckDomainAvailability quote intact.",
+    "checked": "2026-12-27",
+    "tests": [
+      "tests/cloud.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a"
+  },
+  {
+    "id": "gandi",
+    "operator": "Gandi SAS",
+    "aliases": [
+      "Gandi.net",
+      "Gandi v5"
+    ],
+    "upstream": "gandi",
+    "links": [
+      "https://api.gandi.net/docs/domains/",
+      "https://api.gandi.net/docs/authentication/",
+      "https://api.gandi.net/docs/reference/",
+      "https://api.sandbox.gandi.net/docs/domains/"
+    ],
+    "operation": "v5 GET domain/check with name and processes=create and transfer",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "tlds": "Gandi managed TLDs, including Corporate-only extensions with restrictions",
+    "idn": "unknown for v5 check",
+    "evidence": "Current registrar creation check for the matching FQDN. Only the create status applies. Price units after tax from the relevant grid.",
+    "auth": "Organization-scoped personal access token with domain read access",
+    "env": [
+      "GANDI_TOKEN"
+    ],
+    "fees": "Per-read fee unknown. Pricing depends on the active grid, promotions and tax country.",
+    "quotas": "unknown for v5 check",
+    "batchSize": 1,
+    "restrictions": "Single name in the documented v5 contract. Ambiguous phase prices do not produce a quote.",
+    "sandbox": "https://api.sandbox.gandi.net/docs/ requires a separate account and token. Adapter uses production host.",
+    "paths": [
+      "src/providers/cloud.ts",
+      "src/providers/cloud/gandi.ts"
+    ],
+    "reason": "The current bearer-token endpoint is preferred for single-name checks. The XML-RPC alternative adds native batches for legacy key holders.",
+    "checked": "2026-12-27",
+    "tests": [
+      "tests/cloud.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a"
+  },
+  {
+    "id": "gandi-rpc",
+    "operator": "Gandi SAS",
+    "aliases": [
+      "Gandi legacy XML-RPC"
+    ],
+    "upstream": "gandi",
+    "links": [
+      "https://doc.rpc.gandi.net/overview.html",
+      "https://doc.rpc.gandi.net/domain/usage.html#domain-price-list",
+      "https://doc.rpc.gandi.net/domain/reference.html",
+      "https://api.gandi.net/docs/authentication/"
+    ],
+    "operation": "3.3.38 domain.price.list for FQDN arrays and TLD rates",
+    "transport": "HTTPS XML-RPC",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "Gandi managed TLDs. Corporate-only restrictions apply.",
+    "idn": "Language-specific options exist, but adapter only sends A-labels without language hints.",
+    "evidence": "Asynchronous exact registrar availability with create and renew unit prices. One pending poll. TLD-only calls are estimates.",
+    "auth": "Existing Gandi legacy API key only. New keys cannot be created. A v5 PAT is not interchangeable.",
+    "env": [
+      "GANDI_RPC_KEY"
+    ],
+    "fees": "Per-read fee unknown. Prices depend on grid and currency. Tax inclusion unknown.",
+    "quotas": "30 calls per 2 seconds per key. Server spaces requests by at least 75 ms.",
+    "batchSize": 20,
+    "restrictions": "Local cap 20 names, provider maximum unknown. Legacy key is unscoped, use only if approved. Same registrar and upstream as gandi.",
+    "sandbox": "https://rpc.ote.gandi.net/xmlrpc/ with separate OT&E access. Adapter uses production host.",
+    "paths": [
+      "src/providers/cloud.ts",
+      "src/providers/cloud/gandi.ts"
+    ],
+    "reason": "Alternate transport of gandi, counted as the same operator. The maintained contract adds multi-name requests. The older domain.price method is deprecated.",
+    "checked": "2026-12-27",
+    "tests": [
+      "tests/cloud.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a"
+  },
+  {
+    "id": "google-cloud",
+    "operator": "Google Cloud",
+    "aliases": [
+      "Cloud Domains",
+      "Google Cloud Domains API",
+      "gcloud domains"
+    ],
+    "upstream": "squarespace",
+    "links": [
+      "https://docs.cloud.google.com/domains/docs/register-domain",
+      "https://docs.cloud.google.com/domains/docs/reference/rest/v1/projects.locations.registrations/searchDomains",
+      "https://docs.cloud.google.com/domains/docs/reference/rest/v1/projects.locations.registrations/retrieveRegisterParameters",
+      "https://docs.cloud.google.com/domains/docs/reference/rest/v1/RegisterParameters",
+      "https://docs.cloud.google.com/domains/docs/reference/rest/Shared.Types/Money",
+      "https://docs.cloud.google.com/domains/quotas",
+      "https://cloud.google.com/domains/pricing"
+    ],
+    "operation": "v1 projects.locations.registrations.searchDomains and retrieveRegisterParameters",
+    "transport": "HTTPS REST JSON, documented gRPC transcoding",
+    "capabilities": [
+      "check",
+      "quote",
+      "suggest"
+    ],
+    "tlds": "Supported Cloud Domains TLDs in yearly price catalog",
+    "idn": "Punycode required for Unicode domains",
+    "evidence": "Only retrieveRegisterParameters provides current registration availability. searchDomains is approximate. yearlyPrice covers registration or renewal for one year.",
+    "auth": "Cloud Domains enabled project, global location, OAuth cloud-platform bearer token with IAM access for the two read operations",
+    "env": [
+      "GOOGLE_CLOUD_PROJECT",
+      "GOOGLE_CLOUD_DOMAINS_TOKEN"
+    ],
+    "fees": "Per-read fee unknown. Annual registration prices reported in returned currency.",
+    "quotas": "Project API requests/minute and additional sensitive API quotas/day and /minute for retrieveRegisterParameters. Values in Cloud Console.",
+    "batchSize": 1,
+    "restrictions": "Squarespace terms apply to domain registration. Never accepts or changes terms.",
+    "sandbox": "unknown",
+    "reason": "Cloud Domains supports both search and current parameters following the Squarespace acquisition. CLI and REST use the same service.",
+    "checked": "2026-12-27",
+    "paths": [
+      "src/providers/cloud.ts"
+    ],
+    "tests": [
+      "tests/cloud.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a"
+  },
+  {
+    "id": "azure",
+    "operator": "Microsoft Azure",
+    "aliases": [
+      "App Service Domains",
+      "Microsoft.DomainRegistration"
+    ],
+    "upstream": "godaddy",
+    "links": [
+      "https://learn.microsoft.com/en-us/rest/api/domainregistration/domains/check-availability?view=rest-domainregistration-2024-11-01",
+      "https://learn.microsoft.com/en-us/rest/api/domainregistration/domains/list-recommendations?view=rest-domainregistration-2024-11-01",
+      "https://learn.microsoft.com/en-us/azure/app-service/manage-custom-dns-buy-domain"
+    ],
+    "operation": "2024-11-01 Microsoft.DomainRegistration/checkDomainAvailability and listDomainRecommendations",
+    "transport": "HTTPS ARM REST JSON",
+    "capabilities": [
+      "check",
+      "suggest"
+    ],
+    "tlds": "App Service supported extensions only, including co.uk and in",
+    "idn": "unknown",
+    "evidence": "Current GoDaddy-backed registration check via Azure. Only Regular purchases count. Keyword suggestions need exact verification.",
+    "auth": "Azure Resource Manager bearer token and subscription ID with read permissions. Free trial and credit-based subscriptions cannot purchase.",
+    "env": [
+      "AZURE_SUBSCRIPTION_ID",
+      "AZURE_DOMAINS_TOKEN"
+    ],
+    "fees": "Per-read fee unknown. App Service bills annual registration and Azure DNS separately.",
+    "quotas": "API rate unknown. Bounded first recommendations page.",
+    "batchSize": 1,
+    "restrictions": "SoftDeleted identifies an account restoration, excluded from new registrations. Same upstream as GoDaddy.",
+    "sandbox": "unknown",
+    "reason": "Dedicated Domain Registration API has an exact purchase eligibility check, plus a separate recommendations operation. No price in either response.",
+    "checked": "2026-12-27",
+    "paths": [
+      "src/providers/cloud.ts"
+    ],
+    "tests": [
+      "tests/cloud.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a"
+  },
+  {
+    "checked": "2026-12-27",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "Vercel supported TLDs",
+    "idn": "ASCII keyword or fragment only",
+    "evidence": "Local TLD expansion with the same exact batch search",
+    "auth": "public",
+    "env": [],
+    "fees": "public",
+    "quotas": "shared with Vercel REST",
+    "batchSize": 200,
+    "restrictions": "CLI limit 200",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "unblock": "n/a",
+    "id": "vercel-cli",
+    "operator": "Vercel Inc.",
+    "aliases": [
+      "vc domains search"
+    ],
+    "upstream": "vercel",
+    "links": [
+      "https://vercel.com/changelog/search-domains-without-authentication",
+      "https://github.com/vercel/vercel/blob/1171826449869b98c484b5932583f70cace3f924/internals/cli-core/src/commands/domains/search.ts"
+    ],
+    "operation": "vercel domains search --format json",
+    "transport": "First-party CLI over Vercel registrar v1 REST",
+    "decision": "duplicate",
+    "reason": "The CLI combines one keyword with supported suffixes locally, then calls the implemented Vercel search endpoint."
+  },
+  {
+    "checked": "2026-12-27",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No applicable registration search",
+    "auth": "Railway API token",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "unblock": "n/a",
+    "id": "railway",
+    "operator": "Railway",
+    "aliases": [
+      "Railway Domains"
+    ],
+    "upstream": "railway",
+    "links": [
+      "https://docs.railway.com/networking/domains/railway-domains",
+      "https://docs.railway.com/integrations/api/manage-domains",
+      "https://docs.railway.com/cli/domain",
+      "https://github.com/railwayapp/cli/blob/master/src/gql/schema.json"
+    ],
+    "operation": "GraphQL v2 customDomainAvailable and domain-related Query fields, railway domain",
+    "transport": "GraphQL / CLI / dashboard",
+    "decision": "excluded",
+    "reason": "customDomainAvailable checks whether a domain can be added to a project. The public CLI schema covers workspace domains and service subdomains. The registration search guide uses the dashboard."
+  },
+  {
+    "checked": "2026-12-27",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No applicable registration search",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "unblock": "n/a",
+    "id": "firebase-hosting",
+    "operator": "Google Firebase",
+    "aliases": [
+      "Firebase App Hosting"
+    ],
+    "upstream": "firebase",
+    "links": [
+      "https://firebase.google.com/docs/reference/hosting/rest",
+      "https://firebase.google.com/docs/hosting/custom-domain",
+      "https://firebase.google.com/docs/app-hosting/custom-domain"
+    ],
+    "operation": "v1beta1 projects.sites.customDomains",
+    "transport": "REST",
+    "decision": "excluded",
+    "reason": "Custom domain operations manage links to a hosted site, with no search for registration."
+  },
+  {
+    "checked": "2026-12-27",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No applicable registration search",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "unblock": "n/a",
+    "id": "replit",
+    "operator": "Replit",
+    "aliases": [
+      "Replit Cloud"
+    ],
+    "upstream": "unknown",
+    "links": [
+      "https://docs.replit.com/features/publishing/custom-domains",
+      "https://docs.replit.com/features/mcp/overview"
+    ],
+    "operation": "Buy a new domain",
+    "transport": "Dashboard",
+    "decision": "excluded",
+    "reason": "Replit documents its Domains tool search field and suggested names in the UI. No supported programmatic search operation in the reviewed docs."
+  },
+  {
+    "checked": "2026-12-27",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No applicable registration search",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "unblock": "n/a",
+    "id": "fly-io",
+    "operator": "Fly.io",
+    "aliases": [
+      "flyctl"
+    ],
+    "upstream": "fly-io",
+    "links": [
+      "https://docs.fly.io/networking/custom-domain",
+      "https://community.fly.io/t/graphql-domain-management-api-reference/3429",
+      "https://community.fly.io/t/can-i-buy-domain-names-via-fly/1972"
+    ],
+    "operation": "fly certs and domain-management GraphQL references",
+    "transport": "CLI / GraphQL",
+    "decision": "excluded",
+    "reason": "Custom domains are configured using an external registrar. The operator explains that the registration-related commands were never opened to customers."
+  },
+  {
+    "checked": "2026-12-27",
+    "aliases": [],
+    "upstream": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No applicable registration search",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "id": "shopify",
+    "operator": "Shopify",
+    "links": [
+      "https://shopify.dev/docs/api/admin-graphql/2026-07/queries/domain"
+    ],
+    "operation": "Admin API 2026-07 domain",
+    "transport": "GraphQL",
+    "reason": "The Domain query identifies a store domain by ID and returns its web presence. No registration search in that operation."
+  },
+  {
+    "checked": "2026-12-27",
+    "aliases": [],
+    "upstream": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No applicable registration search",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "id": "hubspot",
+    "operator": "HubSpot",
+    "links": [
+      "https://developers.hubspot.com/docs/api-reference/legacy/cms/domains/guide",
+      "https://br.developers.hubspot.com/docs/api-reference/latest/cms/domains/get-domain"
+    ],
+    "operation": "CMS Domains v3 and 2026-09 get-domain",
+    "transport": "REST",
+    "reason": "Returns domain details for domains already connected to a HubSpot account."
+  },
+  {
+    "checked": "2026-12-27",
+    "aliases": [],
+    "upstream": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No applicable registration search",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "id": "webflow",
+    "operator": "Webflow",
+    "links": [
+      "https://developers.webflow.com/data/reference/sites/get-custom-domain",
+      "https://developers.webflow.com/mcp/tools/data-tools"
+    ],
+    "operation": "v2 sites/{site_id}/custom_domains",
+    "transport": "REST / MCP",
+    "reason": "Retrieves custom domains for a site. No domain registration search in the reviewed API or tool catalog."
+  },
+  {
+    "checked": "2026-12-27",
+    "aliases": [],
+    "upstream": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No applicable registration search",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "id": "duda",
+    "operator": "Duda",
+    "links": [
+      "https://developer.duda.co/docs/domain",
+      "https://developer.duda.co/docs/domain-management"
+    ],
+    "operation": "Purchase Domain webhook and Domain Management",
+    "transport": "Webhook / domain configuration",
+    "reason": "The documented webhook reports completed domain purchases. Portal and website domain configuration does not search for available registrations."
+  },
+  {
+    "checked": "2026-12-27",
+    "aliases": [],
+    "upstream": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "No applicable registration search",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "n/a",
+    "id": "site-pro",
+    "operator": "Site.pro",
+    "links": [
+      "https://site.pro/FAQ/How-to-purchase-a-domain/"
+    ],
+    "operation": "Keyword domain search",
+    "transport": "Website",
+    "reason": "The public instructions use the website search field and cart. No supported API contract established from this guide."
+  }
+]

@@ -1,0 +1,311 @@
+[
+  {
+    "id": "afriregister",
+    "operator": "Afriregister International",
+    "aliases": [
+      "afriregister.africa"
+    ],
+    "upstream": "afriregister",
+    "links": [
+      "https://afriregister.africa/helpdesk/kb/article/reseller-api-quick-start/",
+      "https://afriregister.africa/helpdesk/kb/article/become-a-reseller/",
+      "https://afriregister.africa/helpdesk/kb/article/reseller-api-key/",
+      "https://afriregister.africa/helpdesk/kb/article/reseller-prices-and-wallet/",
+      "https://afriregister.co.tz/helpdesk/kb/article/reseller-api-errors-and-limits/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller API POST /api/domains/check/ for International accounts, unversioned",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Account and registry dependent. Example .africa. Some extensions require manual review or eligibility documents.",
+    "idn": "unknown",
+    "evidence": "Single-name registrar response. Registry freshness unknown. Explicitly manual and pending checks are inconclusive. No response cache.",
+    "auth": "Approved reseller, two-factor authentication for API key creation, site-specific X-API-Key. Optional IP allowlist.",
+    "env": [
+      "AFRIREGISTER_API_KEY"
+    ],
+    "fees": "Search charge unknown. Metered opt-in required. A prepaid wallet and tier affect prices.",
+    "quotas": "Account-specific calls per minute. Observe Retry-After on HTTP 429.",
+    "batchSize": 1,
+    "restrictions": "Only use the site assigned to the account. Explicit single-name checks only. The reseller dashboard records recent calls.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosts-abc1.ts"
+    ],
+    "tests": [
+      "tests/hosts-abc1.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Reseller guide specifies per-site authentication, request keys, success/data envelope, availability, individual premium flag and manual processing. Accept boolean flags only. Pricing details are in the restricted reference.",
+    "unblock": "Obtain the authenticated field specification for reseller_pricing, premium shape, currency, fees and periods before exposing quotes."
+  },
+  {
+    "id": "afriregister-bf",
+    "operator": "Afriregister Burkina Faso",
+    "aliases": [
+      "afriregister.bf"
+    ],
+    "upstream": "afriregister",
+    "links": [
+      "https://afriregister.bf/helpdesk/kb/article/reseller-api-quick-start/",
+      "https://afriregister.africa/helpdesk/kb/article/become-a-reseller/",
+      "https://afriregister.africa/helpdesk/kb/article/reseller-api-key/",
+      "https://afriregister.africa/helpdesk/kb/article/reseller-prices-and-wallet/",
+      "https://afriregister.co.tz/helpdesk/kb/article/reseller-api-errors-and-limits/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller API POST /api/domains/check/ for Burkina Faso accounts, unversioned",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Account and registry dependent. Example .africa. Some extensions require manual review or eligibility documents.",
+    "idn": "unknown",
+    "evidence": "Single-name registrar response. Registry freshness unknown. Explicitly manual and pending checks are inconclusive. No response cache.",
+    "auth": "Approved reseller, two-factor authentication for API key creation, site-specific X-API-Key. Optional IP allowlist.",
+    "env": [
+      "AFRIREGISTER_BF_API_KEY"
+    ],
+    "fees": "Search charge unknown. Metered opt-in required. A prepaid wallet and tier affect prices.",
+    "quotas": "Account-specific calls per minute. Observe Retry-After on HTTP 429.",
+    "batchSize": 1,
+    "restrictions": "Only use the site assigned to the account. Explicit single-name checks only. The reseller dashboard records recent calls.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosts-abc1.ts"
+    ],
+    "tests": [
+      "tests/hosts-abc1.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Reseller guide specifies per-site authentication, request keys, success/data envelope, availability, individual premium flag and manual processing. Accept boolean flags only. Pricing details are in the restricted reference.",
+    "unblock": "Obtain the authenticated field specification for reseller_pricing, premium shape, currency, fees and periods before exposing quotes."
+  },
+  {
+    "id": "afriregister-tz",
+    "operator": "Afriregister Tanzania",
+    "aliases": [
+      "afriregister.co.tz"
+    ],
+    "upstream": "afriregister",
+    "links": [
+      "https://afriregister.co.tz/helpdesk/kb/article/reseller-api-quick-start/",
+      "https://afriregister.africa/helpdesk/kb/article/become-a-reseller/",
+      "https://afriregister.africa/helpdesk/kb/article/reseller-api-key/",
+      "https://afriregister.africa/helpdesk/kb/article/reseller-prices-and-wallet/",
+      "https://afriregister.co.tz/helpdesk/kb/article/reseller-api-errors-and-limits/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller API POST /api/domains/check/ for Tanzania accounts, unversioned",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Account and registry dependent. Example .africa. Some extensions require manual review or eligibility documents.",
+    "idn": "unknown",
+    "evidence": "Single-name registrar response. Registry freshness unknown. Explicitly manual and pending checks are inconclusive. No response cache.",
+    "auth": "Approved reseller, two-factor authentication for API key creation, site-specific X-API-Key. Optional IP allowlist.",
+    "env": [
+      "AFRIREGISTER_TZ_API_KEY"
+    ],
+    "fees": "Search charge unknown. Metered opt-in required. A prepaid wallet and tier affect prices.",
+    "quotas": "Account-specific calls per minute. Observe Retry-After on HTTP 429.",
+    "batchSize": 1,
+    "restrictions": "Only use the site assigned to the account. Explicit single-name checks only. The reseller dashboard records recent calls.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosts-abc1.ts"
+    ],
+    "tests": [
+      "tests/hosts-abc1.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Reseller guide specifies per-site authentication, request keys, success/data envelope, availability, individual premium flag and manual processing. Accept boolean flags only. Pricing details are in the restricted reference.",
+    "unblock": "Obtain the authenticated field specification for reseller_pricing, premium shape, currency, fees and periods before exposing quotes."
+  },
+  {
+    "id": "afriregister-ug",
+    "operator": "Afriregister Uganda",
+    "aliases": [
+      "www.afriregister.co.ug"
+    ],
+    "upstream": "afriregister",
+    "links": [
+      "https://www.afriregister.co.ug/helpdesk/kb/article/reseller-api-quick-start/",
+      "https://afriregister.africa/helpdesk/kb/article/become-a-reseller/",
+      "https://afriregister.africa/helpdesk/kb/article/reseller-api-key/",
+      "https://afriregister.africa/helpdesk/kb/article/reseller-prices-and-wallet/",
+      "https://afriregister.co.tz/helpdesk/kb/article/reseller-api-errors-and-limits/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller API POST /api/domains/check/ for Uganda accounts, unversioned",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Account and registry dependent. Example .africa. Some extensions require manual review or eligibility documents.",
+    "idn": "unknown",
+    "evidence": "Single-name registrar response. Registry freshness unknown. Explicitly manual and pending checks are inconclusive. No response cache.",
+    "auth": "Approved reseller, two-factor authentication for API key creation, site-specific X-API-Key. Optional IP allowlist.",
+    "env": [
+      "AFRIREGISTER_UG_API_KEY"
+    ],
+    "fees": "Search charge unknown. Metered opt-in required. A prepaid wallet and tier affect prices.",
+    "quotas": "Account-specific calls per minute. Observe Retry-After on HTTP 429.",
+    "batchSize": 1,
+    "restrictions": "Only use the site assigned to the account. Explicit single-name checks only. The reseller dashboard records recent calls.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosts-abc1.ts"
+    ],
+    "tests": [
+      "tests/hosts-abc1.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Reseller guide specifies per-site authentication, request keys, success/data envelope, availability, individual premium flag and manual processing. Accept boolean flags only. Pricing details are in the restricted reference.",
+    "unblock": "Obtain the authenticated field specification for reseller_pricing, premium shape, currency, fees and periods before exposing quotes."
+  },
+  {
+    "checked": "2026-12-27",
+    "aliases": [
+      "Актив.Домэинс"
+    ],
+    "transport": "HTTPS query",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".ru, .рф, .su offered. Check operation coverage unknown",
+    "idn": "unknown",
+    "evidence": "Registrar availability. Freshness unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "id": "active-domains-check",
+    "operator": "Active.Domains LLC",
+    "upstream": "active-domains",
+    "links": [
+      "https://active.domains/docs/ispolzovanie-api-rdap-whois/registracziya-prodlenie-proverka-domena/",
+      "https://active.domains/news/",
+      "https://active.domains/domains/"
+    ],
+    "operation": "Availability CGI domaininfo, version unknown",
+    "reason": "Request example only. The success body on that page is for changing name servers. The July 2026 billing and API update also warrants a current binding check. The separate RDAP profile can identify registrations.",
+    "unblock": "Get the current domaininfo response contract for free, taken, restricted and invalid names from Active.Domains."
+  },
+  {
+    "checked": "2026-12-27",
+    "aliases": [
+      "世纪东方",
+      "51web.com"
+    ],
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": ".com and .net in announcement",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Partner program. API requirements unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "id": "51web-reseller",
+    "operator": "Chengdu Century Oriental Network Communication Co., Ltd.",
+    "upstream": "51web",
+    "links": [
+      "https://www.51web.com/agent/",
+      "https://www.51web.com/domain/",
+      "https://www.51web.com/rdap"
+    ],
+    "operation": "Announced international domain registration interface, version unknown",
+    "reason": "The registrar advertises its registration interface but provides no public check operation schema there. Its RDAP page is an interactive search form.",
+    "unblock": "Obtain a supported reseller integration manual with a documented availability query and response."
+  },
+  {
+    "checked": "2026-12-27",
+    "aliases": [
+      "72e.net",
+      "云指",
+      "联动天下"
+    ],
+    "transport": "unknown",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Hosting platform setup. Independent access unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "id": "72e-reseller",
+    "operator": "Foshan YiDong Network Co., Ltd.",
+    "upstream": "72e",
+    "links": [
+      "https://www.72e.net/hostsys/functions.aspx",
+      "https://www.72e.net/hostsys/index.aspx"
+    ],
+    "operation": "Hosted reseller platform multi-suffix check, version unknown",
+    "reason": "The features page identifies a domain-query function and configurable registrar integrations. It does not define an external request or name-matched response.",
+    "unblock": "Request the supported 72e partner interface specification including the domain-query operation and applicable credentials."
+  },
+  {
+    "checked": "2026-12-27",
+    "aliases": [
+      "3dns.box"
+    ],
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "id": "3dns",
+    "operator": "3DNS, Inc.",
+    "upstream": "3dns",
+    "links": [
+      "https://app.3dns.box/",
+      "https://3dns.box/transfer-to-namesilo"
+    ],
+    "operation": "Legacy tokenized domain search, version unknown",
+    "reason": "3DNS announced a wind-down and told customers to transfer to NameSilo by 30 September 2026. Existing .box domains remain with my.box. No current standalone 3DNS registration service is established by the old guide.",
+    "unblock": "n/a"
+  }
+]

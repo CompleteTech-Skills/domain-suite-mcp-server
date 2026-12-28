@@ -1,0 +1,463 @@
+{
+  "checked": "2026-12-27",
+  "scope": "ICANN O–P second screen. Include hosts from pendingPrimaryContracts in icann-or.json sorted from odomain.com through promopeople.com inclusive, skipping paknic.com and pavietnam.vn assigned to repeat-oz. Follow IANA operator IDs and vendor-published SDK brands.",
+  "sources": [
+    "docs/sources/directory-queue.jsonl",
+    "docs/sources/icann-or.json",
+    "docs/sources/directories.json",
+    "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv"
+  ],
+  "counts": {
+    "hosts": 24,
+    "ianaIds": 24,
+    "hostsWithDecisionsHere": 7,
+    "hostsCrossReferenced": 3,
+    "hostsSearchOnly": 14,
+    "queries": 61,
+    "resultSets": 29,
+    "catalog": 14,
+    "implemented": 7,
+    "blocked": 3,
+    "excluded": 4,
+    "duplicate": 0
+  },
+  "replay": [
+    "Join each ICANN host to the assigned IANA rows. Issue the recorded searches individually or in the recorded groups. Follow operator-supplied developer and download links. No domain lookup, credential or purchase requests.",
+    "On each listed first-party developer portal, choose Download API specification → OpenAPI JSON. Read the POST schema, success and error objects and signing requirements. Inspect the WHMCS module as text without execution. No raw documents committed.",
+    "Compare the producer and reseller pin lists to docs/providers/hosts-or1.json and the West.cn v2 entry in asia.json. Exercise synthetic examples with ct-ci run -- node --import tsx --test tests/hosts-or1.test.ts."
+  ],
+  "pagination": "First ranked result set per query group. Some initial searches were rate-limited and repeated in grouped or individual form. Public portal spec exports contain all paths in a single download.",
+  "deduplication": "The current WEST4 profiles each pin a documented brand endpoint and isolate credentials. West.cn v4 is alternate access to west-cn v2. 35.com v4 has a specific endpoint independent of a v2 mirrored reference. BizCN appears in the hosts-abc2 queue. WEST4 code and attribution live here. Registrar RDAP is retained in the shared registrar-rdap profile. No extra vote for shared infrastructure.",
+  "queries": {
+    "r0": [
+      "site:papaki.com domain registration API check availability μεταπωλητές domain διαθέσιμο"
+    ],
+    "r1": [
+      "\"Papaki\" API reseller CheckDomain xml Papaki domain api documentation github"
+    ],
+    "r2": [
+      "site:oray.com 域名 注册 开放接口 API 域名查询代理商 开发文档"
+    ],
+    "r3": [
+      "site:paimi.com 域名 开放平台 API 注册查询 代理商接口"
+    ],
+    "r4": [
+      "site:one.com domain availability check API reseller register developer API"
+    ],
+    "r5": [
+      "site:pairdomains.com API developers domain availability registrar account API check domain"
+    ],
+    "r6": [
+      "site:odomain.com reseller domain availability API documentation domain check"
+    ],
+    "b1": [
+      "site:orangehost.com API documentation domain check domain reseller API WHMCS",
+      "site:ordertld.com domain availability API registrar documentation",
+      "site:cnobin.com domain check API reseller documentation XML domain availability",
+      "site:osrdomains.com domain availability API documentation domain search resellers"
+    ],
+    "b2": [
+      "\"cnobin.com\" \"public/domain/query\" \"data.success\" OpenAPI docs examples",
+      "CNOBIN github \"WEST4\" WHMCS OpenAPI 3.1 \"domain\"",
+      "site:orangehost.com \"API\" registrar domain availability API",
+      "site:osrdomains.com \"API\" registrar domain availability API"
+    ],
+    "brands1": [
+      "site:west.xyz \"OpenAPI\" v4.west.xyz \"domain\" availability price API",
+      "site:365.hk \"OpenAPI\" v4.365.hk 域名价格",
+      "site:35.com \"OpenAPI\" v4.35.com 域名查询",
+      "site:west.cn \"OpenAPI\" \"v4.west.cn\" 域名查询接口"
+    ],
+    "b3": [
+      "site:ownidentity.com API documentation domain search",
+      "site:oxygen.nyc \"API\" registrar reseller search domain RDAP",
+      "site:ourdomains.com 域名查询 API reseller domain availability\",\"site:pandomains.com API developer registration RDAP 查询"
+    ],
+    "b4": [
+      "site:pandomains.com registrar reseller \"API\" check domain RDAP",
+      "site:patmos.tech domain reseller registration availability API",
+      "site:peoplebrowsr.com domain registration availability reseller API",
+      "site:personalnames.com registrar reseller domain availability API"
+    ],
+    "b5": [
+      "site:platinumregistrar.com domain registration API lookup reseller",
+      "site:plisk.com domain reseller api availability domain check RDAP",
+      "site:pocketdomain.com 域名查询 注册 商 API 文档 RDAP",
+      "site:powercarrier.com registered domain API search reseller RDAP"
+    ],
+    "b6": [
+      "site:powernamers.com registrar reseller domains availability API",
+      "site:privacypost.com registrar domains availability API",
+      "site:profilebuilder.com API registrar domain availability domains",
+      "site:promopeople.com domain registration API check reseller support"
+    ],
+    "b7": [
+      "site:orangehost.com \"API\" domain names",
+      "\"Osr Digital Solutions\" domains API domain registrar India reseller API",
+      "site:oxygen.nyc \"API\" registrar DNS \"WHOIS\"",
+      "site:ourdomains.com \"API\" registration domain availability documentation"
+    ],
+    "b8": [
+      "\"profilebuilder.com\" API application domain availability documentation",
+      "\"GoldResellers\" \"papaki\" reseller domain JSON ApiEndpoint Github",
+      "\"Oray\" 代理商 域名注册 接口 花生壳 开发 查询域名 API \"注册\"",
+      "\"OrangeHost\" WHMCS registrar domain search reseller API"
+    ],
+    "i1": [
+      "\"orangehost.com\" domain registrar api developer WHMCS reseller"
+    ],
+    "i2": [
+      "\"ordertld.com\" domain registration reseller API search CNOBIN"
+    ],
+    "i3": [
+      "\"osrdomains.com\" Domain API registration reseller India WHOIS"
+    ],
+    "i4": [
+      "\"oxygen.nyc\" domain API reseller domain search"
+    ],
+    "i5": [
+      "\"pandomains.com\" 域名注册 API developer portal availability registrar"
+    ],
+    "i6": [
+      "\"personalnames.com\" \"API\" domain registrar domain availability Domainducks"
+    ],
+    "i7": [
+      "\"Platinumregistrar.com\" domain registrar API reseller search API"
+    ],
+    "i8": [
+      "\"PocketDomain.com\" domain registration availability domain API 域名注册代理接口"
+    ],
+    "i9": [
+      "\"powercarrier.com\" reseller domain API registration interface documentation"
+    ],
+    "i10": [
+      "\"powernamers.com\" domain availability registration API reseller documentation"
+    ],
+    "i11": [
+      "\"privacypost.com\" domain registrar reseller API registration domain check"
+    ],
+    "follow": [
+      "site:osrdomains.com (\"feed\" OR \"download\" OR \"api\" OR \"csv\") expired domain list",
+      "site:plisk.com \"domain\" \"API\" availability WHOIS",
+      "\"odomain.com\" ONPASSIVE reseller developer API domain registration",
+      "\"Paimi\" \"API\" 已注册 域名 拍米 开放平台"
+    ],
+    "final": [
+      "site:one.com \"API\" \"domain\" registration developer API reseller available API Danish domænecheck tilgængelighed",
+      "site:ourdomains.com domain API access reseller domain check API Paime",
+      "site:plisk.com domain services private label developers WHMCS api registration domain availability",
+      "site:peoplebrowsr.com registrar API \"domains\" availability domain search"
+    ]
+  },
+  "hosts": [
+    {
+      "host": "odomain.com",
+      "searches": [
+        "r6",
+        "follow"
+      ],
+      "outcome": "IANA 1332 identifies Onpassive. A secondary directory lists it without a usable operation reference.",
+      "references": [
+        "https://lemon.domains/domain-registrars/odomain"
+      ]
+    },
+    {
+      "host": "one.com",
+      "searches": [
+        "r4",
+        "final"
+      ],
+      "outcome": "Retail search bar evaluated.",
+      "references": [
+        "one-com-search"
+      ]
+    },
+    {
+      "host": "orangehost.com",
+      "searches": [
+        "b1",
+        "b2",
+        "b7",
+        "b8",
+        "i1"
+      ],
+      "outcome": "Hosting reseller service and domain registration agreement. Check separately with the registrar for integration materials.",
+      "references": [
+        "https://v2.orangehost.com/legal/domain-registration-agreement"
+      ]
+    },
+    {
+      "host": "oray.com",
+      "searches": [
+        "r2",
+        "b8"
+      ],
+      "outcome": "Developer SDK and separate registration manuals assessed.",
+      "references": [
+        "oray-ddns"
+      ]
+    },
+    {
+      "host": "ordertld.com",
+      "searches": [
+        "b1",
+        "i2"
+      ],
+      "outcome": "Joined to CNOBIN by IANA 3254. Legacy and current interfaces differ.",
+      "references": [
+        "cnobin",
+        "cnobin-vcp"
+      ]
+    },
+    {
+      "host": "osrdomainscom",
+      "searches": [
+        "b1",
+        "b2",
+        "b7",
+        "i3",
+        "follow"
+      ],
+      "outcome": "ICANN host lacks a dot. IANA 4901 identifies an osrdomains.com RDAP host. The separately found OSR Web Services sales page was evaluated on its own terms. Corporate relationship unverified.",
+      "references": [
+        "osr-domains"
+      ]
+    },
+    {
+      "host": "ourdomains.com",
+      "searches": [
+        "b3",
+        "b7",
+        "final"
+      ],
+      "outcome": "Retail and bulk drop-down forms. No published API or feed in the reviewed product descriptions.",
+      "references": [
+        "ourdomains-search"
+      ]
+    },
+    {
+      "host": "ownidentity.com",
+      "searches": [
+        "b3"
+      ],
+      "outcome": "Identity service and WHOIS web page. No public developer contract found.",
+      "references": [
+        "https://www.ownidentity.com/whois/",
+        "https://www.ownidentity.com/services/"
+      ]
+    },
+    {
+      "host": "oxygen.nyc",
+      "searches": [
+        "b3",
+        "b7",
+        "i4"
+      ],
+      "outcome": "A regional reseller directory surfaced. No supported programmatic interface located.",
+      "references": [
+        "https://www.ownit.nyc/registrars-resellers"
+      ]
+    },
+    {
+      "host": "paimi.com",
+      "searches": [
+        "r3",
+        "follow"
+      ],
+      "outcome": "No matching primary contract surfaced in Chinese searches.",
+      "references": []
+    },
+    {
+      "host": "pairdomains.com",
+      "searches": [
+        "r5"
+      ],
+      "outcome": "Documented exact RDAP route and matching IANA base at ID 99. Shared registrar-rdap implementation owns the profile.",
+      "references": [
+        "registrar-rdap",
+        "https://www.pairdomains.com/kb/posts/740"
+      ]
+    },
+    {
+      "host": "pandomains.com",
+      "searches": [
+        "b4",
+        "i5"
+      ],
+      "outcome": "Third-party directory reports access unchecked. No official contract established.",
+      "references": [
+        "https://lemon.domains/domain-registrars/pandomains"
+      ]
+    },
+    {
+      "host": "papaki.com",
+      "searches": [
+        "r0",
+        "r1",
+        "b8"
+      ],
+      "outcome": "Gold reseller link on a community request returned a GitHub page-not-found response. Same documentation gap as repeat-oz.",
+      "references": [
+        "papaki",
+        "https://requests.blesta.com/requests/intergration-with-papakicom-greek-domain-registar",
+        "https://github.com/papakigr/GoldResellers-JsonApi"
+      ]
+    },
+    {
+      "host": "patmos.tech",
+      "searches": [
+        "b4"
+      ],
+      "outcome": "Infrastructure services and sales contact. No domain lookup documentation located.",
+      "references": [
+        "https://www.patmos.tech/contact",
+        "https://www.patmos.tech/terms"
+      ]
+    },
+    {
+      "host": "peoplebrowsr.com",
+      "searches": [
+        "b4",
+        "final"
+      ],
+      "outcome": "Social and agent integration listing did not identify a domain registration lookup.",
+      "references": [
+        "https://www.peoplebrowsr.com/integrations"
+      ]
+    },
+    {
+      "host": "personalnames.com",
+      "searches": [
+        "b4",
+        "i6"
+      ],
+      "outcome": "IANA 619 Domainducks. Directory uses shared SnapNames RDAP infrastructure. No separate reseller contract established.",
+      "references": []
+    },
+    {
+      "host": "platinumregistrar.com",
+      "searches": [
+        "b5",
+        "i7"
+      ],
+      "outcome": "No primary contract located. Shared RDAP hosting does not establish common reseller terms.",
+      "references": []
+    },
+    {
+      "host": "plisk.com",
+      "searches": [
+        "b5",
+        "follow",
+        "final"
+      ],
+      "outcome": "Member registration and backorders.",
+      "references": [
+        "plisk"
+      ]
+    },
+    {
+      "host": "pocketdomain.com",
+      "searches": [
+        "b5",
+        "i8"
+      ],
+      "outcome": "No independent contract found for PocketDomain.com in the Chinese and English queries.",
+      "references": []
+    },
+    {
+      "host": "powercarrier.com",
+      "searches": [
+        "b5",
+        "i9"
+      ],
+      "outcome": "No primary contract located. Shared RDAP hosting does not establish common reseller terms.",
+      "references": []
+    },
+    {
+      "host": "powernamers.com",
+      "searches": [
+        "b6",
+        "i10"
+      ],
+      "outcome": "No primary contract located. Shared RDAP hosting does not establish common reseller terms.",
+      "references": []
+    },
+    {
+      "host": "privacypost.com",
+      "searches": [
+        "b6",
+        "i11"
+      ],
+      "outcome": "Registrar ID 848 uses SnapNames RDAP. No separate search API verified.",
+      "references": []
+    },
+    {
+      "host": "profilebuilder.com",
+      "searches": [
+        "b6",
+        "b8"
+      ],
+      "outcome": "Agreement scopes the API to management. Existing repeat-oz decision confirmed.",
+      "references": [
+        "profilebuilder",
+        "https://profilebuilder.com/legal/registration_agreement"
+      ]
+    },
+    {
+      "host": "promopeople.com",
+      "searches": [
+        "b6"
+      ],
+      "outcome": "WHOIS link and retail search.",
+      "references": [
+        "promopeople-whois"
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "url": "https://www.cnobin.com/openapi",
+      "document": "OpenAPI JSON 3.1.0, API 1.4.2",
+      "paths": 316,
+      "bytes": 2613623,
+      "sha256": "a965f9fbe04315ada142c62fa02845a7d5ceb242fd29fd2752eb26e6f2bf1cb1"
+    },
+    {
+      "url": "https://www.bizcn.com/openapi",
+      "document": "OpenAPI JSON 3.1.0, API 1.4.2",
+      "paths": 316,
+      "bytes": 2585107,
+      "sha256": "59b31395aa1c2d67e1b75900253afe8e564fa05b381c65ee674a8ffa56e22e3f"
+    },
+    {
+      "url": "https://www.dns.com.cn/openapi",
+      "document": "OpenAPI JSON 3.1.0, API 1.4.2",
+      "paths": 316,
+      "bytes": 2585108,
+      "sha256": "58a841392a906d5a95783e5a093301f596131027716c02d43c7da28fa7cf1fec"
+    },
+    {
+      "url": "https://www.west.xyz/openapi",
+      "document": "OpenAPI JSON 3.1.0, API 1.4.2",
+      "paths": 318,
+      "bytes": 2622763,
+      "sha256": "660ac7915e71b19bdbb63e6f98be8423dc1f976a77fd35a610be186970a2fe64"
+    },
+    {
+      "url": "https://www.cnobin.com/downloads/west4registrar-whmcs.zip",
+      "document": "WHMCS v1.0. West4Client.php names all seven supported API hosts. west4registrar.php describes single-label multi-suffix CheckAvailability.",
+      "sha256": "aebe2e7b640ef385ee6051f28d705e9d07b353535a229fef4b70975eac2d40ef"
+    }
+  ],
+  "gaps": [
+    "Search-only rows have no verified operational decision. Obtain first-party references and reseller eligibility. Directory RDAP bases alone do not establish applicable use terms or coverage.",
+    "The historical CNOBIN DBRRP guide can be found in a web index. Direct documentation retrieval returned 404. Do not infer present support.",
+    "WEST4 account tier and source IP authorization must be confirmed before use. No live queries. The three additional profiles documented in the WHMCS module are limited to the lookup demonstrated there. Confirm site-specific schemas before enabling pricing or resale.",
+    "A positive check has registrar-level evidence. OpenAPI v1.4.2 illustrates a registered domain. Verify positive and premium field shapes before relying on production coverage."
+  ],
+  "validation": {
+    "fixture": "10 synthetic tool tests covering 7 adapters. Public bulk and estimate handling tested offline. Fixture values are illustrative.",
+    "sandbox": "none",
+    "production": "none"
+  }
+}

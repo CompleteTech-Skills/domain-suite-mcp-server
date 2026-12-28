@@ -1,0 +1,155 @@
+{
+  "checked": "2026-12-27",
+  "catalog": "docs/providers/legacy.json",
+  "scope": "Audit of four original adapters and directly related registration or resale interfaces. Exact links, API versions and fixtures are in each catalog entry.",
+  "counts": {
+    "screened": 14,
+    "distinct": 10,
+    "implemented": 6,
+    "blocked": 1,
+    "duplicate": 4,
+    "excluded": 3,
+    "fixture": 6,
+    "sandbox": 0,
+    "production": 0
+  },
+  "sources": [
+    {
+      "file": "docs/sources/directories.json",
+      "selection": "Match ICANN and IANA IDs 1068, 1861 and 1910 to Namecheap, Porkbun and Cloudflare. Check IANA root coverage against the HTTPS RDAP bootstrap. Directory snapshot hashes and replay commands are in that file."
+    },
+    {
+      "url": "https://porkbun.com/api/json/v3/spec",
+      "sha256": "94113e26b2f94da6231dfabe9c0bb629e4901e852ff0ad6b9862df409c2ffe58",
+      "selection": "OpenAPI v3.152. Inspect paths for domain, search, pricing, marketplace, closeout and aftermarket and follow the referenced schemas. ANS is an agent directory."
+    },
+    {
+      "url": "https://porkbun.com/llms-full.txt",
+      "sha256": "b635b6df8f8d5d191ccc1dbb2b22c4f96b2516dd74436bec685c16e84e67696a",
+      "selection": "Compare operation descriptions, error codes, permission levels, rate limits and changelog to OpenAPI."
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc10023.txt",
+      "sha256": "3428d1b4743bbcf055cb545930832e5c09e17b452e90e16ade81c982c308a953",
+      "selection": "Sections 2 through 5 and Appendix A. Recheck TXT query representation against the Cloudflare resolver docs."
+    },
+    {
+      "url": "https://www.verisign.com/news-insights/registration-data-access-protocol/help/",
+      "selection": "Check exact domain operation and published terms. Do not infer wildcard support for every RDAP server."
+    },
+    {
+      "url": "https://registrars.nominet.uk/dragon/how-to/how-to-use-rdap/",
+      "selection": "Compare exact domain lookup to RFC 9082. Separate registry-only services are assigned to the regional inventory."
+    },
+    {
+      "url": "https://github.com/SIDN/ForSale-RFC10023/blob/main/README.md",
+      "selection": "Implementation directory. Followed registry wrappers, domain sale tools, downloadable for-sale inventory and marketplace leads. DomainKits and domain-check are tracked in separate MCP groups."
+    },
+    {
+      "url": "https://namegarage.com/openapi.json",
+      "sha256": "6c69ef36dce4861625f9bd61d6e78b0c1e9fb893db4af73404a1334dc9675b76",
+      "selection": "Compare read-only catalog GETs to UTCP and MCP, including exact payment schedules, current prices and suffix matching."
+    }
+  ],
+  "queries": [
+    "site:developers.cloudflare.com registrar domains check search registration create bulk limits domain registrar check domains keyword terms pricing API",
+    "site:developers.cloudflare.com/api/registrar/extensions \"minimum\" \"years\" \"pricing\"",
+    "site:namecheap.com \"API\" \"POST\" GET domains.check parameters POST",
+    "site:namecheap.com \"domains.check\" \"registry\" real-time availability directly API prices",
+    "site:github.com/namecheap/go-namecheap-sdk domains check Command domains.check methods POST transport namecheap.DomainCheckResult",
+    "site:porkbun.com first year additional years registration minimum term charged regular rate .ai multi year renewal",
+    "RFC10023 DNS domains for sale dns _for-sale site:ietf.org OR site:rfc-editor.org",
+    "site:verisign.com RDAP terms use automated volume registration lookup domain names registration com net",
+    "site:nominet.uk RDAP rate limit 60 seconds .uk usage register domain query",
+    "site:weare.ie rdap domain query API registry \"https://rdap\" domain ie endpoint",
+    "Cloudflare registrar 域名 自动 搜索 API 可注册 建议 域名 查询 Cloudflare API domain-search 扩展",
+    "Porkbun API consulta buscar dominios sugerencias disponibilidad marketplace código abierto API v3",
+    "Namecheap API поиск свободных доменов вариант доменных имен предложения поиск API domains.check suggestions domain marketplace namecheap",
+    "site:developers.cloudflare.com Registrar CLI cf registrar suggest check domain-search available",
+    "site:namecheap.com Namecheap API suggestions domain search domain alternatives check MCP users getpricing v2",
+    "site:github.com RFC10023 _for-sale v=FORSALE1 domain for sale scanner Python API FORSALE1 DNS lookup",
+    "site:iana.org _for-sale TXT FORSALE1 registry RFC10023",
+    "site:registro.br \"domínio à venda\" \"_for-sale\" RDAP TXT API",
+    "site:namecheap.com api v2 domains price suggestions cli domaincheck available api supported endpoints",
+    "site:domains-monitor.com RFC 10023 domains for sale full list API domains list download",
+    "site:domaintoolbelt.com API domain for sale market data export download API",
+    "site:rdap.ai domain API availability check bulk developer API docs",
+    "site:zoekdomeinen.nl api domeinnamen zoektekoop api domeinnaam beschikbaar",
+    "site:namegarage.com domain sales marketplace API search domains developer integration",
+    "site:isthatdomainforsale.com api check DNS domains json availability",
+    "site:ipaddress.to api whois domain names availability for sale api docs",
+    "site:inspectmydns.com API domains-for-sale detection API DNS data",
+    "site:digger.tools domain details api whois _for-sale domains exact status mcp",
+    "site:ipwhois.net API domain whois domain name references",
+    "site:github.com DomainHack domain hacks real words registrar name CLI SDK RFC10023",
+    "\"domains-monitor.com/api/v1\" \"search\" JSON domain_list search results response API github supported",
+    "site:domains-monitor.com API response json list of domains \"tokens\" search domains xml",
+    "site:domains-monitor.com API terms restrictions license resale subscription pricing monthly cost",
+    "site:rdap.ai \"api\" bulk RDAP check API documentation"
+  ],
+  "pagination": "One web result set per targeted query. Follow primary references in the catalog and inspect direct documentation pages. Hashes cover complete files obtained with curl -fsSL, without paging. No production search, order or sandbox endpoints were called.",
+  "deduplication": "Count a single operator offer across SDKs, CLI aliases and pass-through MCP. Cloudflare MCP has its own duplicate record. The Namecheap Terraform plugin offers no documented search. Count RDAP as one protocol adapter with per-result registry upstream. Count RFC 10023 once across public recursive resolvers. Namecheap MCP, auctions and Porkbun MCP are tracked outside this group.",
+  "gaps": [
+    "A bootstrap listing does not establish query permission or production reachability. Registry-specific quotas and optional RDAP wildcard contracts need further per-operator review. Unbootstrapped ccTLD endpoints are handled in regional inventories.",
+    "Operator permissions and terms can vary by account. No live or sandbox access was exercised. Namecheap XML does not document registry freshness. Cloudflare creation does not expose a price lock.",
+    "High-volume scanning is outside the tested workflow. In-process rate windows cannot account for other processes using the same IP or key.",
+    "Revisit other SIDN directory links for supported third-party APIs, especially DNS record tools and non-English website guides. This pass reviewed linked documentation, without attempting to automate sites."
+  ],
+  "replay": "ct-ci run -- node --import tsx --test tests/legacy.test.ts",
+  "queue": [
+    {
+      "ids": [
+        "rdap",
+        "porkbun",
+        "cloudflare",
+        "namecheap"
+      ],
+      "state": "fixture"
+    },
+    {
+      "ids": [
+        "cloudflare-mcp",
+        "namecheap-terraform"
+      ],
+      "state": "documentation"
+    },
+    {
+      "ids": [
+        "dns-for-sale"
+      ],
+      "state": "fixture"
+    },
+    {
+      "ids": [
+        "namegarage"
+      ],
+      "state": "fixture"
+    },
+    {
+      "ids": [
+        "tldx",
+        "domainhack",
+        "forsale-mcp",
+        "rdap-ai-web",
+        "is-that-domain-for-sale"
+      ],
+      "state": "documentation"
+    },
+    {
+      "ids": [
+        "domains-monitor"
+      ],
+      "state": "blocked",
+      "next": "Obtain official search response schemas or an authorized redacted fixture and a supported for-sale feed route with its format and license."
+    }
+  ],
+  "followUp": {
+    "checked": "2026-12-27",
+    "queries": [
+      "site:namegarage.com \"API\" integration domain sale UCP MCP alternatives developers",
+      "site:domains-monitor.com \"_for-sale\" API URL endpoint for sale DNS TXT json API records download",
+      "site:domains-monitor.com \"aprx-search\" \"JSON\" \"response\" \"domains\" example support schema"
+    ],
+    "result": "No further eligible service in this targeted recheck of the two new operator leads. Namegarage catalog access confirmed. Domains Monitor returned the same API pages without search result schemas."
+  }
+}

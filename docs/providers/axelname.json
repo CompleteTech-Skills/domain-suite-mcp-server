@@ -1,0 +1,34 @@
+[
+  {
+    "id": "axelname",
+    "operator": "Axelname LLC",
+    "aliases": ["ООО АксельНейм", "Axelname REST-LITE"],
+    "upstream": "axelname",
+    "links": [
+      "https://axelname.ru/domains/api/",
+      "https://axelname.ru/static/content/files/axelname_api_rest_lite.pdf#page=11",
+      "https://axelname.ru/static/content/files/axelname_api_rest_lite.pdf#page=12",
+      "https://axelname.ru/whois/conditions/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "REST-LITE 1.9 domain_available and steal_search",
+    "transport": "HTTPS POST form fields and JSON replies",
+    "capabilities": ["check", "resale"],
+    "tlds": "REST-LITE lists .ru, .рф, .spb.ru, .msk.ru, .com.ru, .ru.net and other geographic zones. Exact inputs also require a supported public suffix. Expiring search covers .ru and .рф.",
+    "idn": "Cyrillic .рф. Exact checks use ASCII A-labels. The expiration search accepts Unicode and uses rf as the zone filter.",
+    "evidence": "WHOIS-based name check with unknown cache age. EXISTS indicates registration. FREE is inconclusive. Listings contain estimated WHOIS deletion dates, which may change.",
+    "auth": "Registrar customer or partner with a REST-LITE profile token in the POST body",
+    "env": ["AXELNAME_TOKEN"],
+    "fees": "Per-call charges unknown. Metered opt-in required.",
+    "quotas": "API 100/minute and 1000/hour. Locally enforce stricter public WHOIS per-IP ceilings of 30/minute and 700/hour for all requests. The separate bulk WHOIS form is unused.",
+    "batchSize": 1,
+    "restrictions": "Informational use only. No spam, commercial redistribution of WHOIS data or excessive extraction. Share per-IP quotas across deployments. First 100 expiring names upstream, up to 50 returned.",
+    "sandbox": "unknown",
+    "paths": ["src/providers/axelname.ts"],
+    "tests": ["tests/axelname.test.ts"],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The current API page links to the 1.9 manual with a WHOIS check and keyword search for expiring names. The similarly named domain_check concerns an existing registration queue entry. No bids or orders.",
+    "unblock": "n/a"
+  }
+]

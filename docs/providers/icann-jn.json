@@ -1,0 +1,579 @@
+[
+  {
+    "id": "markmonitor",
+    "operator": "Markmonitor",
+    "upstream": "markmonitor",
+    "checked": "2026-12-27",
+    "aliases": [
+      "MarkMonitor Domain API"
+    ],
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "tlds": "Registrar-supported extensions, including multi-label suffixes such as co.uk.",
+    "idn": "Language parameter documented. Language-specific registration not attempted.",
+    "evidence": "Name-specific registrar response on demand. True may indicate a missing registry response and cannot confirm availability.",
+    "auth": "API access through a Markmonitor Domain Portfolio Advisor, plus account credentials.",
+    "env": [
+      "MARKMONITOR_API_KEY",
+      "MARKMONITOR_USERNAME",
+      "MARKMONITOR_PASSWORD"
+    ],
+    "fees": "Prices in returned currency. Optional additional services and their charges excluded. Check fee unknown.",
+    "quotas": "Unknown upstream. Local cap of 12 HTTP requests, including logins and logouts.",
+    "batchSize": 1,
+    "restrictions": "Only registration checks in isolated authenticated sessions. Legacy IP-allowlisted URL deprecated.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/icann-jn.ts"
+    ],
+    "tests": [
+      "tests/icann-jn.test.ts"
+    ],
+    "verification": "fixture",
+    "unblock": "n/a",
+    "decision": "implemented",
+    "links": [
+      "https://api.markmonitor.com/",
+      "https://corp.markmonitor.com/domains/setup/restapi/"
+    ],
+    "operation": "Domains v2 GET /domains/check/{domainName}",
+    "transport": "HTTPS JSON, API key and isolated login/logout",
+    "reason": "The availability endpoint exposes domain, term and price. The similarly named /domains/search is restricted to the account portfolio."
+  },
+  {
+    "id": "namesrs",
+    "operator": "Name SRS AB",
+    "upstream": "namesrs",
+    "checked": "2026-12-27",
+    "aliases": [
+      "NameSRS",
+      "Domainname.systems"
+    ],
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Account-enabled extensions. Official sample includes com and net.",
+    "idn": "unknown",
+    "evidence": "Registrar status keyed by domain on demand. Registry freshness unknown.",
+    "auth": "Name SRS account API key. Login returns a two-hour session token. Each batch obtains its own token.",
+    "env": [
+      "NAMESRS_API_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "Unknown upstream. Local limit of 20 names per call and one batch in flight.",
+    "batchSize": 20,
+    "restrictions": "Official search operation includes the session token in the path. Do not log request URLs.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/icann-jn.ts"
+    ],
+    "tests": [
+      "tests/icann-jn.test.ts"
+    ],
+    "verification": "fixture",
+    "unblock": "Obtain a current typed price-list response with term and currency to add estimates.",
+    "decision": "implemented",
+    "links": [
+      "https://namesrs.github.io/api-docs/",
+      "https://namesrs.github.io/api-docs/namesrs-api.yaml",
+      "https://github.com/namesrs/search2api/blob/master/api.php"
+    ],
+    "operation": "OpenAPI 3.1.13 POST /domain/searchdomain/{Session-Token}/",
+    "transport": "HTTPS bearer login, multipart form, JSON response",
+    "reason": "First-party OpenAPI and sample confirm indexed multipart arrays and per-name results. The price-list operation has only a generic envelope schema."
+  },
+  {
+    "id": "nameshield",
+    "operator": "Nameshield",
+    "upstream": "nameshield",
+    "checked": "2026-12-27",
+    "aliases": [],
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Registrar-supported extensions. Premium, claims and DPML indicators depend on the TLD.",
+    "idn": "Punycode required.",
+    "evidence": "Registrar status and restrictions received on demand. Freshness of registry data unknown.",
+    "auth": "API-enabled account and bearer token provisioned by the operator.",
+    "env": [
+      "NAMESHIELD_TOKEN"
+    ],
+    "fees": "unknown",
+    "quotas": "600 requests per token per 5 minutes. Retry-After on limit.",
+    "batchSize": 1,
+    "restrictions": "The API does not support registering premium or DPML-protected names.",
+    "sandbox": "https://ote-api.nameshield.net/ for integrator testing before production. Not contacted.",
+    "paths": [
+      "src/providers/icann-jn.ts"
+    ],
+    "tests": [
+      "tests/icann-jn.test.ts"
+    ],
+    "verification": "fixture",
+    "unblock": "n/a",
+    "decision": "implemented",
+    "links": [
+      "https://docs.nameshield.net/docs/getting-started/",
+      "https://docs.nameshield.net/docs/domains-api/Domains/domain-check/",
+      "https://docs.nameshield.net/docs/domains-api/json-objects/#domain-check"
+    ],
+    "operation": "Registrar v2 GET /domains/{domain}/check",
+    "transport": "HTTPS JSON",
+    "reason": "The provider distinguishes reservations, restrictions and premium status in its exact check."
+  },
+  {
+    "id": "namebay",
+    "operator": "Namebay",
+    "upstream": "namebay",
+    "checked": "2026-12-27",
+    "aliases": [
+      "Namebay API XML"
+    ],
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Namebay advertises 700+ extensions. Whether each supports automated checks is unknown.",
+    "idn": "unknown",
+    "evidence": "Registrar availability at response time. Upstream connection may be direct or indirect depending on extension.",
+    "auth": "Namebay API reseller account contact ID and password.",
+    "env": [
+      "NAMEBAY_LOGIN",
+      "NAMEBAY_PASSWORD"
+    ],
+    "fees": "unknown",
+    "quotas": "Vendor limit unknown. Local cap ten names per request.",
+    "batchSize": 10,
+    "restrictions": "Legacy XML retained for existing users. ASCII names from 5 to 68 characters.",
+    "sandbox": "OT&E account on request. REST testing platform https://rest.ote.namebay.com/",
+    "paths": [
+      "src/providers/icann-jn.ts"
+    ],
+    "tests": [
+      "tests/icann-jn.test.ts"
+    ],
+    "verification": "fixture",
+    "unblock": "Confirm current REST authentication and availability codes from the reseller guide before migrating to REST.",
+    "decision": "implemented",
+    "links": [
+      "https://www.namebay.com/api/",
+      "https://www.namebay.com/en/namebay-documentation/",
+      "https://www.namebay.com/docs/domain_check_multi/",
+      "https://rest.namebay.com/Help/Api/POST-api-Domain-Availability"
+    ],
+    "operation": "XML API v7.13 domain_check_multi",
+    "transport": "HTTPS POST text/xml",
+    "reason": "The published XML command has explicit status mappings. The recommended REST replacement lists string placeholders and omits the authorization header format in its public method description."
+  },
+  {
+    "id": "lws",
+    "operator": "Ligne Web Services",
+    "upstream": "lws",
+    "checked": "2026-12-27",
+    "aliases": [
+      "LWS"
+    ],
+    "capabilities": [
+      "check",
+      "estimate"
+    ],
+    "tlds": "Available TLDs endpoint lists extensions supported by the account.",
+    "idn": "unknown",
+    "evidence": "On-demand boolean registration status plus current catalog. Source age unspecified.",
+    "auth": "LWS client ID and account-specific API key from LWS Panel.",
+    "env": [
+      "LWS_AUTH_LOGIN",
+      "LWS_AUTH_PASS"
+    ],
+    "fees": "Price catalog does not specify currency. Prices are estimates with unknown currency.",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Maximum path name length 255. Product-specific offers excluded.",
+    "sandbox": "Test environment via optional header. Not enabled.",
+    "paths": [
+      "src/providers/icann-jn.ts"
+    ],
+    "tests": [
+      "tests/icann-jn.test.ts"
+    ],
+    "verification": "fixture",
+    "unblock": "n/a",
+    "decision": "implemented",
+    "links": [
+      "https://api.lws.fr/fr/api-client/domain/get-domain-availability",
+      "https://api.lws.fr/en/api-client/domain/get-domain-availability",
+      "https://api.lws.fr/fr/api-client/domain/get-domain-tlds",
+      "https://www.lws.fr/api-nom-de-domaine.php"
+    ],
+    "operation": "Client API v1 GET /domain/{domain}/availability and GET /domain/0/tlds",
+    "transport": "HTTPS JSON",
+    "reason": "Separate authenticated check and price-list endpoints, including transfer and renewal fields."
+  },
+  {
+    "id": "lexsynergy",
+    "operator": "Lexsynergy",
+    "upstream": "lexsynergy",
+    "checked": "2026-12-27",
+    "aliases": [],
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "tlds": "TLDs from authorized reseller price catalog.",
+    "idn": "unknown",
+    "evidence": "Signed registrar response checked for a current timestamp. Registry freshness unknown.",
+    "auth": "API-enabled portfolio and HMAC key pair.",
+    "env": [
+      "LEXSYNERGY_KEY",
+      "LEXSYNERGY_SECRET"
+    ],
+    "fees": "Catalog in account currency. Add-ons excluded. API fee unknown.",
+    "quotas": "Upstream limit unknown. Local cap of 20 names per check.",
+    "batchSize": 20,
+    "restrictions": "Synchronize clocks within 10 seconds. A unique nonce is used for every request. No automatic replay.",
+    "sandbox": "OT&E platform via account manager.",
+    "paths": [
+      "src/providers/icann-jn.ts"
+    ],
+    "tests": [
+      "tests/icann-jn.test.ts"
+    ],
+    "verification": "fixture",
+    "unblock": "n/a",
+    "decision": "implemented",
+    "links": [
+      "https://portal.lexsynergy.com/uploads/lexsynergy-api_latest.html",
+      "https://www.lexsynergy.com/reseller-services"
+    ],
+    "operation": "API 1.10 /domains/check.json and /tlds/prices.json via documented POST alternative",
+    "transport": "HTTPS signed JSON",
+    "reason": "The signed API accepts a list of names and supplies a separate price catalog including supported terms."
+  },
+  {
+    "id": "nowcn",
+    "operator": "时代互联",
+    "upstream": "nowcn",
+    "checked": "2026-12-27",
+    "aliases": [
+      "Now.cn",
+      "www.now.net.cn"
+    ],
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "suggest"
+    ],
+    "tlds": "Documentation examples include .com, .net, .org and .cn.",
+    "idn": "unknown",
+    "evidence": "Registrar text responses report registration status and annual CNY rates. Freshness of registry data unknown. Suggestions are candidates only.",
+    "auth": "Operator-installed official binary. No API key specified in published MCP setup.",
+    "env": [
+      "NOWCN_MCP_PATH"
+    ],
+    "fees": "unknown",
+    "quotas": "Up to 20 names per check. Aggregate quota unknown.",
+    "batchSize": 20,
+    "restrictions": "Operator must vet the binary and pin its absolute path ending in nowcn-mcp or nowcn-mcp.exe. Do not run remote installer scripts. Only documented Chinese response lines are accepted.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/icann-jn.ts"
+    ],
+    "tests": [
+      "tests/icann-jn.test.ts"
+    ],
+    "verification": "fixture",
+    "unblock": "n/a",
+    "decision": "implemented",
+    "links": [
+      "https://www.now.cn/mcp/",
+      "https://www.now.net.cn/mcp",
+      "https://m.now.cn/mcp/"
+    ],
+    "operation": "Official local MCP, unversioned domain_check and domain_suggest",
+    "transport": "MCP stdio",
+    "reason": "A single native batch operation covers exact availability, premium status and annual prices. WHOIS personal data is unnecessary for these checks."
+  },
+  {
+    "id": "bnamed",
+    "operator": "bNamed",
+    "upstream": "bnamed",
+    "checked": "2026-12-27",
+    "aliases": [
+      "bNamed.net Sub-agent API"
+    ],
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "All extensions available through bNamed. Registration partners differ by TLD.",
+    "idn": "An IDN error has its own code (-1). A-label input used. Supported extensions unknown.",
+    "evidence": "On-demand registrar check. No registry freshness timestamp. Domain-specific premium pricing lacks term. TLD estimates use reseller fields.",
+    "auth": "IP-allowlisted sub-agent UID and password for an API-authorized user.",
+    "env": [
+      "BNAMED_UID",
+      "BNAMED_KEY"
+    ],
+    "fees": "Check fee unknown. Local presence may be separately priced.",
+    "quotas": "unknown",
+    "batchSize": 75,
+    "restrictions": "Fixed IP required. Uses HTTPS POST only. WHOIS contact details excluded.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/icann-jn.ts"
+    ],
+    "tests": [
+      "tests/icann-jn.test.ts"
+    ],
+    "verification": "fixture",
+    "unblock": "n/a",
+    "decision": "implemented",
+    "links": [
+      "https://www.bnamed.net/en/resellerAPI.jsp",
+      "https://cdn.bnamed.net/sub-agentAPI.pdf",
+      "https://cdn.bnamed.net/API-Examples.pdf",
+      "https://www.bnamed.net/en/Verkoopsvoorwaarden.jsp"
+    ],
+    "operation": "Sub-agent API 4.12 sections 3.1 check and 3.19 TLD",
+    "transport": "HTTPS form and XML",
+    "reason": "Native 75-name checks, premium creation, renewal and transfer amounts, plus TLD reseller price estimates. The documented Whois operation returns free text or a link and adds no reliable availability status."
+  },
+  {
+    "id": "nicproxy",
+    "operator": "Nics Telekomünikasyon",
+    "upstream": "nicproxy",
+    "checked": "2026-12-27",
+    "aliases": [
+      "NicProxy"
+    ],
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Multiple extensions in the same request.",
+    "idn": "unknown",
+    "evidence": "Real-time registry forwarding according to the reseller tools page.",
+    "auth": "Approved RSP reseller customer ID and account password in every command.",
+    "env": [],
+    "fees": "XML API advertised free to resellers.",
+    "quotas": "unknown",
+    "batchSize": 30,
+    "restrictions": "Manual §3.3 specifies production port 80. No credential transmission over unencrypted HTTP.",
+    "sandbox": "OT&E .com and .net testing only.",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "unblock": "Obtain authoritative production TLS endpoint and POST encoding details from NicProxy.",
+    "decision": "blocked",
+    "links": [
+      "https://nicproxy.com/en/araclar.asp",
+      "https://www.nicproxy.com/Docs/NicProxy_API_Manuel_TR_v1.6.pdf#page=7",
+      "https://www.nicproxy.com/Docs/NicProxy_API_Manuel_TR_v1.6.pdf#page=41",
+      "https://www.nicproxy.com/docs/NicProxy_AWBSModuleSetup_TR.pdf#page=8"
+    ],
+    "operation": "XML API v1.6 QUERYDOMAIN and QUERYDOMAINS",
+    "transport": "Documented HTTP XML GET or POST on port 80",
+    "reason": "The XML guide requires the reseller password and only documents a cleartext production transport. The AWBS module screenshot does not establish a supported HTTPS endpoint."
+  },
+  {
+    "id": "ru-center",
+    "operator": "Руцентр",
+    "upstream": "ru-center",
+    "checked": "2026-12-27",
+    "aliases": [
+      "RU-CENTER",
+      "NIC.RU"
+    ],
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Partner account. Public DNS API documentation covers hosting only.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Partner technical documentation unavailable through public research access.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "unblock": "Obtain the current partner availability protocol specification, including transport, request fields and statuses.",
+    "decision": "blocked",
+    "links": [
+      "https://www.nic.ru/manager/docs/partners/tech.shtml",
+      "https://www.nic.ru/help/api-dns-hostinga_3643.html",
+      "https://kb.justhost.ru/article/1431"
+    ],
+    "operation": "Partner registration interface, version and availability command unknown",
+    "transport": "unknown",
+    "reason": "The linked partner protocol documentation returned an access challenge. No registration availability operation could be verified in accessible primary materials."
+  },
+  {
+    "id": "metunic",
+    "operator": "METUnic",
+    "upstream": "metunic",
+    "checked": "2026-12-27",
+    "aliases": [],
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "METUnic partnership program.",
+    "env": [],
+    "fees": "Free API for partners.",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "unblock": "Obtain the partner API guide for the inquiry operation and its rate limits.",
+    "decision": "blocked",
+    "links": [
+      "https://www2.metunic.com.tr/is-ortakligi/",
+      "https://www2.metunic.com.tr/en/business-partnership/"
+    ],
+    "operation": "Partner API extension-based domain inquiry, version unknown",
+    "transport": "unknown",
+    "reason": "The partnership overview documents domain inquiries by extension but lacks endpoint, authentication and response details."
+  },
+  {
+    "id": "resellerspanel",
+    "operator": "LiquidNet / ResellersPanel",
+    "upstream": "resellerspanel",
+    "checked": "2026-12-27",
+    "aliases": [
+      "LiquidNet Limited",
+      "Duoservers"
+    ],
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Store-selected extensions for one SLD.",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Activated reseller store and store credentials.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Store domain only. Comply with per-response minimum cache TTL.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "unblock": "Obtain permission for MCP/CLI use and a documented result shape with TTL and current store limits.",
+    "decision": "blocked",
+    "links": [
+      "https://www.liquidnetlimited.com/services.html",
+      "https://www.resellerspanel.com/reseller-hosting/advanced-tools/api/",
+      "https://cp.resellerspanel.com/downloads/ResellersPanelAPI.pdf#page=9",
+      "https://www.resellerspanel.com/terms/api-terms.html"
+    ],
+    "operation": "Reseller API 2.0 domains/check",
+    "transport": "HTTPS form and XML",
+    "reason": "Use is limited to the website configured for the reseller store. The public check schema identifies a result array without a per-item contract."
+  },
+  {
+    "id": "noip",
+    "operator": "No-IP",
+    "upstream": "noip",
+    "checked": "2026-12-27",
+    "aliases": [
+      "No-IP API"
+    ],
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Account API key.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "unblock": "n/a",
+    "decision": "excluded",
+    "links": [
+      "https://developer.noip.com/docs/getting-started-with-the-no-ip-api",
+      "https://developer.noip.com/openapi/openapi.json",
+      "https://www.noip.com/domains"
+    ],
+    "operation": "OpenAPI 1.13.8, /v1 DNS management",
+    "transport": "HTTPS JSON",
+    "reason": "All 32 OpenAPI paths were screened. The public API manages DNS and related resources. Domain registration search is offered separately via the website."
+  },
+  {
+    "id": "netfleet",
+    "operator": "Netfleet",
+    "upstream": "netfleet",
+    "checked": "2026-12-27",
+    "aliases": [],
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "unblock": "n/a",
+    "decision": "excluded",
+    "links": [
+      "https://www.netfleet.com.au/daily-catalogue/"
+    ],
+    "operation": "Retired expired-domain auction catalogue",
+    "transport": "unknown",
+    "reason": "Operator notice confirms expiry auctions stopped on 2020-11-27 and redirects customers to Drop.com.au."
+  },
+  {
+    "id": "ledl-rdap",
+    "operator": "Ledl.net GmbH & Co KG",
+    "upstream": "ledl-rdap",
+    "checked": "2026-12-27",
+    "aliases": [],
+    "capabilities": [],
+    "tlds": "Only domains registered via Ledl.net.",
+    "idn": "unknown",
+    "evidence": "Existing registrar records only.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Automation and reuse restricted to stated purposes.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "unblock": "n/a",
+    "decision": "excluded",
+    "links": [
+      "https://rdap.ledl.net/"
+    ],
+    "operation": "Registrar RDDS lookup, RDAP version unknown",
+    "transport": "HTTPS RDAP",
+    "reason": "Ledl.net documents only its existing registrations. Names registered elsewhere are invisible. The terms also restrict automated collection, storage and redistribution."
+  }
+]

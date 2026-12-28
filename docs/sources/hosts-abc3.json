@@ -1,0 +1,406 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Second pass through ICANN hosts from brandsecurity.gmo through cyandomains.com in docs/sources/icann-abc.json queuedAfterSearch. cloud4africa.net is assigned to repeat-ae and omitted here.",
+  "counts": {
+    "assignedHosts": 31,
+    "handledByOtherGroup": 1,
+    "screenedHosts": 30,
+    "ianaIds": 30,
+    "hostsWithLocalDecisions": 12,
+    "relatedCrossReview": 1,
+    "remainingWithoutPrimaryContract": 17,
+    "catalogRows": 14,
+    "implemented": 1,
+    "blocked": 3,
+    "duplicate": 1,
+    "excluded": 9
+  },
+  "source": "Join docs/sources/directory-queue.jsonl source=icann by host. Recheck operator names and RDAP host correlations via the IANA CSV in docs/sources/directories.json. Both ICANN host assignment and IANA ID are retained below.",
+  "catalog": "docs/providers/hosts-abc3.json",
+  "reviewedHere": {
+    "brandsecurity.gmo": [
+      "gmo-brantect"
+    ],
+    "brdomain.jp": [
+      "br-namegear"
+    ],
+    "buzinessware.com": [
+      "buzinessware"
+    ],
+    "ccireg.com": [
+      "ccireg-whois"
+    ],
+    "cityhost.ua": [
+      "cityhost-ua"
+    ],
+    "cloud.orange-business.com": [
+      "orange-nom-de-domaine"
+    ],
+    "cloudys.com": [
+      "cloudys-domain-search"
+    ],
+    "cm-tech-reg.com": [
+      "cmt-bulk-management",
+      "pure-domain-web"
+    ],
+    "cnkuai.cn": [
+      "cnkuai-domain-form"
+    ],
+    "corsearch.com": [
+      "corsearch-domains"
+    ],
+    "cortexgrip.com": [
+      "cortexgrip-name-search"
+    ],
+    "cosmotown.com": [
+      "cosmotown",
+      "cosmotown-php-rdap"
+    ]
+  },
+  "related": {
+    "cscdbs.cn": {
+      "relatedId": "csc-domain-intelligence",
+      "links": [
+        "https://www.cscdbs.cn/",
+        "https://www.cscdbs.cn/solutions.html"
+      ],
+      "finding": "CSC China describes brand services and domain administration. The published intelligence API already has a decision under icann-abc. No distinct China search contract located."
+    }
+  },
+  "pendingPrimaryContracts": [
+    "capitaldomains.org",
+    "chinesedomain.cn",
+    "chocolatecovereddomains.com",
+    "claimeddomains.com",
+    "cluvit.com",
+    "cocosislandsdomains.cc",
+    "columbiadomains.net",
+    "commerceisland.com",
+    "communityadvice.cz",
+    "coolocean.com",
+    "costdomain.com",
+    "costrar.com",
+    "crispnames.com",
+    "cronon.net",
+    "crystalcoal.com",
+    "curiousnet.com",
+    "cyandomains.com"
+  ],
+  "pendingByFinding": [
+    {
+      "hosts": [
+        "capitaldomains.org",
+        "chinesedomain.cn",
+        "chocolatecovereddomains.com",
+        "claimeddomains.com",
+        "cocosislandsdomains.cc",
+        "columbiadomains.net"
+      ],
+      "finding": "Registration lists, old drop reports and references to other operators. The IANA records share rdap.snapnames.com. A shared RDAP host alone does not establish reseller equivalence, permission to screen or a domain search interface.",
+      "links": [
+        "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv",
+        "https://domaindetails.com/registrars/networks/snapnames",
+        "https://www2.snapnames.com/userguide.action"
+      ],
+      "next": "Check for documented separate reseller or drop access. Public SnapNames inventory is covered by snapnames."
+    },
+    {
+      "hosts": [
+        "commerceisland.com",
+        "coolocean.com",
+        "costdomain.com",
+        "crispnames.com",
+        "crystalcoal.com",
+        "curiousnet.com"
+      ],
+      "finding": "Third-party directory or historical references only. IANA lists rdapserver.net. No separate primary availability operation found.",
+      "links": [
+        "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv",
+        "https://domaindetails.com/registrars/costdomain-com-inc",
+        "https://gnso.icann.org/mailing-lists/archives/ga/msg02413.html"
+      ],
+      "next": "Locate current operator terms or reseller developer documentation before using any service."
+    },
+    {
+      "hosts": [
+        "communityadvice.cz",
+        "costrar.com"
+      ],
+      "finding": "The official sites describe registration services and policies without a supported developer search binding.",
+      "links": [
+        "https://communityadvice.cz/",
+        "https://www.costrar.com/",
+        "https://costrar.com/terms.html"
+      ],
+      "next": "Check for onboarding materials stating a read-only method, limits and eligibility."
+    },
+    {
+      "hosts": [
+        "cluvit.com",
+        "cyandomains.com"
+      ],
+      "finding": "Registrar listings and WHOIS or RDAP metadata only. No primary developer instructions located.",
+      "links": [
+        "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv",
+        "https://domaindetails.com/registrars/cluvit-corporation"
+      ],
+      "next": "Recheck official English and Chinese documentation for permitted registration checks. The XZ host in IANA is only an RDAP service reference."
+    },
+    {
+      "hosts": [
+        "cronon.net"
+      ],
+      "finding": "The indexed Cronon entry discusses a WHOIS form limited to domains it sponsors. The underlying page returned HTTP 404 on review. No current primary programmatic service was confirmed.",
+      "links": [
+        "https://cronon.net/domains/",
+        "https://www.strato.de/business-solutions/"
+      ],
+      "next": "Recheck Cronon’s current corporate domain service terms and request a documented availability contract."
+    }
+  ],
+  "pagination": "One returned search result set per query. Followed linked vendor documentation, package metadata, published source, service agreements and public Postman examples. All 30 initial search expressions were submitted separately. A temporary search-engine quota error affected crispnames.com through cyandomains.com. Those six queries were also retried as a group and separately. No registrar lookups, sandbox or live checks.",
+  "queries": [
+    {
+      "host": "brandsecurity.gmo",
+      "ianaId": 1434,
+      "query": "site:brandsecurity.gmo ドメイン 空き 検索 API ドメイン管理 登録サービス"
+    },
+    {
+      "host": "brdomain.jp",
+      "ianaId": 1898,
+      "query": "site:brdomain.jp ドメイン 登録 API 代理店 空きドメイン 検索"
+    },
+    {
+      "host": "buzinessware.com",
+      "ianaId": 3801,
+      "query": "\"buzinessware\" reseller domain api documentation domain availability API WHMCS checkdomain"
+    },
+    {
+      "host": "capitaldomains.org",
+      "ianaId": 862,
+      "query": "\"capitaldomains.org\" registrar domain availability registration API"
+    },
+    {
+      "host": "ccireg.com",
+      "ianaId": 1607,
+      "query": "\"ccireg.com\" Registrar API domain reseller developer availability guide"
+    },
+    {
+      "host": "chinesedomain.cn",
+      "ianaId": 858,
+      "query": "\"chinesedomain.cn\" 域名注册 接口 API 代理 查询 域名注册商"
+    },
+    {
+      "host": "chocolatecovereddomains.com",
+      "ianaId": 874,
+      "query": "\"chocolatecovereddomains.com\" registrar website domain API reseller"
+    },
+    {
+      "host": "cityhost.ua",
+      "ianaId": 4892,
+      "query": "site:cityhost.ua API перевірити домен на зайнятість реєстрація домену для реселера"
+    },
+    {
+      "host": "claimeddomains.com",
+      "ianaId": 875,
+      "query": "\"claimeddomains.com\" domain registrar API domain purchase services"
+    },
+    {
+      "host": "cloud.orange-business.com",
+      "ianaId": 14,
+      "query": "site:cloud.orange-business.com api disponibilité nom de domaine enregistrement api registrar nom de domaine France"
+    },
+    {
+      "host": "cloudys.com",
+      "ianaId": 4571,
+      "query": "\"cloudys.com\" domain registrar registering domains API availability"
+    },
+    {
+      "host": "cluvit.com",
+      "ianaId": 4145,
+      "query": "\"cluvit.com\" domain registrar API developer availability register domain"
+    },
+    {
+      "host": "cm-tech-reg.com",
+      "ianaId": 3880,
+      "query": "\"cm-tech-reg.com\" domains api registrar domain registration developer documentation"
+    },
+    {
+      "host": "cnkuai.cn",
+      "ianaId": 1722,
+      "query": "site:cnkuai.cn 域名注册 代理 API 接口开发文档 域名查询"
+    },
+    {
+      "host": "cocosislandsdomains.cc",
+      "ianaId": 859,
+      "query": "\"cocosislandsdomains.cc\" registrar api check domains"
+    },
+    {
+      "host": "columbiadomains.net",
+      "ianaId": 878,
+      "query": "\"columbiadomains.net\" registrar API check domains availability"
+    },
+    {
+      "host": "commerceisland.com",
+      "ianaId": 935,
+      "query": "\"commerceisland.com\" registrar API availability service register domain"
+    },
+    {
+      "host": "communityadvice.cz",
+      "ianaId": 3865,
+      "query": "\"communityadvice.cz\" registrace domény dostupnost kontrola API registrar"
+    },
+    {
+      "host": "coolocean.com",
+      "ianaId": 1093,
+      "query": "\"coolocean.com\" registrar API reseller domain registration development"
+    },
+    {
+      "host": "corsearch.com",
+      "ianaId": 642,
+      "query": "site:corsearch.com API search domain names availability registration brand protection"
+    },
+    {
+      "host": "cortexgrip.com",
+      "ianaId": 4896,
+      "query": "\"cortexgrip.com\" registrar API domain search documentation"
+    },
+    {
+      "host": "cosmotown.com",
+      "ianaId": 1509,
+      "query": "\"Cosmotown\" domain reseller API documentation check domain availability integration github"
+    },
+    {
+      "host": "costdomain.com",
+      "ianaId": 3974,
+      "query": "\"costdomain.com\" domain registrar API reseller developer docs"
+    },
+    {
+      "host": "costrar.com",
+      "ianaId": 3971,
+      "query": "\"costrar.com\" registrar API domain availability developer docs"
+    },
+    {
+      "host": "crispnames.com",
+      "ianaId": 831,
+      "query": "\"crispnames.com\" domain API registration checking domain availability registrar"
+    },
+    {
+      "host": "cronon.net",
+      "ianaId": 141,
+      "query": "\"cronon.net\" Domain Verfügbarkeit API Schnittstelle Domainregistrierung Reseller Cronon"
+    },
+    {
+      "host": "crystalcoal.com",
+      "ianaId": 1118,
+      "query": "\"crystalcoal.com\" domain API registrar registration API domain checking"
+    },
+    {
+      "host": "cscdbs.cn",
+      "ianaId": 671,
+      "query": "site:cscdbs.cn API 域名 可注册 检索 检测 域名管理"
+    },
+    {
+      "host": "curiousnet.com",
+      "ianaId": 1083,
+      "query": "\"curiousnet.com\" domain API documentation registration registrar"
+    },
+    {
+      "host": "cyandomains.com",
+      "ianaId": 1899,
+      "query": "\"cyandomains.com\" API domain registration availability guide reseller"
+    }
+  ],
+  "followupQueries": [
+    "site:namegear.co API リセラー ドメイン 検索 取得 代理店",
+    "\"Buzinessware\" \"Reseller API\" KB domains reseller availability documentation API ResellREST",
+    "\"cityhost.ua\" \"API\" реселлерам api для регистрации доменов посмотреть доступность",
+    "site:corsearch.com \"API\" domain name brand protection search availability API documentation domain registrar",
+    "\"Cronon\" \"Domain\" \"API\" STRATO reseller Verfügbarkeitsabfrage Domains XML API Github",
+    "\"Cityhost.ua\" API домены реселлеры документация PHP api cityhost.net.ua метод запрос XML проверка доменов github",
+    "\"cityhost\" \"API\" документація реєстрації доменів реселлінг сайт api для партнерів доступність домену site:cityhost.ua",
+    "\"Cosmotown\" \"TLD\" \"tldprice\" cosmotown reseller API price github",
+    "\"buzinessware\" WHMCS registrar module Reseller api get domain \"API\" site:github.com OR site:kb.buzinessware.com OR site:developers.buzinessware.com",
+    "\"ccireg\" Registrar api developer documentation EPP API domain availability Logicboxes HTTP API",
+    "\"Cronon\" \"WHOIS\" domainregistrierung domain check whois cronon whois Service RDAP registrant website API site:cronon.net",
+    "site:capitaldomains.org OR site:chinesedomain.cn OR site:chocolatecovereddomains.com OR site:claimeddomains.com OR site:cocosislandsdomains.cc OR site:columbiadomains.net domain realtor name search registry",
+    "site:commerceisland.com OR site:crispnames.com OR site:crystalcoal.com OR site:coolocean.com OR site:costdomain.com OR site:curiousnet.com OR site:cyandomains.com register a domain ",
+    "site:cloudys.com OR site:cluvit.com OR site:cm-tech-reg.com OR site:communityadvice.cz domain registrar",
+    "site:cloud.orange-business.com \"Nom de domaine\" \"Disponibilité\" Web Whois API disponibilite nom de domaine offre commande Orange Business domaine",
+    "site:cronon.net \"Domains\" Domainabfrage WHOIS Kontakt Ansprechpartner .com Registrierung online",
+    "site:corsearch.com \"Domain\" \"Registrar\" API Domain searching domain registration services clients brand Domain availability",
+    "site:costrar.com OR site:cortexgrip.com \"API\" domain registration purchasing documentation",
+    "site:cnkuai.cn \"api\" 域名 查询 域名 代理 域名注册接口开发文档",
+    "site:cosmotown.com availability Search domains \"API\" search reseller active docs Cosmotown domain check APIs",
+    "site:cloudys.com \"API\" Domain reseller availability search pricing support registrar 4571 domain acquisition",
+    "\"CyanDomains\" xz.com 域名 注册 API 接口 域名交易 代理文档",
+    "site:xz.com \"API\" 域名注册 域名查询 交易文档 API平台",
+    "\"community advice\" \"registrar\" domain registration registrátor domény API Whois Check domains Czechia",
+    "\"DCGRP\" Cloudys Domain API registrar domain names private check availability Estonian reseller",
+    "\"Cross Marketing Technology\" domain reseller partner API registration XZ check domains China 香港 注册 接口",
+    "\"Cluvit\" registrar API domains 域名注册 接口文档 domain reseller tool 域名工具",
+    "\"Costdomain.com\" API 域名注册 接口 代理商 域名注册商 注册查询",
+    "\"rdapserver.net\" \"domain names\" registration search APIs supporting registrars wholesale reseller availability",
+    "\"Snapnames\" RDAP terms API interface registrar web service check tool domain registration reseller",
+    "\"cm-tech-reg.com\" API ตรวจสอบโดเมน ว่าง จดโดเมน เอกสาร API domain reseller",
+    "\"Buzinessware\" \"API\" \"reseller\" documenter.getpostman.com domain check availability independent cloud marketplace register API documentation",
+    "\"Cityhost.ua\" \"API\" \"домен\" site:github.com cityhost reseller domains api клиента домени",
+    "\"csc\" domain management api check domain availability \"CSC\" Digital Brand Services China \"API\" official registrar",
+    "\"brandsecurity.gmo\" BRANTECT ドメイン管理 API 連携 API取得 ドメインサイト 仕様書 ドメイン検索",
+    "\"Costrar\" домейни свободни имена регистрация API проверка домейн site:costrar.com",
+    "\"Cronon\" \"API\" Verfügbarkeit Domain Domaincheck Registrar site:strato.de OR site:cronon.net",
+    "site:pure-domains.com \"API\" ドメインの取得 検索 空きドメイン API連携",
+    "site:pure-domains.com ピュアドメイン ドメイン取得 検索 手順",
+    "site:cm-tech-reg.com \"API\" reseller developer availability",
+    "\"CMT\" \"Pure Domain\" \"API\" ドメイン 取得 管理 API 仕様 ドメイン販売代理店"
+  ],
+  "finalPass": {
+    "queries": [
+      "\"Search Domains\" \"cosmotown\" \"availability\" Domain reseller price docs API v1.2 supported still",
+      "\"Domain API\" \"Buzinessware\" OR \"Corsearch\" OR \"Cityhost.ua\" domain search availability domains \"checkDomain\" reseller Github docs",
+      "\"domains\" \"availability\" documentation \"Cortexgrip\" OR \"CMT registrar\" OR \"CCI REG\" OR \"Costrar\" OR \"Cloudys\" official API SDK",
+      "\"CyanDomains\" OR \"Crisp Names\" OR \"Commerce Island\" OR \"Cloudys\" OR \"Cool Ocean\" \"API\" domain search developer integration package registrar",
+      "\"Cluvit Corporation\" OR \"Crystal Coal\" OR \"Curious Net\" OR \"Costdomain.Com\" OR \"Community Advice\" \"domain availability\" domain name check registrar API",
+      "\"Cosmotown\" \"Reseller API v2\" \"x-api-key\" documentation domains X-API-TOKEN",
+      "\"Cosmotown reseller API\" 2.25 site:cosmotown.com OR site:postman.com OR site:cosmotown.zendesk.com OR site:documenter.getpostman.com",
+      "\"Cosmotown\" \"Search Domains\" API 1.2 \"X-API-TOKEN\" registrar \"API\" documentation domain reseller",
+      "site:cosmotown.zendesk.com \"API\" domain name availability \"reseller\" key"
+    ],
+    "newEligible": 0,
+    "scope": "Repeated searches for API references, registrar SDKs and unresolved access variants within this slice. The CoreInto excerpt references a different Cosmotown API version. No primary support for that alternate version was found. V1.2 is the current public collection linked from the vendor.",
+    "links": [
+      "https://guide.coreinto.com/kb/admin-guide/domains-and-registrars",
+      "https://www.cosmotown.com/#!/reseller-api",
+      "https://documenter.getpostman.com/view/21007590/2sAYkLnxYY"
+    ]
+  },
+  "snapshots": [
+    {
+      "url": "https://www.cosmotown.com/#!/reseller-api",
+      "asset": "https://cosmotown-prod-cdn.s3.amazonaws.com/themes/default/scripts/4c39635b.scripts.js",
+      "sha256": "cdab3247ce1bd0ff8ce31dbac144e163eee85648b95c6fd7f6a2b2e147f00b7f",
+      "input": "UTF-8 line containing the vendor’s public views/pages/reseller-api.html documentation template, excluding newline. Follow View Docs for the Postman collection and read Production Environment for the base URL."
+    },
+    {
+      "url": "https://documenter.getpostman.com/view/21007590/2sAYkLnxYY",
+      "sha256": "0b569f10f735649ccd2aa620efb62cce4d6e02d3ab433141cb7399b46814ac4e",
+      "input": "Published public collection JSON linked by the HTML prefetch element, versionTag latest. Inspect Domains API / Search Domains, successful response and original request header names. Get TLD prices has an unrelated example. No execution or import."
+    },
+    {
+      "url": "https://packagist.org/packages/cosmotown/api-client",
+      "version": "0.0.3",
+      "commit": "7bad3be4bf475cb83969237a1b22867a5eea3390",
+      "input": "Client::searchDomains from the community source at the reference in Packagist. The vendor search request is independent of this code."
+    }
+  ],
+  "deduplication": "Each host received its own search. Retain distinct reseller offers and compare provider IDs across groups. Group absent references by outcome. Separate CMT registration and Pure Domain reseller service. Count the NamingHive PHP search wrapper against RDAP once. Do not infer identity or availability from a common IANA service host.",
+  "gaps": [
+    "The remaining host findings are leads without a complete contract. No negative search result proves an API does not exist.",
+    "Excluded rows apply to the referenced website, manual or portfolio operation. Private partner interfaces could differ.",
+    "The Cosmotown price currency, unit, minimum term, registry freshness, query limits and TLD pricing schema need publisher clarification. Production and sandbox verification require authorized accounts."
+  ],
+  "tests": [
+    "ct-ci run -- node --import tsx --test tests/hosts-abc3.test.ts (3 passed)",
+    "Scoped strict TypeScript check of adapter and fixtures passed under ct-ci."
+  ]
+}

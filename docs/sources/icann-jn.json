@@ -1,0 +1,338 @@
+{
+  "checked": "2026-12-27",
+  "scope": "ICANN J through N and directly linked API vendors. Directory triage is separate from decisions supported by primary documentation.",
+  "source": "docs/sources/directory-queue.jsonl",
+  "filter": "source=icann and host matches ^[j-n]. Retain all ianaIds in the directory queue. Assign each website host to one follow-up list, retaining distinct reseller offers.",
+  "counts": {
+    "hostRows": 127,
+    "registrarIds": 2166,
+    "reviewedHere": 15,
+    "linkedForCrossReview": 24,
+    "pendingPrimaryContracts": 88,
+    "catalogRows": 15,
+    "implemented": 8,
+    "blocked": 4,
+    "excluded": 3,
+    "duplicate": 0
+  },
+  "reviewedHere": {
+    "markmonitor.com": [
+      "markmonitor"
+    ],
+    "namesrs.com": [
+      "namesrs"
+    ],
+    "nameshield.com": [
+      "nameshield"
+    ],
+    "namebay.com": [
+      "namebay"
+    ],
+    "lws.fr": [
+      "lws"
+    ],
+    "lexsynergy.com": [
+      "lexsynergy"
+    ],
+    "now.cn": [
+      "nowcn"
+    ],
+    "nicproxy.com": [
+      "nicproxy"
+    ],
+    "nic.ru": [
+      "ru-center"
+    ],
+    "metunic.com.tr": [
+      "metunic"
+    ],
+    "liquidnetlimited.com": [
+      "resellerspanel"
+    ],
+    "noip.com": [
+      "noip"
+    ],
+    "netfleet.com.au": [
+      "netfleet"
+    ],
+    "nameweb.biz": [
+      "bnamed"
+    ],
+    "ledl.net": [
+      "ledl-rdap"
+    ]
+  },
+  "linkedForCrossReview": {
+    "joker.com": [
+      "joker",
+      "joker-das"
+    ],
+    "jprs.jp": [
+      "jprs"
+    ],
+    "juming.com": [
+      "juming"
+    ],
+    "key-systems.net": [
+      "centralnic"
+    ],
+    "logicboxesnamingservices.com": [
+      "logicboxes"
+    ],
+    "metaregistrar.com": [
+      "metaregistrar"
+    ],
+    "microsoft.com": [
+      "azure"
+    ],
+    "moniker.com": [
+      "moniker"
+    ],
+    "name.com": [
+      "namecom"
+    ],
+    "namebright.com": [
+      "namebright",
+      "dropcatch"
+    ],
+    "namecheap.com": [
+      "namecheap",
+      "namecheap-mcp",
+      "namecheap-auctions"
+    ],
+    "namefi.io": [
+      "namefi",
+      "namefi-search"
+    ],
+    "namesilo.com": [
+      "namesilo"
+    ],
+    "nameslink.com": [
+      "nameslink"
+    ],
+    "net.cn": [
+      "alibaba-cloud"
+    ],
+    "netearthone.com": [
+      "netearthone"
+    ],
+    "netim.com": [
+      "netim"
+    ],
+    "netistrar.com": [
+      "netistrar"
+    ],
+    "networksolutions.com": [
+      "network-solutions"
+    ],
+    "neubox.com": [
+      "neubox"
+    ],
+    "nexigen.digital": [
+      "synergy-wholesale"
+    ],
+    "nic.ae": [
+      "aeda"
+    ],
+    "nicenic.com": [
+      "nicenic"
+    ],
+    "nicnames.com": [
+      "nicnames"
+    ]
+  },
+  "pendingPrimaryContracts": [
+    "jingkewang.net",
+    "jprs-registrar.co.jp",
+    "julyname.com",
+    "jumboname.com",
+    "jumi.com",
+    "kagoya.jp",
+    "kenpai.com",
+    "keyregistrar.com",
+    "kh86.cn",
+    "kheweul.com",
+    "knetreg.cn",
+    "knipp.de",
+    "kouming.com",
+    "kqw.com",
+    "kuwaitnet.net",
+    "landui.com",
+    "launchpad.com",
+    "lemarit.com",
+    "libris.com",
+    "linkdata.com",
+    "lmkj.com",
+    "loading.es",
+    "longming.com",
+    "maff.com",
+    "maffavenue.com",
+    "magicfriday.com",
+    "mainreg.com",
+    "maprilis.net",
+    "marcaria.com",
+    "marksmile.com",
+    "masterhost.ru",
+    "mastername.ru",
+    "matbao.net",
+    "maxinames.com",
+    "meshdigital.com",
+    "mighty-bay.com",
+    "mightywebb.com",
+    "mijninternetoplossing.nl",
+    "misk.com",
+    "namebeacon.com",
+    "namecrane.com",
+    "namefort.com",
+    "namejuice.com",
+    "namemart.com",
+    "namemax.cn",
+    "namepal.com",
+    "nameperfections.com",
+    "namerider.com",
+    "namesaller.com",
+    "namesaw.com",
+    "namescout.com",
+    "namesecure.com",
+    "nameshare.com",
+    "namespro.ca",
+    "nametofame.com",
+    "nametrust.com",
+    "nameverse.in",
+    "namezero.com",
+    "namify.tech",
+    "namware.com",
+    "navicosoft.com",
+    "nawang.cn",
+    "nawang.com.cn",
+    "nayana.com",
+    "needservers.com",
+    "neen.it",
+    "net-chinese.com.tw",
+    "netart-registrar.com",
+    "netjuggler.com",
+    "networksavior.com",
+    "netzone.ch",
+    "newdentity.com",
+    "nfly.com",
+    "nhanhoa.com",
+    "nicco.com",
+    "nicreg.com",
+    "nikonic.com",
+    "niuedomains.nu",
+    "no1host.com",
+    "nomeo.be",
+    "nominalia.com",
+    "nominate.com",
+    "nominetregistrar.co.uk",
+    "nominus.com",
+    "nordname.net",
+    "nordnet.net",
+    "nowdigitaleasy.com",
+    "nuxit.com"
+  ],
+  "reconciliation": "Multiple IDs for one hostname do not establish separate programmatic interfaces. NameBright accounts for 1552 IDs and Network Solutions for 477. Cross-review only identifies potential relationships and does not count as a decision. Netfleet redirects to drop-au. NEUBOX and Juming were cross-checked with other groups.",
+  "snapshots": [
+    "Use the ICANN CSV and IANA ID hashes in docs/sources/directories.json. All selected directory rows were processed in one pass. No separate directory download needed.",
+    "The primary URLs for each decision are in docs/providers/icann-jn.json. Read Name SRS OpenAPI 3.1.13 and official sample, Lexsynergy 1.10, embedded Markmonitor v2 Swagger, Nameshield v2 JSON descriptions and Namebay XML plus the REST availability reference.",
+    "Screened all 32 paths in No-IP OpenAPI 1.13.8. Checked NicProxy manual 1.6 sections 2.2.1–2.2.2 and 3.3–3.4 and AWBS module configuration. Checked ResellersPanel v2 demo, documented command and API terms. No live domain searches, purchases or SDK installations.",
+    "The NameWeb follow-up led to bNamed reseller documentation. The bNamed terms refer to NameWeb for reseller support. Recorded one bNamed service, without assuming other nameweb.biz user interfaces are equivalent. Read sub-agent manual 4.12 and XML examples for commands check and TLD. Read Ledl.net RDAP terms restricting reuse and describing the registrar data scope."
+  ],
+  "pagination": "One search result set per query. Public API references and linked manuals were inspected for specific operations. No paginated application data requested.",
+  "queries": [
+    "site:markmonitor.com domain API lookup domain availability documentation",
+    "namesrs domain check API spec reseller namesrs.com REST soap",
+    "Nameshield domain availability REST API availability nameshield",
+    "site:namebay.com API nom domaine disponibilité API revendeur",
+    "site:namebay.com \"api.namebay.com\" \"POST\" API XML endpoint syntax production",
+    "LWS fr API disponibilité domaine site:lws.fr API revendeur",
+    "site:api.lws.fr tarifs extension domaine GET API liste renouvellement domaine prix",
+    "site:lexsynergy.com domains availability API reference",
+    "site:now.cn MCP 域名 查询 能否注册 工具",
+    "site:now.net.cn 域名 MCP 检测 域名查询 接口 参数",
+    "nicproxy API bayi domain check dokuman API domain sorgulama",
+    "site:nicproxy.com \"https://api.nicproxy.com\"",
+    "site:nic.ru для партнеров API проверить домен параметры XML домен",
+    "RU-CENTER partner domain API check domain free nic.ru domain.cgi",
+    "site:metunic.com.tr API domain sorgu bayi",
+    "site:liquidnetlimited.com register domain reseller api availability",
+    "site:resellerspanel.com API domain available domain check domains api php",
+    "site:noip.com API domain availability registration endpoint",
+    "site:netfleet.com.au domain expired auctions APIs csv link",
+    "site:neubox.com API consulta disponibilidad dominios",
+    "site:juming.com 域名 批量查询 API 是否注册",
+    "site:nexigen.digital domain availability API synergy wholesale",
+    "\"domain\" \"check\" API site:nameweb.biz reseller bNamed DNS Belgium",
+    "\"API\" domain availability registrar site:bnamed.net checkdomain",
+    "nameweb registrar reseller \"API\" bNamed availability DNS API reference",
+    "site:bnamed.net \"NameWeb\" registrar \"bNamed\"",
+    "site:nameweb.biz \"bNamed\" partner registrar",
+    "site:ledl.net domain check API JSON verfügbar"
+  ],
+  "initialSearchesWithoutDecision": [
+    "site:nordname.net domain check api availability",
+    "site:namecrane.com api check domain availability",
+    "site:matbao.net tài liệu API kiểm tra tên miền",
+    "site:nhanhoa.com API checkDomain tên miền",
+    "site:nawang.cn 域名查询 API 文档",
+    "site:net-chinese.com.tw 網域名稱 API 查詢 註冊 代理商 api",
+    "site:kagoya.jp API ドメイン 新規 取得 API ドメイン検索",
+    "site:marcaria.com API domains search availability",
+    "site:nominus.com domain check API reseller",
+    "site:misk.com reseller API domain registration check availability",
+    "site:mastername.ru API проверка возможности регистрации домена API регистратора",
+    "site:masterhost.ru проверить доступность домена API партнерам",
+    "site:mijninternetoplossing.nl check domein api registrar",
+    "site:namespro.ca domain reseller API availability",
+    "site:nameweb.biz registrar API documentation \"availability\" XML",
+    "site:nominate.com API domain registrations search check London",
+    "site:netzone.ch domain api verfügbarkeit",
+    "site:nomeo.be API check domain registrar",
+    "site:nordnet.net api disponibilité de domaine revendeur",
+    "site:namemart.com 域名 api 域名查询 文档",
+    "site:namify.tech API suggestion domain search developer",
+    "site:namemax.cn API 域名接口注册",
+    "site:nametofame.com API domain registration availability",
+    "site:keyregistrar.com domain availability reseller API",
+    "site:knipp.de domain check reseller API epp",
+    "site:maff.com api 接口 域名 查询",
+    "site:lemarit.com domain registration API availability interface partner",
+    "site:namepal.com domain search reseller API",
+    "site:loading.es API dominios disponibilidad revendedor",
+    "site:nuxit.com api nom domaine disponibilité interface revendeur",
+    "site:niuedomains.nu domain reseller api",
+    "site:neen.it api domini rivenditori verifica disponibilita",
+    "site:nominalia.com API dominio revendedor disponibilidad",
+    "site:nhanhoa.com \"API\" \"tên miền\" kiểm tra trạng thái thông tin tên miền hướng dẫn XML",
+    "site:nicreg.com API registrar check domain",
+    "site:mainreg.com API domain registrar command reseller",
+    "site:kuwaitnet.net availability domain registration reseller API documentation",
+    "site:nayana.com 도메인 등록 조회 API 문서",
+    "site:jprs-registrar.co.jp ドメイン 申請 API 検索",
+    "site:nikonic.com API domain availability reseller",
+    "site:namify.tech business name generator API domain public API",
+    "site:kheweul.com API nom domaine revendeur registrar whois",
+    "site:netart-registrar.com API registration domain reseller",
+    "site:liquidnetlimited.com API URL reseller"
+  ],
+  "gaps": [
+    "Remaining unverified hosts and alternate services behind shared infrastructure require primary contract review. Search-only websites and generic reseller claims are not evidence of a supported operation.",
+    "Obtain authenticated partner manuals for unresolved operations. No sandbox or production tests performed. The Chinese MCP fixture follows the published text examples."
+  ],
+  "finalFollowup": {
+    "queries": [
+      "site:nordnet.net API \"disponibilité\" domaine revendeur XML",
+      "site:namemax.cn \"域名\" \"API\" 查询 文档 开放平台",
+      "site:kh86.cn API 域名 查询 代理 接口",
+      "site:namejuice.com domain API registrar availability XML",
+      "site:ledl.net domain check API JSON verfügbar",
+      "site:nominalia.com API dominio revendedor disponibilidad",
+      "site:maffavenue.com registrar domain availability api XML"
+    ],
+    "newEligible": 0,
+    "newExclusions": [
+      "ledl-rdap"
+    ],
+    "scope": "One public result set per query. No supported additional check identified in these results. Other leads remain open."
+  }
+}

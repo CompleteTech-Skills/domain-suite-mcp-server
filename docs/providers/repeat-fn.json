@@ -1,0 +1,325 @@
+[
+  {
+    "id": "fabulous",
+    "operator": "Fabulous",
+    "aliases": [
+      "Fabulous.com"
+    ],
+    "upstream": "fabulous",
+    "links": [
+      "https://fabulous.com/knowledge/article/367:fabulous%2Bapi",
+      "https://api.fabulous.com/api_reference.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "XML Client API 1.2 GET checkDomain",
+    "transport": "HTTPS query, XML",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "Registrar-supported extensions. Complete list unknown.",
+    "idn": "unknown",
+    "evidence": "On-demand registrar status 200 or 501. Registry freshness unknown.",
+    "auth": "API customers with approved client network. Sends username and password in the HTTPS query as shown in the checkDomain command.",
+    "env": [
+      "FABULOUS_USERNAME",
+      "FABULOUS_PASSWORD"
+    ],
+    "fees": "unknown",
+    "quotas": "Customer command thresholds unknown. One explicit name per invocation.",
+    "batchSize": 1,
+    "restrictions": "Excessive checks prohibited. Disable URL and response logging. The XML echoes request credentials.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/repeat-fn.ts"
+    ],
+    "tests": [
+      "tests/repeat-fn.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Use the documented read-only command. Validate its action and echoed name. No generated names or CLI bulk.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "gatehills",
+    "operator": "Gate Hills Technology FZCO",
+    "aliases": [
+      "Gatehills"
+    ],
+    "upstream": "gatehills",
+    "links": [
+      "https://developers.gatehills.com/",
+      "https://developers.gatehills.com/rest-api",
+      "https://www.gatehills.com/api/v1/openapi.json"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller OpenAPI 1.0.0 v1 GET /domains/search/stream and /pricing",
+    "transport": "HTTPS NDJSON and JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "suggest"
+    ],
+    "tlds": "On-sale Gatehills extensions, including ae and uk. GET /pricing is the account list.",
+    "idn": "Unicode accepted by q, ASCII result names.",
+    "evidence": "EPP stream with a 60-second provider cache. Only explicit uncached and non-simulated checks can confirm. Suggestions rechecked.",
+    "auth": "Reseller or active Domain Club member. Complete billing profile, use a domains:read bearer key and honor account IP restrictions.",
+    "env": [
+      "GATEHILLS_KEY"
+    ],
+    "fees": "Prepaid balance for orders. Check fee unknown. Prices include the ICANN fee, VAT may be added. Conditional offers kept separate.",
+    "quotas": "120 requests and 20 streams per minute per key, concurrent stream limit unknown. Local limit of 20 requests per minute, one at a time. Native maximum 60 names, local cap 30 to bound URL length.",
+    "batchSize": 30,
+    "restrictions": "Suggestions require a configured source and brief opt-in. Keep query strings out of logs.",
+    "sandbox": "Request a test account from support. Only production URL pinned.",
+    "paths": [
+      "src/providers/repeat-fn.ts",
+      "src/providers/repeat-fn/gatehills.ts"
+    ],
+    "tests": [
+      "tests/repeat-fn.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The stream supplies provenance flags, multi-name checks and native suggestions. The 50-name POST has fewer fields. Minimum term unknown in the published response schema.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "kouming",
+    "operator": "HongKong Kouming International Limited",
+    "aliases": [
+      "口名网"
+    ],
+    "upstream": "kouming",
+    "links": [
+      "https://www.kouming.com/help/details?id=3320",
+      "https://www.kouming.com/help/details?id=3321",
+      "https://www.kouming.com/help/details?id=3322",
+      "https://www.kouming.com/help/details?id=3319",
+      "https://www.kouming.com/help/details?id=3323",
+      "https://www.kouming.com/help/details?id=3324"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Unversioned POST /domainBasis/search and /domainBasis/price",
+    "transport": "Signed HTTPS form, JSON",
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "tlds": "Kouming registration products. Complete list unknown.",
+    "idn": "unknown",
+    "evidence": "Registrar status code for an explicit name. Registry freshness unknown. Deletion pending remains unavailable.",
+    "auth": "Member ID and API key after enabling API and allowlisting source IP. Key used only to sign requests.",
+    "env": [
+      "KOUMING_USER",
+      "KOUMING_KEY"
+    ],
+    "fees": "unknown",
+    "quotas": "Unknown upstream. One explicit name, at most two requests per tool invocation. No automatic replay.",
+    "batchSize": 1,
+    "restrictions": "Timestamp and random string must be unique. Signatures expire after one minute.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/repeat-fn.ts"
+    ],
+    "tests": [
+      "tests/repeat-fn.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The Chinese API reference gives per-name codes and a separate price operation. Premium amount comes from search. Prices have no currency or term. Zero placeholders suppressed. The raw WHOIS operation adds no registrar capability.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "namecrane",
+    "operator": "NameCrane LLC",
+    "aliases": [
+      "NameCrane"
+    ],
+    "upstream": "namecrane",
+    "links": [
+      "https://namecrane.com/docs/api/getting-started",
+      "https://namecrane.com/docs/api/responses-and-errors",
+      "https://namecrane.com/docs/api/domains/check-domain-availability",
+      "https://namecrane.com/docs/api/domains/get-tld-pricing",
+      "https://namecrane.com/domains/pricing"
+    ],
+    "checked": "2026-12-27",
+    "operation": "API v1 POST /domains/check with accurate=true and GET /domains/pricing",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "All TLDs offered by NameCrane. Uncheckable or unpriced names may be omitted.",
+    "idn": "unknown",
+    "evidence": "Accurate mode requests a live registry check. Default daily zone mode never used.",
+    "auth": "Full-access client portal bearer token with source IP allowlist required for registrar API.",
+    "env": [
+      "NAMECRANE_TOKEN"
+    ],
+    "fees": "API automation advertised at no extra charge. One-year tier prices include active sales. Currency and fee breakdown unknown.",
+    "quotas": "Up to 50 names per call. Rate unknown.",
+    "batchSize": 50,
+    "restrictions": "The provider logs API requests and responses for 30 days. Only check and pricing operations are exposed here.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/repeat-fn.ts"
+    ],
+    "tests": [
+      "tests/repeat-fn.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Match returned names, flag omissions and preserve currency as UNKNOWN because the price fields omit it.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "nordname",
+    "operator": "C-Soft Oy",
+    "aliases": [
+      "NordName"
+    ],
+    "upstream": "nordname",
+    "links": [
+      "https://nordname.net/",
+      "https://nordname.fi/jalleenmyyjat/ukk",
+      "https://github.com/c-softoy/whmcs-domain-module",
+      "https://github.com/c-softoy/whmcs-domain-module/blob/master/lib/ApiClient.php",
+      "https://github.com/c-softoy/whmcs-domain-module/blob/master/nordname.php"
+    ],
+    "checked": "2026-12-27",
+    "operation": "API v3 GET domain/availability with check_price and GET tld/{tld}",
+    "transport": "HTTPS JSON via vendor WHMCS module contract",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "TLDs sold by NordName. Country restrictions may apply.",
+    "idn": "Vendor WHMCS module uses punycode.",
+    "evidence": "Registrar response at check time. No documented guarantee of registry freshness.",
+    "auth": "NordName reseller with API token.",
+    "env": [
+      "NORDNAME_KEY"
+    ],
+    "fees": "Check cost unknown. Module uses EUR and net prices. Premium term unknown.",
+    "quotas": "Comma-separated names. Upstream batch and rate limits unknown. Local limit ten names.",
+    "batchSize": 10,
+    "restrictions": "Authorized reseller use. Respect applicable TLD restrictions.",
+    "sandbox": "Vendor client documents api.ote.nordname.fi. Only production URL pinned.",
+    "paths": [
+      "src/providers/repeat-fn.ts"
+    ],
+    "tests": [
+      "tests/repeat-fn.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "First-party WHMCS code supplies the v3 query and result fields. Call the supported upstream directly without installing WHMCS.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "namify-mcp",
+    "operator": "Namify",
+    "aliases": [
+      "Namify MCP"
+    ],
+    "upstream": "namify",
+    "links": [
+      "https://namify.tech/docs/connect",
+      "https://namify.tech/docs/tools",
+      "https://namify.tech/docs"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MCP search_domains and check_domains, version unknown",
+    "transport": "Remote HTTPS MCP",
+    "capabilities": [
+      "suggest",
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Live availability and pricing advertised. Registry freshness unknown.",
+    "auth": "No sign-in required.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "20 domains per check_domains. Rate unknown.",
+    "batchSize": 20,
+    "restrictions": "Allow only the search tools. Exclude cart and non-domain operations.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Published prompts and tool names omit the input keys and machine-readable response schema. No live MCP session was authorized.",
+    "unblock": "Obtain published schemas and example responses or an authorized read-only tools/list and synthetic response capture, then validate the pinned tools."
+  },
+  {
+    "id": "global-domain-group",
+    "operator": "Global Domain Group",
+    "aliases": [],
+    "upstream": "global-domain-group",
+    "links": [
+      "https://www.globaldomaingroup.com/",
+      "https://www.globaldomaingroup.com/whois-search"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller API advertised. Search method and version unknown.",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller account. Scheme unknown.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The reseller site advertises a domain API and WHMCS integration but gives no check operation, request shape or response contract. The WHOIS form does not supply an API.",
+    "unblock": "Obtain reseller API command documentation with an authorized availability example."
+  },
+  {
+    "id": "navicosoft",
+    "operator": "Navicosoft",
+    "aliases": [],
+    "upstream": "navicosoft",
+    "links": [
+      "https://www.navicosoft.com/domain-reseller/",
+      "https://resellers.navicosoft.com/home"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Enterprise reseller REST API, availability operation and version unknown",
+    "transport": "REST",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller API with Sanctum authentication.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Domain lifecycle API advertised. Public materials reviewed do not document a search route, arguments or response fields.",
+    "unblock": "Obtain the reseller API reference for availability checks, token scopes and example response."
+  }
+]

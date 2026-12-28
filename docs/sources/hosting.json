@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-27",
+  "scope": "Hosting platforms, site builders and reseller stores. This pass inspected only public docs and published SDKs.",
+  "screened": 18,
+  "implemented": 12,
+  "excluded": 4,
+  "duplicate": 1,
+  "blocked": 1,
+  "distinctOperators": 14,
+  "decisions": [
+    "cpanel",
+    "hostinger",
+    "hostinger-mcp",
+    "squarespace",
+    "squarespace-mcp",
+    "whmcs",
+    "wix",
+    "wordpress",
+    "infomaniak",
+    "ovh",
+    "scaleway",
+    "scaleway-public",
+    "entri",
+    "ionos",
+    "ovh-mcp-order",
+    "digitalocean",
+    "hetzner",
+    "netlify"
+  ],
+  "deduplication": "Distinguish different access paths by ID and group by upstream. Hostinger MCP delegates to the same REST operations. Scaleway public and authenticated use one registry-facing service. Entri may share one of three partner upstreams and cPanel can front a WHMCS installation.",
+  "pagination": "Search pass per phrase used the first web result page only. Followed primary links into operation schemas and SDK files. Product searches in tests are synthetic, with one suggestions page. No provider searches, MCP sessions or account operations were run live.",
+  "discovery": [
+    {
+      "queries": [
+        "Hostinger api check domain available domains API spec Hostinger",
+        "site:github.com/hostinger \"first_period_price\" \"period_unit\" catalog domain registration",
+        "site:developers.whmcs.com DomainWhois availability API suggestions",
+        "site:docs.cpanel.net \"domain_suggestions\" DomainRecommendations removed",
+        "site:api.docs.cpanel.net how to use api tokens UAPI execute cpanel port 2083 cpanel:username"
+      ],
+      "leads": [
+        "hostinger",
+        "hostinger-mcp",
+        "whmcs",
+        "cpanel"
+      ]
+    },
+    {
+      "queries": [
+        "site:developers.squarespace.com domain availability API search",
+        "site:developers.squarespace.com/mcp \"domains_search\" arguments schemas query",
+        "Wix API availability domains suggestions register reseller developer",
+        "site:dev.wix.com API Key Wix-account-id authentication header",
+        "site:developer.wordpress.com domain suggestions availability /domains/",
+        "site:shopify.dev/docs/api/admin-graphql Domain available domain ownership registration search",
+        "site:docs.digitalocean.com API domain availability check domain registration",
+        "site:docs.netlify.com domains registration api domain availability check Netlify MCP purchase domains"
+      ],
+      "leads": [
+        "squarespace",
+        "squarespace-mcp",
+        "wix",
+        "wordpress",
+        "digitalocean",
+        "netlify"
+      ],
+      "handoff": "Shopify Admin GraphQL domain lookup also screened against latest/queries/domain. Counted once under cloud.json."
+    },
+    {
+      "queries": [
+        "\"IONOS MCP server\" \"url\" mcp hosting ionos.com MCP official domains ionos PAT",
+        "site:developer.hosting.ionos.com \"jump_url\" domain_search tool MCP",
+        "site:developer.hosting.ionos.com token MCP URL IONOS authentication key domains",
+        "site:docs.hetzner.com domain-registration-robot query check availability API registration lookup",
+        "OVH API domain search availability api domains GET /search cart domains order",
+        "site:docs.ovhcloud.com MCP domains names search available registry",
+        "API hébergeur français vérifier disponibilité nom domaine API infomaniak Scaleway o2switch",
+        "site:developer.infomaniak.com domain availability domain.check available purchase API",
+        "site:scaleway.com/en/developers/api domain availability check availability search domain registrar"
+      ],
+      "leads": [
+        "ovh",
+        "ovh-mcp-order",
+        "ionos",
+        "entri",
+        "hetzner",
+        "scaleway",
+        "scaleway-public",
+        "infomaniak"
+      ]
+    },
+    {
+      "queries": [
+        "\"domains_search\" \"mcp.squarespace.com\" parameters schema query domain price examples",
+        "site:github.com/squarespace \"domains_search\" MCP tools domains input schema",
+        "site:developers.squarespace.com \"domains_search\" \"limit\" API parameter"
+      ],
+      "leads": ["squarespace-mcp"],
+      "finding": "APIs.io describes a tools/list snapshot. Its public metadata identifies the two operations but no structured result contract was found."
+    },
+    {
+      "queries": [
+        "API alojamiento disponibilidad dominios España DonDominio api dominios check disponibilidad",
+        "api hospedagem verificar disponibilidade dominio Brasil Locaweb registrar dominios"
+      ],
+      "handoff": "DonDominio and Locaweb routed to locales for deduplication."
+    }
+  ],
+  "snapshots": [
+    {
+      "url": "https://github.com/hostinger/api",
+      "revision": "5543495981ca01178a3b186cae23c012bfb80d36",
+      "files": [
+        "openapi.json",
+        "openapi.mcp.json"
+      ],
+      "version": "11.2.0"
+    },
+    {
+      "url": "https://github.com/scaleway/scaleway-sdk-go",
+      "revision": "38737a87b19ff8b28890d249267979fbbcd2b663",
+      "files": [
+        "api/domain/v2beta1/domain_sdk.go",
+        "scw/custom_types.go",
+        "parameter/query.go",
+        "internal/auth/token.go"
+      ]
+    },
+    {
+      "url": "https://github.com/Automattic/wp-calypso",
+      "revision": "30c0b2722fd33e05d18e9d4ecb74dcb604f64e23",
+      "paths": [
+        "packages/api-core/src/domain-availability",
+        "packages/api-core/src/domain-suggestions",
+        "packages/wpcom.js/src/lib",
+        "packages/wpcom-xhr-request/src/index.js"
+      ],
+      "npm": "wpcom@7.1.1"
+    },
+    {
+      "url": "https://github.com/netlify/open-api",
+      "revision": "d9d0dcda713f47b674d37f93949c8c3895f4226b",
+      "files": [
+        "swagger.yml"
+      ]
+    },
+    {
+      "url": "https://api.docs.cpanel.net/specifications/cpanel.openapi/domainrecommendations.md",
+      "version": "11.140.0.0"
+    },
+    {
+      "url": "https://developer.hosting.ionos.com/mcp/getting-started",
+      "documentAsset": "main.282ccbcde237fa23.js",
+      "description": "Hosted MCP setup examples and endpoint. Domain check schema on the separate domain tool page."
+    },
+    {
+      "url": "https://api.eu.ovhcloud.com/1.0/order.json",
+      "operationId": "getOrderCartDomainOffers",
+      "apiStatus": "PRODUCTION"
+    }
+  ],
+  "gaps": [
+    "Only public documentation was read. Account permissions, production fees, premium formats and registry recency remain unverified where noted.",
+    "WHMCS beta documentation discovery returned HTTP 522. External API v1.0 documentation was available.",
+    "Squarespace retail MCP wire contract and standalone IONOS recommendations remain outside the implemented paths."
+  ],
+  "verification": "ct-ci run -- node --import tsx --test tests/hosting.test.ts (13 fixture tests). Cross-check individual vendor links and decision notes in docs/providers/hosting.json."
+}

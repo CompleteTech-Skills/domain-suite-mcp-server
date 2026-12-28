@@ -1,0 +1,600 @@
+[
+  {
+    "id": "host-al",
+    "operator": "Host.al",
+    "aliases": [
+      "al.host/mcp",
+      "Host.al MCP"
+    ],
+    "upstream": "host-al",
+    "checked": "2026-12-27",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate"
+    ],
+    "idn": "unknown",
+    "env": [],
+    "batchSize": 10,
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/additional.ts"
+    ],
+    "tests": [
+      "tests/additional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "links": [
+      "https://host.al/en/developers/",
+      "https://host.al/api/v1/openapi.json",
+      "https://host.al/api/v1/catalog.json"
+    ],
+    "operation": "Public API 1.0.0 GET /domains/check and /catalog.json",
+    "tlds": ".al, com.al, net.al, org.al, edu.al and supported international extensions in the catalog.",
+    "evidence": "Registry via Host.al. Positive cache 30 min, registered cache 24 h. Retain checked_at for freshness. Catalog estimates cached locally for one hour.",
+    "auth": "Public, no account or key.",
+    "fees": "Free lookup. EUR per registration period.",
+    "quotas": "10 names per request, 10 checks/min and 100/day per IP. 429 with Retry-After.",
+    "restrictions": "No bulk scanning or data resale. Explicit shortlists only. Second-level .al registration eligibility varies.",
+    "reason": "Official REST documents per-name registry results and term totals. MCP offers the same lookup and catalog."
+  },
+  {
+    "id": "openkrill",
+    "operator": "OpenKrill Startup Name Check",
+    "aliases": [
+      "app.openkrill/names",
+      "Startup Name Check"
+    ],
+    "upstream": "cloudflare/iana-rdap",
+    "checked": "2026-12-27",
+    "transport": "MCP Streamable HTTP over HTTPS",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "idn": "unknown",
+    "env": [],
+    "batchSize": 5,
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/additional.ts",
+      "src/providers/mcp/client.ts"
+    ],
+    "tests": [
+      "tests/additional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "links": [
+      "https://tools.openkrill.app/integrations/names/vscode",
+      "https://tools.openkrill.app/answers/names",
+      "https://tools.openkrill.app/terms",
+      "https://glama.ai/mcp/connectors/app.openkrill/names/tools/check_domain_availability"
+    ],
+    "operation": "app.openkrill/names 1.1.1 check_domain_availability",
+    "tlds": "Full names. Defaults com, net, org, ai, app, dev for label mode.",
+    "evidence": "Cloudflare Registrar proxy with registry RDAP fallback. Answers can be five minutes old. Prices indicative. Proxy positives do not confirm availability.",
+    "auth": "Public server. No Authorization header.",
+    "fees": "Free within public quotas.",
+    "quotas": "5 inputs. 60 calls/min, 2,500 daily per network and 25,000 daily per server. Local network budgets conservatively count MCP protocol requests too.",
+    "restrictions": "Observe shared limits. Do not send secrets. No account or feedback calls.",
+    "reason": "First-party OpenKrill wrapper changes access by offering a keyless Cloudflare/RDAP check. Upstream signals are shared with those direct services."
+  },
+  {
+    "id": "valuly",
+    "operator": "Valuly",
+    "aliases": [
+      "Valuly.ai Name Finder",
+      "suggest_domain_names"
+    ],
+    "upstream": "valuly",
+    "checked": "2026-12-27",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "quote",
+      "suggest"
+    ],
+    "idn": "unknown",
+    "env": [
+      "VALULY_API_KEY"
+    ],
+    "batchSize": 1,
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/additional.ts"
+    ],
+    "tests": [
+      "tests/additional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "links": [
+      "https://www.valuly.ai/apidocs",
+      "https://www.valuly.ai/"
+    ],
+    "operation": "Unversioned POST /api/suggest and /api/suggest/check",
+    "tlds": "Labels combined locally with requested suffixes. Generator-side lookups cover .com, .io, .ai, .co. Single-name checks depend on Porkbun.",
+    "evidence": "Label generation only. Explicit Porkbun proxy check retains checkedAt. Unregistered does not imply registrable. Price retained as reported without inventing a term.",
+    "auth": "Business plan Bearer key and current terms acceptance. Generator is available in the app on all plans.",
+    "fees": "Business API access advertised at USD 199/month. Suggestions do not consume appraisal credits. Metered opt-in required.",
+    "quotas": "20 suggestion calls/hour and 30 registrar checks/hour. Adapter caps combined calls at 20/hour and spaces checks by 10 seconds. Registrar retryAfterMs honored.",
+    "restrictions": "Naming brief may be processed by a language model. Import labels only. No clearance reports, status claims from generator, appraisal imports or account actions.",
+    "reason": "REST provides both operations and avoids an extra MCP connection. Separate single-name query only, as required by the upstream registrar budget."
+  },
+  {
+    "id": "dnsimple",
+    "operator": "DNSimple",
+    "aliases": [
+      "IANA 1730",
+      "DNSimple Registrar"
+    ],
+    "upstream": "dnsimple",
+    "checked": "2026-12-27",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "idn": "Varies by TLD, per TLD idn field.",
+    "env": [
+      "DNSIMPLE_ACCOUNT_ID",
+      "DNSIMPLE_TOKEN"
+    ],
+    "batchSize": 1,
+    "sandbox": "DNSimple sandbox with separate credentials. Not exercised.",
+    "paths": [
+      "src/providers/additional.ts",
+      "src/providers/additional/registrars.ts"
+    ],
+    "tests": [
+      "tests/additional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "links": [
+      "https://developer.dnsimple.com/v2/registrar/",
+      "https://developer.dnsimple.com/v2/tlds/",
+      "https://dnsimple.com/tlds",
+      "https://dnsimple.com/tlds/net-domains",
+      "https://developer.dnsimple.com/sandbox/"
+    ],
+    "operation": "v2 GET registrar/domains/{name}/check and /prices, GET tlds/{tld}",
+    "tlds": "DNSimple registration-enabled TLDs. See TLD endpoint.",
+    "evidence": "Registrar preflight and exact domain prices. Registry timestamp unknown. Retain premium flag and minimum term without asserting registry-backed availability.",
+    "auth": "DNSimple account ID and API token.",
+    "fees": "No per-read fee stated. USD price list per year, additional services may apply.",
+    "quotas": "Stricter check limit than general API, exact limit unknown. Single explicit domain only.",
+    "restrictions": "Only for a planned registration or transfer. No discovery scans. Public Preview pricing contract.",
+    "reason": "Distinct low-volume preflight access. Ask DNSimple for separate research access for higher-volume lookups."
+  },
+  {
+    "id": "dnsimple-research",
+    "operator": "DNSimple",
+    "aliases": [
+      "Domain Research API"
+    ],
+    "upstream": "dnsimple",
+    "checked": "2026-12-27",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check"
+    ],
+    "idn": "unknown",
+    "env": [
+      "DNSIMPLE_ACCOUNT_ID",
+      "DNSIMPLE_RESEARCH_TOKEN"
+    ],
+    "batchSize": 1,
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/additional.ts",
+      "src/providers/additional/registrars.ts"
+    ],
+    "tests": [
+      "tests/additional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "links": [
+      "https://developer.dnsimple.com/v2/domains/research/",
+      "https://support.dnsimple.com/articles/domain-research-api/"
+    ],
+    "operation": "v2 beta GET /{account}/domains/research/status?domain=",
+    "tlds": "Researchable domains. No fixed list in the endpoint reference.",
+    "evidence": "Registrar availability with errors handled separately. Backend freshness unknown, positives do not confirm.",
+    "auth": "Enterprise Domain Research subscription. Scoped domain_research_read token and account ID.",
+    "fees": "Dedicated paid access. Price is contractual. Requires metered opt-in.",
+    "quotas": "One name per request. Account monthly cap with 429 and Retry-After at exhaustion.",
+    "restrictions": "Dedicated high-volume endpoint. Respect monthly cap.",
+    "reason": "Distinct subscription and endpoint explicitly permit volume research. Same DNSimple upstream."
+  },
+  {
+    "id": "moniker",
+    "operator": "Moniker",
+    "aliases": [
+      "IANA 228",
+      "Moniker Reseller API"
+    ],
+    "upstream": "moniker",
+    "checked": "2026-12-27",
+    "transport": "HTTPS form POST, key=value text response",
+    "capabilities": [
+      "check",
+      "estimate"
+    ],
+    "idn": "Domain/Check echoes Unicode plus punycode for IDNs.",
+    "env": [
+      "MONIKER_API_KEY",
+      "MONIKER_API_PASSWORD"
+    ],
+    "batchSize": 1,
+    "sandbox": "https://testapi.moniker.com (not exercised).",
+    "paths": [
+      "src/providers/additional.ts",
+      "src/providers/additional/registrars.ts"
+    ],
+    "tests": [
+      "tests/additional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "links": [
+      "https://www.moniker.com/api-docs",
+      "https://www.moniker.com/api-docs/domain_check",
+      "https://www.moniker.com/api-docs/account_price_list_get"
+    ],
+    "operation": "POST /Domain/Check and /Account/Price/List/Get v1",
+    "tlds": "Moniker registrar extensions, account-specific prices.",
+    "evidence": "Registrar status and separate account catalog estimate in the returned currency. Upstream check time unknown.",
+    "auth": "API key, API password and allowlisted IP. API access must be requested.",
+    "fees": "Availability operation is nonbillable. Check account terms for other fees.",
+    "quotas": "One domain per request. Rate unknown.",
+    "restrictions": "HTTPS only. API credentials sent in form bodies. Account must have API access.",
+    "reason": "Moniker has a distinct offer even though the command style resembles Internet.bs. Preserve discount-sensitive estimates."
+  },
+  {
+    "id": "easydns",
+    "operator": "easyDNS Technologies Inc.",
+    "aliases": [
+      "IANA 469",
+      "EasyAPI"
+    ],
+    "upstream": "easydns",
+    "checked": "2026-12-27",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "idn": "unknown",
+    "env": [
+      "EASYDNS_TOKEN",
+      "EASYDNS_KEY"
+    ],
+    "batchSize": 1,
+    "sandbox": "https://sandbox.rest.easydns.net/ uses separate account credentials. Not exercised.",
+    "paths": [
+      "src/providers/additional.ts",
+      "src/providers/additional/registrars.ts"
+    ],
+    "tests": [
+      "tests/additional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "links": [
+      "https://kb.easydns.com/knowledge/api-access/",
+      "https://docs.sandbox.rest.easydns.net:3001/swagger3.yaml",
+      "https://easydns.com/terms-of-service/"
+    ],
+    "operation": "EasyAPI REST 1.1.2 POST /domains/service/check/{domain}",
+    "tlds": "Registration services available for the requested domain. Exact list unknown.",
+    "evidence": "Registrar availability and one-year Lite bundle quote. Registry freshness and tax inclusion unspecified.",
+    "auth": "easyDNS account with API enabled. HTTP Basic using API token and key, not control panel credentials.",
+    "fees": "Read charge unknown. Account-specific service prices, regional taxes and returned currency.",
+    "quotas": "Single domain. HTTP 420 on burst limit or rejected credentials. Exact quota unknown.",
+    "restrictions": "Only price-check operation. DNS bundle price excluded from bare-domain comparisons.",
+    "reason": "OpenAPI explicitly documents availability for registration separately from DNS-only services."
+  },
+  {
+    "id": "nymwell",
+    "operator": "Nymwell",
+    "aliases": [
+      "com.nymwell/mcp",
+      "nymwell CLI"
+    ],
+    "upstream": "namecom",
+    "checked": "2026-12-27",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "suggest"
+    ],
+    "idn": "unknown",
+    "env": [
+      "NYMWELL_KEY"
+    ],
+    "batchSize": 20,
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/additional.ts",
+      "src/providers/additional/services.ts"
+    ],
+    "tests": [
+      "tests/additional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "links": [
+      "https://nymwell.com/en/docs/api/",
+      "https://nymwell.com/openapi.json",
+      "https://nymwell.com/agents.md",
+      "https://nymwell.com/tlds.json",
+      "https://github.com/nymwell/nymwell"
+    ],
+    "operation": "REST v1 GET /domains/search, /domains/suggest, /tlds.json catalog. CLI 0.1.0 check equivalent.",
+    "tlds": "594 endings in the inspected catalog, including minimum term metadata.",
+    "evidence": "Only explicit namecom:live results affirm availability. Prices are USD cents for the full term. Catalog estimates cached locally for one hour.",
+    "auth": "Public. Optional X-Nymwell-Key agent key.",
+    "fees": "Search, suggestions and price discovery free.",
+    "quotas": "20 names per search and 30 public registrar requests/min. Authenticated allowance higher. Local rate cap 30.",
+    "restrictions": "Use direct search for the few names to offer and lookup for broader screening. No lock, account operations or order links followed.",
+    "reason": "Name.com reseller with its own retail pricing and public access. Exact name check covers the same operation as the CLI and MCP."
+  },
+  {
+    "id": "nymwell-lookup",
+    "operator": "Nymwell",
+    "aliases": [
+      "com.nymwell/lookup",
+      "screen_domains"
+    ],
+    "upstream": "iana-rdap",
+    "checked": "2026-12-27",
+    "transport": "HTTPS JSON request, NDJSON result stream",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "idn": "unknown",
+    "env": [
+      "NYMWELL_KEY"
+    ],
+    "batchSize": 300,
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/additional.ts",
+      "src/providers/additional/services.ts"
+    ],
+    "tests": [
+      "tests/additional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "links": [
+      "https://nymwell.com/en/docs/api/",
+      "https://nymwell.com/openapi.json",
+      "https://nymwell.com/agents.md",
+      "https://www.npmjs.com/package/nymwell"
+    ],
+    "operation": "REST v1 POST /domains/lookup, CLI 0.1.0 lookup",
+    "tlds": "Full domains. Lookup may return endings not sold by Nymwell.",
+    "evidence": "Public DNS and RDAP screening. No record is inconclusive. Registrar-bearing positive registration evidence only. List price in USD cents. Freshness unknown.",
+    "auth": "Public. Optional X-Nymwell-Key agent key.",
+    "fees": "Public lookup free.",
+    "quotas": "500 native names. Public 300/min, signed 1,500/min, agent key 3,000/min. Local cap 300 names/min.",
+    "restrictions": "Broad screening only. Pending names remain omissions for later resumption. Verify with registrar.",
+    "reason": "Separate Nymwell operation for high-volume screening, with a different data source and quota. Not an independent registration offer."
+  },
+  {
+    "id": "namedaemon",
+    "operator": "NameDaemon",
+    "aliases": [
+      "NameDaemon JS",
+      "namedaemon"
+    ],
+    "upstream": "namedaemon",
+    "checked": "2026-12-27",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "idn": "unknown",
+    "env": [
+      "NAMEDAEMON_API_KEY"
+    ],
+    "batchSize": 10,
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/additional.ts",
+      "src/providers/additional/services.ts"
+    ],
+    "tests": [
+      "tests/additional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "Obtain typed TCO price, hacks and invented-name response schemas before expanding beyond the SDK-documented result shapes.",
+    "links": [
+      "https://namedaemon.com/developers/",
+      "https://github.com/namedaemon/namedaemon-npm",
+      "https://www.npmjs.com/package/namedaemon"
+    ],
+    "operation": "nd/v1 POST /check with verify, GET /tld-check and /ideas. SDK 0.2.1.",
+    "tlds": ".com batch and suggestions. Other suffixes grouped by label for tld-check.",
+    "evidence": "Daily .com snapshot supplemented by checks. No registry guarantee. Zone absence and estimated drops are inconclusive.",
+    "auth": "Public. Optional Pro+ or Business X-ND-API-Key.",
+    "fees": "Public free tier. Optional paid access, rates unknown.",
+    "quotas": "Free roughly 20 requests/min/IP with weighted routes. Adapter 10/min. 50 names per .com check with up to 10 verifications. Up to 12 extensions per label.",
+    "restrictions": "No bulk scans via free API. Explicit shortlists only. Identify the client using User-Agent.",
+    "reason": "Public availability and two-word ideas with documented response fields. Use check with verification instead of a separate verify call."
+  },
+  {
+    "id": "namesniper",
+    "operator": "NameSniper",
+    "aliases": [
+      "pro.namesniper/namesniper",
+      "NameSniper Pro"
+    ],
+    "upstream": "namesniper",
+    "checked": "2026-12-27",
+    "transport": "HTTPS REST JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "idn": "unknown",
+    "env": [
+      "NAMESNIPER_API_KEY"
+    ],
+    "batchSize": 10,
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/additional.ts",
+      "src/providers/additional/services.ts"
+    ],
+    "tests": [
+      "tests/additional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "Obtain structured output schema or an authorized fixture for free namesniper_check_domains and namesniper_alternatives before enabling that transport.",
+    "links": [
+      "https://namesniper.pro/docs/api",
+      "https://namesniper.pro/openapi.yaml",
+      "https://github.com/NameSniperPro/NameSniper-MCP"
+    ],
+    "operation": "OpenAPI 1.0.0 POST /api/v1/check/domains, /alternatives, /generate",
+    "tlds": "70 extensions listed in OpenAPI TLD enum. Group requested names by label.",
+    "evidence": "Mixed DNS, HTTP and API evidence with checkedAt. A matching registration with registrar supports registered. No affirmative registration inference from generated names or DNS.",
+    "auth": "Bearer API key on Pro or Business.",
+    "fees": "Paid tier. Per-plan budgets. Metered opt-in required.",
+    "quotas": "Pro and Business daily limits differ. Native one-label multi-extension check. Local cap 10 names per batch and 5 requests per tool.",
+    "restrictions": "Only domain results and labels retained. No social, trademark, handle monitoring or feedback operations.",
+    "reason": "REST publishes explicit DomainResult and GeneratedName fields. Free MCP advertises checks but the official bridge documentation does not publish the tool result envelope."
+  },
+  {
+    "aliases": [
+      "domain-availability-mcp",
+      "plusye/domain-availability-skill"
+    ],
+    "checked": "2026-12-27",
+    "operation": "v1 POST /check, MCP check_domains and check_name (npm bridge 1.1.1)",
+    "transport": "REST HTTPS and Streamable HTTP MCP",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate",
+      "quote"
+    ],
+    "idn": "unknown",
+    "evidence": "WHOIS, RDAP and DNS. Reuse up to 5 min for free names or 1 h for taken names.",
+    "auth": "Public or optional personal account API key.",
+    "env": [],
+    "fees": "Free personal allowance.",
+    "quotas": "Per address or per account. Exact limits unknown.",
+    "batchSize": "unknown",
+    "restrictions": "Personal use. Written permission required for offering data to others or collecting results in bulk.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "unblock": "Obtain the response schema or a permitted sanitized example for a personal installation and written permission for any shared-service use.",
+    "id": "namechan",
+    "operator": "Namechan",
+    "upstream": "iana-rdap/WHOIS",
+    "links": [
+      "https://namechan.com/domain-availability-mcp",
+      "https://namechan.com/terms",
+      "https://github.com/plusye/domain-availability-skill/blob/main/skills/domain-availability/scripts/domains.mjs",
+      "https://github.com/plusye/domain-availability-skill/blob/main/skills/domain-availability/SKILL.md"
+    ],
+    "tlds": "Full names or a label across extensions.",
+    "reason": "Published CLI prints the raw response. JSON result paths, currency and price fields are unspecified. The service terms restrict redistribution."
+  },
+  {
+    "aliases": [
+      "Rebel.ca",
+      "IANA 600",
+      "IANA 735"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Website domain search. No documented search API identified.",
+    "transport": "Web form",
+    "capabilities": [],
+    "idn": "unknown",
+    "evidence": "Website only. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "No website automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "Revisit if the operator publishes a supported programmatic search contract.",
+    "id": "rebel",
+    "operator": "Rebel.com",
+    "upstream": "rebel",
+    "links": [
+      "https://www.rebel.com/en/domains/search/bulk",
+      "https://support.rebel.com/hc/en-us/articles/46506859966363-How-to-register-your-domain-with-Rebel"
+    ],
+    "tlds": "Retail catalog.",
+    "reason": "Official bulk search and registration help document only the interactive form."
+  },
+  {
+    "aliases": [],
+    "checked": "2026-12-27",
+    "operation": "Website domain search. No documented search API identified.",
+    "transport": "Web form",
+    "capabilities": [],
+    "idn": "unknown",
+    "evidence": "Website only. Freshness unknown.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "No website automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "unblock": "Revisit if the operator publishes a supported programmatic search contract.",
+    "id": "canspace",
+    "operator": "CanSpace Solutions",
+    "upstream": "canspace",
+    "links": [
+      "https://www.canspace.ca/domains.html",
+      "https://www.canspace.ca/reseller-hosting.html"
+    ],
+    "tlds": ".ca and international retail extensions.",
+    "reason": "Retail form and reseller hosting documentation do not specify a programmatic name check."
+  }
+]

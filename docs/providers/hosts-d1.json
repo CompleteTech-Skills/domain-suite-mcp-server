@@ -1,0 +1,374 @@
+[
+  {
+    "id": "dreamscape",
+    "operator": "Dreamscape Reseller System",
+    "aliases": [
+      "Dreamscape Reseller",
+      "DS Network reseller API"
+    ],
+    "upstream": "dreamscape",
+    "links": [
+      "https://reseller.ds.network/docs/api.php",
+      "https://soap.secureapi.com.au/wsdl/API-2.1.wsdl",
+      "https://reseller.ds.network/help/article/where-to-find-my-api-key"
+    ],
+    "checked": "2026-12-27",
+    "operation": "API 2.1 DomainCheck and GetDomainPriceList. AvailabilityItem includes a resale indicator for an exact domain.",
+    "transport": "HTTPS SOAP 1.2 XML RPC",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "resale"
+    ],
+    "tlds": "Products enabled for the reseller. Examples include .com and .com.au. Priority names under .au may require additional eligibility evidence.",
+    "idn": "unknown",
+    "evidence": "Registrar indication at lookup time. Upstream freshness and registry confirmation unknown. Explicit resale message yields an unpriced indication. Currency and renewal price on exact checks when reported. Pricing period unknown. Catalog lists minimum years and cost, with no currency field.",
+    "auth": "Reseller ID and API key issued through the reseller console API & WHMCS settings.",
+    "env": [
+      "DREAMSCAPE_RESELLER_ID",
+      "DREAMSCAPE_API_KEY"
+    ],
+    "fees": "Lookup fees unknown. Metered opt-in required.",
+    "quotas": "Provider maximum unknown. Local cap of two names per call as shown in the SOAP sample.",
+    "batchSize": 2,
+    "restrictions": "Reseller use only. Confirm contractual allowances before bulk processing. No product or registration writes. Resale requires the exact domain.",
+    "sandbox": "Separate test environment described in the API guide. Adapter targets production only.",
+    "paths": [
+      "src/providers/hosts-d1.ts"
+    ],
+    "tests": [
+      "tests/hosts-d1.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "First-party API guide and WSDL specify named batch results, precise error categories, exact buy and renewal prices and product costs. Critical unknowns keep these quotes outside comparable rankings.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "digit-all",
+    "operator": "Digit-all",
+    "aliases": [
+      "Digit-Domains",
+      "Network Information Center S.A. de C.V."
+    ],
+    "upstream": "digit-all",
+    "links": [
+      "https://www.digit-all.mx/porque-nosotros",
+      "https://www.digit-all.mx/digit-domains-dominios-web",
+      "https://partners.digit-all.mx/login"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Partner API integration, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Partner access. API authentication unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Eligibility and usage limits require vendor confirmation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Partner marketing documents API integration and a domain product. No public availability operation or response binding was found.",
+    "unblock": "Request the partner API reference, confirm whether the domain product supports availability calls, and obtain its request and response definitions."
+  },
+  {
+    "id": "digitalcandy",
+    "operator": "DigitalCandy, Inc.",
+    "aliases": [
+      "WorldWorks DigitalCandy"
+    ],
+    "upstream": "digitalcandy",
+    "links": [
+      "https://www.digitalcandy.com/",
+      "https://www.digitalcandy.com/legal/technology-provider"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Platform API, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Platform client agreement. Search entitlement and credentials unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Eligibility and usage limits require vendor confirmation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The registrar advertises API access and web search. Its technology agreement describes documentation supplied to clients but does not specify a search method.",
+    "unblock": "Obtain current platform client documentation confirming the domain search operation, endpoint, authentication and response model."
+  },
+  {
+    "id": "direct-kr",
+    "operator": "Samjung Data Service Co., Ltd.",
+    "aliases": [
+      "다이렉트호스팅",
+      "삼정데이타서비스",
+      "Direct Hosting"
+    ],
+    "upstream": "direct-kr",
+    "links": [
+      "https://direct.co.kr/index.php/user/member_join",
+      "https://direct.co.kr/index.php/domain/domain_index",
+      "https://direct.co.kr/index.php/customer/manual"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain API, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Registration notice names authentication and signing keys. Provisioning and signing protocol unknown.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Eligibility and usage limits require vendor confirmation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The membership policy describes domain API keys. The domain guide and manuals reviewed do not define an availability request.",
+    "unblock": "Obtain the Samjung domain API manual with the signing rules, permitted search methods and response semantics."
+  },
+  {
+    "id": "dnsgulf",
+    "operator": "Dnsgulf Pte. Ltd.",
+    "aliases": [
+      "DNSGULF"
+    ],
+    "upstream": "dnsgulf",
+    "links": [
+      "https://dnsgulf.com/hk/product/hReseller",
+      "https://dnsgulf.com/help/about"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller Domains API, version unknown",
+    "transport": "REST",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller account required. Authentication mechanism unknown.",
+    "env": [],
+    "fees": "API access free for resellers. Per-call costs unknown.",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Eligibility and usage limits require vendor confirmation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The reseller page advertises a REST Domains API. Public materials reviewed omit a specific availability route, parameters and response schema.",
+    "unblock": "Obtain the reseller Domains API specification with the supported check operation, authentication requirements and return codes."
+  },
+  {
+    "id": "danesconames-form",
+    "operator": "Danesco Trading Ltd.",
+    "aliases": [
+      "DanescoNames"
+    ],
+    "upstream": "danesconames",
+    "links": [
+      "https://danesconames.com/search/bulk",
+      "https://danesconames.com/search/whois"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Mass search web form, version unknown",
+    "transport": "HTTPS HTML",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Interactive multi-domain entry and lookup. No documented software binding for this form.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "ddd-tools",
+    "operator": "DDD Technology Pte. Ltd.",
+    "aliases": [
+      "DDD 域名工具"
+    ],
+    "upstream": "ddd",
+    "links": [
+      "https://tool.ddd.com/",
+      "https://tool.ddd.com/whois_reversecheck.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WHOIS and reverse search web tools, version unknown",
+    "transport": "HTTPS HTML",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Reviewed tools expose interactive WHOIS queries. A supported domain search API was not identified for these pages.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "do-reg-form",
+    "operator": "IDC Frontier Inc.",
+    "aliases": [
+      "Doレジ"
+    ],
+    "upstream": "do-reg",
+    "links": [
+      "https://www.do-reg.jp/",
+      "https://www.do-reg.jp/faq/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "DoReg domain application website, version unknown",
+    "transport": "HTTPS HTML",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The published workflow describes interactive registration and account procedures. It supplies no callable check contract for this workflow.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "hinet-form",
+    "operator": "Chunghwa Telecom Co., Ltd.",
+    "aliases": [
+      "HiNet",
+      "中華電信"
+    ],
+    "upstream": "hinet",
+    "links": [
+      "https://domain.hinet.net/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "HiNet 網域名稱查詢 form, version unknown",
+    "transport": "HTTPS HTML",
+    "capabilities": [],
+    "tlds": "Taiwan and international choices including .com.tw, .tw and .com",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The Taiwan and international extension selectors drive a browser application without a documented programmatic search binding on the reviewed page.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domaincentral-au-form",
+    "operator": "Domain Central ANZ",
+    "aliases": [
+      "domaincentral.com.au"
+    ],
+    "upstream": "domaincentral-au",
+    "links": [
+      "https://www.domaincentral.com.au/domains/domain-registration/",
+      "https://www.domaincentral.com.au/legal/domain-terms/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain Central ANZ domain registration form, version unknown",
+    "transport": "HTTPS HTML",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The public registration page describes a customer search field and checkout flow. No supported application interface is documented on these pages.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "domaine-fr-guide",
+    "operator": "French Connexion SARL",
+    "aliases": [
+      "Domaine.fr"
+    ],
+    "upstream": "domaine-fr",
+    "links": [
+      "https://domaine.fr/actualites/whois-verification-nom-domaine",
+      "https://domaine.fr/guide"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domaine.fr WHOIS guide, version unknown",
+    "transport": "HTTPS HTML",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No website automation.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The guide describes interactive registration research and redirects users to a site search interface. It does not specify a programmatic availability operation.",
+    "unblock": "n/a"
+  }
+]

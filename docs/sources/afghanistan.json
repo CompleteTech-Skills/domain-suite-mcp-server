@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-27",
+  "scope": "Follow-up lead from the independent registrar search. Domain.af reseller portal and linked first-party documentation.",
+  "screened": 1,
+  "implemented": 1,
+  "blocked": 0,
+  "excluded": 0,
+  "duplicate": 0,
+  "decisions": ["domain-af"],
+  "queries": [
+    "site:domain.af check availability registry real-time .af availability API",
+    "site:domain.af domains/availability reseller real time database Domain.af API"
+  ],
+  "pagination": "First web results and direct developer reference links. Individual HTML pages without pagination.",
+  "deduplication": "WHMCS and Blesta modules share the same Domain.af account and API.",
+  "snapshot": "See docs/providers/afghanistan.json links. REST v1 docs on the date above describe a single-name success object with data.domain, available, status and pricing.amount/currency. Authentication reference supersedes the older raw secret example.",
+  "gaps": "Reseller portal downloads require access. Public documentation lacks response contracts for the native bulk and separate catalog operations. Verification uses synthetic fixtures only."
+}

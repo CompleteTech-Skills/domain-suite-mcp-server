@@ -1,0 +1,1075 @@
+[
+  {
+    "id": "internetnz",
+    "operator": "InternetNZ",
+    "aliases": [
+      "IRS",
+      ".nz Registry"
+    ],
+    "upstream": "internetnz",
+    "links": [
+      "https://docs.internetnz.nz/registry/interfaces/da_api/",
+      "https://docs.internetnz.nz/registry/environments/production/",
+      "https://docs.internetnz.nz/registry/IRS_features/API_ref/",
+      "https://docs.internetnz.nz/registry/interfaces/droplist_api/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "IRS /api/domains/validate and /api/tbr/session, unversioned",
+    "transport": "HTTPS GET JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest",
+      "resale"
+    ],
+    "tlds": ".nz and registry-supported levels including .co.nz",
+    "idn": "A-label or U-label. Registry restrictions apply.",
+    "evidence": "Direct registry status at query time. Other levels are suggestions pending verification. Daily TBR at 02:00 UTC is prospective only.",
+    "auth": "For authorized registrar API users. No application key specified in the published operations.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Provider ceiling unknown. Five names per validation locally.",
+    "batchSize": 5,
+    "restrictions": "Operate under IRS terms. The registrar must check eligibility for restricted levels. Omit bulk CLI if not entitled.",
+    "sandbox": "IRS OTE described. Adapter pins production.",
+    "paths": [
+      "src/providers/regional.ts",
+      "src/providers/regional/internetnz.ts"
+    ],
+    "tests": [
+      "tests/regional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Repeated domains parameters return all levels. Filter by requested names and require an unambiguous affirmative. Search the upcoming drop list locally.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "internetnz-whois",
+    "operator": "InternetNZ",
+    "aliases": [],
+    "upstream": "internetnz",
+    "links": [
+      "https://docs.internetnz.nz/registry/environments/production/",
+      "https://docs.internetnz.nz/registry/interfaces/whois/",
+      "https://dnc.org.nz/terms-of-use/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WHOIS exact name, unversioned",
+    "transport": "WHOIS over plaintext TCP/43",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".nz and public levels",
+    "idn": "A-label for names with Māori macrons",
+    "evidence": "Matching registration at lookup. Propagation delay unknown. Absence cannot confirm availability.",
+    "auth": "No key documented",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "10/s/IP. Local ceiling one per tool, five/minute per process.",
+    "batchSize": 1,
+    "restrictions": "Individual queries only. No secondary register, bulk publication, unsolicited marketing or automated compilation.",
+    "sandbox": "IRS OTE available, adapter pins production.",
+    "paths": [
+      "src/providers/regional.ts",
+      "src/providers/eu-registry/tcp.ts"
+    ],
+    "tests": [
+      "tests/regional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Individual registration lookups outside the registrar API. Shares upstream with internetnz and epp-internetnz.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "dotkiwi",
+    "operator": "Dot Kiwi Limited",
+    "aliases": [
+      ".kiwi Registry Platform"
+    ],
+    "upstream": "internetnz",
+    "links": [
+      "https://docs.internetnz.nz/dotkiwi/",
+      "https://docs.internetnz.nz/dotkiwi/environments/production/",
+      "https://docs.internetnz.nz/dotkiwi/interfaces/da_api/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Fury /api/domain/validate, unversioned",
+    "transport": "HTTPS GET JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".kiwi",
+    "idn": "A-label and U-label input documented. Registry eligibility varies.",
+    "evidence": "Direct status list at query time",
+    "auth": "For authorized .kiwi platform users. No token specified for this operation.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Individual checks only. Confirm eligibility under registry policy.",
+    "sandbox": "OTE published. Adapter pins production.",
+    "paths": [
+      "src/providers/regional.ts",
+      "src/providers/regional/internetnz.ts"
+    ],
+    "tests": [
+      "tests/regional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Distinct registry namespace on a separate production host. Premium on its own is inconclusive.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "auda",
+    "operator": "au Domain Administration Limited",
+    "aliases": [
+      "auDA",
+      "Identity Digital Australia"
+    ],
+    "upstream": "auda",
+    "links": [
+      "https://files.auda.org.au/documents/auda_registry_services_description_2023_release_version_-_1_may_2023.pdf#page=47",
+      "https://www.identitydigital.au/frequently-asked-questions",
+      "https://www.identitydigital.au/domain-name-drop-list",
+      "https://droplist.cctld.au/drop-list-domains-expired-latest.csv",
+      "https://droplist.cctld.au/drop-list-domains-deleted-latest.csv"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain Availability Check (§10) and Domain Drop List (§13), May 2023",
+    "transport": "Plaintext TCP/43 and HTTPS CSV",
+    "capabilities": [
+      "check",
+      "resale"
+    ],
+    "tlds": ".au including .com.au",
+    "idn": "UTF-8 service. Registration eligibility unknown.",
+    "evidence": "Registry response at lookup. Daily reports give earliest UTC purge eligibility only, shown as endsAt. Some names can be restored.",
+    "auth": "Public",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "No fixed programmatic cap in §10.9. Local TCP cap 20/minute per process.",
+    "batchSize": 1,
+    "restrictions": "Avoid service abuse. Australian presence and category rules still apply.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/regional.ts",
+      "src/providers/eu-registry/tcp.ts"
+    ],
+    "tests": [
+      "tests/regional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Match complete response tokens, preserving priority hold and reservation. Filter public expiry and deletion reports locally.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "aeda",
+    "operator": "UAE Telecommunications and Digital Government Regulatory Authority",
+    "aliases": [
+      "aeDA",
+      "TDRA"
+    ],
+    "upstream": "aeda",
+    "links": [
+      "https://whois.aeda.net.ae/whois/whois_check.jsp?tab=0",
+      "https://tdra.gov.ae/en/aeda/services/registering-a-domain-name/registering-a-domain-name/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "aeDA WHOIS-based availability, ARI-DNRS 15.2.0",
+    "transport": "Plaintext TCP/43",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".ae and public levels",
+    "idn": "unknown. Arabic IDN TLD not included.",
+    "evidence": "Direct registry yes/no at lookup",
+    "auth": "Public",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Threshold unknown. Up to two per tool and 20/minute locally.",
+    "batchSize": 1,
+    "restrictions": "Excessive queries can trigger an IP ban. Explicit names only.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/regional.ts",
+      "src/providers/eu-registry/tcp.ts"
+    ],
+    "tests": [
+      "tests/regional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Use the dedicated documented availability service and match the entire response.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "registro-br",
+    "operator": "NIC.br",
+    "aliases": [
+      "Registro.br",
+      "IsAvail"
+    ],
+    "upstream": "registro-br",
+    "links": [
+      "https://registro.br/tecnologia/provedores-de-hospedagem/epp",
+      "https://ftp.registro.br/pub/isavail/",
+      "https://ftp.registro.br/pub/isavail/isavail-0.10.tar.gz",
+      "https://registro.br/dominio/regras",
+      "https://registro.br/dominio/processo-de-liberacao"
+    ],
+    "checked": "2026-12-27",
+    "operation": "IsAvail v2, reference client release 0.10",
+    "transport": "Plaintext UDP/43, ISO-8859-1",
+    "capabilities": [
+      "check",
+      "suggest"
+    ],
+    "tlds": ".br public levels",
+    "idn": "Latin-1 names under .br rules. Validate returned ACE form.",
+    "evidence": "Direct registry response at lookup. Suggested levels need new checks.",
+    "auth": "Unauthenticated query with protocol challenge cookie stored in memory only",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Upstream ceiling unknown. Eight packets per tool locally. Pause for 60 seconds on ST 8.",
+    "batchSize": 1,
+    "restrictions": "No proxying. Registration eligibility and local tax ID requirements apply separately.",
+    "sandbox": "Registry documents beta IsAvail for provider homologation. Production host pinned.",
+    "paths": [
+      "src/providers/regional.ts",
+      "src/providers/regional/isavail.ts"
+    ],
+    "tests": [
+      "tests/regional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Only ST 0 confirms ordinary availability. Match query ID and name. Alternatives from ST 2 and ST 3 are candidates. Competing tickets and release windows are conditional.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "kisa",
+    "operator": "Korea Internet & Security Agency",
+    "aliases": [
+      "KISA",
+      "KRNIC"
+    ],
+    "upstream": "kisa",
+    "links": [
+      "https://www.data.go.kr/data/15094277/openapi.do",
+      "https://whois.kr/kor/openkey/helper.do",
+      "https://whois.kr/kor/openkey/keyCre.do"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Public Data Portal dataset 15094277, /B551505/whois/domain_name",
+    "transport": "HTTPS GET XML",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".kr and .한국",
+    "idn": "U-label. .한국 supported.",
+    "evidence": "Real-time WHOIS positive registration records only per dataset",
+    "auth": "data.go.kr account and decoded issued service key",
+    "env": [
+      "KISA_DATA_SERVICE_KEY"
+    ],
+    "fees": "Free",
+    "quotas": "100,000/day service ceiling. Confirm account-specific quota.",
+    "batchSize": 1,
+    "restrictions": "Key travels as an HTTPS query parameter. Do not log URLs or retain contact data. No bulk CLI.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/regional.ts"
+    ],
+    "tests": [
+      "tests/regional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Use the portal's secure operation. Require success code 10000, exact name and registration date. Drop all contact fields.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "zarc",
+    "operator": "ZA Registry Consortium",
+    "aliases": [
+      "ZARC"
+    ],
+    "upstream": "zarc",
+    "links": [
+      "https://api.registry.net.za/content.php?contentid=171&gen=1&title=Port+43+WHOIS+Service",
+      "https://zarc.web.za/whois-terms-and-conditions/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Port 43 WHOIS Service, updated 2023-02-23",
+    "transport": "WHOIS over plaintext TCP/43",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".co.za, .net.za, .org.za, .web.za, .capetown, .durban, .joburg",
+    "idn": "unknown",
+    "evidence": "WHOIS observation at lookup. Replication delay unknown.",
+    "auth": "Public for eligible uses. Prior written consent for commercial reuse.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Threshold unknown. One lookup/tool and five per host per minute locally.",
+    "batchSize": 1,
+    "restrictions": "No high-volume processing, commercial compilation, repackaging or dissemination without permission.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/regional.ts",
+      "src/providers/eu-registry/tcp.ts"
+    ],
+    "tests": [
+      "tests/regional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Use per-zone hosts. Only matching full registration evidence is retained. EPP registrar access shares the registry.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "kaznic",
+    "operator": "Kazakhstan Network Information Center",
+    "aliases": [
+      "KazNIC"
+    ],
+    "upstream": "rdap.nic.kz",
+    "links": [
+      "https://www.nic.kz/ru/news/announc-20-01-2026",
+      "https://data.iana.org/rdap/dns.json"
+    ],
+    "checked": "2026-12-27",
+    "operation": "KazNIC RDAP domain resource, announced 2026-01-20",
+    "transport": "HTTPS GET RDAP JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".kz",
+    "idn": "unknown",
+    "evidence": "Exact matching registry RDAP registration at lookup. No availability inference on 404.",
+    "auth": "No key documented",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Only .kz lookups. No bulk CLI.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/regional.ts",
+      "src/providers/rdap.ts"
+    ],
+    "tests": [
+      "tests/regional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Registry documents a base outside the checked IANA bootstrap snapshot. Use the shared strict RDAP parser.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "mynic",
+    "operator": "MYNIC Berhad",
+    "aliases": [
+      "MYNIC"
+    ],
+    "upstream": "rdap.mynic.my",
+    "links": [
+      "https://rdap.mynic.my/",
+      "https://data.iana.org/rdap/dns.json"
+    ],
+    "checked": "2026-12-27",
+    "operation": "MYNIC /rdap/domain, RFC 9082/9083, operational profile v1.0",
+    "transport": "HTTPS GET RDAP JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".my",
+    "idn": "unknown",
+    "evidence": "Exact RDAP registration object at lookup. A negative response cannot confirm registration availability.",
+    "auth": "No key documented",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Unknown. One query per tool locally.",
+    "batchSize": 1,
+    "restrictions": "Registration use only. No marketing or high-volume queries.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/regional.ts",
+      "src/providers/rdap.ts"
+    ],
+    "tests": [
+      "tests/regional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Explicit Tucows Registry API under MYNIC, absent from IANA bootstrap snapshot.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "jprs",
+    "operator": "Japan Registry Services Co., Ltd.",
+    "aliases": [
+      "JPRS"
+    ],
+    "upstream": "jprs",
+    "links": [
+      "https://jprs.jp/about/dom-search/whois/index.html",
+      "https://jprs.jp/about/dom-search/jprs-whois/whois-guide-usage.html",
+      "https://jprs.jp/about/dom-search/jprs-whois/whois-guide-view.html",
+      "https://jprs.jp/about/dom-search/jprs-whois/whois-guide-notes.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "JPRS WHOIS command-line exact name with /e, unversioned",
+    "transport": "WHOIS over plaintext TCP/43",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".jp including .co.jp",
+    "idn": "Japanese Unicode query accepted per guide.",
+    "evidence": "WHOIS data can lag by one day",
+    "auth": "Public for listed purposes",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Threshold unknown. One lookup/tool and three/minute locally. Pause five minutes on service rejection.",
+    "batchSize": 1,
+    "restrictions": "For individual registration checks. No bulk collection, solicitation or marketing.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/regional.ts",
+      "src/providers/eu-registry/tcp.ts"
+    ],
+    "tests": [
+      "tests/regional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Check explicit names for application purposes. Only documented registered and reserved states are conclusive. No match remains unknown.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "ustld",
+    "operator": "Registry Services, LLC",
+    "aliases": [
+      "usTLD",
+      "About.US"
+    ],
+    "upstream": "whois.nic.us",
+    "links": [
+      "https://www.iana.org/domains/root/db/us",
+      "https://www.about.us/documents/policies/Registration_Data_Policy.pdf",
+      "https://www.about.us/policies/ustld-privacy-policy",
+      "https://www.about.us/doc/policies/us-privacy-services-plan-PUBLIC-COMMENT-2016-Dec-14.pdf#page=13",
+      "https://www.rfc-editor.org/rfc/rfc3912"
+    ],
+    "checked": "2026-12-27",
+    "operation": "usTLD WHOIS on IANA-listed host, RFC 3912",
+    "transport": "WHOIS over plaintext TCP/43",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".us",
+    "idn": "unknown",
+    "evidence": "Positive WHOIS observation at query time. Replication delay unknown.",
+    "auth": "Authorized legitimate interest required",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Threshold unknown. One query/tool and five/minute locally.",
+    "batchSize": 1,
+    "restrictions": "No bulk use, republishing, compilation, solicitation or targeting.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/regional.ts",
+      "src/providers/eu-registry/tcp.ts"
+    ],
+    "tests": [
+      "tests/regional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Restrict to individual legitimate registration checks. Require an exact matching domain and status. Never return raw WHOIS output.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "nic-chile",
+    "operator": "NIC Chile",
+    "aliases": [
+      "NIC Chile Registry",
+      "Universidad de Chile"
+    ],
+    "upstream": "nic-chile",
+    "links": [
+      "https://www.nic.cl/dominios/",
+      "https://www.nic.cl/registry/Eliminados.do?t=1s&f=txt"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Eliminados, weekly TXT report, unversioned",
+    "transport": "HTTPS GET UTF-8 text",
+    "capabilities": [
+      "suggest"
+    ],
+    "tlds": ".cl",
+    "idn": "UTF-8 feed. Accept U-labels and normalize via IDNA.",
+    "evidence": "Prior seven days of deletions. Re-registration is possible. Never used as a check.",
+    "auth": "Public",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "No caching. Respect the report's no-cache, no-store directives.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/regional.ts"
+    ],
+    "tests": [
+      "tests/regional.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "Public weekly deletion feed. Local keyword filtering without transmitting the brief. Search the EPP interface separately when authorized.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "rdap-ar",
+    "operator": "NIC Argentina",
+    "aliases": [],
+    "upstream": "rdap",
+    "links": [
+      "https://data.iana.org/rdap/dns.json",
+      "https://www.rfc-editor.org/rfc/rfc9082",
+      "https://nic.ar/es/iniciativas/proyectos/proyecto-rdap"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registry RDAP via IANA DNS bootstrap, RFC 9082",
+    "transport": "HTTPS GET JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".ar",
+    "idn": "unknown",
+    "evidence": "Matching registration at query time only. No confirmation on absence.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Follow the registry's terms. Bootstrap publication is not permission for bulk lookups.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/rdap.ts"
+    ],
+    "tests": [
+      "tests/legacy.test.ts"
+    ],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "IANA publishes https://rdap.nic.ar/ for .ar. The common rdap implementation already performs this exact lookup.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "rdap-tw",
+    "operator": "TWNIC",
+    "aliases": [],
+    "upstream": "rdap",
+    "links": [
+      "https://data.iana.org/rdap/dns.json",
+      "https://www.rfc-editor.org/rfc/rfc9082",
+      "https://twnic.tw/dnservice/index.php"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registry RDAP via IANA DNS bootstrap, RFC 9082",
+    "transport": "HTTPS GET JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".tw",
+    "idn": "unknown",
+    "evidence": "Matching registration at query time only. No confirmation on absence.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Follow the registry's terms. Bootstrap publication is not permission for bulk lookups.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/rdap.ts"
+    ],
+    "tests": [
+      "tests/legacy.test.ts"
+    ],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "IANA publishes https://ccrdap.twnic.tw/tw/ for .tw. The common rdap implementation already performs this exact lookup.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "rdap-ca",
+    "operator": "Canadian Internet Registration Authority",
+    "aliases": [],
+    "upstream": "rdap",
+    "links": [
+      "https://data.iana.org/rdap/dns.json",
+      "https://www.rfc-editor.org/rfc/rfc9082",
+      "https://www.cira.ca/en/resources/documents/about/website-terms-use/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registry RDAP via IANA DNS bootstrap, RFC 9082",
+    "transport": "HTTPS GET JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".ca",
+    "idn": "unknown",
+    "evidence": "Matching registration at query time only. No confirmation on absence.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Follow the registry's terms. Bootstrap publication is not permission for bulk lookups.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/rdap.ts"
+    ],
+    "tests": [
+      "tests/legacy.test.ts"
+    ],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "IANA publishes https://rdap.ca.fury.ca/rdap/ for .ca. The common rdap implementation already performs this exact lookup.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "rdap-ke",
+    "operator": "KeNIC",
+    "aliases": [],
+    "upstream": "rdap",
+    "links": [
+      "https://data.iana.org/rdap/dns.json",
+      "https://www.rfc-editor.org/rfc/rfc9082",
+      "https://kenic.or.ke/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registry RDAP via IANA DNS bootstrap, RFC 9082",
+    "transport": "HTTPS GET JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".ke",
+    "idn": "unknown",
+    "evidence": "Matching registration at query time only. No confirmation on absence.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Follow the registry's terms. Bootstrap publication is not permission for bulk lookups.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/rdap.ts"
+    ],
+    "tests": [
+      "tests/legacy.test.ts"
+    ],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "IANA publishes https://rdap.kenic.or.ke/ for .ke. The common rdap implementation already performs this exact lookup.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "rdap-ng",
+    "operator": "Nigeria Internet Registration Association",
+    "aliases": [],
+    "upstream": "rdap",
+    "links": [
+      "https://data.iana.org/rdap/dns.json",
+      "https://www.rfc-editor.org/rfc/rfc9082",
+      "https://nira.org.ng/registrar-faqs/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registry RDAP via IANA DNS bootstrap, RFC 9082",
+    "transport": "HTTPS GET JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".ng",
+    "idn": "unknown",
+    "evidence": "Matching registration at query time only. No confirmation on absence.",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Follow the registry's terms. Bootstrap publication is not permission for bulk lookups.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/rdap.ts"
+    ],
+    "tests": [
+      "tests/legacy.test.ts"
+    ],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "IANA publishes https://rdap.nic.net.ng/ for .ng. The common rdap implementation already performs this exact lookup.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "dotph",
+    "operator": "dotPH",
+    "aliases": [],
+    "upstream": "dotph",
+    "links": [
+      "https://partner.dot.ph/",
+      "https://www.dot.ph/partner-services-agreement",
+      "https://www.dot.ph/marketplace/listings"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Partner EPP and marketplace, version unknown",
+    "transport": "EPP and website",
+    "capabilities": [],
+    "tlds": ".ph",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Registrar program agreement required",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Confidential partner protocol, no public redistribution established",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Partner agreement §§1 and 3 restrict the protocols to approved program uses. Public documentation does not specify check framing, credentials or permitted redistribution. Marketplace lists web actions only.",
+    "unblock": "Obtain an approved redistributable check specification, partner connection requirements and assessment of permitted use from dotPH."
+  },
+  {
+    "id": "registry-mx",
+    "operator": "Registry .MX",
+    "aliases": [],
+    "upstream": "registry-mx",
+    "links": [
+      "https://www.todovaenun.mx/registrars-program/",
+      "https://www.todovaenun.mx/support/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Registrar interface, version unknown",
+    "transport": "EPP",
+    "capabilities": [],
+    "tlds": ".mx",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Accredited registrar",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Registrar program describes EPP but the open material does not establish domain check support, session requirements and supported object versions.",
+    "unblock": "Obtain Registry .MX registrar technical documentation for domain checks, login, test server and rate ceilings."
+  },
+  {
+    "id": "cnnic",
+    "operator": "China Internet Network Information Center",
+    "aliases": [
+      "CNNIC"
+    ],
+    "upstream": "cnnic",
+    "links": [
+      "https://www.cnnic.cn/n4/2022/0919/c90-10605.html",
+      "https://webwhois.cnnic.cn/WelcomeServlet",
+      "https://www.iana.org/domains/root/db/cn"
+    ],
+    "checked": "2026-12-27",
+    "operation": "CNNIC registration lookup, version unknown",
+    "transport": "WHOIS and web",
+    "capabilities": [],
+    "tlds": ".cn and .中国",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The FAQ describes the interactive lookup including reserved and forbidden states. An IANA WHOIS host alone does not establish the exact command, response mapping and permitted automation.",
+    "unblock": "Get CNNIC's supported machine query format, WHOIS use limits and examples distinguishing registration, reservation and ineligible names."
+  },
+  {
+    "id": "cira-tbr",
+    "operator": "Canadian Internet Registration Authority",
+    "aliases": [
+      "CIRA TBR"
+    ],
+    "upstream": "cira",
+    "links": [
+      "https://www.cira.ca/en/ca-domains/tbr/",
+      "https://www.cira.ca/en/ca-domains/tbr/about/",
+      "https://www.cira.ca/en/resources/documents/about/website-terms-use/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "To Be Released list, version unknown",
+    "transport": "Website",
+    "capabilities": [],
+    "tlds": ".ca",
+    "idn": "unknown",
+    "evidence": "Weekly prospective deletion list",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "CIRA documents a weekly interactive TBR list. The checked sources do not specify programmatic export. Website terms limit automated access.",
+    "unblock": "Revisit if CIRA publishes a supported TBR download or API. Do not reuse .nz registry routes."
+  },
+  {
+    "id": "lactld-bud",
+    "operator": "Latin American and Caribbean ccTLD Organization",
+    "aliases": [
+      "LACTLD",
+      "BUD"
+    ],
+    "upstream": "Participating ccTLDs",
+    "links": [
+      "https://buscador.lactld.org/",
+      "https://buscador.lactld.org/index-en.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Buscador Unificado de Dominios, unversioned",
+    "transport": "Website",
+    "capabilities": [],
+    "tlds": "Participating Latin American and Caribbean ccTLDs",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "Free website at review",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Each registry's rules apply",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "BUD terms §§4–9 describe a user web search forwarded to participating ccTLDs. No external machine interface documented on the service.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "anrt-ma",
+    "operator": "Agence Nationale de Réglementation des Télécommunications",
+    "aliases": [
+      "Registre .ma"
+    ],
+    "upstream": "anrt-ma",
+    "links": [
+      "https://www.registre.ma/ressources/whois",
+      "https://www.registre.ma/ressources/servicewhois",
+      "https://www.registre.ma/mentions-legales",
+      "https://www.registre.ma/wp-content/themes/domaine/pdf/Convention%20Prestataires-Web.pdf#page=4"
+    ],
+    "checked": "2026-12-27",
+    "operation": "ANRT EPP integration, registrar agreement §6",
+    "transport": "EPP (RFC 5730–5734), public web sales search",
+    "capabilities": [],
+    "tlds": ".ma",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Approved registry service provider",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Registration updates and verification uses subject to WHOIS terms",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Article 6 provides the EPP operational guide to service providers. Public WHOIS is CAPTCHA protected and the provider agreement does not give a supported prospective-name check example or login profile.",
+    "unblock": "Obtain the approved ANRT guide and verify supported EPP commands, namespaces, connection and rate requirements."
+  },
+  {
+    "id": "ati-tn",
+    "operator": "Agence Tunisienne d'Internet",
+    "aliases": [],
+    "upstream": "ati-tn",
+    "links": [
+      "https://whoisc.ati.tn/index.php"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WHOIS entry form, unversioned",
+    "transport": "Website",
+    "capabilities": [],
+    "tlds": ".tn",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The published search form specifies allowed characters. It does not document a supported automation interface.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "qatar-domains",
+    "operator": "Qatar Domains Registry",
+    "aliases": [
+      "QDR"
+    ],
+    "upstream": "qatar-domains",
+    "links": [
+      "https://www.cra.gov.qa/en/services/domains/how-to-register-a-domain-name",
+      "https://www.cra.gov.qa/-/media/CRA/Domains-03042020/RRA---Local-Registrars.ashx?hash=02ACD0E692BA4F76B8C1D70B1A4E539C50F32DF2&la=ar-QA#page=39",
+      "https://www.cra.gov.qa/-/media/Feature/Domain-Registry-Policies/Domain-Name-Registry-System-and-DNS-Zone-Files-Access-Policy.ashx?hash=F14A3AE5F7F1060AE4B0F5B2E6A2FD02AD8EDEC7&la=en#page=6"
+    ],
+    "checked": "2026-12-27",
+    "operation": "EPP domain check per RFC 5731",
+    "transport": "EPP over TCP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": ".qa and .قطر",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "CRA technical accreditation",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Explicit authorization required for exception under §5.1.7.",
+    "sandbox": "Technical accreditation environment",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Registrar agreement describes EPP availability checks. Access policy §5.1.6 limits registry-system access to sponsored domains absent express authorization, leaving new-name checks ambiguous.",
+    "unblock": "Get written clarification from Qatar Domains Registry on prospective-name checks and the approved technical connection profile."
+  },
+  {
+    "id": "saudinic",
+    "operator": "Saudi Network Information Center",
+    "aliases": [
+      "SaudiNIC"
+    ],
+    "upstream": "saudinic",
+    "links": [
+      "https://www.nic.sa/registrars",
+      "https://nic.sa/ar/help/general-faq/",
+      "https://www.nic.sa/en/",
+      "https://www.nic.sa/en/help/registrar-faq"
+    ],
+    "checked": "2026-12-27",
+    "operation": "SaudiNIC registry integration, EPP version unknown",
+    "transport": "EPP with operational manual by application",
+    "capabilities": [],
+    "tlds": ".sa and .السعودية",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Licensed registrar",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Registration systems linked to SaudiNIC must be hosted inside Saudi Arabia by a CST-licensed provider.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The registrar FAQ confirms EPP but requires a ticket to access the Operational Manual. The public material does not specify an availability command and supported extensions.",
+    "unblock": "Obtain the registrar Operational Manual and permission to implement its check contract on a compliant deployment."
+  },
+  {
+    "id": "nic-bo",
+    "operator": "NIC Bolivia",
+    "aliases": [
+      "NIC.BO",
+      "ADSIB"
+    ],
+    "upstream": "nic-bo",
+    "links": [
+      "https://nic.bo/documentos/MANUAL_USUARIO_OPERACION.pdf#page=9",
+      "https://nic.bo/documentos/MANUAL_USUARIO_REGISTRO.pdf#page=5"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Verificar la Disponibilidad de Nombre de Dominio y Extensión",
+    "transport": "Website",
+    "capabilities": [],
+    "tlds": ".bo",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The documented user flow selects a category and submits the search form. Neither guide publishes a machine query interface.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "nic-ec-epp",
+    "operator": "NIC.ec",
+    "aliases": [],
+    "upstream": "nic-ec",
+    "links": [
+      "https://nic.ec/downloads/requisitos_registrars_esp.pdf#page=2",
+      "https://data.iana.org/rdap/dns.json"
+    ],
+    "checked": "2026-12-27",
+    "operation": "2025 registrar integration requirements",
+    "transport": "EPP TCP/700",
+    "capabilities": [],
+    "tlds": ".ec",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Accredited registrar after certification",
+    "env": [],
+    "fees": "Published USD 2,000 onboarding fee and USD 1,000 credit fund. Check fees unknown.",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "unknown",
+    "sandbox": "Certification environment",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The requirements confirm port and certification tests. No supported domain:check profile and namespace details found. The general rdap adapter covers matching registration evidence.",
+    "unblock": "Obtain NIC.ec technical integration specification and confirm permission for automated availability checks."
+  }
+]

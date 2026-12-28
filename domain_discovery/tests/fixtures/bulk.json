@@ -1,0 +1,26 @@
+{
+  "provenance": [
+    "Synthetic, out-of-order and incomplete. Cloudflare Registrar POST domain-check and Porkbun API v3 POST domain/checkDomain. No live responses.",
+    "https://developers.cloudflare.com/api/registrar/registrations/methods/check/",
+    "https://porkbun.com/api/json/v3/spec"
+  ],
+  "domains": ["sample.com", "sample.ai", "omitted.com"],
+  "cloudflare": {
+    "success": true,
+    "result": {
+      "domains": [
+        {"name": "SAMPLE.AI.", "registrable": true, "tier": "standard", "pricing": {"currency": "USD", "registration_cost": "80.00", "renewal_cost": "81.00"}},
+        {"name": "sample.com", "registrable": false, "reason": "domain_unavailable"}
+      ]
+    }
+  },
+  "porkbun": {
+    "status": "SUCCESS",
+    "domains": {
+      "SAMPLE.AI.": {"avail": "yes", "price": "80.00", "type": "registration", "premium": "no", "firstYearPromo": "no", "minDuration": 2, "additional": {"renewal": {"price": "81.00"}}},
+      "sample.com": {"avail": "no"}
+    },
+    "invalid": [],
+    "unresolved": []
+  }
+}

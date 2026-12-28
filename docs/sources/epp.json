@@ -1,0 +1,350 @@
+{
+  "date": "2026-12-27",
+  "scope": "Authorized registry EPP checks. Registry agreements and login-only material were outside this public documentation review. No provider logins or live domain checks.",
+  "catalog": "docs/providers/epp.json",
+  "screened": 49,
+  "implemented": 36,
+  "blocked": 6,
+  "excluded": 7,
+  "duplicate": 0,
+  "distinctUpstreams": 46,
+  "decisions": [
+    "epp-dns-belgium",
+    "epp-nominet",
+    "epp-nominet-dragon",
+    "epp-internetnz",
+    "epp-norid",
+    "epp-punktum",
+    "epp-internetstiftelsen",
+    "epp-afnic",
+    "epp-cznic",
+    "epp-eis",
+    "epp-verisign",
+    "epp-centralnic",
+    "epp-identity-digital",
+    "epp-zarc",
+    "epp-hkirc",
+    "epp-sgnic",
+    "epp-vnnic",
+    "epp-nic-chile",
+    "epp-registro-br",
+    "epp-google-registry",
+    "epp-tango",
+    "epp-core",
+    "epp-teleinfo",
+    "epp-gmo-registry",
+    "epp-zdns",
+    "epp-jprs",
+    "epp-lemarit",
+    "epp-ryce",
+    "epp-saiyu",
+    "epp-sidn-business",
+    "epp-tldbox",
+    "epp-tucows-registry",
+    "epp-whois-corp",
+    "epp-godaddy-registry",
+    "epp-registry-co",
+    "epp-nask",
+    "epp-sidn",
+    "epp-cira",
+    "epp-nic-at",
+    "epp-eurid",
+    "epp-cnnic",
+    "epp-it-com",
+    "epp-verisign-suggestion",
+    "epp-alibaba-rsp",
+    "epp-dotbrand",
+    "epp-dynazone",
+    "epp-tldtr",
+    "epp-unstoppable-rsp",
+    "epp-yandex-rsp"
+  ],
+  "deduplication": "One profile per access contract. .co and CentralNic share an upstream. Nominet Dragon and legacy UK also share one. DAS, WHOIS and other regional channels use the registry identity where possible. A client library and an EPP extension do not constitute additional registries. The ElasticName profile records one indirect NASK path.",
+  "pagination": "Complete single CSV downloads for the two IANA directories. Single ICANN RSP page and every linked MAIN filing. Public search used top results per query and linked documentation or PDF section searches with no stable cursor. No provider response pages were requested.",
+  "snapshots": [
+    {
+      "url": "https://www.iana.org/assignments/epp-repository-ids/epp-repository-ids-1.csv",
+      "sha256": "05b4afe5138bc5c228a1ce1a736cdf5b15c43be98755193950a4607219bf3499",
+      "rows": 587,
+      "screen": "Repository identifiers are leads only. Multiple identifiers can refer to a single technical service. Current operators and profile coverage cannot be inferred from assigned handles."
+    },
+    {
+      "url": "https://www.iana.org/assignments/epp-extensions/epp-extensions-1.csv",
+      "sha256": "3100adc73ca432228263e6c4119a68f3defaf7b1e10b9a7532b4064a6c4f1555",
+      "rows": 68,
+      "screen": "Scan extension names, status and references. Follow fee, charge, premium, suggestion, auction, variant and registry-specific mappings. Inactive Verisign extensions do not authorize production use. CORE auction adds no listing search."
+    },
+    {
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/rsp-applications.html",
+      "sha256": "ccf799f534de1aa12d2febdc6d17f8c68dda1637a0e50a855ae57f03beeadb35",
+      "rows": 37,
+      "mainFilings": 29,
+      "screen": "Follow all MAIN links. Review MAIN.5 RFC 5730, 5731, 5734, 8748, extension declarations and service continuity answers for active services. Eight entries had no linked MAIN filing. Prospective RFC declarations alone do not establish production support. PT AIDI cites .id registry technology, see the PANDI profile in sdk."
+    }
+  ],
+  "main": [
+    {
+      "id": "AFNI2487",
+      "profile": "epp-afnic",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/AFNI2487/AFNI2487-M15.html",
+      "sha256": "5d8aa65a6ba1848ecefda9ead0433d8af9cc8b6e3f7bbc489d0e07ea8aac7091"
+    },
+    {
+      "id": "ACBT2596",
+      "profile": "epp-alibaba-rsp",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/ACBT2596/ACBT2596-M52.html",
+      "sha256": "03fd4df6363d48e8ed1bc5bf09ca4990ef86f5294f4ec023b0c9a14763047cd9"
+    },
+    {
+      "id": "BTTC2517",
+      "profile": "epp-teleinfo",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/BTTC2517/BTTC2517-M24.html",
+      "sha256": "c151edc6431d38455fe7b30d928f87c296e218fd9b1efe9ab5951fd0e223ad26"
+    },
+    {
+      "id": "CIRA2454",
+      "profile": "epp-cira",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/CIRA2454/CIRA2454-M45.html",
+      "sha256": "37f5ed0c8b494b5410adb82b0a4aa10bbb9ccd00971b220047c657f5dce7faa6"
+    },
+    {
+      "id": "CL2565",
+      "profile": "epp-centralnic",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/CL2565/CL2565-M74.html",
+      "sha256": "30d61bb7ef3735c506aacfdc3423ad7d15e1c9e1840b5dd9e17432c756e5c0d4"
+    },
+    {
+      "id": "CRRI2564",
+      "profile": "epp-google-registry",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/CRRI2564/CRRI2564-M87.html",
+      "sha256": "764117e035e6c47a2ecf9d140c25842a350375bae1fce96868ed025bc040c0d9"
+    },
+    {
+      "id": "CA2578",
+      "profile": "epp-core",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/CA2578/CA2578-M43.html",
+      "sha256": "8de5866f55ad8972d0483da786f727538c9459d306f6f4a9ec60e86648737382"
+    },
+    {
+      "id": "CZSP2576",
+      "profile": "epp-cznic",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/CZSP2576/CZSP2576-M12.html",
+      "sha256": "39d2ea4738e6ac3f8313ddd7a47a733019ac37b81680719e5868710a599cba71"
+    },
+    {
+      "id": "DL2563",
+      "profile": "epp-dotbrand",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/DL2563/DL2563-M35.html",
+      "sha256": "2bcca4773cef1c004304dba2f2096c604f2a9b758f181d2bc03582d67260c7b2"
+    },
+    {
+      "id": "DI2612",
+      "profile": "epp-dynazone",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/DI2612/DI2612-M50.html",
+      "sha256": "01bc3069216b1e43ff4e0a024c38cd8a64ee8623fb801dc981ff37e32741cd2a"
+    },
+    {
+      "id": "GRI2530",
+      "profile": "epp-gmo-registry",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/GRI2530/GRI2530-M62.html",
+      "sha256": "3869d7617e2457431e4a3e037683fd05825598099758764e368a4236cec33320"
+    },
+    {
+      "id": "IDL2586",
+      "profile": "epp-identity-digital",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/IDL2586/IDL2586-M25.html",
+      "sha256": "bcac060870333a8e61862120107f8fbe7006423c66b847fb4c2360064ecdf8fa"
+    },
+    {
+      "id": "IDNS2486",
+      "profile": "epp-zdns",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/IDNS2486/IDNS2486-M57.html",
+      "sha256": "2af439c779a971b74d138bce64bd6c0f5fcad022167639290e461d393e292813"
+    },
+    {
+      "id": "IDL2447",
+      "profile": "epp-it-com",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/IDL2447/IDL2447-M73.html",
+      "sha256": "4525f8ad89f3fce319abb4ff918a6c9e582f8644695c1aa1d7edcd66c593aec7"
+    },
+    {
+      "id": "JRSC2582",
+      "profile": "epp-jprs",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/JRSC2582/JRSC2582-M97.html",
+      "sha256": "a963d8d04b138dc9a8f73c5f5639d2c88196116982fd9682d3998027a6a4f7f3"
+    },
+    {
+      "id": "KMUK2514",
+      "profile": "epp-tango",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/KMUK2514/KMUK2514-M53.html",
+      "sha256": "029db987384db6d1613d1d9911552e5c8f991c452061285e1bd26c7bd85b0fc6"
+    },
+    {
+      "id": "LG2479",
+      "profile": "epp-lemarit",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/LG2479/LG2479-M16.html",
+      "sha256": "0ac1947fc6a2eed8cb4579acd040029761593087f1108b54ed75aff10c6ccea1"
+    },
+    {
+      "id": "NU2427",
+      "profile": "epp-nominet-dragon",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/NU2427/NU2427-M25.html",
+      "sha256": "abbf6246309de2ef01944c6d3bc22f512297b3597cd6c990e79860587d93b66e"
+    },
+    {
+      "id": "PADG2540",
+      "profile": "epp-pandi",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/PADG2540/PADG2540-M28.html",
+      "sha256": "e66ccaf48018de9e46f8806c1bf87ca364e296dd05cde831f42f6b755f23ac40"
+    },
+    {
+      "id": "RSL2591",
+      "profile": "epp-godaddy-registry",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/RSL2591/RSL2591-M58.html",
+      "sha256": "f4f416672d561d93591ce530e583537cae6a0f682bc4aa1c6ec51ca72f52f21a"
+    },
+    {
+      "id": "RG2433",
+      "profile": "epp-ryce",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/RG2433/RG2433-M64.html",
+      "sha256": "cfd00aa0bd29c25e14a9e9e610877b95fabb21770b4c5aba705ab890044a8f29"
+    },
+    {
+      "id": "STBL2589",
+      "profile": "epp-saiyu",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/STBL2589/STBL2589-M75.html",
+      "sha256": "ae6c3b925541a9130ba84db56ff4cacd40d8fd1469dcd497a88dc9cbfca5f16b"
+    },
+    {
+      "id": "SBB2462",
+      "profile": "epp-sidn-business",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/SBB2462/SBB2462-M88.html",
+      "sha256": "b29514c311cd03e5118ab6af74c49d5e74192b274046ae770f1fff9f901f16b6"
+    },
+    {
+      "id": "TG2593",
+      "profile": "epp-tldbox",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/TG2593/TG2593-M14.html",
+      "sha256": "f72d3433f1e40579222f93f86e8ce40c0a32aaf0e632ed046800a816334cc7ee"
+    },
+    {
+      "id": "TDYA2570",
+      "profile": "epp-tldtr",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/TDYA2570/TDYA2570-M91.html",
+      "sha256": "b9ceb4853af622671e514b5910f22fc617c6ba69a3e61f5b62c1519b30e3343a"
+    },
+    {
+      "id": "TCX2518",
+      "profile": "epp-tucows-registry",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/TCX2518/TCX2518-M11.html",
+      "sha256": "72d700ded855630b3e9cc2ca0ee26a45081f49c3e4919f84ec34822524e2bda8"
+    },
+    {
+      "id": "UDI2569",
+      "profile": "epp-unstoppable-rsp",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/UDI2569/UDI2569-M62.html",
+      "sha256": "af90b0313d8c71c84425b8d1a8c70ac6feba7df9fdb7239e4b0b81f3e2c2a7a0"
+    },
+    {
+      "id": "WC2671",
+      "profile": "epp-whois-corp",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/WC2671/WC2671-M98.html",
+      "sha256": "224a2f3df5dcadb30fa505bcf631e22bc1bbb465fd54c2a109fafdb0dec27e60"
+    },
+    {
+      "id": "YL2548",
+      "profile": "epp-yandex-rsp",
+      "url": "https://newgtldprogram-2026-documents.icann.org/rsp-documents/YL2548/YL2548-M28.html",
+      "sha256": "dfdcd14d2d5c7f09a9cd50620959affa6cd5eff23d2b5e0d18a8599ec2cd533b"
+    }
+  ],
+  "standards": [
+    "https://www.rfc-editor.org/rfc/rfc5730.html",
+    "https://www.rfc-editor.org/rfc/rfc5731.html#section-3.1.1",
+    "https://www.rfc-editor.org/rfc/rfc5734.html",
+    "https://www.rfc-editor.org/rfc/rfc8748.html",
+    "https://datatracker.ietf.org/doc/html/draft-brown-epp-fees-06"
+  ],
+  "queries": [
+    "Verisign registry EPP production server endpoint check multiple names .com registrar guide",
+    "Identity Digital registry EPP server domain check host port registrar",
+    "Centralnic registry production EPP service check domains host port maximum",
+    "site:iana.org epp EPP registry launch production epp registrar hostname availability",
+    "site:verisign.com epp domain:check domain availability examples com net",
+    "site:verisign.com \"namestoreExt:subProduct\" dotCOM epp TLD nameStoreExt-1.0",
+    "site:identity.digital EPP domain:check timing profile registrar extensions server",
+    "site:centralnic.support \"EPP\" query prices \"extension\" domain check premium check",
+    "site:nominet.uk EPP production server port availability limits",
+    "site:registrars.nominet.uk uk-namespace \"check command\" domain limit",
+    "site:registrars.nominet.uk .uk Dragon 2027 migration DAC EPP limits registration check command",
+    "site:dns.pl \"EPP\" protokol serwera DPP Partnerów",
+    "site:dns.pl EPP registration protocol partner documented NASK domain .pl partner service API",
+    "\"nask-epp-schema/epp-2.1\" \"login\" EPP domain repository .pl docs check example",
+    "site:sidn.nl \"EPP\" registrar check domeinnaam registrar documenten",
+    "site:nic.cz FRED EPP registrátory server port 700 certifikát kontakt přihlášení",
+    "site:fred.nic.cz/documentation/html/EPPReference/ login objURI required",
+    "site:afnic.fr EPP \"domain:check\" norme check domaine",
+    "site:norid.no \"objURI\" norid \"extURI\" login",
+    "site:support.registry.se EPP production server address connect IP .se .nu",
+    "site:registry.net.za \"Domain Check\" epp command host port domain name available registrar",
+    "site:sgnic.sg \"domain:check\" \"port\" epp login Singapore registrar",
+    "site:vnnic.vn EPP \"domain:check\" \"domain:name\" vnnic epp 1-10 dịch vụ giao thức",
+    "site:registro.br \"EPP\" \"disponibilidade\" manual download arquivos domínio registradores",
+    "site:registry.nic.cl \"domain:check\" domains EPP protocolo",
+    "site:internetnz.nz \"fee-0.9\" EPP domain:check price documentation create .nz",
+    "site:registry.google \"domain:check\" OT&E registration EPP .app",
+    "site:github.com/google/nomulus EPP check fees XAP registrar domain check registry v1.0 login URI",
+    "site:registry.godaddy \"EPP\" Registrar guide domains integration EPP check GPB domains",
+    "site:tango-rs.com \"EPP\" domain check availability TANGO registry terms",
+    "site:cira.ca registrar \"EPP\" availability name check fury registered command server",
+    "site:eurid.eu epp availability check domain domain names registrar documents",
+    "site:nic.at \"EPP\" registrars interface protocol domain availability .at",
+    "site:support.registry.co \"epp.registry.co\" production port EPP hostname ssl certificate",
+    "site:iana.org \"Extensible Provisioning Protocol Mapping: Suggestion\" Inactive",
+    "site:tango-rs.com auction extension EPP \"check\" auction domain availability registrar",
+    "site:ngtld.cn \"domain:check\" EPP CNNIC 注册局 查询 域名",
+    "site:corenic.org TANGO CORE EPP registry registrar back end CORE association registry services operator",
+    "ICANN CORE Association registry EPP 5731 registrar CORE SRS EPP documents domain names",
+    "site:it.com EPP check operator domain registry it.com availability port EPP login command",
+    "site:jprs.co.jp JPRS バックエンド 取得後 gTLD 「.jprs」 EPP registry provider",
+    "\"Tele-info\" \"domain\" gTLD registry backend Beijing TLD example"
+  ],
+  "directLeads": "Regional registrar documents provided additional links for .be, .br, .cl, .co, .cz, .ee, .fr, .hk, .nz, .sg, .vn and .za. See the matching catalog entries for primary links.",
+  "batches": [
+    {
+      "profiles": 23,
+      "scope": "First-party regional and global contracts plus the NASK client."
+    },
+    {
+      "profiles": 1,
+      "scope": "Dedicated .co service after checking fair use and fee requirements."
+    },
+    {
+      "profiles": 12,
+      "scope": "IANA extension reconciliation and ICANN RSP follow-up. Updated GoDaddy Registry fee support."
+    }
+  ],
+  "fixture": "tests/epp.test.ts uses synthetic split frames, fixed example names, an in-memory TLS transport and a mocked loopback client. No live certificates, keys or provider responses are required.",
+  "lastPass": {
+    "date": "2026-12-27",
+    "queries": [
+      "site:iana.org/assignments/epp-extensions EPP registry \"search\" \"availability\" suggestions registrar check tlds active",
+      "site:icann.org 2026 RSP Registry \"domain:check\" availability provider EPP registry gTLD"
+    ],
+    "newEligible": 0,
+    "finding": "Top results covered extensions, testing, historical applications and registry policy. No additional active backend check contract was established in this pass."
+  },
+  "resume": [
+    "epp-sidn",
+    "epp-cira",
+    "epp-nic-at",
+    "epp-eurid",
+    "epp-cnnic",
+    "epp-it-com"
+  ],
+  "gaps": [
+    "Unreviewed EPP repository handles may map to additional services. The RSP evaluation lists applicants for the 2026 round. It does not list every serving registry worldwide.",
+    "Where endpoint details are private, an authorized registrar must supply the assigned production FQDN, optional port and account-specific certificate material. Operators must verify pricing, AUP limits and permission before enabling. Only standard services advertised during negotiation are used for optional RFC pricing.",
+    "Registry-assigned logins, private extension requirements, permitted TLDs, alternate fee namespaces and account restrictions have not been tested in production or sandbox. Resume with catalog unblock fields and changed RSP filings."
+  ]
+}

@@ -1,0 +1,1075 @@
+[
+  {
+    "id": "alibaba-cloud",
+    "operator": "Alibaba Cloud Domains",
+    "checked": "2026-12-27",
+    "aliases": [
+      "Aliyun",
+      "万网",
+      "HiChina",
+      "Wanwang"
+    ],
+    "transport": "HTTPS RPC POST, Alibaba Cloud ACS3 SDK signer",
+    "idn": "Chinese domains supported. Exact suffix rules vary.",
+    "quotas": "CheckDomain 10 queries/s across account and RAM users. Service-wide 100/s. Other actions unknown.",
+    "fees": "Per-read fee unknown.",
+    "sandbox": "unknown",
+    "unblock": "QueryDomainRealTimePrice exposes a renewal example without a documented registration action. For GetIntlFixPriceDomainListUrl require a documented secure feed host and row schema.",
+    "verification": "fixture",
+    "decision": "implemented",
+    "upstream": "alibaba-cloud",
+    "capabilities": [
+      "check",
+      "quote",
+      "estimate",
+      "resale"
+    ],
+    "batchSize": 1,
+    "env": [
+      "ALIBABA_CLOUD_ACCESS_KEY_ID",
+      "ALIBABA_CLOUD_ACCESS_KEY_SECRET",
+      "ALIBABA_CLOUD_SECURITY_TOKEN",
+      "ALIBABA_CLOUD_REGION_ID"
+    ],
+    "links": [
+      "https://help.aliyun.com/en/dws/developer-reference/api-domain-2018-01-29-checkdomain",
+      "https://help.aliyun.com/zh/dws/developer-reference/api-domain-2018-01-29-checkdomain",
+      "https://help.aliyun.com/en/dws/developer-reference/call-openapi",
+      "https://help.aliyun.com/en/dws/developer-reference/api-domain-2018-01-29-endpoint",
+      "https://api.aliyun.com/document/Domain/2018-01-29/overview",
+      "https://www.npmjs.com/package/@alicloud/domain20180129/v/5.1.2",
+      "https://www.npmjs.com/package/@alicloud/openapi-util",
+      "https://help.aliyun.com/zh/dws/product-overview/limits"
+    ],
+    "operation": "2018-01-29 CheckDomain and CheckIntlFixPriceDomainStatus",
+    "tlds": "Supported Alibaba Cloud extensions, subject to regional registration policy",
+    "evidence": "Current CheckDomain registration decision with registry reason codes, separate one-year premium request in USD, CNY static rates and international fixed-price listings by full domain.",
+    "auth": "Alibaba Cloud account or RAM identity with permission for the action. Security token optional for temporary roles. Optional region cn-hangzhou (default) or ap-southeast-1.",
+    "restrictions": "Pre-registration and deletion backorder never imply a new registration. No CLI according to the integration guide.",
+    "reason": "Supported direct availability, annual static rate and fixed-price resale. No arbitrary file downloads.",
+    "paths": [
+      "src/providers/asia.ts",
+      "src/providers/asia/cloud.ts"
+    ],
+    "tests": [
+      "tests/asia.test.ts"
+    ]
+  },
+  {
+    "id": "huawei-cloud",
+    "operator": "Huawei Cloud Domains",
+    "checked": "2026-12-27",
+    "aliases": [
+      "华为云",
+      "Huawei Cloud Domains"
+    ],
+    "transport": "HTTPS REST JSON",
+    "idn": "unknown",
+    "quotas": "unknown",
+    "fees": "Per-read fee unknown.",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "verification": "fixture",
+    "decision": "implemented",
+    "upstream": "Xinnet / West.cn",
+    "capabilities": [
+      "check"
+    ],
+    "batchSize": 1,
+    "env": [
+      "HUAWEICLOUD_DOMAINS_TOKEN"
+    ],
+    "links": [
+      "https://support.huaweicloud.com/api-domain/domain_api_40031.html",
+      "https://support.huaweicloud.com/api-domain/domain_api_30001.html",
+      "https://support.huaweicloud.com/api-domain/domain_api_40021.html"
+    ],
+    "operation": "v2 POST /domains/actions/check-domain-availability",
+    "tlds": "Huawei Cloud Domains catalog. One FQDN of 4 to 253 characters.",
+    "evidence": "Immediate registrar registration preflight through Huawei Cloud partner registrars. No price. High-value status alone stays unknown.",
+    "auth": "Huawei Cloud China account with a valid IAM token (X-Auth-Token).",
+    "restrictions": "Registration eligibility and real-name requirements remain with registry and registrar.",
+    "reason": "API defines a single-name read and all five availability codes.",
+    "paths": [
+      "src/providers/asia.ts",
+      "src/providers/asia/cloud.ts"
+    ],
+    "tests": [
+      "tests/asia.test.ts"
+    ]
+  },
+  {
+    "id": "tencent-cloud",
+    "operator": "Tencent Cloud Domains (China)",
+    "checked": "2026-12-27",
+    "aliases": [
+      "腾讯云",
+      "DNSPod Domains"
+    ],
+    "transport": "HTTPS JSON RPC, Tencent Cloud TC3 SDK signer",
+    "idn": "Chinese examples in API documentation. Extension-specific limitations unknown.",
+    "quotas": "10/s for search and prices, 20/s for inventory per API, access region and subaccount.",
+    "fees": "Per-read fee unknown.",
+    "sandbox": "unknown",
+    "unblock": "BatchCheckDomain, SearchDomains and DescribeTransactionList occur in the CAM permission index but lack input/output contracts in both the published API overview and Node SDK. Require current supported schemas.",
+    "verification": "fixture",
+    "decision": "implemented",
+    "upstream": "tencent-cloud",
+    "capabilities": [
+      "check",
+      "quote",
+      "estimate",
+      "resale"
+    ],
+    "batchSize": 1,
+    "env": [
+      "TENCENTCLOUD_SECRET_ID",
+      "TENCENTCLOUD_SECRET_KEY",
+      "TENCENTCLOUD_TOKEN"
+    ],
+    "links": [
+      "https://cloud.tencent.com/document/api/242/38884",
+      "https://cloud.tencent.com/document/api/242/38894",
+      "https://cloud.tencent.com/document/api/242/38893",
+      "https://cloud.tencent.com/document/api/242/106593",
+      "https://cloud.tencent.com/document/api/242/106594",
+      "https://cloud.tencent.com/document/product/598/86259",
+      "https://buy.cloud.tencent.com/domain/price",
+      "https://www.npmjs.com/package/tencentcloud-sdk-nodejs-domain/v/4.1.203",
+      "https://www.npmjs.com/package/tencentcloud-sdk-nodejs-common/v/4.1.220"
+    ],
+    "operation": "2018-08-08 CheckDomain, DescribeDomainPriceList, DescribePreReleaseList, DescribePreAuctionList",
+    "tlds": "Mainland China vendor catalog. Pre-release supports a subset.",
+    "evidence": "Exact current registrar status and one-year RealPrice. Mainland schedule in yuan. Auction and pre-release inventory as returned on the first page.",
+    "auth": "Mainland Tencent Cloud account with CAM permissions for listed actions. Temporary security token optional.",
+    "restrictions": "First page only. Auctions filtered locally on at most 100 rows. Price schedule for mainland China accounts only.",
+    "reason": "Public operations cover exact checks, TLD estimates, auction and pre-release inventory.",
+    "paths": [
+      "src/providers/asia.ts",
+      "src/providers/asia/cloud.ts"
+    ],
+    "tests": [
+      "tests/asia.test.ts"
+    ]
+  },
+  {
+    "id": "domani",
+    "operator": "Domani",
+    "checked": "2026-12-27",
+    "aliases": [
+      "domani.run",
+      "run.domani/domani"
+    ],
+    "transport": "HTTPS REST JSON",
+    "idn": "unknown",
+    "quotas": "Search 20/min without key or 60/min with key. AI suggestions 3/day per anonymous IP or 10/min and 50/day per account. Local search limit 20/min.",
+    "fees": "Public search. USD quote and minimum term when supplied.",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "verification": "fixture",
+    "decision": "implemented",
+    "upstream": "Domani registrars and registry RDAP",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "suggest",
+      "resale"
+    ],
+    "batchSize": 20,
+    "env": [
+      "DOMANI_API_KEY"
+    ],
+    "links": [
+      "https://domani.run/en/docs",
+      "https://domani.run/.well-known/openapi.json",
+      "https://domani.run/ja/docs"
+    ],
+    "operation": "OpenAPI 1.0.0 GET /api/domains/search, /api/domains/suggest, /api/tlds",
+    "tlds": "Registrar catalog with multi-label suffixes. Alternative roots omitted.",
+    "evidence": "Search checks RDAP then registrar. AI suggestions require independent verification. Marketplace responses may come from Sedo or Afternic and never count as registration evidence.",
+    "auth": "Public. Optional bearer key with search scope.",
+    "restrictions": "API supports 200 checks, local batches 20. Prompt 3–500 characters, at most 20 suggestions and suffixes. Resale requires a domain or one label and suffixes. No AI prompt without sharing opt-in.",
+    "reason": "Includes public batch checks and suggestions. Direct API covers the same search as the MCP wrapper. Registrar holdbacks and unsupported zero-price rows cannot win.",
+    "paths": [
+      "src/providers/asia.ts",
+      "src/providers/asia/domani.ts"
+    ],
+    "tests": [
+      "tests/asia.test.ts"
+    ]
+  },
+  {
+    "id": "computing-id",
+    "operator": "Computing ID",
+    "checked": "2026-12-27",
+    "aliases": [
+      "Computing ID Reseller Domain"
+    ],
+    "transport": "HTTPS REST JSON",
+    "idn": "unknown",
+    "quotas": "Default 60/min/account with independent check allowance. Local 60/min combined.",
+    "fees": "Initial deposit Rp300,000. Per-read fee unknown. Prices in account currency.",
+    "sandbox": "Test keys use same endpoint. Rejected before use, and test_mode responses discarded.",
+    "unblock": "n/a",
+    "verification": "fixture",
+    "decision": "implemented",
+    "upstream": "computing-id",
+    "capabilities": [
+      "check",
+      "quote",
+      "estimate"
+    ],
+    "batchSize": 1,
+    "env": [
+      "COMPUTING_ID_API_KEY"
+    ],
+    "links": [
+      "https://computing.id/reseller-domain",
+      "https://api.computing.id/domainreseller/v1/docs",
+      "https://api.computing.id/domainreseller/v1/openapi.yaml"
+    ],
+    "operation": "1.0.0 GET /domainreseller/v1/domains/check, /domainreseller/v1/prices",
+    "tlds": "Account tier and TLD catalog",
+    "evidence": "Direct registrar check and account-specific prices keyed by term. Null means the registrar was unreachable.",
+    "auth": "Activated reseller API key with optional IP restrictions.",
+    "restrictions": "Premium domains are outside the reseller program.",
+    "reason": "Public OpenAPI schema specifies tier pricing and a direct registrar availability check.",
+    "paths": [
+      "src/providers/asia.ts",
+      "src/providers/asia/indonesia.ts"
+    ],
+    "tests": [
+      "tests/asia.test.ts"
+    ]
+  },
+  {
+    "id": "dewabiz",
+    "operator": "DEWABIZ",
+    "checked": "2026-12-27",
+    "aliases": [
+      "DEWABIZ Indonesia"
+    ],
+    "transport": "HTTPS REST JSON",
+    "idn": "unknown",
+    "quotas": "unknown",
+    "fees": "Minimum reseller top-up Rp300,000. Per-read fee unknown.",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "verification": "fixture",
+    "decision": "implemented",
+    "upstream": "dewabiz",
+    "capabilities": [
+      "check",
+      "quote",
+      "estimate"
+    ],
+    "batchSize": 1,
+    "env": [
+      "DEWABIZ_RESELLER_ID",
+      "DEWABIZ_API_KEY"
+    ],
+    "links": [
+      "https://dewabiz.co.id/",
+      "https://docs.dewabiz.co.id/developer/api",
+      "https://api.dewabiz.co.id/swagger",
+      "https://api.dewabiz.co.id/swagger/v1"
+    ],
+    "operation": "Swagger 1.5.0 GET /v1/domains/availability and /v1/account/prices",
+    "tlds": "Reseller extensions including .id and .co.id.",
+    "evidence": "Current registrar availability. Premium price lacks currency and term, kept unranked. Separate account price table keyed by currency and term.",
+    "auth": "Basic with reseller ID and API key. IP allowlist applies.",
+    "restrictions": "Limited character rates distinguished from registry premium rates.",
+    "reason": "Use the versioned Swagger operation. The marketing page shows a different path, which is absent from Swagger.",
+    "paths": [
+      "src/providers/asia.ts",
+      "src/providers/asia/indonesia.ts"
+    ],
+    "tests": [
+      "tests/asia.test.ts"
+    ]
+  },
+  {
+    "id": "dotly",
+    "operator": "dotly.id",
+    "checked": "2026-12-27",
+    "aliases": [
+      "dotly.id"
+    ],
+    "transport": "HTTPS REST JSON",
+    "idn": "unknown",
+    "quotas": "Current documentation example shows 20 checks/min. API key limits apply.",
+    "fees": "Per-read fee unknown. VAT included in IDR.",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "verification": "fixture",
+    "decision": "implemented",
+    "upstream": "dotly",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "batchSize": 50,
+    "env": [
+      "DOTLY_API_KEY"
+    ],
+    "links": [
+      "https://www.dotly.id/docs/api"
+    ],
+    "operation": "v1 GET /availability?domains&periodYears",
+    "tlds": "dotly.id catalog including .id and .my.id.",
+    "evidence": "Current registration availability and tax-inclusive quote for a requested one-year term.",
+    "auth": "Domain API key with read scope.",
+    "restrictions": "Up to 50 domains. No registration scope needed.",
+    "reason": "First-party Indonesian API documents batch matching and currency.",
+    "paths": [
+      "src/providers/asia.ts",
+      "src/providers/asia/indonesia.ts"
+    ],
+    "tests": [
+      "tests/asia.test.ts"
+    ]
+  },
+  {
+    "id": "muumuu-domain",
+    "operator": "GMO Pepabo",
+    "checked": "2026-12-27",
+    "aliases": [
+      "MuuMuu Domain",
+      "ムームードメイン"
+    ],
+    "transport": "HTTPS REST JSON",
+    "idn": "API supports Japanese domains. Specific search restrictions unknown.",
+    "quotas": "unknown",
+    "fees": "Per-read fee unknown. JPY total after campaigns and consumption tax.",
+    "sandbox": "Separate sandbox host and tokens documented. Production endpoint only here.",
+    "unblock": "n/a",
+    "verification": "fixture",
+    "decision": "implemented",
+    "upstream": "GMO / JPRS / eNom",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "suggest"
+    ],
+    "batchSize": 5,
+    "env": [
+      "MUUMUU_DOMAIN_TOKEN"
+    ],
+    "links": [
+      "https://muumuu-domain.com/developers/",
+      "https://muumuu-domain.com/developers/openapi-me.html"
+    ],
+    "operation": "v2 GET /domain-search",
+    "tlds": "MuuMuu supported extensions including com, net, jp. Keyword mode accepts up to 20 TLDs.",
+    "evidence": "Registrar and registry preflight with explicit maintenance status. Quote total includes adjustment fee and tax. Term unspecified. Keyword results verified separately.",
+    "auth": "OAuth bearer access token with domains:search scope.",
+    "restrictions": "One SLD per upstream query. Local groups at most 5. API excludes purchases of premium names. Truncated prices may be null.",
+    "reason": "Direct REST carries the availability and price detail required to separate maintenance from registered domains.",
+    "paths": [
+      "src/providers/asia.ts",
+      "src/providers/asia/registrars.ts"
+    ],
+    "tests": [
+      "tests/asia.test.ts"
+    ]
+  },
+  {
+    "id": "nicenic",
+    "operator": "NiceNIC International Group Co., Limited",
+    "checked": "2026-12-27",
+    "aliases": [
+      "NiceNIC",
+      "NiceNIC Market",
+      "NiceNIC Reseller"
+    ],
+    "transport": "HTTPS REST JSON",
+    "idn": "unknown",
+    "quotas": "Check account-specific limits before bulk use. Local cap 5 names per call and 2 requests/s.",
+    "fees": "API access free. Domain prices vary by tier.",
+    "sandbox": "Dedicated API sandbox with separate credentials. No live or sandbox calls here.",
+    "unblock": "Verify get_price response container on the vendor sandbox before relying on production pricing.",
+    "verification": "fixture",
+    "decision": "implemented",
+    "upstream": "nicenic",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "batchSize": 5,
+    "env": [
+      "NICENIC_USERNAME",
+      "NICENIC_API_SECRET"
+    ],
+    "links": [
+      "https://nicenic.com/reseller/apiv2.php",
+      "https://nicenic.com/support/How-to-Use-a-Bulk-Domain-Availability-Check-API-with-NiceNIC-API-v2-4909",
+      "https://img.nicenic.com/webimage/img/image/20261218/20261218162539_91411.png",
+      "https://nicenic.com/reseller/apiv2.php?api_type=get_price"
+    ],
+    "operation": "Domain API v2 GET category=domain, action=check or get_price",
+    "tlds": "Vendor catalog across gTLD, ccTLD and new extensions.",
+    "evidence": "Real-time registration check. Optional one-year registration, renewal and transfer prices follow a positive result.",
+    "auth": "Market or reseller account, API v2 enabled. Authorization contains username and API secret.",
+    "restrictions": "Quote endpoint accepts one name of 3–60 characters. No quote on invalid data.",
+    "reason": "Vendor sandbox example demonstrates the response map. Quote example has mismatched data wrapper punctuation, so only the illustrated array of typed rows is accepted.",
+    "paths": [
+      "src/providers/asia.ts",
+      "src/providers/asia/registrars.ts"
+    ],
+    "tests": [
+      "tests/asia.test.ts"
+    ]
+  },
+  {
+    "id": "value-domain",
+    "operator": "GMO DigiRock",
+    "checked": "2026-12-27",
+    "aliases": [
+      "Value Domain",
+      "バリュードメイン"
+    ],
+    "transport": "HTTPS REST JSON",
+    "idn": "Japanese names accepted in Punycode.",
+    "quotas": "Vendor limit unknown. Local batches 5, max 2 requests/s.",
+    "fees": "Per-read fee unknown.",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "verification": "fixture",
+    "decision": "implemented",
+    "upstream": "GMO",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "batchSize": 5,
+    "env": [
+      "VALUE_DOMAIN_TOKEN"
+    ],
+    "links": [
+      "https://www.value-domain.com/api/doc/domain/",
+      "https://api3.value-domain.com/api/doc/domain/"
+    ],
+    "operation": "OpenAPI 1.0.0 GET /v1/domainsearch",
+    "tlds": "Value Domain catalog, exact scope unknown.",
+    "evidence": "Current registration availability for a comma-separated set. OpenAPI schema property description defines 210 and 211.",
+    "auth": "Bearer token per API overview. Operation omits its own security annotation.",
+    "restrictions": "Only defined status strings accepted.",
+    "reason": "The first-party OpenAPI embedded in ReDoc documents both outcomes and the multi-name parameter.",
+    "paths": [
+      "src/providers/asia.ts",
+      "src/providers/asia/registrars.ts"
+    ],
+    "tests": [
+      "tests/asia.test.ts"
+    ]
+  },
+  {
+    "id": "west-cn",
+    "operator": "Chengdu West Dimension Digital Technology Co., Ltd.",
+    "checked": "2026-12-27",
+    "aliases": [
+      "West.cn",
+      "西部数码"
+    ],
+    "transport": "HTTPS form POST, GBK JSON",
+    "idn": "Chinese domains via Punycode.",
+    "quotas": "300/min fixed-price detail. Other limits unknown. Local 4 requests/s, 5 names per group.",
+    "fees": "Per-read fee unknown.",
+    "sandbox": "Provider describes .test registration, no separate search sandbox verified.",
+    "unblock": "Full and delta feed endpoints return URLs without documented trusted destination and row schema. Obtain feed specification before adding file ingestion.",
+    "verification": "fixture",
+    "decision": "implemented",
+    "upstream": "West.cn",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "resale"
+    ],
+    "batchSize": 5,
+    "env": [
+      "WEST_CN_USERNAME",
+      "WEST_CN_API_PASSWORD"
+    ],
+    "links": [
+      "https://www.west.cn/CustomerCenter/doc/domain_v2.html",
+      "https://www.west.cn/CustomerCenter/doc/apiv2.html"
+    ],
+    "operation": "v2 POST /domain/query/, /info/?act=getprice, /oneprice/?act=check",
+    "tlds": "West.cn partner catalog, multiple suffixes for one label.",
+    "evidence": "Current registration status, premium amount, account standard rates and fixed-price resale by exact name. Currency absent and excluded from exact comparisons.",
+    "auth": "Official reseller username and API password, timestamped provider authentication. ASCII credentials in this client.",
+    "restrictions": "Partner use only. No drop catching or high-frequency scans. No full-feed downloads.",
+    "reason": "Partner API defines multiple suffixes for the same SLD and exact marketplace lookup.",
+    "paths": [
+      "src/providers/asia.ts",
+      "src/providers/asia/registrars.ts"
+    ],
+    "tests": [
+      "tests/asia.test.ts"
+    ]
+  },
+  {
+    "id": "yoodomain",
+    "operator": "YOODOMAIN",
+    "checked": "2026-12-27",
+    "aliases": [
+      "Yoodomain API"
+    ],
+    "transport": "HTTPS REST JSON",
+    "idn": "unknown",
+    "quotas": "unknown",
+    "fees": "Per-read fee unknown.",
+    "sandbox": "unknown",
+    "unblock": "n/a",
+    "verification": "fixture",
+    "decision": "implemented",
+    "upstream": "yoodomain",
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "batchSize": 1,
+    "env": [
+      "YOODOMAIN_API_KEY"
+    ],
+    "links": [
+      "https://www.yoodomain.com/ja-jp/developers/"
+    ],
+    "operation": "v1 GET /domains/availability",
+    "tlds": "Vendor states 80+ extensions.",
+    "evidence": "Current provider result. No registry freshness guarantee in the API example, so positive results remain inconclusive. Term unspecified.",
+    "auth": "Account and personal bearer API key.",
+    "restrictions": "Single exact name. No purchase calls.",
+    "reason": "First-party example includes availability, price and currency. Unspecified billing period prevents ranking.",
+    "paths": [
+      "src/providers/asia.ts",
+      "src/providers/asia/registrars.ts"
+    ],
+    "tests": [
+      "tests/asia.test.ts"
+    ]
+  },
+  {
+    "id": "onamae",
+    "operator": "GMO Internet Group",
+    "aliases": [
+      "Onamae.com",
+      "お名前.com"
+    ],
+    "upstream": "onamae",
+    "links": [
+      "https://help.onamae.com/answer/14101",
+      "https://www.onamae.com/partner/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Partner API, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Partner account",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Partner account",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The partner guide directs customers to the download section of Domain Settings. No public read operation schema was located.",
+    "unblock": "Obtain the partner domain availability specification and approved read access."
+  },
+  {
+    "id": "gabia",
+    "operator": "Gabia",
+    "aliases": [
+      "가비아"
+    ],
+    "upstream": "gabia",
+    "links": [
+      "https://partnercenter.gabia.com/ezpartner_api",
+      "https://customer.gabia.com/manual/domain/272/326"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller domain API, version unknown",
+    "transport": "REST",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Approved API partner",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Approved API partner",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The partner center describes the API, but search documentation found only shows the web workflow.",
+    "unblock": "Obtain the partner REST endpoint and availability result schema."
+  },
+  {
+    "id": "dotname-korea",
+    "operator": "Dotname Korea",
+    "aliases": [
+      "닷네임코리아"
+    ],
+    "upstream": "dotname-korea",
+    "links": [
+      "https://corp.dotname.co.kr/reseller"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller availability API, version unknown",
+    "transport": "unknown",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller partner",
+    "env": [],
+    "fees": "Initial deposit KRW 300,000. Read fees unknown.",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Reseller partner",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The reseller program promises lookup integration source. Public page has no request or response fields.",
+    "unblock": "Obtain authorized partner integration source and check current version."
+  },
+  {
+    "id": "22-cn",
+    "operator": "22.cn",
+    "aliases": [
+      "爱名网"
+    ],
+    "upstream": "22-cn",
+    "links": [
+      "https://www.22.cn/help_139.html",
+      "https://www.22.cn/open.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Distribution API and trading data, versions unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller approval or trading data application",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Reseller approval or trading data application",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Vendor search results advertise partner downloads. The linked reference was inaccessible during review.",
+    "unblock": "Obtain current reseller API package and authorized market feed specification."
+  },
+  {
+    "id": "xinnet",
+    "operator": "Beijing Xinnet Digital Technology Co., Ltd.",
+    "aliases": [
+      "新网"
+    ],
+    "upstream": "xinnet",
+    "links": [
+      "https://www.xinnet.com/views/agreement/agent_register_agreement.html",
+      "https://support.huaweicloud.com/api-domain/domain_api_40031.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Channel sales, availability contract unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Channel partner",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Channel partner",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The public partner agreement establishes distribution but supplies no direct check schema. Huawei includes Xinnet among upstream agents.",
+    "unblock": "Obtain official Xinnet channel API version, domain check operation and current access terms."
+  },
+  {
+    "id": "tenten-direct",
+    "operator": "Tenten Vietnam",
+    "aliases": [
+      "TenTen",
+      "GMO-Z.com RUNSYSTEM"
+    ],
+    "upstream": "tenten-direct",
+    "links": [
+      "https://help.tenten.vn/huong-dan-tich-hop-tenten-domain-api-quan-ly-ten-mien-tu-dong-2025/",
+      "https://id.tenten.vn/document_api/index.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "search.json, version unknown",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "API key and user from account configuration",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "API key and user from account configuration",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The integration guide leaves API_URL account-specific and omits result status semantics. Its detailed reference returned HTTP 403.",
+    "unblock": "Get the production URL and supported status schema from the authorized account API configuration."
+  },
+  {
+    "id": "dmcheck",
+    "operator": "dmcheck",
+    "aliases": [
+      "dmcheck.app"
+    ],
+    "upstream": "dmcheck",
+    "links": [
+      "https://dmcheck.app/ko/faq.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Bulk lookup private beta, version unknown",
+    "transport": "unknown",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Private beta",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Private beta",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The FAQ identifies a closed beta and synthetic public examples only.",
+    "unblock": "Obtain supported beta access and its contract or wait for a documented public release."
+  },
+  {
+    "id": "rarist",
+    "operator": "Rarist",
+    "checked": "2026-12-27",
+    "upstream": "Rarist and partner registrars",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "suggest",
+      "resale"
+    ],
+    "batchSize": 20,
+    "env": [
+      "RARIST_API_KEY",
+      "RARIST_SUGGEST_MODE"
+    ],
+    "sandbox": "unknown",
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "aliases": [
+      "Rarist.net"
+    ],
+    "links": [
+      "https://rarist.net/ko/api",
+      "https://rarist.net/api/public/v1/openapi.yaml"
+    ],
+    "operation": "1.0.0 POST /lookup/bulk, /generator/generate, GET /zones/{tld}/search and /zones/{tld}/expiring",
+    "transport": "HTTPS REST JSON",
+    "tlds": "Supported public zones. Lookup requires ASCII FQDN at most 80 bytes.",
+    "idn": "No",
+    "evidence": "Only source=live counts as a registrar check. Database answers stay inconclusive. Indexed idea matches and generated names are rechecked. Expiring names are recorded with source dates.",
+    "auth": "Bearer key. Investor plan or pay-as-you-go for lookup and generation. Optional RARIST_SUGGEST_MODE=generate enables one or two short Latin words instead of indexed zone search.",
+    "fees": "Metered. Published pay-as-you-go lookup USD 0.002 per checked line, generation USD 0.002 per run. Set a daily limit in the account. Offer rates converted from micro-USD.",
+    "quotas": "Investor 10,000/day, 60/min per key, bulk 40/min and 600/hour. Local 6 requests per tool. No automatic retries.",
+    "restrictions": "At most three zones for suggestions and expiring inventory. First 200 expiring rows per zone filtered locally, default com. Up to 20 names per bulk check. No generator token or billing data persisted.",
+    "reason": "One current schema distinguishes live and database responses. Generic bulk lookup verifies both generated and supplied names without requiring a generation token.",
+    "paths": [
+      "src/providers/asia.ts",
+      "src/providers/asia/rarist.ts"
+    ],
+    "tests": [
+      "tests/asia.test.ts"
+    ]
+  },
+  {
+    "id": "register-ly",
+    "operator": "Register.ly",
+    "checked": "2026-12-27",
+    "upstream": "register.ly",
+    "capabilities": [
+      "check"
+    ],
+    "batchSize": 1,
+    "env": [
+      "REGISTERLY_USERNAME",
+      "REGISTERLY_TOKEN",
+      "REGISTERLY_TLDS"
+    ],
+    "sandbox": "unknown",
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "Before live use confirm accepted TLD spelling with Register.ly and obtain a current provider-compatible token.",
+    "aliases": [
+      "Register.ly Domain API"
+    ],
+    "links": [
+      "https://docs.register.ly/domain-operations/availability/",
+      "https://docs.register.ly/getting-started/authentication/"
+    ],
+    "operation": "POST /domains/lookup, version unknown",
+    "transport": "HTTPS form and JSON",
+    "tlds": "Only extensions explicitly listed by the operator in REGISTERLY_TLDS.",
+    "idn": "unknown",
+    "evidence": "On-demand registrar check. Empty pricing objects in examples convey no price.",
+    "auth": "Operator-supplied username, current hourly token and approved comma-separated suffix spellings.",
+    "fees": "Per-read fee unknown.",
+    "quotas": "unknown",
+    "restrictions": "The vendor warns against translating the sample PHP token generation without verification. Use a token generated by the operator and pass the exact accepted TLD syntax. Premium lookup disabled.",
+    "reason": "The domainName and isAvailable response fields are specified. Token construction and canonical TLD spelling remain vendor validation items.",
+    "paths": [
+      "src/providers/asia.ts",
+      "src/providers/asia/whmcs.ts"
+    ],
+    "tests": [
+      "tests/asia.test.ts"
+    ]
+  },
+  {
+    "id": "truehost",
+    "operator": "Truehost (truehost.cloud)",
+    "checked": "2026-12-27",
+    "upstream": "Truehost",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "batchSize": 5,
+    "env": [
+      "TRUEHOST_USERNAME",
+      "TRUEHOST_API_KEY",
+      "TRUEHOST_CURRENCY"
+    ],
+    "sandbox": "unknown",
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "aliases": [
+      "truehost.cloud"
+    ],
+    "links": [
+      "https://docs.truehost.com/docs/help-center/reseller-panel/truehost-domains-reseller-api"
+    ],
+    "operation": "1.0 POST /domains/lookup, GET /tlds/pricing",
+    "transport": "HTTPS form POST for availability, serialized PHP data optionally wrapped in JSON. JSON for catalog.",
+    "tlds": "Extensions per reseller account.",
+    "idn": "Send Unicode plus Punycode per lookup schema.",
+    "evidence": "Current registrar check. Registry errors stay unknown. Account price list cached up to a day.",
+    "auth": "Independent site reseller account, API username and key. Configure site-specific CURRENCY environment variable for estimates.",
+    "fees": "Per-read fee unknown. Vendor reports annual reseller prices by account currency and sale periods.",
+    "quotas": "Vendor quota unknown. Local groups up to five suffixes per label, at most 2 requests/s.",
+    "restrictions": "Site credentials and price lists are separate. No premium checks, redirects, object instantiation or PHP reference processing.",
+    "reason": "The official guide specifies both inputs and outputs including private PHP field names and exact token encoding. Site-specific credentials stay on their own site.",
+    "paths": [
+      "src/providers/asia.ts",
+      "src/providers/asia/whmcs.ts"
+    ],
+    "tests": [
+      "tests/asia.test.ts"
+    ]
+  },
+  {
+    "id": "truehost-ke",
+    "operator": "Truehost (truehost.co.ke)",
+    "checked": "2026-12-27",
+    "upstream": "Truehost",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "batchSize": 5,
+    "env": [
+      "TRUEHOST_KE_USERNAME",
+      "TRUEHOST_KE_API_KEY",
+      "TRUEHOST_KE_CURRENCY"
+    ],
+    "sandbox": "unknown",
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "aliases": [
+      "truehost.co.ke"
+    ],
+    "links": [
+      "https://docs.truehost.com/docs/help-center/reseller-panel/truehost-domains-reseller-api"
+    ],
+    "operation": "1.0 POST /domains/lookup, GET /tlds/pricing",
+    "transport": "HTTPS form POST for availability, serialized PHP data optionally wrapped in JSON. JSON for catalog.",
+    "tlds": "Extensions per reseller account.",
+    "idn": "Send Unicode plus Punycode per lookup schema.",
+    "evidence": "Current registrar check. Registry errors stay unknown. Account price list cached up to a day.",
+    "auth": "Independent site reseller account, API username and key. Configure site-specific CURRENCY environment variable for estimates.",
+    "fees": "Per-read fee unknown. Vendor reports annual reseller prices by account currency and sale periods.",
+    "quotas": "Vendor quota unknown. Local groups up to five suffixes per label, at most 2 requests/s.",
+    "restrictions": "Site credentials and price lists are separate. No premium checks, redirects, object instantiation or PHP reference processing.",
+    "reason": "The official guide specifies both inputs and outputs including private PHP field names and exact token encoding. Site-specific credentials stay on their own site.",
+    "paths": [
+      "src/providers/asia.ts",
+      "src/providers/asia/whmcs.ts"
+    ],
+    "tests": [
+      "tests/asia.test.ts"
+    ]
+  },
+  {
+    "id": "hostmenow",
+    "operator": "HostMeNow",
+    "aliases": [],
+    "upstream": "hostmenow",
+    "links": [
+      "https://hostmenow.org/ko/backstage/knowledgebase/46/Domain-Reseller-API-Documentation.html",
+      "https://hostmenow.org/backstage/index.php/knowledgebase/46/Domain-Reseller-API-Documentation.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "POST /domains/lookup, version unknown",
+    "transport": "HTTPS form POST",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller account with username and API token",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Reseller access",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "HostMeNow documents lookup parameters but does not show the availability response. Comparable DomainsReseller deployments differ between PHP serialization and JSON.",
+    "unblock": "Obtain a supported lookup response schema or provider sample with affirmative, negative and error outcomes."
+  },
+  {
+    "id": "nabtech",
+    "operator": "Nabtech",
+    "aliases": [],
+    "upstream": "nabtech",
+    "links": [
+      "https://support.nabtech.co/hc?article=check-domain-availability-nabtech",
+      "https://uk.nabtech.co/knowledgebase/57/Check-Domain-Availability.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "POST /domains/lookup, version unknown",
+    "transport": "HTTPS form POST",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller account with username and API token",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Reseller access",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Nabtech documents lookup parameters but does not show the availability response. Comparable DomainsReseller deployments differ between PHP serialization and JSON.",
+    "unblock": "Obtain a supported lookup response schema or provider sample with affirmative, negative and error outcomes."
+  },
+  {
+    "id": "tencent-intl",
+    "operator": "Tencent Cloud International",
+    "checked": "2026-12-27",
+    "aliases": [
+      "Tencent Cloud international site"
+    ],
+    "transport": "HTTPS JSON RPC, Tencent Cloud TC3 SDK signer",
+    "idn": "unknown",
+    "quotas": "20 requests per second, locally paced at 10/s",
+    "fees": "Account pricing, per-check fee unknown",
+    "sandbox": "unknown",
+    "unblock": "Confirm currency, minimum registration period and registry evidence from a provider reference before ranking.",
+    "verification": "fixture",
+    "decision": "implemented",
+    "upstream": "tencent-cloud",
+    "capabilities": [
+      "check",
+      "quote"
+    ],
+    "batchSize": 1,
+    "env": [
+      "TENCENTCLOUD_INTL_SECRET_ID",
+      "TENCENTCLOUD_INTL_SECRET_KEY",
+      "TENCENTCLOUD_INTL_TOKEN"
+    ],
+    "links": [
+      "https://www.tencentcloud.com/document/api/242/54244",
+      "https://www.npmjs.com/package/tencentcloud-sdk-nodejs-common/v/4.1.220"
+    ],
+    "operation": "CheckIntlDomainNew 2018-08-08, Domain and Period",
+    "tlds": "International site catalog, full list unknown",
+    "evidence": "Registrar availability. Registry freshness unspecified. No local cache. RealPrice for one year if the stated period matches or Premium is false.",
+    "auth": "International account with CAM grants. Optional temporary token. Separate keys from mainland API.",
+    "restrictions": "Single-name checks. No evidence of bulk permission.",
+    "reason": "Separate supported hostname and account credentials. Currency and minimum term are unspecified. No price comparison or positive confirmation.",
+    "paths": [
+      "src/providers/asia.ts",
+      "src/providers/asia/cloud.ts"
+    ],
+    "tests": [
+      "tests/asia.test.ts"
+    ]
+  }
+]

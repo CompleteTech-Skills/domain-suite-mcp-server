@@ -1,0 +1,195 @@
+{
+  "checked": "2026-12-27",
+  "decisionCounts": {
+    "implemented": 11,
+    "blocked": 17,
+    "duplicate": 2,
+    "excluded": 1
+  },
+  "records": 31,
+  "provenance": "Retrieved selected public vendor documentation and SDK source. Synthetic fixture verification only. No credentials, domain checks, account actions or sandbox tests used.",
+  "downloads": [
+    {
+      "url": "https://docs.apiverve.com/ref/domainavailability",
+      "sha256": "2684e42b95ccd77518b83f213fc842da8713faa051038df82dab365f1c5419a7"
+    },
+    {
+      "url": "https://docs.apiverve.com/batch-requests",
+      "sha256": "06ea36b126dfb65f0e1a97ea97d1a0aa628fee06d79a31302ebf45582acde732"
+    },
+    {
+      "url": "https://api.nicnames.com/docs/2/",
+      "sha256": "abaccea3cac05a28706e09eb49082a04d26d37567c7baf4869919d347f0b8ad2"
+    },
+    {
+      "url": "https://metaregistrar.dev/docu/metaapi/",
+      "sha256": "04a5ca548ba45ca5ab4e20f2369c4007b16793c66788fac6c1639df52e7b851d"
+    },
+    {
+      "url": "https://metaregistrar.dev/docu/metaapi/requests/post_Check_domain_availability.html",
+      "sha256": "0771d4d36591f7f2a3e36a320f4dd2d8ada12734ad523fd4833e576b2365d8db"
+    },
+    {
+      "url": "https://www.oxxa.com/storage/uploads/6ebd9e48-c14c-413d-8f49-3bc4e331d3b4/oxxa-api-v1.99.pdf",
+      "sha256": "a173959b92218c6c6383e553a954c607471573a13441344978d1c343d85e497f"
+    },
+    {
+      "url": "https://registry.npmjs.org/nameslink/-/nameslink-1.1.19.tgz",
+      "sha256": "e679701b4214fa6d67326449cda61c625dc0a6571b1394159eb225385994db57"
+    },
+    {
+      "url": "https://dm.realtimeregister.com/docs/api/adac",
+      "sha256": "fe727c217760488439d4c78edb985a2da7d78b90c12db8ea12db4d00c905595b"
+    },
+    {
+      "url": "https://dm.realtimeregister.com/docs/api/adac/check",
+      "sha256": "b2812f416dcf087707e9b70659d2d5342968865fecf77b806a87eb3c4dfab2bf"
+    },
+    {
+      "url": "https://dm.realtimeregister.com/docs/api/adac/suggest",
+      "sha256": "4b6a9bde6ff8a0883fa06ce46a0a57aded353a27fdae8a8f3e96a9e890a5e4e6"
+    },
+    {
+      "url": "https://dm.realtimeregister.com/docs/api/isproxy",
+      "sha256": "a95ffaeb5ccfb75a319424e629090251ac7436b509ee691c8e58db47d8072180"
+    },
+    {
+      "url": "https://dm.realtimeregister.com/docs/api/customers/pricelist",
+      "sha256": "8e6be68e4720d382d9ca161bcf8f2b2efbc21feafd34e57362a121af8b5c954d"
+    },
+    {
+      "url": "https://epp-test.hostmaster.ua/help/commands/?dchk",
+      "sha256": "824c304db6f8479761b585cd8231345ca2963a87ef29a3ed3124634a906dddc3"
+    },
+    {
+      "url": "https://epp-test.hostmaster.ua/help/?prop",
+      "sha256": "7220c68231833deaa0e4b46a3de1e486ced4b747047e7a1903373f774a138c8c"
+    },
+    {
+      "url": "https://dev.pandi.id/dokumentasi-epp/docs/domain-check.html",
+      "sha256": "6284cb43e2b4609c7f1ad8692d8c96db175fcfcc4dae0d69abfce0a2afcee86f"
+    },
+    {
+      "url": "https://www.registry.in/system/files/IN_Technical_OTE_Certificaiton-v2.pdf",
+      "sha256": "afc2d2baf46445f139521482110c2c553d13519aad75ddda812304c07b85bd9c"
+    },
+    {
+      "url": "https://www.registry.in/system/files/IN_Technical_OTE_Certification-v3.pdf",
+      "sha256": "17742c5e0b386750ad31a90c2c50d4948a3595af032d817fed104d1b611ef3e5",
+      "status": 200,
+      "content": "HTML custom 404 page"
+    },
+    {
+      "url": "https://www.metaregistrar.com/docs/examples/domains/domain-check.html",
+      "sha256": "e9955c5634a939fe1cb71c1fd3c6309ce80e6be6d815b2cdff5399e265dc4cab"
+    },
+    {
+      "url": "https://www.metaregistrar.com/docs/epp-connections.html",
+      "sha256": "3287fe14128789b23dfc1a53808304e4f7060d5534a2cdc3d04d066ab69bb996"
+    },
+    {
+      "url": "https://www.metaregistrar.com/docs/examples/login.html",
+      "sha256": "bdd560ac7a4691ef346d731fc4ed0c21213c112de55bb73707559ae9713aac61"
+    }
+  ],
+  "packageSearch": {
+    "base": "https://packagist.org/search.json?q={query}&page={page}",
+    "method": "1-based pages of 15. Follow next to exhaustion except broad apiverve, narrowed after its first page. Hash ordered package names joined with newline and no trailing newline.",
+    "snapshots": [
+      {
+        "query": "checkdomain",
+        "total": 23,
+        "pages": 2,
+        "returned": 23,
+        "orderedPackageNamesSha256": "fbf6e2c070bc440adb7fd41b90b1c6e2d7ead2a6db93c8d5bc618b6c054be4eb"
+      },
+      {
+        "query": "nicnames",
+        "total": 42,
+        "pages": 3,
+        "returned": 42,
+        "orderedPackageNamesSha256": "5803ab781735d5b8ddfde041107d9d346c342fd12cae8574274f88045bbf3a05"
+      },
+      {
+        "query": "oxxa",
+        "total": 52,
+        "pages": 4,
+        "returned": 52,
+        "orderedPackageNamesSha256": "9ff0ff823755e99df6651cff7de225b0ae5c19ea39a11eb37f260e7b1cbea1ab"
+      },
+      {
+        "query": "realtimeregister",
+        "total": 4,
+        "pages": 1,
+        "returned": 4,
+        "orderedPackageNamesSha256": "4818f90ae985168ede8acb8555c4f3def4f47ee749e45bc18376a9db065f2931"
+      },
+      {
+        "query": "metaregistrar",
+        "total": 8,
+        "pages": 1,
+        "returned": 8,
+        "orderedPackageNamesSha256": "e86a0eb1455c21a812f787f46fa7955ef2a4d2e35a066a0faf3daf6abaa4a471"
+      },
+      {
+        "query": "nameslink",
+        "total": 4,
+        "pages": 1,
+        "returned": 4,
+        "orderedPackageNamesSha256": "31a3423151e829ca67216d98a8737d7768165d6fa767aa5a0b084604e41f01d9"
+      },
+      {
+        "query": "apiverve",
+        "total": 562,
+        "pages": 1,
+        "returned": 15,
+        "orderedPackageNamesSha256": "7f2665fd02bc963be505b57d7c48d77bd590d95aee60e7e04e6656dcebf2aec3"
+      },
+      {
+        "query": "apiverve domain",
+        "total": 33,
+        "pages": 3,
+        "returned": 33,
+        "orderedPackageNamesSha256": "b352f33f7e3e15b66291c34d511a3fa080aae5ac5afc7e8bfa1b7b597d11df1b"
+      }
+    ]
+  },
+  "discovery": "Review exact provider matches in package search and follow upstream project README, developer guides, versioned APIs and public SDK examples. Supplement with first-page web searches and IANA root detail pages for the indicated country codes. Only actual candidates count in decisionCounts.",
+  "queries": [
+    "site:realtimeregister.com domains check availability api price check bulk",
+    "site:metaregistrar.com api availability check domain rest",
+    "site:apiverve.com domain availability check api",
+    "site:oxxa.com api domain check command domeinnaam",
+    "site:checkdomain.de API check domain availability documentation",
+    "NicNames api php domain availability sdk",
+    "Nameslink domain API check availability PHP",
+    "site:hostmaster.ua EPP protocol xml check домен",
+    "site:domain.hu EPP MCP registrar .hu API dokumentáció",
+    "site:pandi.id EPP registrar domain check API protokol",
+    "site:registry.in EPP registry NIXI check manual registrar .in",
+    "site:nic.ir EPP reseller check دامنه درخواست پروتکل",
+    "site:registry.om EPP check registrar API Oman domain",
+    "site:dot.pk OR site:pknic.net.pk domain check API availability EPP",
+    "site:dot.la OR site:nic.la EPP API domain registrar support",
+    "site:btcl.gov.bd OR site:btcl.com.bd .bd Domain availability registration API Registrar EPP",
+    "site:domains.bh .bh registrar EPP API domain availability WHOIS",
+    "site:whois.az OR site:intra.ns.az domen qeydiyyatı API EPP registrar availability",
+    "site:c mc.iq OR site:nic.iq تسجيل نطاق خدمة WHOIS بروتوكول EPP registrar",
+    "site:dns.jo available registry registrar API domain EPP",
+    "site:cctld.kg whois API EPP регистратор регистрация доменного имени проверка",
+    "site:domains.gov.kh OR site:registry.gov.kh .kh EPP api domain availability",
+    "site:domains.lk .lk registrar EPP API domain availability WHOIS registration",
+    "site:datacom.mn OR site:domain.mn .mn registry registrar EPP API WHOIS",
+    "site:monic.mo .mo domain registry API protocol EPP WHOIS check",
+    "site:register.com.np registry API availability registration WHOIS EPP",
+    "site:pnina.ps OR site:palreg.com.ps \".ps\" EPP protocol registrar whois availability",
+    "site:nic.tl .tl EPP API domain registrar",
+    "site:cctld.uz OR site:uz домен .uz регистратор EPP проверка домена API WHOIS registry"
+  ],
+  "deduplication": "SDKs wrap existing services. Retain equivalent clients as aliases of their operator. Metaregistrar and Realtime Register each offer two authenticated interfaces with shared upstream evidence. Registry RDAP routes count once in the shared adapter.",
+  "gaps": [
+    "No calls made to provider search endpoints. Confirm any quotas and EPP terms in the operator account. Private registrar agreements and gated technical portals are not covered.",
+    "URLs in blocked rows identify the registry and the documentation reviewed or linked from IANA. A registry host listing alone does not authorize WHOIS automation.",
+    "NIXI v3 link returned a custom 404 page. The v2 domain-check certification examples remain linked from current qualification instructions."
+  ]
+}

@@ -1,0 +1,76 @@
+[
+  {
+    "id": "gigacore",
+    "operator": "Gigacore",
+    "aliases": [
+      "Nodored",
+      "Gigacore Uruguay"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [],
+    "idn": "unknown",
+    "env": [],
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "upstream": "gigacore",
+    "links": [
+      "https://gigacore.io/es-uy/reseller-de-dominios/",
+      "https://docs.gigacore.io/categoria/reventa-de-dominios/",
+      "https://docs.gigacore.io/categoria/reventa-de-dominios/page/2/",
+      "https://docs.gigacore.io/articulo/acceder-a-mi-reseller-de-dominios/",
+      "https://docs.gigacore.io/articulo/como-atualizar-modulo-de-reventa-de-dominios-de-nodored-en-whmcs/",
+      "https://docs.gigacore.io/articulo/como-corregir-el-error-your-servers-ip-address-is-not-on-the-whitelist-en-la-reventa-de-dominios/"
+    ],
+    "operation": "Real-time domain availability via reseller module, API method and version unknown",
+    "transport": "WHMCS registrar module and direct reseller API, protocol unknown",
+    "tlds": "Resale plan lists .com, .net and .org among other extensions. API coverage unknown.",
+    "evidence": "WHMCS guide advertises real-time availability. Registry source and freshness guarantees unknown.",
+    "auth": "Active reseller account and permitted public server IP. API credential type unknown.",
+    "fees": "Prepaid reseller credit starting at USD 50. Check fees unknown.",
+    "restrictions": "Module download requires the reseller portal. Authorized server IP required for module calls. Direct API terms unknown.",
+    "decision": "blocked",
+    "reason": "The update guide describes availability but directs resellers to a signed-in module download. The public documentation omits the lookup endpoint, request, response and authentication scheme.",
+    "unblock": "Obtain the supported API lookup contract, allowed operations and limits for an approved account under Servicios > Reventa de Dominios or via Gigacore support."
+  },
+  {
+    "id": "hostingenlaweb",
+    "operator": "Hosting en la Web",
+    "aliases": [
+      "HostingenlaWeb.com",
+      "ResellerUY"
+    ],
+    "checked": "2026-12-27",
+    "capabilities": [],
+    "idn": "unknown",
+    "env": [],
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "upstream": "hostingenlaweb",
+    "links": [
+      "https://hostingenlaweb.com.uy/dominios",
+      "https://hostingenlaweb.com.uy/resellers",
+      "https://www.hostingenlaweb.com/clientes/index.php?rp=%2Fknowledgebase%2F85%2FAPI-Introduccion.html",
+      "https://www.hostingenlaweb.com/clientes/index.php?rp=%2Fknowledgebase%2F86%2FAPI-Acciones.html",
+      "https://www.hostingenlaweb.com/clientes/index.php?rp=%2Fknowledgebase%2F88%2FInformacion-del-programa.html",
+      "https://www.hostingenlaweb.com/clientes/reselleruy.zip"
+    ],
+    "operation": "Domains Reseller API for .uy lifecycle and contact management, version unknown",
+    "transport": "HTTPS form POST with JSON response and WHMCS registrar module",
+    "tlds": ".uy reseller program. The storefront also offers other extensions.",
+    "evidence": "Contact record response only. Registry status and freshness unknown.",
+    "auth": "Reseller account email and API key from customer service.",
+    "fees": "Program guide advertises API access without a surcharge. Prepaid balance required for orders. Lookup fees unknown.",
+    "restrictions": "Use on domains outside the reseller account is undocumented. Accreditation describes the operator’s registry connection.",
+    "decision": "excluded",
+    "reason": "The actions manual and the vendor module document orders, nameserver, contact and account functions. GetContactDetails is described as WHOIS but specifies contact data with no availability status or documented permission for non-account searches. The retail search form is outside the API.",
+    "unblock": "Revisit if the vendor publishes an availability operation or confirms permitted external WHOIS checks with defined results for registered and absent names."
+  }
+]

@@ -1,0 +1,621 @@
+{
+  "checked": "2026-12-27",
+  "replay": [
+    "python scripts/snapshot-sources.py --refresh",
+    "python scripts/snapshot-sources.py --scan-mcp",
+    "python scripts/snapshot-sources.py --reconcile"
+  ],
+  "queue": "docs/sources/directory-queue.jsonl",
+  "method": [
+    "Source hashes cover decompressed response bytes. Public directories change asynchronously.",
+    "Join ICANN and IANA by numeric ID. Keep all ICANN records, including discrepancies. Only IANA-only IDs marked Accredited are added.",
+    "Group current registrar IDs and active generic/country-code A-labels by advertised host for follow-up. Keep each ID and TLD. A shared host is not evidence of identical offers.",
+    "Match active TLDs to bootstrap by exact A-label. HTTPS only. A bootstrap entry alone does not prove availability or permission to scan.",
+    "For MCP deduplicate by qualified name, first latest result observed. Targeted searches use CONTEXT and HINTS. The independent scan uses name, title and description. Inspect publisher documentation before classifying a tool.",
+    "catalogHints match advertised hosts to provider links, including documentation subdomains, explicit IANA aliases and MCP names. Review false positives. Never count hints as screened integrations."
+  ],
+  "gaps": [
+    "No inference about reseller eligibility, shared upstream or API availability from directory membership. Review unmatched hosts and every distinct offer.",
+    "Search terms can miss publishers and languages. MCP metadata includes false positives, indirect evidence and wrappers. The full latest pass is a moving snapshot, not a transaction.",
+    "An absent, HTTP-only or stale bootstrap record needs independent registry review. No endpoint probing performed."
+  ],
+  "icann": {
+    "page": "https://www.icann.org/en/contracted-parties/accredited-registrars/list-of-accredited-registrars?page=1",
+    "download": "https://www.icann.org/en/contracted-parties/accredited-registrars/list-of-accredited-registrars/csvdownload?page=1",
+    "sha256": "51e5c85c9b99c2c0b23d51b928b7bf8828d83eb4188dbc4d98f0be7aa16bed39",
+    "bytes": 449540,
+    "pagination": "page=1 links to complete unfiltered CSV, unique IANA Number counted independently",
+    "rows": 3330,
+    "uniqueIds": 3330,
+    "commonWithIanaAccredited": 3328,
+    "icannOnly": [
+      4554,
+      9995
+    ],
+    "ianaAccreditedOnly": [],
+    "distinctWebHosts": 713,
+    "rowsWithoutWebHost": 1
+  },
+  "iana": {
+    "page": "https://www.iana.org/assignments/registrar-ids",
+    "download": "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv",
+    "sha256": "f0dc167a07d9d850eb6b4c199d3913474d161ed542e1cdd49d3a77ea84faeb97",
+    "bytes": 281143,
+    "pagination": "single complete export",
+    "rows": 4515,
+    "byStatus": {
+      "Reserved": 15,
+      "Accredited": 3328,
+      "Terminated": 1172
+    },
+    "distinctAccreditedRdapHosts": 477
+  },
+  "root": {
+    "page": "https://www.iana.org/domains/root/db",
+    "download": "https://data.iana.org/TLD/v1/tlds.json",
+    "sha256": "acbaf091f60971278d5c7a190ce3932b14414006a5bd823a1152c81933fa0fd1",
+    "bytes": 2915999,
+    "pagination": "single complete export",
+    "generated": "2026-12-24T19:19:03+00:00",
+    "rows": 1603,
+    "byStatusAndType": {
+      "active generic": 1125,
+      "retired generic": 140,
+      "active country-code": 309,
+      "reserved special-use": 8,
+      "retired country-code": 4,
+      "active special-use": 1,
+      "eligible country-code": 5,
+      "retired test": 11
+    }
+  },
+  "rdap": {
+    "page": "https://www.iana.org/assignments/rdap-dns",
+    "download": "https://data.iana.org/rdap/dns.json",
+    "sha256": "18cbb40fc575062599a4be8e1fdecd84717cf512cab3b31dfdc785023020926c",
+    "bytes": 71504,
+    "pagination": "single complete export",
+    "publication": "2026-12-02T20:00:03Z",
+    "rows": 594,
+    "distinctTlds": 1205,
+    "httpsTlds": 1203,
+    "activeWithHttps": 1203,
+    "activeWithoutRdap": 229,
+    "httpOnly": [
+      "kg",
+      "mg"
+    ],
+    "outsideActive": []
+  },
+  "mcp": {
+    "spec": "https://registry.modelcontextprotocol.io/openapi.yaml",
+    "download": "https://registry.modelcontextprotocol.io/v0.1/servers",
+    "parameters": {
+      "version": "latest",
+      "limit": 100
+    },
+    "pagination": "search by name substring, unchanged filters and metadata.nextCursor until absent",
+    "record": "https://registry.modelcontextprotocol.io/v0.1/servers/{percent-encoded-name}/versions/{percent-encoded-version}",
+    "queries": {
+      "domain": [
+        {
+          "rows": 100,
+          "sha256": "d7a949b68d64b2490edf16c39cbff8740b3b05ff35d1759d94ed05b95dbc3392",
+          "nextCursor": "com.zrazu/domain-passport:1.0.1"
+        },
+        {
+          "rows": 100,
+          "sha256": "378c0c51f9d6f66067e7f7304c03d30918834c70ec1111cd5c4fa1c3769dcc83",
+          "nextCursor": "io.github.Spacemandomains/library-mcp:1.2.0"
+        },
+        {
+          "rows": 100,
+          "sha256": "e2a1e0a4f3be072f5035e4666a8668c2ab85d53e95dd9d5209d8b9b6e778e7da",
+          "nextCursor": "jp.domain-bannin/domain-bannin:0.2.0"
+        },
+        {
+          "rows": 28,
+          "sha256": "41da4bc09b241b237526568cb88869f61f2dd2164f1194d0f6fdbfdef57df724"
+        }
+      ],
+      "registrar": [
+        {
+          "rows": 11,
+          "sha256": "9a2bf083678528f19169309e51f0155b5d9cf0ba38e10d05eadcb3a2c97c83cc"
+        }
+      ],
+      "whois": [
+        {
+          "rows": 43,
+          "sha256": "cf073fa13f1b99b423b573dc1ed8aad93eaede5567c5f09c1c14ed0cda75b8e3"
+        }
+      ],
+      "rdap": [
+        {
+          "rows": 24,
+          "sha256": "701e024f4faa8225b4081be3b679f2e93aaaf9a03f9b669165e05f30838cb2da"
+        }
+      ],
+      "namecheap": [
+        {
+          "rows": 3,
+          "sha256": "450c8c18ed328a811c32e6922e5ddbdc910c5c1d1dd9653b088fc51ee6a512d0"
+        }
+      ],
+      "gandi": [
+        {
+          "rows": 3,
+          "sha256": "046d521c3c3fa7122648475d1768fc6380dce2d80d89ee72a7d1a4d1a6b02874"
+        }
+      ],
+      "godaddy": [
+        {
+          "rows": 0,
+          "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23"
+        }
+      ],
+      "porkbun": [
+        {
+          "rows": 5,
+          "sha256": "f429dd579b8cbbe653f0a18fdc15c81e4910ab8a424f0925b298a7fd61f1212c"
+        }
+      ],
+      "namesilo": [
+        {
+          "rows": 0,
+          "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23"
+        }
+      ],
+      "amazonroute53": [
+        {
+          "rows": 0,
+          "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23"
+        }
+      ],
+      "route53": [
+        {
+          "rows": 0,
+          "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23"
+        }
+      ],
+      "dynadot": [
+        {
+          "rows": 2,
+          "sha256": "3e3e73d0b64881e36e5f7384a0882fbdf47f2dc473fb343b66179a385181c808"
+        }
+      ],
+      "tld": [
+        {
+          "rows": 19,
+          "sha256": "94170c665d17df12be13788ae3f479420a7496df335655b4983e7861e8ef0737"
+        }
+      ],
+      "alibaba": [
+        {
+          "rows": 4,
+          "sha256": "3fe426c019f89c16c3c32ef300cc7f10fed818108b0ab3b3778ad99b9aa71e6b"
+        }
+      ],
+      "aliyun": [
+        {
+          "rows": 2,
+          "sha256": "d67609d66c225b25a34c304e0c2627075bfc5aea866539f18ca734ff0aa8c7f0"
+        }
+      ],
+      "cloudflare": [
+        {
+          "rows": 70,
+          "sha256": "6ef4b33e4d42b78b992d9d80f3fa3963cb625c5a1ff51432d7e3c85716ad2e3f"
+        }
+      ],
+      "sedo": [
+        {
+          "rows": 7,
+          "sha256": "40f7f9531df9364495bf566c1981ede8dbfdc7d1531dd6b8333863dba9e0b8e3"
+        }
+      ],
+      "vercel": [
+        {
+          "rows": 100,
+          "sha256": "4047d9faaa9b93896273c19b14f16f46eb4d041d8f567a1dffcc14ca3b2f3454",
+          "nextCursor": "app.vercel.warstwa-omega/mcp:1.1.0"
+        },
+        {
+          "rows": 17,
+          "sha256": "b71460ae80590d433e5aa85bb0803601109d8eb21d7b8dc4d1efecd807c01134"
+        }
+      ],
+      "ovh": [
+        {
+          "rows": 10,
+          "sha256": "21b9c06f8480bad0bc5b90f189563ad02ed80a7134cb4ad4113fe38610b75fe9"
+        }
+      ],
+      "opensrs": [
+        {
+          "rows": 0,
+          "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23"
+        }
+      ],
+      "afternic": [
+        {
+          "rows": 0,
+          "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23"
+        }
+      ],
+      "hostinger": [
+        {
+          "rows": 2,
+          "sha256": "fafc7bde0a232a9482e8a2c102ccdcd620c1efc26748db74dcdb14232f1ff5b3"
+        }
+      ],
+      "namecheck": [
+        {
+          "rows": 3,
+          "sha256": "2a706deea753b0f0affe88f6cdfc47ee0f45ce36c2127d112be5e646b3a22316"
+        }
+      ],
+      "namespin": [
+        {
+          "rows": 0,
+          "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23"
+        }
+      ],
+      "namefind": [
+        {
+          "rows": 0,
+          "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23"
+        }
+      ],
+      "brandable": [
+        {
+          "rows": 0,
+          "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23"
+        }
+      ],
+      "namecom": [
+        {
+          "rows": 0,
+          "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23"
+        }
+      ],
+      "regery": [
+        {
+          "rows": 0,
+          "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23"
+        }
+      ],
+      "spaceship": [
+        {
+          "rows": 3,
+          "sha256": "83a5490989fc26f7f880d47fb35883e66ada1dd0606460ac9626e6798c1760e4"
+        }
+      ],
+      "expired": [
+        {
+          "rows": 4,
+          "sha256": "75fa9cef33083a8a02e367e9c641687453dfc94ddb1cdde8b2685175bac767c3"
+        }
+      ],
+      "domainsale": [
+        {
+          "rows": 0,
+          "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23"
+        }
+      ],
+      "auction": [
+        {
+          "rows": 39,
+          "sha256": "721c615c90d4087b1af06393ee7bb994de62462a770097ec0f7d6c9a91e03f0a"
+        }
+      ],
+      "instantdomain": [
+        {
+          "rows": 0,
+          "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23"
+        }
+      ],
+      "joker": [
+        {
+          "rows": 0,
+          "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23"
+        }
+      ],
+      "hover": [
+        {
+          "rows": 11,
+          "sha256": "8fc4572b2b85cf26c37793add050d3f35d545167aa66ab7ed48e7d35925f757f"
+        }
+      ],
+      "enom": [
+        {
+          "rows": 45,
+          "sha256": "9175de246cb797f8233a689099101811d658e593975badbfaa1874c82436c81e"
+        }
+      ],
+      "namebright": [
+        {
+          "rows": 0,
+          "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23"
+        }
+      ],
+      "dominio": [
+        {
+          "rows": 6,
+          "sha256": "eec9ca1b7d09a0b68a8563c06ed5095120c23f0cad68533f6c88aed887a91ed3"
+        }
+      ],
+      "domaine": [
+        {
+          "rows": 4,
+          "sha256": "d1518b9c8f072df8d4d9fc2754b4b4d9f7e845e31778d177bdd9b1e033261dec"
+        }
+      ],
+      "domein": [
+        {
+          "rows": 2,
+          "sha256": "cfde4cf051828fcdc7fad496c8fdaae229ee0542baa472b1e6baa2de55114910"
+        }
+      ],
+      "alanadi": [
+        {
+          "rows": 0,
+          "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23"
+        }
+      ],
+      "yuming": [
+        {
+          "rows": 0,
+          "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23"
+        }
+      ],
+      "ドメイン": [
+        {
+          "rows": 0,
+          "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23"
+        }
+      ],
+      "домен": [
+        {
+          "rows": 0,
+          "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23"
+        }
+      ],
+      "도메인": [
+        {
+          "rows": 0,
+          "sha256": "bd77acb780201187e66256677f13e4145d6839a056c477181355b19589b40f23"
+        }
+      ]
+    },
+    "rows": 767,
+    "distinctNames": 734,
+    "repeatedRows": 33,
+    "dropped": {
+      "noKeywordMatch": 422,
+      "inactive": 11
+    },
+    "retained": 301
+  },
+  "queueRows": {
+    "icann": 714,
+    "root": 825,
+    "mcp": 703
+  },
+  "rowsWithCatalogHints": {
+    "icann": 318,
+    "root": 70,
+    "mcp": 435
+  },
+  "queueSha256": "fa8d9ab0d8303394470559ce3060b25f3dc8b90d0fbff87c99a4738e6db3f267",
+  "mcpScan": {
+    "parameters": {
+      "version": "latest",
+      "limit": 100
+    },
+    "pagination": "No search parameter. Follow metadata.nextCursor. Each block hashes concatenated response bytes in page order.",
+    "method": "Inspect active latest name, title and description without installing packages or using tools. Add domain search, sale and availability signals absent from the targeted queue. Exclude no service solely on the basis of the scan.",
+    "started": "2026-12-27T21:01:48-05:00",
+    "blocks": [
+      {
+        "pages": 50,
+        "rows": 5000,
+        "sha256": "4894af2593ee8487b5ab156b2bd071c1ffd692dfc8363b304466c4350593f996",
+        "nextCursor": "app.apick/face-detection:1.0.0"
+      },
+      {
+        "pages": 50,
+        "rows": 5000,
+        "sha256": "c3aa6f2673d02ae5132b723eb2b8d5e6ac83aaf9b834788d97a85385be3ba950",
+        "nextCursor": "co.agilityos/agent-crm:0.3.0"
+      },
+      {
+        "pages": 50,
+        "rows": 5000,
+        "sha256": "8a5c76b01ff237b9542ee862eda13a409c4ec195a62502d5d7d9c122c232eb40",
+        "nextCursor": "com.clicksend/clicksend-mcp-server:2026.8.23"
+      },
+      {
+        "pages": 50,
+        "rows": 5000,
+        "sha256": "09ac9d7ddfa38b707a58334354200c22f0c3563d249815070d0760eb3f1123f4",
+        "nextCursor": "com.growgami/ai-visibility:1.0.0"
+      },
+      {
+        "pages": 50,
+        "rows": 5000,
+        "sha256": "3a56284796e91b9602b20e9e85bd8f8f51dc4ee1cbbfa95c22c5b87bcbb32f3d",
+        "nextCursor": "com.mybestia/ai-finder:1.2.0"
+      },
+      {
+        "pages": 50,
+        "rows": 5000,
+        "sha256": "feb3197fa17353bc70ea6c8d20861732b9ddc4b14676e86a628754dabb4307d1",
+        "nextCursor": "com.sellmocapdatatoai/site:1.0.1"
+      },
+      {
+        "pages": 50,
+        "rows": 5000,
+        "sha256": "4ca2a346a3029bfc2d6ed2922b91e69f51abecdf5b16dbcac9616c8f69112ee1",
+        "nextCursor": "com.w2costcalc/mcp:1.0.0"
+      },
+      {
+        "pages": 50,
+        "rows": 5000,
+        "sha256": "6b5d403b3f8914226cb957179bc0319d3aa8927d84c03520e9d897b2be545849",
+        "nextCursor": "dev.workers.quietworklabs.email-auth-check/email-auth-check:1.0.0"
+      },
+      {
+        "pages": 50,
+        "rows": 5000,
+        "sha256": "be4622ebc38b39adbed463be38f10627977948d991c7e406edc8f7ebc43e713f",
+        "nextCursor": "io.github.BehnamJalaliCo/codecortex-context-engine:0.1.0a10"
+      },
+      {
+        "pages": 50,
+        "rows": 5000,
+        "sha256": "cc6246eaebd41b9488c0ff0da7af34033221389d630e65f5b3d4eea4e35cfbe3",
+        "nextCursor": "io.github.IndoTender/indonesia-regulatory:1.0.0"
+      },
+      {
+        "pages": 50,
+        "rows": 5000,
+        "sha256": "7c155f640bad6fd10d4c430b92b2113694003b46cde103fbf18483b95351b96d",
+        "nextCursor": "io.github.Sprouts-Data/sproutsdata:1.0.0"
+      },
+      {
+        "pages": 50,
+        "rows": 5000,
+        "sha256": "231a08ab16e88d4fa7d200cc10da4b1a5125b4c77d13cd16f3329bd68a507988",
+        "nextCursor": "io.github.billy12151/memory-arbiter-mcp:0.18.4"
+      },
+      {
+        "pages": 50,
+        "rows": 5000,
+        "sha256": "e2693c01e7deb4bd42b594e8f05da09ce8dbf4b135008efba79b291b21eae87b",
+        "nextCursor": "io.github.faithdrivencreator/lighthouse-gate:1.0.0"
+      },
+      {
+        "pages": 50,
+        "rows": 5000,
+        "sha256": "ab0778df00fed5471977b98aa1d4c8cf5969b46612f889425458b82c39fe3fc5",
+        "nextCursor": "io.github.kentnguyen02/credloop:0.2.30-beta.1"
+      },
+      {
+        "pages": 50,
+        "rows": 5000,
+        "sha256": "3f7344dc0dbca68c10c1044c411c0bda504fc1e10a438fe9bc6089191c5cd5db",
+        "nextCursor": "io.github.mrfentmen/best-buy-recycling-guide-mcp:1.0.0"
+      },
+      {
+        "pages": 50,
+        "rows": 5000,
+        "sha256": "e69ded5cdb5afbcd96077ea781e101a798b06ac6f697ebe8b27e462c52415275",
+        "nextCursor": "io.github.nks-hub/nks-osticket-mcp:1.4.0"
+      },
+      {
+        "pages": 50,
+        "rows": 5000,
+        "sha256": "94313eb8a7262577c7acb3edf096f049da1d285ad64925a46abfe504e0d9f2da",
+        "nextCursor": "io.github.railyai/raily:0.2.0"
+      },
+      {
+        "pages": 50,
+        "rows": 5000,
+        "sha256": "3047d37aa2fe019ecdd2d72f5efbc3f1d2febe380c2bd492b8270750812cf143",
+        "nextCursor": "io.github.skewing1/insurelink:1.0.0"
+      },
+      {
+        "pages": 50,
+        "rows": 5000,
+        "sha256": "7af202146591439f499b2aa44a7ca3149a8c6497a7011bdac65b1645f73fd789",
+        "nextCursor": "io.github.wyre-technology/halopsa-mcp:1.7.11"
+      },
+      {
+        "pages": 50,
+        "rows": 5000,
+        "sha256": "32c735f84527c668548db8432eb6c61821c658fc78ef3590418322c8ce2e1a73",
+        "nextCursor": "jobs.superintelligence/frontier-ai:1.0.0"
+      },
+      {
+        "pages": 50,
+        "rows": 5000,
+        "sha256": "a315631fe06b4ab9d98fd6912cdadca331f470ad8d4f2d7631880f81d9aadaeb",
+        "nextCursor": "sh.surge.lexishield-ai/mcp:3.0.0"
+      },
+      {
+        "pages": 37,
+        "rows": 3649,
+        "sha256": "6f8522c127f9adb5c15f5570a478f5266935ab05e7a39ba3bb8b7a2fe527d06e",
+        "nextCursor": null
+      }
+    ],
+    "rows": 108649,
+    "active": 106981,
+    "matched": 591,
+    "added": 402,
+    "complete": true,
+    "pages": 1087
+  },
+  "review": {
+    "checked": "2026-12-27",
+    "catalog": "docs/providers/directories.json",
+    "selection": "Two unmatched ICANN IDs and second-pass MCP leads. Other review groups maintain separate catalogs. Query counts refer to public directory metadata only.",
+    "pagination": "Public search result selections, then direct documentation. No pagination for per-provider references and OpenAPI documents. MCP registry page and cursor counts above.",
+    "queries": [
+      "site:icann.org current list accredited registrars IANA registrar number csv download",
+      "site:iana.org root zone db registrar IDs bootstrap RDAP DNS services",
+      "site:registry.modelcontextprotocol.io search servers latest pagination API registry query",
+      "site:modelcontextprotocol.io registry API rate limit bulk registry full download snapshots MCP registry metadata v0.1",
+      "site:iana.org 9995 Pre-Delegation Testing #1 registrar",
+      "site:icann.org DreamIT Solutions 4554",
+      "site:dreamithost.com.au domain check API reseller WHMCS registrar documentation",
+      "site:borealhost.ai MCP domain search availability documentation",
+      "site:domhaul.com check_domains domains arguments mcp schema",
+      "domain MCP site:dotsweep.com OR site:getnamedot.com OR site:doodlesale.com REST domain search",
+      "suggest_domains getnamedot parameters keyword tlds input schema",
+      "site:biznamechecker.com check_domain_availability tlds business name parameters",
+      "site:brandmeweb.com MCP domains API endpoint schema",
+      "site:namestation.com domain MCP availability API documentation names API suggestions",
+      "site:namebeta.com domain search 免费 API 文档 MCP 域名 可注册 查询 价格",
+      "site:namebeta.com Registration first year .ai prices registrar renewal two years",
+      "site:nameflow.dev MCP name domain search tools documentation",
+      "find_domain_names nameflow.dev tlds parameters results MCP price public client tools descriptions"
+    ],
+    "directoryReference": "https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/registry-aggregators.mdx",
+    "evidence": "Catalog links identify primary operations. Glama mirrors observed MCP schema metadata where vendor pages omit field names. Tests use hand-written synthetic rows. No remote provider tool calls.",
+    "openIssues": [
+      "Compare ICANN 4554 and 9995 against the next IANA dump.",
+      "Resolve NameFlow and obtain machine-readable per-name status examples for BizNameChecker.",
+      "Recheck name and price schemas when API and MCP versions diverge, especially GetNameDot structured suggestions and NameStation billing limits."
+    ],
+    "finalPass": {
+      "method": "Review version-pinned metadata for second-pass matches outside the registrar, hosting and community groups. Check linked first-party guides, API specifications, published package sources and observed read-tool schemas for these seven candidates.",
+      "records": [
+        "com.creasework.zoneproof/zoneproof",
+        "io.scopeweb/scopeweb",
+        "dev.zonewright/zonewright",
+        "ai.galon/galon",
+        "com.netapi/mcp",
+        "app.nomok/nomok",
+        "com.nameonrecord/names"
+      ],
+      "queries": [
+        "site:scopeweb.io MCP tools domain availability pricing API",
+        "site:zonewright.dev mcp tools domain search domain pricing",
+        "site:galon.ai MCP search domains find API domains registration",
+        "site:nomok.app domain check API MCP tool",
+        "site:zoneproof.creasework.com mcp domain availability API",
+        "site:nameonrecord.com MCP domain tools name availability",
+        "site:netapi.com MCP new domain search API",
+        "zonewright check_domains schema price result MCP glama",
+        "site:glama.ai Nomok check_domains suggest_names"
+      ],
+      "decisionCounts": {
+        "implemented": 5,
+        "blocked": 2
+      },
+      "gaps": "Nomok and Name on Record need output contracts. Zonewright numeric pricing is blocked on documented response fields. Scopeweb and Zonewright provide limited item schema information. Verify structured envelopes against authorized responses. Unmatched directory hints are not counted as API decisions."
+    }
+  }
+}

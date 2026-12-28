@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-27",
+  "scope": "First-party registrar, AI naming and marketplace services from the second MCP Registry pass. Follow the aliases in docs/providers/oss-retail.json. Check search contracts separately from DNS or payment features. Includes two follow-up reseller and hosting MCP sweeps of developer and package directories.",
+  "screened": 20,
+  "implemented": 8,
+  "blocked": 4,
+  "excluded": 2,
+  "duplicate": 6,
+  "pagination": "Read the second-pass lines of docs/sources/directory-queue.jsonl. Named-version lookups are single objects. The parent receipt in directories.json records cursor traversal. Follow the links from each selected record and inspect each feature reference, SDK or OpenAPI document. Search result pages were a lead source, only the initial returned results per targeted web query were reviewed.",
+  "selection": "Review the listed io.github.* records. This subset excludes independent tools handled by mcp-oss, NiceNIC in asia and hosting-more, GlobNIC in mcp-market and unrelated email or site analysis products. An npm package, HTTP API and MCP service with the same operator and offer are one decision. Registrar upstreams can serve multiple distinct retail channels.",
+  "entries": [
+    {
+      "name": "io.github.Eronmmer/bloomfilter",
+      "version": "0.1.1"
+    },
+    {
+      "name": "io.github.Rakesh1002/namemyapp",
+      "version": "1.1.10"
+    },
+    {
+      "name": "io.github.Thingscorp/thatmgmt-mcp",
+      "version": "0.2.2"
+    },
+    {
+      "name": "io.github.WeeCi/mektup-mcp",
+      "version": "0.2.6"
+    },
+    {
+      "name": "io.github.borglayerdev/borglayer-mcp",
+      "version": "1.1.0"
+    },
+    {
+      "name": "io.github.codecasastudios/cheapcheaphosting",
+      "version": "1.4.0"
+    },
+    {
+      "name": "io.github.datamynt/pekt",
+      "version": "1.0.0"
+    },
+    {
+      "name": "io.github.lemacarl/karu",
+      "version": "1.0.0"
+    },
+    {
+      "name": "io.github.midnight-rgb/mcp",
+      "version": "1.2.1"
+    },
+    {
+      "name": "io.github.mouhabmzibra-rgb/seo-backlinks",
+      "version": "0.1.2"
+    },
+    {
+      "name": "io.github.nach-dakwale/instadomain",
+      "version": "1.0.0"
+    },
+    {
+      "name": "io.github.noclickapp/noclick",
+      "version": "2.0.0"
+    }
+  ],
+  "recordTemplate": "https://registry.modelcontextprotocol.io/v0.1/servers/{percent-encoded-name}/versions/{version}",
+  "queries": [
+    "\"search_domains\" \"cheapcheaphosting.com\" domain currency response availability price JSON",
+    "\"check_domain\" \"pekt.no\" \"buy_url\" tilgjengelig domenenavn pris",
+    "\"karu.host\" domain hosting agent tools mcp domains",
+    "site:thatmgmt.com \"suggestions\" available domain json",
+    "site:noclick.com/docs \"domain\" search API available",
+    "\"ThatMgmt\" \"definitive\" domains available quote tmgmt supplier registry score",
+    "site:bloomfilter.xyz domain pricing years tld search registration per year \"USDC\"",
+    "\"BorgLayer\" search domains response API pricing \"domain_name\" /search /marketplace/listings api reseller",
+    "site:namemy.app \"priceUsd\" price per year first year domain API renewals TLD minimum pricing",
+    "\"instadomain\" \"instadomain.fly.dev\" domains registration AI agents \"available\" Github",
+    "site:domainforagents.io/docs \"/domains/search\" query \"available\" price price_usd available domain REST",
+    "site:docs.karu.host OR site:karu.host domain availability search domains MCP API tool",
+    "\"NiceNIC\" API domain check 注册 查询 API nicenic.com availability API 文档"
+  ],
+  "readmeBlobs": [
+    {
+      "repository": "Rakesh1002/namemyapp-mcp",
+      "url": "https://github.com/Rakesh1002/namemyapp-mcp/blob/main/README.md",
+      "readmeBlob": "9194f85a427f0ae220ca9ef23aa6b0d112f88eb0"
+    },
+    {
+      "repository": "borglayer/borglayer-mcp",
+      "url": "https://github.com/borglayer/borglayer-mcp/blob/main/README.md",
+      "readmeBlob": "6dbb4d699f296a898ee201ba01465333e0fc06f1"
+    },
+    {
+      "repository": "mouhabmzibra-rgb/mcp-seo-backlinks",
+      "url": "https://github.com/mouhabmzibra-rgb/mcp-seo-backlinks/blob/main/README.md",
+      "readmeBlob": "beb12ba41af3217d407ae3a8196d7b9a6b81203a"
+    },
+    {
+      "repository": "noclickapp/noclick",
+      "url": "https://github.com/noclickapp/noclick/blob/main/README.md",
+      "readmeBlob": "8ba53e8d203e317197f411dbcd038eb07f219bc6"
+    },
+    {
+      "repository": "Thingscorp/thatmgmt-mcp",
+      "url": "https://github.com/Thingscorp/thatmgmt-mcp/blob/main/README.md",
+      "readmeBlob": "1a7f285cec0ef3321e1e338347b408e9ff0eac87"
+    },
+    {
+      "repository": "BloomFilter-Labs/mcp-server-bloomfilter",
+      "url": "https://github.com/BloomFilter-Labs/mcp-server-bloomfilter/blob/main/README.md",
+      "readmeBlob": "68274ae3aa991363faeab48ba7b7ece08c256b5b"
+    },
+    {
+      "repository": "WeeCi/mektup-mcp",
+      "url": "https://github.com/WeeCi/mektup-mcp/blob/master/README.md",
+      "readmeBlob": "55054d877b140f62529e03efdfdc3d3f3432d1dc"
+    },
+    {
+      "repository": "codecasastudios/cheapcheaphosting-mcp",
+      "url": "https://github.com/codecasastudios/cheapcheaphosting-mcp/blob/main/README.md",
+      "readmeBlob": "a48e4f5b2f273aa1b252a6215f6a500db1708f56"
+    },
+    {
+      "repository": "nach-dakwale/instadomain-mcp",
+      "url": "https://github.com/nach-dakwale/instadomain-mcp/blob/main/README.md",
+      "readmeBlob": "b5951a2f5e846362e64a29312bd60570c5e5f537"
+    }
+  ],
+  "staticDocumentSnapshots": [
+    {
+      "url": "https://bloomfilter.xyz/reference/pricing/",
+      "sha256": "b76abfadb8908f352cbaaa220dfa42f56078c449535fa02f658bbb92bb9817ff"
+    },
+    {
+      "url": "https://bloomfilter.xyz/docs/operations/searchdomains/",
+      "sha256": "c79fa7c862ea4c83144253c4121706f3a6c7b40e66d05b3f0c690f7b7a07ed9f"
+    },
+    {
+      "url": "https://bloomfilter.xyz/docs/operations/gettldpricing/",
+      "sha256": "d84446cabb65927b40ec3c46315eef534101ac0b859107dffef9e69b36b4ff6a"
+    },
+    {
+      "url": "https://bloomfilter.xyz/reference/rate-limits/",
+      "sha256": "85caa90984c0dafc104b8114bf2208762df1ee8ae47fd6c171223598bb47c585"
+    },
+    {
+      "url": "https://namemy.app/api/public/openapi.json",
+      "sha256": "17338daca8e87f63d9db83d55b96b0a59fc913a074cea4d95baea6d4685f5d62"
+    },
+    {
+      "url": "https://namemy.app/api/v1/openapi.json",
+      "sha256": "a8a742b427c4ada0fc22786114e0ead68ade614e4fcb77ae36b2e8cf06ff5cbe"
+    },
+    {
+      "url": "https://www.noclick.com/docs/reference/typescript/Domain.md",
+      "sha256": "f0c0788221787be144f20030b6c5fea150e3fa1833608710951eb226f04dee48"
+    },
+    {
+      "url": "https://thatmgmt.com/openapi.json",
+      "sha256": "b2a0403425710f9732cd44a0a88c50b398c09eee03eb8983482f23db6772adc5"
+    },
+    {
+      "url": "https://borglayer.com/docs/openapi.yaml",
+      "sha256": "b6a46a9efd6da5be6bb931786448ed0a2373e0ba4283891e3ac3a05994c0368d"
+    },
+    {
+      "url": "https://cheapcheaphosting.com/openapi.json",
+      "sha256": "50d5d4c1e224a15973743998ae50fe04f63efa800e072676988e859e3850980e"
+    },
+    {
+      "url": "https://pekt.no/openapi.json",
+      "sha256": "28e6a39ac09794b77b3869d9d2186a9a8d3cd5a86b187b43ac7d67b5108a7a30"
+    },
+    {
+      "url": "https://usemektup.com/docs/api.md",
+      "sha256": "d5bd885e1f1f1f537ea0feea8a79e01989b12dfb3520856905fc7d417ea2c864"
+    },
+    {
+      "url": "https://registry.npmjs.org/kleap-cli",
+      "sha256": "505f5d5961b84fd767ecf429db168f20546ce8132414f925a01e24b050a28328",
+      "version": "2.2.0",
+      "gitHead": "5c6e6a073c96992c8012dea57cd10b3585e70e0b"
+    },
+    {
+      "url": "https://api.github.com/repos/vkdprojects/domain-hunter/git/trees/main?recursive=1",
+      "tree": "1c1338d3552b90cd335f20d71433eea92c225993"
+    }
+  ],
+  "fixtureProvenance": "Synthetic responses in tests/oss-retail.test.ts use the primary references listed per provider, including the public SDK wire fields for NoClick, route examples for ThatMgmt, drop dates and preview from SEO Backlinks, and source-level InstaDomain RDAP semantics. ThatMgmt suggestion and BorgLayer array envelopes are intentionally minimal. Only a direct array or a unique array at the first level is accepted. NameMyApp v1 OpenAPI uses domains[] with suffixes, while the MCP README uses tldOptions[] with full names. Kleap fields follow the operator CLI integration fixture test/cli.mjs. Grouping, throttles and edge cases are synthetic. No captured domain traffic or payment requests.",
+  "verification": "ct-ci run -- node --import tsx --test tests/oss-retail.test.ts (12 tests passed). No sandbox or production functionality exercised.",
+  "gaps": [
+    "API health was not checked. The InstaDomain documentation host did not resolve, and the SEO Backlinks documentation site did not connect. Their operation contracts are published in operator source repositories.",
+    "Four providers still need the schema or operator confirmations recorded under unblock. No private pages, production tool discovery or sample searches were used.",
+    "BorgLayer resale inspects only the first 100 listings. The SEO Backlinks latest drop preview is not a complete expired-domain inventory."
+  ],
+  "distinct": 14,
+  "independentPasses": [
+    {
+      "queries": [
+        "site:github.com/ MCP servers domain reseller \"search_domains\" register AI agents USDC first party openapi GitHub names",
+        "site:npmjs.com mcp domain search agents registration price paypal domain availability \"agent\" purchase direct",
+        "site:glama.ai \"register domains\" reseller availability bulk AI agents mcp servers",
+        "site:github.com \"domain check\" MCP register stripe x402 first party price quote reseller official",
+        "site:smithery.ai registrar AI agent domain names payment agents registration check availability MCP registry"
+      ],
+      "added": [
+        "kleap",
+        "popdot-ai",
+        "danohn-domainr-mcp",
+        "flaviocopes-cloudflare-domains",
+        "caiopizzol-namecheap"
+      ],
+      "eligible": [
+        "kleap"
+      ],
+      "alreadyScreened": [
+        "just-done/just-domain-mcp",
+        "gregm711/agent-domain-service-mcp",
+        "domainnameregistration/fastest-domain-name-search-mcp"
+      ]
+    },
+    {
+      "queries": [
+        "site:github.com \"MCP\" \"domains search\" registrar \"domains buy\" CLI register Claude Cloudflare price",
+        "site:npmjs.com \"MCP\" \"domain availability\" \"register\" API domain search AI reseller CLI hosting provider",
+        "site:github.com \"domain reseller\" \"check availability\" \"search_domains\" MCP AI names price API domain hosting server register Stripe",
+        "site:github.com MCP registrar disponibilité noms de domaine achat tarifs hébergement API",
+        "site:github.com MCP dominios disponibles registrar dominios herramienta hosting API \"registrar\""
+      ],
+      "added": [
+        "danielgtmn-domain-mcp",
+        "gotchykid-domain-availability",
+        "domh"
+      ],
+      "eligible": [],
+      "alreadyScreened": [
+        "getnamedot/mcp-server",
+        "danboabes/mcpdomain",
+        "pepabo/muumuu-domain-mcp",
+        "simplebytes-com/domaindetails-mcp",
+        "danohn/domainr-mcp-server",
+        "ip2whois/mcp-ip2whois",
+        "DomainForAgents",
+        "WhoisJSON",
+        "three.ws"
+      ]
+    }
+  ]
+}

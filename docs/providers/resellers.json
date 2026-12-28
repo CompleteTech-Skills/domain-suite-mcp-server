@@ -1,0 +1,690 @@
+[
+  {
+    "id": "domainnameapi",
+    "operator": "Domain Name API",
+    "aliases": [
+      "Atak Domain reseller platform",
+      "Atakonline",
+      "DNA",
+      "APIName"
+    ],
+    "upstream": "domainnameapi",
+    "links": [
+      "https://www.domainnameapi.com/docs/domains/availability/",
+      "https://www.domainnameapi.com/docs/getting-started/authentication/",
+      "https://www.domainnameapi.com/docs/getting-started/rate-limits/",
+      "https://www.domainnameapi.com/docs/catalogue/",
+      "https://www.domainnameapi.com/domain-name-api-test-platform-information",
+      "https://www.atakdomain.com/en/domain-reseller"
+    ],
+    "checked": "2026-12-27",
+    "transport": "REST over HTTPS, JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate"
+    ],
+    "tlds": "Registrar-supported extensions, account and registry rules apply",
+    "idn": "unknown",
+    "env": [
+      "DOMAINNAMEAPI_KEY",
+      "DOMAINNAMEAPI_RESELLER_ID"
+    ],
+    "fees": "Rate-limit points only documented. No monthly charge to join. Term price includes reseller margin on premium names.",
+    "quotas": "2 searches/s within 5 calls/s, single 1 point, batch 10 points, catalog 0. Throttled after 200 points, 20% decay per minute.",
+    "batchSize": 30,
+    "sandbox": "OT&E at ote.domainresellerapi.com, separate credentials and data",
+    "paths": [
+      "src/providers/resellers.ts",
+      "src/providers/resellers/atak.ts"
+    ],
+    "tests": [
+      "tests/resellers.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "operation": "v1 POST domains/search, domains/bulk-search and GET products/tlds",
+    "evidence": "Direct registry flags, shortest-term quote, 10-second upstream single-search cache. Standard catalog prices cached up to one day.",
+    "auth": "Reseller with API key, reseller GUID and allowlisted IP",
+    "restrictions": "Bulk array max 30. Names requiring documents remain restricted. Only the exact standard catalog item is accepted.",
+    "reason": "Per-name infos determine availability even when the envelope describes a failed final row. Missing names fail individually."
+  },
+  {
+    "id": "atakdomain",
+    "operator": "Atak Domain",
+    "aliases": [
+      "Atak Domain Bilgi Teknolojileri A.Ş."
+    ],
+    "upstream": "atakdomain",
+    "links": [
+      "https://www.atakdomain.com/en/developers/api",
+      "https://api.atakdomain.com/openapi/v1.json",
+      "https://www.atakdomain.com/assets/doc/legal/en/api-usage-agreement.pdf"
+    ],
+    "checked": "2026-12-27",
+    "transport": "REST over HTTPS, JSON",
+    "capabilities": [
+      "check",
+      "quote",
+      "estimate",
+      "suggest"
+    ],
+    "tlds": "Registrar-supported extensions, account and registry rules apply",
+    "idn": "unknown",
+    "env": [
+      "ATAK_CUSTOMER_NUMBER",
+      "ATAK_API_KEY"
+    ],
+    "fees": "Check cost unknown. Quote excludes VAT and carries a separate VAT field.",
+    "quotas": "HTTP 429 Retry-After, numeric quotas unknown",
+    "batchSize": 1,
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/resellers.ts",
+      "src/providers/resellers/atak.ts"
+    ],
+    "tests": [
+      "tests/resellers.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "operation": "v1 GET domains/availability, domains/suggestions and tlds/{tld}/prices",
+    "evidence": "Direct registry status and account quote, local 10-second cache, suggested extensions and indicative tariffs separate.",
+    "auth": "Retail customer number and API key via HTTP Basic, operator's own account",
+    "restrictions": "API usage agreement §5 prohibits bulk queries despite POST taking 50. Only explicit single-name exact checks. No CLI inventory scans.",
+    "reason": "The retail offer uses different credentials and prices from Domain Name API. Documentation and order warnings limit confirmation."
+  },
+  {
+    "id": "logicboxes",
+    "operator": "LogicBoxes",
+    "aliases": [],
+    "upstream": "logicboxes",
+    "links": [
+      "https://manage.logicboxes.com/kb/node/764",
+      "https://manage.logicboxes.com/kb/answer/753",
+      "https://manage.logicboxes.com/kb/answer/1085",
+      "https://manage.logicboxes.com/kb/answer/1948",
+      "https://manage.resellerclub.com/kb/answer/1427",
+      "https://manage.resellerclub.com/kb/answer/754",
+      "https://manage.resellerclub.com/kb/answer/1029",
+      "https://manage.resellerclub.com/kb/node/1918",
+      "https://manage.resellerclub.com/kb/answer/3053"
+    ],
+    "checked": "2026-12-27",
+    "transport": "REST over HTTPS, JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Account-enabled products. Estimate limited to explicit KB 1918 key subset in logicboxes.ts. Suggestion ccTLDs limited.",
+    "idn": "Punycode exact checks via idn-available with matching per-registry IDN language code",
+    "env": [
+      "LOGICBOXES_USER_ID",
+      "LOGICBOXES_API_KEY",
+      "LOGICBOXES_IDN_LANGUAGE"
+    ],
+    "fees": "Per-search fee unknown. Premium and EAP monetary fields returned without an explicit registration period. Reseller pricing currency may be absent.",
+    "quotas": "Per-call 5 strings per Donuts group, CA 15, UK 1 for right-of-registration. Other rates unknown.",
+    "batchSize": 5,
+    "sandbox": "test.httpapi.com, test account only",
+    "paths": [
+      "src/providers/resellers.ts",
+      "src/providers/resellers/logicboxes.ts"
+    ],
+    "tests": [
+      "tests/resellers.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "For more TLD estimates verify new product keys against the reseller product table and add them to the map.",
+    "operation": "HTTP API available, idn-available, v5/suggest-names, premium/available and products/reseller-cost-price. Other versions unspecified.",
+    "evidence": "Registry connection used for exact checks, cache age unspecified. Pricing estimates cached up to an hour. Aftermarket offers are separate.",
+    "auth": "Reseller user ID and API key, IP allowlist. Optional registry language variable for IDN.",
+    "restrictions": "One suffix and IDN mode per request. Avoid URL logging as the API requires query authentication. Resale uses the configured default TLDs when omitted.",
+    "reason": "Distinct branded account and price table on shared LogicBoxes HTTP API. Do not count the same backend as independent registry evidence."
+  },
+  {
+    "id": "resellerclub",
+    "operator": "ResellerClub",
+    "aliases": [],
+    "upstream": "logicboxes",
+    "links": [
+      "https://manage.resellerclub.com/kb/node/764",
+      "https://manage.resellerclub.com/kb/answer/753",
+      "https://manage.resellerclub.com/kb/answer/1085",
+      "https://manage.resellerclub.com/kb/answer/1948",
+      "https://manage.resellerclub.com/kb/answer/1427",
+      "https://manage.resellerclub.com/kb/answer/754",
+      "https://manage.resellerclub.com/kb/answer/1029",
+      "https://manage.resellerclub.com/kb/node/1918",
+      "https://manage.resellerclub.com/kb/answer/3053"
+    ],
+    "checked": "2026-12-27",
+    "transport": "REST over HTTPS, JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Account-enabled products. Estimate limited to explicit KB 1918 key subset in logicboxes.ts. Suggestion ccTLDs limited.",
+    "idn": "Punycode exact checks via idn-available with matching per-registry IDN language code",
+    "env": [
+      "RESELLERCLUB_USER_ID",
+      "RESELLERCLUB_API_KEY",
+      "RESELLERCLUB_IDN_LANGUAGE"
+    ],
+    "fees": "Per-search fee unknown. Premium and EAP monetary fields returned without an explicit registration period. Reseller pricing currency may be absent.",
+    "quotas": "Per-call 5 strings per Donuts group, CA 15, UK 1 for right-of-registration. Other rates unknown.",
+    "batchSize": 5,
+    "sandbox": "test.httpapi.com, test account only",
+    "paths": [
+      "src/providers/resellers.ts",
+      "src/providers/resellers/logicboxes.ts"
+    ],
+    "tests": [
+      "tests/resellers.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "For more TLD estimates verify new product keys against the reseller product table and add them to the map.",
+    "operation": "HTTP API available, idn-available, v5/suggest-names, premium/available and products/reseller-cost-price. Other versions unspecified.",
+    "evidence": "Registry connection used for exact checks, cache age unspecified. Pricing estimates cached up to an hour. Aftermarket offers are separate.",
+    "auth": "Reseller user ID and API key, IP allowlist. Optional registry language variable for IDN.",
+    "restrictions": "One suffix and IDN mode per request. Avoid URL logging as the API requires query authentication. Resale uses the configured default TLDs when omitted.",
+    "reason": "Distinct branded account and price table on shared LogicBoxes HTTP API. Do not count the same backend as independent registry evidence."
+  },
+  {
+    "id": "resellerclub-india",
+    "operator": "ResellerClub India",
+    "aliases": [],
+    "upstream": "logicboxes",
+    "links": [
+      "https://manage.india.resellerclub.com/kb/node/764",
+      "https://manage.india.resellerclub.com/kb/answer/753",
+      "https://manage.india.resellerclub.com/kb/answer/1085",
+      "https://manage.india.resellerclub.com/kb/answer/1948",
+      "https://manage.resellerclub.com/kb/answer/1427",
+      "https://manage.resellerclub.com/kb/answer/754",
+      "https://manage.resellerclub.com/kb/answer/1029",
+      "https://manage.resellerclub.com/kb/node/1918",
+      "https://manage.resellerclub.com/kb/answer/3053"
+    ],
+    "checked": "2026-12-27",
+    "transport": "REST over HTTPS, JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Account-enabled products. Estimate limited to explicit KB 1918 key subset in logicboxes.ts. Suggestion ccTLDs limited.",
+    "idn": "Punycode exact checks via idn-available with matching per-registry IDN language code",
+    "env": [
+      "RESELLERCLUB_INDIA_USER_ID",
+      "RESELLERCLUB_INDIA_API_KEY",
+      "RESELLERCLUB_INDIA_IDN_LANGUAGE"
+    ],
+    "fees": "Per-search fee unknown. Premium and EAP monetary fields returned without an explicit registration period. Reseller pricing currency may be absent.",
+    "quotas": "Per-call 5 strings per Donuts group, CA 15, UK 1 for right-of-registration. Other rates unknown.",
+    "batchSize": 5,
+    "sandbox": "test.httpapi.com, test account only",
+    "paths": [
+      "src/providers/resellers.ts",
+      "src/providers/resellers/logicboxes.ts"
+    ],
+    "tests": [
+      "tests/resellers.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "For more TLD estimates verify new product keys against the reseller product table and add them to the map.",
+    "operation": "HTTP API available, idn-available, v5/suggest-names, premium/available and products/reseller-cost-price. Other versions unspecified.",
+    "evidence": "Registry connection used for exact checks, cache age unspecified. Pricing estimates cached up to an hour. Aftermarket offers are separate.",
+    "auth": "Reseller user ID and API key, IP allowlist. Optional registry language variable for IDN.",
+    "restrictions": "One suffix and IDN mode per request. Avoid URL logging as the API requires query authentication. Resale uses the configured default TLDs when omitted.",
+    "reason": "Distinct branded account and price table on shared LogicBoxes HTTP API. Do not count the same backend as independent registry evidence."
+  },
+  {
+    "id": "netearthone",
+    "operator": "NetEarthOne",
+    "aliases": [],
+    "upstream": "logicboxes",
+    "links": [
+      "https://manage.netearthone.com/kb/node/764",
+      "https://manage.netearthone.com/kb/answer/753",
+      "https://manage.netearthone.com/kb/answer/1085",
+      "https://manage.netearthone.com/kb/answer/1948",
+      "https://manage.resellerclub.com/kb/answer/1427",
+      "https://manage.resellerclub.com/kb/answer/754",
+      "https://manage.resellerclub.com/kb/answer/1029",
+      "https://manage.resellerclub.com/kb/node/1918",
+      "https://manage.resellerclub.com/kb/answer/3053"
+    ],
+    "checked": "2026-12-27",
+    "transport": "REST over HTTPS, JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Account-enabled products. Estimate limited to explicit KB 1918 key subset in logicboxes.ts. Suggestion ccTLDs limited.",
+    "idn": "Punycode exact checks via idn-available with matching per-registry IDN language code",
+    "env": [
+      "NETEARTHONE_USER_ID",
+      "NETEARTHONE_API_KEY",
+      "NETEARTHONE_IDN_LANGUAGE"
+    ],
+    "fees": "Per-search fee unknown. Premium and EAP monetary fields returned without an explicit registration period. Reseller pricing currency may be absent.",
+    "quotas": "Per-call 5 strings per Donuts group, CA 15, UK 1 for right-of-registration. Other rates unknown.",
+    "batchSize": 5,
+    "sandbox": "test.httpapi.com, test account only",
+    "paths": [
+      "src/providers/resellers.ts",
+      "src/providers/resellers/logicboxes.ts"
+    ],
+    "tests": [
+      "tests/resellers.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "For more TLD estimates verify new product keys against the reseller product table and add them to the map.",
+    "operation": "HTTP API available, idn-available, v5/suggest-names, premium/available and products/reseller-cost-price. Other versions unspecified.",
+    "evidence": "Registry connection used for exact checks, cache age unspecified. Pricing estimates cached up to an hour. Aftermarket offers are separate.",
+    "auth": "Reseller user ID and API key, IP allowlist. Optional registry language variable for IDN.",
+    "restrictions": "One suffix and IDN mode per request. Avoid URL logging as the API requires query authentication. Resale uses the configured default TLDs when omitted.",
+    "reason": "Distinct branded account and price table on shared LogicBoxes HTTP API. Do not count the same backend as independent registry evidence."
+  },
+  {
+    "id": "whois-com",
+    "operator": "Whois.com",
+    "aliases": [],
+    "upstream": "logicboxes",
+    "links": [
+      "https://manage.whois.com/kb/node/764",
+      "https://manage.whois.com/kb/answer/753",
+      "https://manage.whois.com/kb/answer/1085",
+      "https://manage.whois.com/kb/answer/1948",
+      "https://manage.resellerclub.com/kb/answer/1427",
+      "https://manage.resellerclub.com/kb/answer/754",
+      "https://manage.resellerclub.com/kb/answer/1029",
+      "https://manage.resellerclub.com/kb/node/1918",
+      "https://manage.resellerclub.com/kb/answer/3053"
+    ],
+    "checked": "2026-12-27",
+    "transport": "REST over HTTPS, JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "estimate",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Account-enabled products. Estimate limited to explicit KB 1918 key subset in logicboxes.ts. Suggestion ccTLDs limited.",
+    "idn": "Punycode exact checks via idn-available with matching per-registry IDN language code",
+    "env": [
+      "WHOIS_COM_USER_ID",
+      "WHOIS_COM_API_KEY",
+      "WHOIS_COM_IDN_LANGUAGE"
+    ],
+    "fees": "Per-search fee unknown. Premium and EAP monetary fields returned without an explicit registration period. Reseller pricing currency may be absent.",
+    "quotas": "Per-call 5 strings per Donuts group, CA 15, UK 1 for right-of-registration. Other rates unknown.",
+    "batchSize": 5,
+    "sandbox": "test.httpapi.com, test account only",
+    "paths": [
+      "src/providers/resellers.ts",
+      "src/providers/resellers/logicboxes.ts"
+    ],
+    "tests": [
+      "tests/resellers.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "For more TLD estimates verify new product keys against the reseller product table and add them to the map.",
+    "operation": "HTTP API available, idn-available, v5/suggest-names, premium/available and products/reseller-cost-price. Other versions unspecified.",
+    "evidence": "Registry connection used for exact checks, cache age unspecified. Pricing estimates cached up to an hour. Aftermarket offers are separate.",
+    "auth": "Reseller user ID and API key, IP allowlist. Optional registry language variable for IDN.",
+    "restrictions": "One suffix and IDN mode per request. Avoid URL logging as the API requires query authentication. Resale uses the configured default TLDs when omitted.",
+    "reason": "Distinct branded account and price table on shared LogicBoxes HTTP API. Do not count the same backend as independent registry evidence."
+  },
+  {
+    "id": "openprovider",
+    "operator": "Openprovider",
+    "aliases": [
+      "Hosting Concepts B.V. d/b/a Registrar.eu"
+    ],
+    "upstream": "openprovider",
+    "links": [
+      "https://developer.openprovider.com/get-started.html",
+      "https://developer.openprovider.com/reference.html?group=Domain",
+      "https://developer.openprovider.com/data/swagger.spec.js",
+      "https://doc.openprovider.eu/API_Module_Domain_checkDomainRequest",
+      "https://www.openprovider.com/blog/openproviders-whmcs-module"
+    ],
+    "checked": "2026-12-27",
+    "transport": "REST over HTTPS, JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "suggest"
+    ],
+    "tlds": "Registrar-supported extensions, account and registry rules apply",
+    "idn": "Optional idn_script parameter per request for applicable extensions, use one script per batch",
+    "env": [
+      "OPENPROVIDER_TOKEN",
+      "OPENPROVIDER_IDN_SCRIPT"
+    ],
+    "fees": "Per-search fee unknown",
+    "quotas": "unknown",
+    "batchSize": 10,
+    "sandbox": "api.sandbox.openprovider.nl",
+    "paths": [
+      "src/providers/resellers.ts",
+      "src/providers/resellers/openprovider.ts"
+    ],
+    "tests": [
+      "tests/resellers.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "operation": "v1 POST domains/check with_price and domains/suggest-name",
+    "evidence": "The Openprovider availability integration reports real-time registry calls for single and batch results. NameStudio suggestions require verification.",
+    "auth": "Openprovider reseller bearer token, some TLDs require signed registry contracts",
+    "restrictions": "Local cap 10, service maximum unknown. No registration term in response. NameStudio receives briefs only if enabled.",
+    "reason": "The official REST schema separates standard reseller rates from premium creation prices and confirms the suggestion FQDN field."
+  },
+  {
+    "id": "centralnic",
+    "operator": "CentralNic Reseller",
+    "aliases": [
+      "Key-Systems GmbH",
+      "RRPproxy",
+      "CentralNic Reseller"
+    ],
+    "upstream": "centralnic",
+    "links": [
+      "https://kb.centralnicreseller.com/help/about/",
+      "https://kb.centralnicreseller.com/how-to/building-your-integration/rest-api-integration-guide/",
+      "https://rest.rrpproxy.net/v1/openapi.json",
+      "https://kb.centralnicreseller.com/api/api-command/checkdomains/",
+      "https://kb.centralnicreseller.com/api/return-codes/",
+      "https://kb.centralnicreseller.com/api/api-command/queryaftermarketlist/",
+      "https://kb.centralnicreseller.com/api/connecting/hypertext-transfer-protocol-socket/",
+      "https://kb.centralnicreseller.com/api/https-session-handling/"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS REST JSON and HTTPS command gateway text",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Registrar-supported extensions, account and registry rules apply",
+    "idn": "X-IDN-LANGUAGE optional upstream. A-label queries only in this adapter.",
+    "env": [
+      "CNR_LOGIN",
+      "CNR_PASSWORD"
+    ],
+    "fees": "Per-search fee unknown",
+    "quotas": "unknown",
+    "batchSize": 32,
+    "sandbox": "OT&E, separate credentials at rest-ote.rrpproxy.net and api-ote.rrpproxy.net",
+    "paths": [
+      "src/providers/resellers.ts",
+      "src/providers/resellers/centralnic.ts"
+    ],
+    "tests": [
+      "tests/resellers.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "operation": "REST v1 CheckDomains, DomainPrice and GetNameSuggestion. HTTPS XRRP QueryAftermarketList.",
+    "evidence": "Request-time registry codes 210 and 211. Name suggestions and Sedo aftermarket data are separate.",
+    "auth": "Reseller login and password via Basic for REST and query credentials for XRRP",
+    "restrictions": "Maximum 32 exact names, 1–99 upstream suggestions. DomainPrice only for a single available name. Do not log URLs.",
+    "reason": "REST documents named availability rows. XRRP documents the Sedo listing fields missing from the REST property schema."
+  },
+  {
+    "id": "hexonet",
+    "operator": "HEXONET",
+    "aliases": [],
+    "upstream": "centralnic",
+    "links": [
+      "https://hexonet.net/"
+    ],
+    "checked": "2026-12-27",
+    "transport": "Legacy XRRP",
+    "capabilities": [],
+    "tlds": "Registrar-supported extensions, account and registry rules apply",
+    "idn": "unknown",
+    "env": [],
+    "fees": "Per-search fee unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "unblock": "n/a",
+    "operation": "Migrated reseller service",
+    "evidence": "Official migration notice",
+    "auth": "Migrated CentralNic reseller account",
+    "restrictions": "Legacy interface retired",
+    "reason": "The operator directs resellers to CentralNic Reseller for API integrations after migration. Count that service once."
+  },
+  {
+    "id": "internetx",
+    "operator": "InterNetX GmbH",
+    "aliases": [
+      "AutoDNS",
+      "Domainrobot",
+      "Domain Studio"
+    ],
+    "upstream": "internetx",
+    "links": [
+      "https://www.internetx.com/en/domain-studio/",
+      "https://github.com/InterNetX/domainrobot-api/blob/master/src/domainrobot.json",
+      "https://github.com/InterNetX/js-domainrobot-sdk/blob/master/examples/domainstudio/DomainStudioSearch.js",
+      "https://github.com/InterNetX/js-domainrobot-sdk/blob/master/src/services/DomainRobotService.js",
+      "https://github.com/InterNetX/js-domainrobot-sdk/blob/master/src/lib/config.js"
+    ],
+    "checked": "2026-12-27",
+    "transport": "REST over HTTPS, JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Registrar-supported extensions, account and registry rules apply",
+    "idn": "DomainStudio supports IDN suggestions and A-label requests",
+    "env": [
+      "AUTODNS_USER",
+      "AUTODNS_PASSWORD",
+      "AUTODNS_CONTEXT"
+    ],
+    "fees": "Plan-dependent access, per-read cost unknown. Requires metered opt-in.",
+    "quotas": "unknown",
+    "batchSize": 10,
+    "sandbox": "api.demo.autodns.com",
+    "paths": [
+      "src/providers/resellers.ts",
+      "src/providers/resellers/internetx.ts"
+    ],
+    "tests": [
+      "tests/resellers.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "Obtain a documented mapping from returned price businessCase values to new registration versus aftermarket before exposing prices.",
+    "operation": "v1 POST domainstudio domainSearch with custom, suggestion and market sources",
+    "evidence": "Indirect WHOIS, market and generated results. Age unspecified. FREE is not registry confirmation.",
+    "auth": "AutoDNS API account via HTTP Basic and context (SDK default 4). Optional override for other contexts.",
+    "restrictions": "Custom domain list capped locally at 10, service maximum unknown. No inventory scans. No speculative interpretation of businessCase price strings.",
+    "reason": "Swagger and vendor SDK specify the custom WHOIS status path and distinct MARKET and SUGGESTION sources."
+  },
+  {
+    "id": "netistrar",
+    "operator": "Netistrar Limited",
+    "aliases": [],
+    "upstream": "netistrar",
+    "links": [
+      "https://netistrar.com/docs/dev/access-and-endpoints",
+      "https://netistrar.com/docs/dev/php-client",
+      "https://github.com/Netistrar/reseller-api-php/blob/master/src/Netistrar/ClientAPI/Controllers/domains.php",
+      "https://github.com/Netistrar/reseller-api-php/tree/master/src/Netistrar/ClientAPI/Objects/Domain",
+      "https://github.com/Netistrar/reseller-api-php/blob/master/test/Netistrar/ClientAPI/Controllers/domainAvailabilityTest.php"
+    ],
+    "checked": "2026-12-27",
+    "transport": "REST over HTTPS, JSON",
+    "capabilities": [
+      "check",
+      "quote",
+      "suggest"
+    ],
+    "tlds": "Registrar-supported extensions, account and registry rules apply",
+    "idn": "unknown",
+    "env": [
+      "NETISTRAR_API_KEY",
+      "NETISTRAR_API_SECRET"
+    ],
+    "fees": "Per-search fee unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "sandbox": "restapi.netistrar-ote.uk",
+    "paths": [
+      "src/providers/resellers.ts",
+      "src/providers/resellers/netistrar.ts"
+    ],
+    "tests": [
+      "tests/resellers.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "operation": "Reseller REST (unversioned) GET domains/available/{domainName} and POST domains/hinted",
+    "evidence": "Real-time registry check and confirmedBuyPrice. Hints are zone and premium-cache observations only.",
+    "auth": "Reseller account, request production key and secret after OTE",
+    "restrictions": "Avoid URL logging. Account-currency code absent from availability objects. Hinted prices excluded.",
+    "reason": "Vendor PHP controller documents the distinction between registry checks and cached suggested domains."
+  },
+  {
+    "id": "enom",
+    "operator": "Enom, LLC",
+    "aliases": [
+      "eNom",
+      "Tucows Enom"
+    ],
+    "upstream": "enom",
+    "links": [
+      "https://support.enom.com/support/solutions/articles/201000129935",
+      "https://api.enom.com/docs/check",
+      "https://api.enom.com/docs/getnamesuggestions",
+      "https://api.enom.com/docs/pl_search"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS interface.asp XML and indexed text",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Registrar-supported extensions, account and registry rules apply",
+    "idn": "Encoded IDNs allowed, SLD length 2–63",
+    "env": [
+      "ENOM_USER",
+      "ENOM_API_TOKEN"
+    ],
+    "fees": "Per-read fee unknown. Currency defaults to USD as documented by Check v2 and PL_Search.",
+    "quotas": "Check v1 DomainList up to 30. Suggestions max 100. Other quotas unknown.",
+    "batchSize": 30,
+    "sandbox": "resellertest.enom.com",
+    "paths": [
+      "src/providers/resellers.ts",
+      "src/providers/resellers/tucows.ts"
+    ],
+    "tests": [
+      "tests/resellers.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "operation": "Check v1 DomainList and v2 SLD/TLD, GetNameSuggestions and PL_Search",
+    "evidence": "Registry RRP 210/211 at request time. SedoMLS listing results and recommendations kept separate.",
+    "auth": "Approved Enom reseller API token, user ID and allowlisted IP",
+    "restrictions": "Keep query strings private. Detailed standard prices only available on single v2 checks. No name purchases.",
+    "reason": "Version 1 provides native batches and indexed text fields. Version 2 offers detailed pricing and terms. Recommendations use the documented Sld/Tld pairs independent of XML wrapper."
+  },
+  {
+    "id": "opensrs",
+    "operator": "Tucows OpenSRS",
+    "aliases": [
+      "Tucows Domains Inc.",
+      "OpenSRS"
+    ],
+    "upstream": "opensrs",
+    "links": [
+      "https://domains.opensrs.guide/docs/quickstart",
+      "https://domains.opensrs.guide/docs/lookup-domain",
+      "https://domains.opensrs.guide/docs/get_price",
+      "https://domains.opensrs.guide/docs/name_suggest",
+      "https://support.opensrs.com/support/solutions/articles/201000063182"
+    ],
+    "checked": "2026-12-27",
+    "transport": "HTTPS XML on port 55443",
+    "capabilities": [
+      "check",
+      "quote",
+      "suggest",
+      "resale"
+    ],
+    "tlds": "Account-enabled extensions. Suggestion and premium search limited by service and TLD.",
+    "idn": "unknown",
+    "env": [
+      "OPENSRS_USERNAME",
+      "OPENSRS_API_KEY"
+    ],
+    "fees": "Search fee unknown. USD reseller rates include ICANN fees in GET_PRICE.",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "sandbox": "horizon.opensrs.net:55443",
+    "paths": [
+      "src/providers/resellers.ts",
+      "src/providers/resellers/tucows.ts"
+    ],
+    "tests": [
+      "tests/resellers.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "unblock": "n/a",
+    "operation": "OPS envelope 0.9 XCP LOOKUP, GET_PRICE and NAME_SUGGEST",
+    "evidence": "LOOKUP with no_cache=1 queries the registry. Suggestions and premium resale names never count as availability.",
+    "auth": "OpenSRS reseller username and API key with XCP signature, allowlisted server IP",
+    "restrictions": "Disabled premium tiers may appear taken. Lookup and pricing are separate reads. No confirmation from suggestion statuses.",
+    "reason": "Documented XCP lookup bypasses stale cache. Price response retains annual and multi-year amounts separately."
+  }
+]

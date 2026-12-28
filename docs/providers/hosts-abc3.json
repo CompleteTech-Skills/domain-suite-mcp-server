@@ -1,0 +1,480 @@
+[
+  {
+    "id": "cosmotown",
+    "operator": "TuringSign Inc. d/b/a Cosmotown",
+    "aliases": [
+      "cosmotown.com",
+      "IANA 1509"
+    ],
+    "upstream": "cosmotown",
+    "links": [
+      "https://www.cosmotown.com/#!/reseller-api",
+      "https://documenter.getpostman.com/view/21007590/2sAYkLnxYY#07f5fe79-ff84-43bf-bf8d-d2b85af5ce12",
+      "https://documenter.getpostman.com/view/21007590/2sAYkLnxYY#7a80fb24-2180-4e8d-ab1c-4a8a464d21a2"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller API V1.2 Search Domains, POST /v1/reseller/searchdomains",
+    "transport": "HTTPS JSON",
+    "capabilities": [
+      "check",
+      "batch",
+      "quote"
+    ],
+    "tlds": "Example covers com and net. Complete set unknown.",
+    "idn": "unknown",
+    "evidence": "Registrar report at lookup time, underlying registry freshness unknown. No local caching.",
+    "auth": "Invited accounts. Separate production API key in X-API-TOKEN and 1–5 allowlisted IPs. Minimum 10 domains, USD 100 balance and USD 50 historical domain spend.",
+    "env": [
+      "COSMOTOWN_API_KEY"
+    ],
+    "fees": "Lookup charge unknown. Requires explicit metered opt-in.",
+    "quotas": "Vendor maximum unknown. Cap at three names from the published example and one concurrent request.",
+    "batchSize": 3,
+    "restrictions": "Confirm access in the vendor sandbox first. Use only for authorized batches and comply with the no-spam policy.",
+    "sandbox": "https://sandbox.cosmotown.com with a separate enabled account and key. Adapter pins production.",
+    "paths": [
+      "src/providers/hosts-abc3.ts"
+    ],
+    "tests": [
+      "tests/hosts-abc3.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The synchronous response gives status and price by domain. Keep the reported amount for available names without ranking it. The separate Get TLD prices example contains contact data instead of a price schema.",
+    "unblock": "For ranking, obtain the currency, unit, term, fees and registry freshness guarantee. For estimates, obtain a corrected Get TLD prices response contract."
+  },
+  {
+    "id": "cosmotown-php-rdap",
+    "operator": "NamingHive",
+    "aliases": [
+      "cosmotown/api-client"
+    ],
+    "upstream": "iana-rdap",
+    "links": [
+      "https://packagist.org/packages/cosmotown/api-client",
+      "https://github.com/NamingHive/cosmotown-api-client/blob/7bad3be4bf475cb83969237a1b22867a5eea3390/src/Client.php"
+    ],
+    "checked": "2026-12-27",
+    "operation": "PHP 0.0.3 Client::searchDomains",
+    "transport": "PHP wrapper for RDAP",
+    "capabilities": [
+      "check"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Public registration record at lookup time. A missing result is inconclusive.",
+    "auth": "API key in wrapper constructor. Public RDAP for this method.",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": 1,
+    "restrictions": "Registry policies apply.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "duplicate",
+    "reason": "The community package loops over public RDAP using NamingHive. Existing RDAP covers this evidence. Its interpretation of missing data as available is unsuitable.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "buzinessware",
+    "operator": "Buzinessware FZCO",
+    "aliases": [
+      "buzinessware.com",
+      "IANA 3801"
+    ],
+    "upstream": "buzinessware",
+    "links": [
+      "https://www.buzinessware.com/content/reseller/top-reseller-program-us",
+      "https://www.buzinessware.com/content/reseller/best-reseller-partner-program-us"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller API, version unknown",
+    "transport": "HTTPS",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Reseller program, credentials unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Program advertises unlimited requests. Operation limits unknown.",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Program overview offers HTTP libraries and documentation through onboarding. No public availability operation, argument format or result schema was found.",
+    "unblock": "Obtain the partner guide with the authenticated domain check route, result schema and permitted use."
+  },
+  {
+    "id": "cityhost-ua",
+    "operator": "Cityhost LLC",
+    "aliases": [
+      "cityhost.ua",
+      "IANA 4892"
+    ],
+    "upstream": "cityhost-ua",
+    "links": [
+      "https://cityhost.ua/uk/reseller/",
+      "https://cityhost.ua/en/reseller/",
+      "https://cityhost.ua/uk/support/domeny/registraciya-i-prodlenie-domenov/kak-zaregistrirovat-domen/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Reseller API, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Fund a reseller account and request activation from support",
+    "env": [],
+    "fees": "Reseller funding required. Query cost unknown.",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The partnership page lists API access and automated registrations. Public instructions cover manual name checks and provide no read-only API binding.",
+    "unblock": "Request the reseller domain availability contract including authentication, name pairing, fees and permitted batch size."
+  },
+  {
+    "id": "corsearch-domains",
+    "operator": "Corsearch Domains LLC",
+    "aliases": [
+      "corsearch.com",
+      "IANA 642"
+    ],
+    "upstream": "corsearch-domains",
+    "links": [
+      "https://corsearch.com/legal/product-specific-terms/api",
+      "https://corsearch.com/domain-terms-and-conditions"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Enterprise domain services and platform API, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Customer agreement and vendor confirmation of API access for the applicable platform",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Subject to customer order and product-specific terms",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Published API terms make platform access conditional on an order. They do not identify a domain name availability method.",
+    "unblock": "Obtain vendor confirmation of a domain search operation, permitted purpose and request and response schemas."
+  },
+  {
+    "id": "gmo-brantect",
+    "operator": "GMO Brand Security Inc.",
+    "aliases": [
+      "brandsecurity.gmo",
+      "BRANTECT byGMO",
+      "IANA 1434"
+    ],
+    "upstream": "gmo-brantect",
+    "links": [
+      "https://brandsecurity.gmo/en/domain/service/",
+      "https://brandsecurity.gmo/tool/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Managed investigations and BRANTECT (unversioned)",
+    "transport": "Website",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No supported automation identified for this interface.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The services describe consultant-led research, backorders and portfolio administration. The tool directory links to external lookups. No programmatic registration check was documented.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "br-namegear",
+    "operator": "BR domain Inc.",
+    "aliases": [
+      "brdomain.jp",
+      "namegear.co",
+      "IANA 1898"
+    ],
+    "upstream": "br-namegear",
+    "links": [
+      "https://www.brdomain.jp/service/nameger.html",
+      "https://namegear.co/ja/p/index"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Namegear domain search (unversioned)",
+    "transport": "Website",
+    "capabilities": [],
+    "tlds": "Over 100 extensions advertised, including com, jp, ryukyu and okinawa.",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No supported automation identified for this interface.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The service points users to a website search form. Its published rate table provides no automated lookup interface.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "ccireg-whois",
+    "operator": "CCI REG S.A.",
+    "aliases": [
+      "ccireg.com",
+      "IANA 1607"
+    ],
+    "upstream": "ccireg-whois",
+    "links": [
+      "https://www.ccireg.com/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WHOIS search form (unversioned)",
+    "transport": "Website",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "Human use. The site requires a security image challenge.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "A challenge explicitly guards against automated WHOIS collection. No attempt to automate this form.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "orange-nom-de-domaine",
+    "operator": "Orange",
+    "aliases": [
+      "cloud.orange-business.com",
+      "IANA 14"
+    ],
+    "upstream": "orange-nom-de-domaine",
+    "links": [
+      "https://cloud.orange-business.com/wp-content/uploads/2023/07/Nom-de-Domaine-Descriptif-de-Service.pdf#page=11"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Nom de domaine, 2023 service description (unversioned)",
+    "transport": "Managed service and DNS portal",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No supported automation identified for this interface.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The customer is responsible for checking availability. The service describes orders, support and a DNS administration interface without a machine-readable name check.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "cloudys-domain-search",
+    "operator": "DCGRP OÜ",
+    "aliases": [
+      "cloudys.com",
+      "Cloudys",
+      "IANA 4571"
+    ],
+    "upstream": "cloudys-domain-search",
+    "links": [
+      "https://cloudys.com/cloudys-icann-accredited/",
+      "https://cloudys.com/epanel-built-for-performance/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Cloudys domain search and ePanel (unversioned)",
+    "transport": "Website",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No supported automation identified for this interface.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The registrar announcement directs users to its search page. ePanel documentation concerns a hosting dashboard. Neither presents a supported search API.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "cnkuai-domain-form",
+    "operator": "Tianjin Zhuiri Science and Technology Development Co Ltd.",
+    "aliases": [
+      "cnkuai.cn",
+      "快网",
+      "IANA 1722"
+    ],
+    "upstream": "cnkuai-domain-form",
+    "links": [
+      "https://www.cnkuai.cn/",
+      "https://www.cnkuai.cn/agent.htm"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain lookup and reseller portal (unversioned)",
+    "transport": "Website",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "Chinese name lookup advertised. Machine support unknown.",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No supported automation identified for this interface.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Public documentation offers a website lookup and interactive agent sign-in. No programmatic contract was located for the forms.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "cmt-bulk-management",
+    "operator": "Cross Marketing Technology Ltd.",
+    "aliases": [
+      "cm-tech-reg.com",
+      "CMT Registrar",
+      "IANA 3880"
+    ],
+    "upstream": "cmt-bulk-management",
+    "links": [
+      "https://cm-tech-reg.com/",
+      "https://www.cm-tech.co/our-service/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Portfolio bulk actions and brokerage (unversioned)",
+    "transport": "Website",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No supported automation identified for this interface.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "Bulk actions operate on domains under management. The brokerage is staff-mediated. Neither is a supported availability check.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "pure-domain-web",
+    "operator": "Cross Marketing Technology Ltd.",
+    "aliases": [
+      "pure-domains.com",
+      "Pure Domain Japan"
+    ],
+    "upstream": "GMO Internet, Inc.",
+    "links": [
+      "https://www.cm-tech.co/our-service/",
+      "https://ja.pure-domains.com/",
+      "https://ja.pure-domains.com/whois"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Pure Domain bulk form and WHOIS (unversioned)",
+    "transport": "Website",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No commercial use of WHOIS information. No supported automation identified.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The distinct Japanese resale offer points to interactive searches. The WHOIS page also prohibits commercial use. No documented developer interface was located.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "cortexgrip-name-search",
+    "operator": "Cortexgrip Ltd",
+    "aliases": [
+      "cortexgrip.com",
+      "IANA 4896"
+    ],
+    "upstream": "cortexgrip-name-search",
+    "links": [
+      "https://www.cortexgrip.com/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Combined name and social handle search (unversioned)",
+    "transport": "Website",
+    "capabilities": [],
+    "tlds": "Over 500 extensions advertised. Exact set unknown.",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "No supported automation identified for this interface.",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The website describes a customer search within its site builder. No supported programmatic interface was published there.",
+    "unblock": "n/a"
+  }
+]

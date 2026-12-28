@@ -1,0 +1,549 @@
+[
+  {
+    "id": "cnobin",
+    "operator": "CNOBIN Information Technology Limited",
+    "aliases": [
+      "OrderTLD",
+      "IANA 3254"
+    ],
+    "upstream": "West.cn",
+    "links": [
+      "https://www.cnobin.com/openapi",
+      "https://www.cnobin.com/openapi?product=guide&topic=prices",
+      "https://www.cnobin.com/whmcs",
+      "https://www.cnobin.com/downloads/west4registrar-whmcs.zip"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WEST4 v1.4.2 OpenAPI 3.1.0 POST /public/domain/query, /public/domain/price, /manager/domain/tools/priceinfo",
+    "transport": "HTTPS form and JSON at https://v4.cnobin.com",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "tlds": "Site and account dependent. Only requested combinations of labels and dotted suffixes.",
+    "idn": "A-labels passed through. Supported languages unknown. Standard tier estimates use the ASCII catalog.",
+    "evidence": "Real-time registrar indication, no guarantee of direct registry source. No local availability cache. CNY first-year simulation is indicative. Tier catalog cached for 15 seconds. Display-only USD conversions ignored.",
+    "auth": "Site-specific access key ID and secret with read permissions. Observe IP allowlist and account permissions. Numeric CNOBIN_PRICE_TIER enables one-year simulation for single names and standard catalog estimates.",
+    "env": [
+      "CNOBIN_ACCESS_KEY_ID",
+      "CNOBIN_ACCESS_KEY_SECRET",
+      "CNOBIN_PRICE_TIER"
+    ],
+    "fees": "Per-call charges unknown. Requires explicit metered opt-in.",
+    "quotas": "Vendor quota unknown. Locally paced at 250 ms, one operation at a time. Native group limited here to five names.",
+    "batchSize": 5,
+    "restrictions": "Authorized registrar use only. Check account conditions before bulk processing. No drop catching or automated orders.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosts-or1.ts"
+    ],
+    "tests": [
+      "tests/hosts-or1.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "First-party OpenAPI export defines grouped checks with a separate failure list, CNY prices by tier and a one-year simulation. Shared WEST4 technology with a dedicated brand endpoint.",
+    "unblock": "Confirm channel-specific positive and premium envelopes with an authorized fixture."
+  },
+  {
+    "id": "bizcn",
+    "operator": "BizCN",
+    "aliases": [
+      "商务中国"
+    ],
+    "upstream": "West.cn",
+    "links": [
+      "https://www.bizcn.com/openapi",
+      "https://www.bizcn.com/openapi?product=guide&topic=prices",
+      "https://www.cnobin.com/whmcs",
+      "https://www.cnobin.com/downloads/west4registrar-whmcs.zip",
+      "https://www.cnobin.com/openapi"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WEST4 v1.4.2 OpenAPI 3.1.0 POST /public/domain/query, /public/domain/price, /manager/domain/tools/priceinfo",
+    "transport": "HTTPS form and JSON at https://v4.bizcn.com",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "tlds": "Site and account dependent. Only requested combinations of labels and dotted suffixes.",
+    "idn": "A-labels passed through. Supported languages unknown. Standard tier estimates use the ASCII catalog.",
+    "evidence": "Real-time registrar indication, no guarantee of direct registry source. No local availability cache. CNY first-year simulation is indicative. Tier catalog cached for 15 seconds. Display-only USD conversions ignored.",
+    "auth": "Site-specific access key ID and secret with read permissions. Observe IP allowlist and account permissions. Numeric BIZCN_PRICE_TIER enables one-year simulation for single names and standard catalog estimates.",
+    "env": [
+      "BIZCN_ACCESS_KEY_ID",
+      "BIZCN_ACCESS_KEY_SECRET",
+      "BIZCN_PRICE_TIER"
+    ],
+    "fees": "Per-call charges unknown. Requires explicit metered opt-in.",
+    "quotas": "Vendor quota unknown. Locally paced at 250 ms, one operation at a time. Native group limited here to five names.",
+    "batchSize": 5,
+    "restrictions": "Authorized registrar use only. Check account conditions before bulk processing. No drop catching or automated orders.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosts-or1.ts"
+    ],
+    "tests": [
+      "tests/hosts-or1.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "First-party OpenAPI export defines grouped checks with a separate failure list, CNY prices by tier and a one-year simulation. Shared WEST4 technology with a dedicated brand endpoint.",
+    "unblock": "Confirm channel-specific positive and premium envelopes with an authorized fixture."
+  },
+  {
+    "id": "dns-com-cn",
+    "operator": "DNS.com.cn",
+    "aliases": [
+      "新网互联"
+    ],
+    "upstream": "West.cn",
+    "links": [
+      "https://www.dns.com.cn/openapi",
+      "https://www.dns.com.cn/openapi?product=guide&topic=prices",
+      "https://www.cnobin.com/whmcs",
+      "https://www.cnobin.com/downloads/west4registrar-whmcs.zip",
+      "https://www.cnobin.com/openapi"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WEST4 v1.4.2 OpenAPI 3.1.0 POST /public/domain/query, /public/domain/price, /manager/domain/tools/priceinfo",
+    "transport": "HTTPS form and JSON at https://v4.dns.com.cn",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "tlds": "Site and account dependent. Only requested combinations of labels and dotted suffixes.",
+    "idn": "A-labels passed through. Supported languages unknown. Standard tier estimates use the ASCII catalog.",
+    "evidence": "Real-time registrar indication, no guarantee of direct registry source. No local availability cache. CNY first-year simulation is indicative. Tier catalog cached for 15 seconds. Display-only USD conversions ignored.",
+    "auth": "Site-specific access key ID and secret with read permissions. Observe IP allowlist and account permissions. Numeric DNS_COM_CN_PRICE_TIER enables one-year simulation for single names and standard catalog estimates.",
+    "env": [
+      "DNS_COM_CN_ACCESS_KEY_ID",
+      "DNS_COM_CN_ACCESS_KEY_SECRET",
+      "DNS_COM_CN_PRICE_TIER"
+    ],
+    "fees": "Per-call charges unknown. Requires explicit metered opt-in.",
+    "quotas": "Vendor quota unknown. Locally paced at 250 ms, one operation at a time. Native group limited here to five names.",
+    "batchSize": 5,
+    "restrictions": "Authorized registrar use only. Check account conditions before bulk processing. No drop catching or automated orders.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosts-or1.ts"
+    ],
+    "tests": [
+      "tests/hosts-or1.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "First-party OpenAPI export defines grouped checks with a separate failure list, CNY prices by tier and a one-year simulation. Shared WEST4 technology with a dedicated brand endpoint.",
+    "unblock": "Confirm channel-specific positive and premium envelopes with an authorized fixture."
+  },
+  {
+    "id": "west-xyz",
+    "operator": "West.xyz",
+    "aliases": [],
+    "upstream": "West.cn",
+    "links": [
+      "https://www.west.xyz/openapi",
+      "https://www.west.xyz/openapi?product=guide&topic=prices",
+      "https://www.cnobin.com/whmcs",
+      "https://www.cnobin.com/downloads/west4registrar-whmcs.zip",
+      "https://www.cnobin.com/openapi"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WEST4 v1.4.2 OpenAPI 3.1.0 POST /public/domain/query, /public/domain/price, /manager/domain/tools/priceinfo",
+    "transport": "HTTPS form and JSON at https://v4.west.xyz",
+    "capabilities": [
+      "check",
+      "batch",
+      "estimate"
+    ],
+    "tlds": "Site and account dependent. Only requested combinations of labels and dotted suffixes.",
+    "idn": "A-labels passed through. Supported languages unknown. Standard tier estimates use the ASCII catalog.",
+    "evidence": "Real-time registrar indication, no guarantee of direct registry source. No local availability cache. CNY first-year simulation is indicative. Tier catalog cached for 15 seconds. Display-only USD conversions ignored.",
+    "auth": "Site-specific access key ID and secret with read permissions. Observe IP allowlist and account permissions. Numeric WEST_XYZ_PRICE_TIER enables one-year simulation for single names and standard catalog estimates.",
+    "env": [
+      "WEST_XYZ_ACCESS_KEY_ID",
+      "WEST_XYZ_ACCESS_KEY_SECRET",
+      "WEST_XYZ_PRICE_TIER"
+    ],
+    "fees": "Per-call charges unknown. Requires explicit metered opt-in.",
+    "quotas": "Vendor quota unknown. Locally paced at 250 ms, one operation at a time. Native group limited here to five names.",
+    "batchSize": 5,
+    "restrictions": "Authorized registrar use only. Check account conditions before bulk processing. No drop catching or automated orders.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosts-or1.ts"
+    ],
+    "tests": [
+      "tests/hosts-or1.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "First-party OpenAPI export defines grouped checks with a separate failure list, CNY prices by tier and a one-year simulation. Shared WEST4 technology with a dedicated brand endpoint.",
+    "unblock": "Confirm channel-specific positive and premium envelopes with an authorized fixture."
+  },
+  {
+    "id": "west-cn-v4",
+    "operator": "Chengdu West Dimension Digital Technology Co., Ltd.",
+    "aliases": [
+      "West.cn v4",
+      "西部数码"
+    ],
+    "upstream": "West.cn",
+    "links": [
+      "https://www.cnobin.com/whmcs",
+      "https://www.cnobin.com/downloads/west4registrar-whmcs.zip",
+      "https://www.cnobin.com/openapi"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WEST4 WHMCS v1.0 reference POST /public/domain/query",
+    "transport": "HTTPS form and JSON at https://v4.west.cn",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Site and account dependent. Only requested combinations of labels and dotted suffixes.",
+    "idn": "A-labels passed through. Supported languages unknown.",
+    "evidence": "Real-time registrar indication, no guarantee of direct registry source. No local availability cache.",
+    "auth": "Site-specific access key ID and secret with read permissions. Observe IP allowlist and account permissions.",
+    "env": [
+      "WEST_CN_V4_ACCESS_KEY_ID",
+      "WEST_CN_V4_ACCESS_KEY_SECRET"
+    ],
+    "fees": "Per-call charges unknown. Requires explicit metered opt-in.",
+    "quotas": "Vendor quota unknown. Locally paced at 250 ms, one operation at a time. Native group limited here to five names.",
+    "batchSize": 5,
+    "restrictions": "Authorized registrar use only. Check account conditions before bulk processing. No drop catching or automated orders.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosts-or1.ts"
+    ],
+    "tests": [
+      "tests/hosts-or1.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The vendor module explicitly lists this site in West4Client.php. CheckAvailability accepts a single label and multiple suffixes. This access key path is separate from West.cn v2.",
+    "unblock": "Confirm the site-specific pricing schema in a published export before enabling estimates."
+  },
+  {
+    "id": "35-com",
+    "operator": "35.com",
+    "aliases": [
+      "35.com WEST4"
+    ],
+    "upstream": "West.cn",
+    "links": [
+      "https://www.cnobin.com/whmcs",
+      "https://www.cnobin.com/downloads/west4registrar-whmcs.zip",
+      "https://www.cnobin.com/openapi"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WEST4 WHMCS v1.0 reference POST /public/domain/query",
+    "transport": "HTTPS form and JSON at https://v4.35.com",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Site and account dependent. Only requested combinations of labels and dotted suffixes.",
+    "idn": "A-labels passed through. Supported languages unknown.",
+    "evidence": "Real-time registrar indication, no guarantee of direct registry source. No local availability cache.",
+    "auth": "Site-specific access key ID and secret with read permissions. Observe IP allowlist and account permissions.",
+    "env": [
+      "THIRTYFIVE_COM_ACCESS_KEY_ID",
+      "THIRTYFIVE_COM_ACCESS_KEY_SECRET"
+    ],
+    "fees": "Per-call charges unknown. Requires explicit metered opt-in.",
+    "quotas": "Vendor quota unknown. Locally paced at 250 ms, one operation at a time. Native group limited here to five names.",
+    "batchSize": 5,
+    "restrictions": "Authorized registrar use only. Check account conditions before bulk processing. No drop catching or automated orders.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosts-or1.ts"
+    ],
+    "tests": [
+      "tests/hosts-or1.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The vendor module explicitly lists this site in West4Client.php. CheckAvailability accepts a single label and multiple suffixes. This access key path is separate from West.cn v2.",
+    "unblock": "Confirm the site-specific pricing schema in a published export before enabling estimates."
+  },
+  {
+    "id": "365-hk",
+    "operator": "365.hk",
+    "aliases": [
+      "365.hk WEST4"
+    ],
+    "upstream": "West.cn",
+    "links": [
+      "https://www.cnobin.com/whmcs",
+      "https://www.cnobin.com/downloads/west4registrar-whmcs.zip",
+      "https://www.cnobin.com/openapi"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WEST4 WHMCS v1.0 reference POST /public/domain/query",
+    "transport": "HTTPS form and JSON at https://v4.365.hk",
+    "capabilities": [
+      "check",
+      "batch"
+    ],
+    "tlds": "Site and account dependent. Only requested combinations of labels and dotted suffixes.",
+    "idn": "A-labels passed through. Supported languages unknown.",
+    "evidence": "Real-time registrar indication, no guarantee of direct registry source. No local availability cache.",
+    "auth": "Site-specific access key ID and secret with read permissions. Observe IP allowlist and account permissions.",
+    "env": [
+      "THREESIXTYFIVE_HK_ACCESS_KEY_ID",
+      "THREESIXTYFIVE_HK_ACCESS_KEY_SECRET"
+    ],
+    "fees": "Per-call charges unknown. Requires explicit metered opt-in.",
+    "quotas": "Vendor quota unknown. Locally paced at 250 ms, one operation at a time. Native group limited here to five names.",
+    "batchSize": 5,
+    "restrictions": "Authorized registrar use only. Check account conditions before bulk processing. No drop catching or automated orders.",
+    "sandbox": "unknown",
+    "paths": [
+      "src/providers/hosts-or1.ts"
+    ],
+    "tests": [
+      "tests/hosts-or1.test.ts"
+    ],
+    "verification": "fixture",
+    "decision": "implemented",
+    "reason": "The vendor module explicitly lists this site in West4Client.php. CheckAvailability accepts a single label and multiple suffixes. This access key path is separate from West.cn v2.",
+    "unblock": "Confirm the site-specific pricing schema in a published export before enabling estimates."
+  },
+  {
+    "id": "cnobin-vcp",
+    "operator": "CNOBIN Information Technology Limited",
+    "aliases": [
+      "VCP Mode C",
+      "Middle Key"
+    ],
+    "upstream": "cnobin",
+    "links": [
+      "https://www.cnobin.com/default/vcp/api_installation_guide2.pdf#page=23",
+      "https://www.cnobin.com/faqcustomer?faqtype=0203&module=getfaq&pagetype=api",
+      "https://www.cnobin.com/openapi"
+    ],
+    "checked": "2026-12-27",
+    "operation": "VCP API Installation Guide v3.0 (2010), single and bulk checks and name suggestions",
+    "transport": "Java Middle Key gateway, DBRRP 0.1",
+    "capabilities": [
+      "check",
+      "batch",
+      "suggest"
+    ],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "Historical documentation only. Current support unknown.",
+    "auth": "Authorized reseller, IP allowlist, client key store and OT&E",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "Current quota unknown. Historical document describes ten connections.",
+    "batchSize": "unknown",
+    "restrictions": "Provider approval and OT&E required under the old guide.",
+    "sandbox": "Historical test account from issuer. Current status unknown.",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Both the archived guide and legacy API Access page returned 404 on direct documentation retrieval. Current portal specifies WEST4. No current confirmation of the legacy gateway, production binding or suggestion service.",
+    "unblock": "Obtain issuer confirmation of supported DBRRP middleware and production connection details, or a current WEST4 suggestion schema."
+  },
+  {
+    "id": "oray-ddns",
+    "operator": "Shanghai Best Oray Information S&T Co., Ltd.",
+    "aliases": [
+      "Oray",
+      "贝锐",
+      "花生壳"
+    ],
+    "upstream": "oray",
+    "links": [
+      "https://developer.oray.com/guide",
+      "https://service.oray.com/question/31008.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Oray Open Platform DDNS and PHTunnel, version unknown",
+    "transport": "SDK",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Developer registration and identity verification",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The developer guide covers dynamic DNS and remote networking. Its separate domain registration guide describes the portal only.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "one-com-search",
+    "operator": "One.com A/S",
+    "aliases": [
+      "one.com"
+    ],
+    "upstream": "one-com",
+    "links": [
+      "https://www.one.com/en-us/domain/domain-name-search/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Domain Name Search, version unknown",
+    "transport": "Web form",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "One.com describes live registry queries through its search bar. The published form has no supported programmatic interface in this reference.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "ourdomains-search",
+    "operator": "Ourdomains Limited",
+    "aliases": [
+      "OurDomains"
+    ],
+    "upstream": "ourdomains",
+    "links": [
+      "https://www.ourdomains.com/search",
+      "https://www.ourdomains.com/bulk-search"
+    ],
+    "checked": "2026-12-27",
+    "operation": "AI search and multi-name availability, version unknown",
+    "transport": "Web form",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The retail tools present search and bulk entry fields. No programmatic contract or supported automation is documented there.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "osr-domains",
+    "operator": "OSR Web Services",
+    "aliases": [
+      "OSR Domains"
+    ],
+    "upstream": "osr-domains",
+    "links": [
+      "https://osrdomains.com/about-us/",
+      "https://osrdomains.com/domain-inventory/"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Expired-domain inventory, version unknown",
+    "transport": "Web catalog",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "excluded",
+    "reason": "The linked inventory is a filterable sales table. Its documentation provides no machine-readable export or permission to automate the page.",
+    "unblock": "n/a"
+  },
+  {
+    "id": "plisk",
+    "operator": "Private Label Internet Service Kiosk, Inc.",
+    "aliases": [
+      "PLISK"
+    ],
+    "upstream": "plisk",
+    "links": [
+      "https://www.plisk.com/",
+      "https://www.plisk.com/terms.php"
+    ],
+    "checked": "2026-12-27",
+    "operation": "Member domain search and backorders, version unknown",
+    "transport": "unknown",
+    "capabilities": [],
+    "tlds": "Examples include .icu, .vote and .voto",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "Approved members",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "The registrar requires membership to search and does not publish a verifiable API, command or feed contract in the member-facing documentation reviewed.",
+    "unblock": "Ask PLISK for its authorized member integration guide, including request bindings, availability and error responses."
+  },
+  {
+    "id": "promopeople-whois",
+    "operator": "Promo People, Inc.",
+    "aliases": [
+      "PromoPeople"
+    ],
+    "upstream": "promopeople",
+    "links": [
+      "https://www.promopeople.com/",
+      "https://promopeople.com/terms-of-service.html"
+    ],
+    "checked": "2026-12-27",
+    "operation": "WHOIS information and domain search, version unknown",
+    "transport": "Web form. Programmatic WHOIS contract unknown",
+    "capabilities": [],
+    "tlds": "unknown",
+    "idn": "unknown",
+    "evidence": "unknown",
+    "auth": "unknown",
+    "env": [],
+    "fees": "unknown",
+    "quotas": "unknown",
+    "batchSize": "unknown",
+    "restrictions": "unknown",
+    "sandbox": "unknown",
+    "paths": [],
+    "tests": [],
+    "verification": "documentation",
+    "decision": "blocked",
+    "reason": "Promo People links a WHOIS service and a retail search form. A supported machine query, permitted usage limits and reliable status mapping could not be verified.",
+    "unblock": "Obtain current provider documentation for permitted WHOIS lookups, response statuses and quota."
+  }
+]
