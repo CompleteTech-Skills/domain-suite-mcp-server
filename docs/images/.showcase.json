@@ -1,18 +1,56 @@
 {
- "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
- "fingerprint": "f0fe8247b1ab017bd08a93087d785dec7574607ff74e6c9d2344b8fbd5ff53c2",
+ "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "evidence": {
+  "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+  "inputs": {
+   "description": "Serve domain discovery, registrar price comparison, shortlist scoring and guarded registration over MCP.",
+   "icon_sha256": "b9905cf473514573579f84a396bfbd0dc3eac8f3eaf101cb7e90587b561ef46d",
+   "language": "TypeScript",
+   "license": null,
+   "override_sha256": "9f42f294a26c50bc6167c874fa703b47d34f42a64ead86fbde19f528dafe3f27",
+   "owner": "CompleteTech-Skills",
+   "repo": "domain-suite-mcp-server",
+   "topics": [
+    "completetech",
+    "domains",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "typescript"
+   ],
+   "type": "mcp-server",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "e07988b7a1a1367d34a970ab32d07adad463d9251a6cf46c545c224bb65b864b"
+   },
+   "docs/images/banner.png": {
+    "sha256": "fa8a2667ba92cd1b7550aec49d48f5d1993fd3fd4b2a3818be649a25c077d95b"
+   },
+   "docs/images/card.svg": {
+    "sha256": "5d4b85dd2214c99440212618d8d98626a9e8eab91eeebf710a37f136f4d7ea27"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "ae4c03f047ae5550cea7346a335235c39a2da0d0665c62c8884505958eaa7d78",
  "inputs": {
-  "description": "MCP server for domain discovery, registrar comparison, heuristic scoring, and guarded domain registration.",
+  "description": "Serve domain discovery, registrar price comparison, shortlist scoring and guarded registration over MCP.",
   "icon_sha256": "b9905cf473514573579f84a396bfbd0dc3eac8f3eaf101cb7e90587b561ef46d",
-  "language": "Python",
+  "language": "TypeScript",
   "license": null,
-  "override_sha256": null,
+  "override_sha256": "9f42f294a26c50bc6167c874fa703b47d34f42a64ead86fbde19f528dafe3f27",
   "owner": "CompleteTech-Skills",
-  "repo": "mcp-domains.home.complete.tech",
+  "repo": "domain-suite-mcp-server",
   "topics": [
    "completetech",
    "domains",
    "mcp",
+   "mcp-server",
    "model-context-protocol",
    "typescript"
   ],
@@ -21,51 +59,78 @@
  },
  "outputs": {
   "banner.png": {
-   "bytes": 145506,
+   "bytes": 148171,
    "chips": [
     {
      "box": [
       520,
-      235.0,
-      96.1,
+      238.7,
+      253.2,
       38
      ],
      "kind": "key",
-     "source": "cli",
-     "text": "Python"
+     "source": "override",
+     "text": "Purchases off by default"
     },
     {
      "box": [
-      628.1,
-      235.0,
-      134.6,
+      785.2,
+      238.7,
+      117.1,
       38
      ],
      "kind": "attr",
-     "source": "cli",
-     "text": "MCP server"
+     "source": "manifest",
+     "text": "Node 22+"
     },
     {
      "box": [
-      774.7,
-      235.0,
-      114.2,
+      914.3,
+      238.7,
+      91.6,
       38
      ],
      "kind": "attr",
-     "source": "cli",
-     "text": "Domains"
+     "source": "readme",
+     "text": "Offline"
     }
    ],
-   "fingerprint": "f0fe8247b1ab017bd08a93087d785dec7574607ff74e6c9d2344b8fbd5ff53c2",
-   "icon_source": "cli",
+   "fingerprint": "ae4c03f047ae5550cea7346a335235c39a2da0d0665c62c8884505958eaa7d78",
+   "icon_source": "repo",
    "px": [
     2560,
     720
    ],
    "repository_id": 1409964680,
    "scale": 2,
-   "sha256": "7984ff5ac603c9c0b5f7d529b39b4e33df3c32bb2cd30d2956615d30274ebe7a"
+   "sha256": "fa8a2667ba92cd1b7550aec49d48f5d1993fd3fd4b2a3818be649a25c077d95b"
+  },
+  "card.svg": {
+   "bytes": 29742,
+   "fingerprint": "ae4c03f047ae5550cea7346a335235c39a2da0d0665c62c8884505958eaa7d78",
+   "repository_id": 1409964680,
+   "sha256": "5d4b85dd2214c99440212618d8d98626a9e8eab91eeebf710a37f136f4d7ea27"
+  }
+ },
+ "provenance": {
+  "fingerprint": "ae4c03f047ae5550cea7346a335235c39a2da0d0665c62c8884505958eaa7d78",
+  "first_run_at": "2026-12-28T23:04:32Z",
+  "last_changed_at": "2026-12-28T23:04:32Z",
+  "last_run_at": "2026-12-28T23:04:32Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "CompleteTech-Skills/domain-suite-mcp-server",
+   "kind": "repo"
   }
  },
  "schema": 1,
